@@ -78,7 +78,7 @@ services:
           {"name": "anonymous", "actions": ["Read:$$S3_BUCKET"]}
         ]}
         JSON
-        exec weed server -s3 -s3.port=$$S3_PORT -s3.config=/etc/seaweedfs/s3.json -dir=/data
+        exec weed server -s3 -s3.port=$$S3_PORT -s3.config=/etc/seaweedfs/s3.json -dir=/data -volume.max=12 -master.volumeSizeLimitMB=1024
     environment:
       - S3_ACCESS_KEY=${S3_ACCESS_KEY}
       - S3_SECRET_KEY=${S3_SECRET_KEY}
