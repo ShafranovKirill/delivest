@@ -3,9 +3,21 @@ import { adminUrl, branchSlug } from '../support/env'
 
 const apiOrigin = adminUrl
 
+test('reduced motion shows a static basket before the app starts', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.route('**/*.js', (route) => route.abort())
+  await page.goto(`/${branchSlug}`)
+  const basket = page.getByRole('status', { name: 'Загрузка' })
+  await expect(basket.locator('#basket-front')).toBeVisible()
+  const items = basket.locator('.db-item')
+  await expect(items).toHaveCount(3)
+  for (const item of await items.all()) await expect(item).toBeHidden()
+  expect(await basket.evaluate((element) => element.getAnimations({ subtree: true }).length)).toBe(0)
+})
+
 for (const cached of [false, true])
   for (const mode of ['light', 'dark'] as const) {
-    test(`first visible scooter uses SSI ${mode} color with ${cached ? 'stale cache' : 'cold cache'}`, async ({
+    test(`first visible basket uses SSI ${mode} color with ${cached ? 'stale cache' : 'cold cache'}`, async ({
       page,
       request,
     }) => {
@@ -61,16 +73,16 @@ for (const cached of [false, true])
       })
 
       await page.goto(`/${branchSlug}`, { waitUntil: 'domcontentloaded' })
-      const scooter = page.locator('.boot-scooter')
-      await expect(scooter).toBeVisible()
-      const visibleColor = await scooter.evaluate(
+      const basket = page.locator('.boot svg')
+      await expect(basket).toBeVisible()
+      const visibleColor = await basket.evaluate(
         (element) => getComputedStyle(element).color,
       )
       const hex = mode === 'dark' ? darkColor! : color!
       const rgb = `rgb(${parseInt(hex.slice(1, 3), 16)}, ${parseInt(hex.slice(3, 5), 16)}, ${parseInt(hex.slice(5, 7), 16)})`
       expect(visibleColor).toBe(rgb)
       release()
-      await expect(scooter).toHaveCount(0)
+      await expect(basket).toHaveCount(0)
     })
   }
 
@@ -108,7 +120,7 @@ for (const { name, cache, mode, expectedColor } of [
     expectedColor: '#462094',
   },
 ]) {
-  test(`without SSI, ${name} shows a colored scooter before the API responds`, async ({
+  test(`without SSI, ${name} shows a colored basket before the API responds`, async ({
     page,
   }) => {
     await page.addInitScript(
@@ -139,11 +151,11 @@ for (const { name, cache, mode, expectedColor } of [
     })
 
     await page.goto(`/${branchSlug}`, { waitUntil: 'domcontentloaded' })
-    const scooter = page.locator('.boot-scooter')
-    await expect(scooter).toBeVisible()
-    await expect(page.locator('.boot-road')).toBeVisible()
+    const basket = page.locator('.boot svg')
+    await expect(basket).toBeVisible()
+    await expect(basket.locator('#basket-front')).toBeVisible()
     const rgb = `rgb(${parseInt(expectedColor.slice(1, 3), 16)}, ${parseInt(expectedColor.slice(3, 5), 16)}, ${parseInt(expectedColor.slice(5, 7), 16)})`
-    await expect(scooter).toHaveCSS('color', rgb)
+    await expect(basket).toHaveCSS('color', rgb)
     await expect(page.locator('html')).not.toHaveClass(/boot-color-pending/)
     release()
     await expect(page.locator('.boot')).toHaveCount(0)
