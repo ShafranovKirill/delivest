@@ -143,6 +143,11 @@
             "enabled": true
           },
           {
+            "name": "installation_id",
+            "value": "",
+            "enabled": true
+          },
+          {
             "name": "kind",
             "value": "",
             "enabled": true
@@ -208,6 +213,11 @@
             "enabled": true
           },
           {
+            "name": "scope",
+            "value": "",
+            "enabled": true
+          },
+          {
             "name": "section",
             "value": "",
             "enabled": true
@@ -224,6 +234,11 @@
           },
           {
             "name": "token",
+            "value": "",
+            "enabled": true
+          },
+          {
+            "name": "x_delivest_app_id",
             "value": "",
             "enabled": true
           }
@@ -369,12 +384,21 @@
       },
       {
         "model": "folder",
+        "id": "fl_4699d3fa4c719633",
+        "workspaceId": "wk_622847eedfd0ed8d",
+        "createdAt": "2026-01-01T00:00:00",
+        "updatedAt": "2026-01-01T00:00:00",
+        "name": "Client / mobile",
+        "sortPriority": 15.0
+      },
+      {
+        "model": "folder",
         "id": "fl_783490e89153a13d",
         "workspaceId": "wk_622847eedfd0ed8d",
         "createdAt": "2026-01-01T00:00:00",
         "updatedAt": "2026-01-01T00:00:00",
         "name": "Client / notifications",
-        "sortPriority": 15.0
+        "sortPriority": 16.0
       },
       {
         "model": "folder",
@@ -383,7 +407,7 @@
         "createdAt": "2026-01-01T00:00:00",
         "updatedAt": "2026-01-01T00:00:00",
         "name": "Client / payment-methods",
-        "sortPriority": 16.0
+        "sortPriority": 17.0
       },
       {
         "model": "folder",
@@ -392,7 +416,7 @@
         "createdAt": "2026-01-01T00:00:00",
         "updatedAt": "2026-01-01T00:00:00",
         "name": "Client / push",
-        "sortPriority": 17.0
+        "sortPriority": 18.0
       },
       {
         "model": "folder",
@@ -401,7 +425,7 @@
         "createdAt": "2026-01-01T00:00:00",
         "updatedAt": "2026-01-01T00:00:00",
         "name": "Client / socket_token",
-        "sortPriority": 18.0
+        "sortPriority": 19.0
       },
       {
         "model": "folder",
@@ -410,7 +434,7 @@
         "createdAt": "2026-01-01T00:00:00",
         "updatedAt": "2026-01-01T00:00:00",
         "name": "Client / {branch_id}",
-        "sortPriority": 19.0
+        "sortPriority": 20.0
       },
       {
         "model": "folder",
@@ -419,7 +443,7 @@
         "createdAt": "2026-01-01T00:00:00",
         "updatedAt": "2026-01-01T00:00:00",
         "name": "Integrations / crm",
-        "sortPriority": 20.0
+        "sortPriority": 21.0
       },
       {
         "model": "folder",
@@ -428,7 +452,7 @@
         "createdAt": "2026-01-01T00:00:00",
         "updatedAt": "2026-01-01T00:00:00",
         "name": "Integrations / fiscal",
-        "sortPriority": 21.0
+        "sortPriority": 22.0
       },
       {
         "model": "folder",
@@ -437,7 +461,7 @@
         "createdAt": "2026-01-01T00:00:00",
         "updatedAt": "2026-01-01T00:00:00",
         "name": "Integrations / yandex-eda",
-        "sortPriority": 22.0
+        "sortPriority": 23.0
       },
       {
         "model": "folder",
@@ -446,7 +470,7 @@
         "createdAt": "2026-01-01T00:00:00",
         "updatedAt": "2026-01-01T00:00:00",
         "name": "Integrations / yookassa",
-        "sortPriority": 23.0
+        "sortPriority": 24.0
       },
       {
         "model": "folder",
@@ -455,7 +479,7 @@
         "createdAt": "2026-01-01T00:00:00",
         "updatedAt": "2026-01-01T00:00:00",
         "name": "Integrations / zvonok",
-        "sortPriority": 24.0
+        "sortPriority": 25.0
       }
     ],
     "httpRequests": [
@@ -1543,6 +1567,321 @@
       },
       {
         "model": "http_request",
+        "id": "rq_7947db0f21945e30",
+        "workspaceId": "wk_622847eedfd0ed8d",
+        "folderId": "fl_4699d3fa4c719633",
+        "createdAt": "2026-01-01T00:00:00",
+        "updatedAt": "2026-01-01T00:00:00",
+        "name": "GET /client/mobile/account-deletion",
+        "description": "Read the guest's account deletion request",
+        "method": "GET",
+        "url": "${[ base_url ]}/client/mobile/account-deletion",
+        "urlParameters": [],
+        "headers": [
+          {
+            "enabled": true,
+            "name": "x-delivest-app-id",
+            "value": "${[ x_delivest_app_id ]}"
+          }
+        ],
+        "bodyType": null,
+        "body": {},
+        "sortPriority": 38.0,
+        "authenticationType": "bearer",
+        "authentication": {
+          "token": "${[ access_token ]}",
+          "prefix": "Bearer"
+        }
+      },
+      {
+        "model": "http_request",
+        "id": "rq_dcbb2140d88a8c16",
+        "workspaceId": "wk_622847eedfd0ed8d",
+        "folderId": "fl_4699d3fa4c719633",
+        "createdAt": "2026-01-01T00:00:00",
+        "updatedAt": "2026-01-01T00:00:00",
+        "name": "POST /client/mobile/account-deletion/call",
+        "description": "Confirm the current phone to request account deletion",
+        "method": "POST",
+        "url": "${[ base_url ]}/client/mobile/account-deletion/call",
+        "urlParameters": [],
+        "headers": [
+          {
+            "enabled": true,
+            "name": "x-delivest-app-id",
+            "value": "${[ x_delivest_app_id ]}"
+          }
+        ],
+        "bodyType": null,
+        "body": {},
+        "sortPriority": 39.0,
+        "authenticationType": "bearer",
+        "authentication": {
+          "token": "${[ access_token ]}",
+          "prefix": "Bearer"
+        }
+      },
+      {
+        "model": "http_request",
+        "id": "rq_6feffd87a10a7798",
+        "workspaceId": "wk_622847eedfd0ed8d",
+        "folderId": "fl_4699d3fa4c719633",
+        "createdAt": "2026-01-01T00:00:00",
+        "updatedAt": "2026-01-01T00:00:00",
+        "name": "POST /client/mobile/account-deletion/call/{id}/complete",
+        "description": "Submit an account deletion request after confirming the phone",
+        "method": "POST",
+        "url": "${[ base_url ]}/client/mobile/account-deletion/call/:id/complete",
+        "urlParameters": [
+          {
+            "enabled": true,
+            "name": ":id",
+            "value": "${[ id ]}"
+          }
+        ],
+        "headers": [
+          {
+            "enabled": true,
+            "name": "x-delivest-app-id",
+            "value": "${[ x_delivest_app_id ]}"
+          }
+        ],
+        "bodyType": null,
+        "body": {},
+        "sortPriority": 40.0,
+        "authenticationType": "bearer",
+        "authentication": {
+          "token": "${[ access_token ]}",
+          "prefix": "Bearer"
+        }
+      },
+      {
+        "model": "http_request",
+        "id": "rq_45a721a4e62c4406",
+        "workspaceId": "wk_622847eedfd0ed8d",
+        "folderId": "fl_4699d3fa4c719633",
+        "createdAt": "2026-01-01T00:00:00",
+        "updatedAt": "2026-01-01T00:00:00",
+        "name": "POST /client/mobile/account-deletion/call/{id}/confirm",
+        "description": "Verify a flash-call code for an account deletion request",
+        "method": "POST",
+        "url": "${[ base_url ]}/client/mobile/account-deletion/call/:id/confirm",
+        "urlParameters": [
+          {
+            "enabled": true,
+            "name": ":id",
+            "value": "${[ id ]}"
+          }
+        ],
+        "headers": [
+          {
+            "enabled": true,
+            "name": "x-delivest-app-id",
+            "value": "${[ x_delivest_app_id ]}"
+          },
+          {
+            "enabled": true,
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "bodyType": "application/json",
+        "body": {
+          "text": "{\n  \"code\": \"1234\"\n}"
+        },
+        "sortPriority": 41.0,
+        "authenticationType": "bearer",
+        "authentication": {
+          "token": "${[ access_token ]}",
+          "prefix": "Bearer"
+        }
+      },
+      {
+        "model": "http_request",
+        "id": "rq_bb3ba4fea57d312b",
+        "workspaceId": "wk_622847eedfd0ed8d",
+        "folderId": "fl_4699d3fa4c719633",
+        "createdAt": "2026-01-01T00:00:00",
+        "updatedAt": "2026-01-01T00:00:00",
+        "name": "POST /client/mobile/auth/call/{id}/complete",
+        "description": "Complete Android sign-in",
+        "method": "POST",
+        "url": "${[ base_url ]}/client/mobile/auth/call/:id/complete",
+        "urlParameters": [
+          {
+            "enabled": true,
+            "name": ":id",
+            "value": "${[ id ]}"
+          }
+        ],
+        "headers": [
+          {
+            "enabled": false,
+            "name": "x-delivest-app-id",
+            "value": "${[ x_delivest_app_id ]}"
+          },
+          {
+            "enabled": true,
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "bodyType": "application/json",
+        "body": {
+          "text": "{\n  \"installation_id\": \"00000000-0000-4000-8000-000000000000\"\n}"
+        },
+        "sortPriority": 42.0,
+        "authenticationType": null,
+        "authentication": {}
+      },
+      {
+        "model": "http_request",
+        "id": "rq_661e66314ab2a684",
+        "workspaceId": "wk_622847eedfd0ed8d",
+        "folderId": "fl_4699d3fa4c719633",
+        "createdAt": "2026-01-01T00:00:00",
+        "updatedAt": "2026-01-01T00:00:00",
+        "name": "POST /client/mobile/auth/logout",
+        "description": "Revoke an Android device session",
+        "method": "POST",
+        "url": "${[ base_url ]}/client/mobile/auth/logout",
+        "urlParameters": [],
+        "headers": [
+          {
+            "enabled": true,
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "bodyType": "application/json",
+        "body": {
+          "text": "{\n  \"refresh_token\": \"x\"\n}"
+        },
+        "sortPriority": 43.0,
+        "authenticationType": null,
+        "authentication": {}
+      },
+      {
+        "model": "http_request",
+        "id": "rq_82d7b01a407ebaca",
+        "workspaceId": "wk_622847eedfd0ed8d",
+        "folderId": "fl_4699d3fa4c719633",
+        "createdAt": "2026-01-01T00:00:00",
+        "updatedAt": "2026-01-01T00:00:00",
+        "name": "POST /client/mobile/auth/refresh",
+        "description": "Rotate an Android refresh token",
+        "method": "POST",
+        "url": "${[ base_url ]}/client/mobile/auth/refresh",
+        "urlParameters": [],
+        "headers": [
+          {
+            "enabled": true,
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "bodyType": "application/json",
+        "body": {
+          "text": "{\n  \"refresh_token\": \"x\",\n  \"rotation_id\": \"00000000-0000-4000-8000-000000000000\"\n}"
+        },
+        "sortPriority": 44.0,
+        "authenticationType": null,
+        "authentication": {}
+      },
+      {
+        "model": "http_request",
+        "id": "rq_f15cc64144fadfa9",
+        "workspaceId": "wk_622847eedfd0ed8d",
+        "folderId": "fl_4699d3fa4c719633",
+        "createdAt": "2026-01-01T00:00:00",
+        "updatedAt": "2026-01-01T00:00:00",
+        "name": "POST /client/mobile/campaigns/{id}/open",
+        "description": "Record one Android campaign opening for the authenticated guest",
+        "method": "POST",
+        "url": "${[ base_url ]}/client/mobile/campaigns/:id/open",
+        "urlParameters": [
+          {
+            "enabled": true,
+            "name": ":id",
+            "value": "${[ id ]}"
+          }
+        ],
+        "headers": [],
+        "bodyType": null,
+        "body": {},
+        "sortPriority": 45.0,
+        "authenticationType": "bearer",
+        "authentication": {
+          "token": "${[ access_token ]}",
+          "prefix": "Bearer"
+        }
+      },
+      {
+        "model": "http_request",
+        "id": "rq_0bdb80d2066fff76",
+        "workspaceId": "wk_622847eedfd0ed8d",
+        "folderId": "fl_4699d3fa4c719633",
+        "createdAt": "2026-01-01T00:00:00",
+        "updatedAt": "2026-01-01T00:00:00",
+        "name": "DELETE /client/mobile/devices/{installation_id}",
+        "description": "Remove the RuStore address for this installation",
+        "method": "DELETE",
+        "url": "${[ base_url ]}/client/mobile/devices/:installation_id",
+        "urlParameters": [
+          {
+            "enabled": true,
+            "name": ":installation_id",
+            "value": "${[ installation_id ]}"
+          }
+        ],
+        "headers": [],
+        "bodyType": null,
+        "body": {},
+        "sortPriority": 46.0,
+        "authenticationType": "bearer",
+        "authentication": {
+          "token": "${[ access_token ]}",
+          "prefix": "Bearer"
+        }
+      },
+      {
+        "model": "http_request",
+        "id": "rq_47e0be46a46b2bdc",
+        "workspaceId": "wk_622847eedfd0ed8d",
+        "folderId": "fl_4699d3fa4c719633",
+        "createdAt": "2026-01-01T00:00:00",
+        "updatedAt": "2026-01-01T00:00:00",
+        "name": "PUT /client/mobile/devices/{installation_id}",
+        "description": "Register or rotate a RuStore address for this installation",
+        "method": "PUT",
+        "url": "${[ base_url ]}/client/mobile/devices/:installation_id",
+        "urlParameters": [
+          {
+            "enabled": true,
+            "name": ":installation_id",
+            "value": "${[ installation_id ]}"
+          }
+        ],
+        "headers": [
+          {
+            "enabled": true,
+            "name": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "bodyType": "application/json",
+        "body": {
+          "text": "{\n  \"allowed\": false,\n  \"push_token\": \"x\"\n}"
+        },
+        "sortPriority": 47.0,
+        "authenticationType": "bearer",
+        "authentication": {
+          "token": "${[ access_token ]}",
+          "prefix": "Bearer"
+        }
+      },
+      {
+        "model": "http_request",
         "id": "rq_3f4dca0f78599eff",
         "workspaceId": "wk_622847eedfd0ed8d",
         "folderId": "fl_783490e89153a13d",
@@ -1572,7 +1911,7 @@
         "headers": [],
         "bodyType": null,
         "body": {},
-        "sortPriority": 38.0,
+        "sortPriority": 48.0,
         "authenticationType": "bearer",
         "authentication": {
           "token": "${[ access_token ]}",
@@ -1600,7 +1939,7 @@
         "headers": [],
         "bodyType": null,
         "body": {},
-        "sortPriority": 39.0,
+        "sortPriority": 49.0,
         "authenticationType": "bearer",
         "authentication": {
           "token": "${[ access_token ]}",
@@ -1630,7 +1969,7 @@
         "body": {
           "text": "{\n  \"branch_id\": \"00000000-0000-4000-8000-000000000000\"\n}"
         },
-        "sortPriority": 40.0,
+        "sortPriority": 50.0,
         "authenticationType": "bearer",
         "authentication": {
           "token": "${[ access_token ]}",
@@ -1666,7 +2005,7 @@
         "body": {
           "text": "{\n  \"branch_id\": \"00000000-0000-4000-8000-000000000000\",\n  \"device_id\": \"00000000-0000-4000-8000-000000000000\"\n}"
         },
-        "sortPriority": 41.0,
+        "sortPriority": 51.0,
         "authenticationType": "bearer",
         "authentication": {
           "token": "${[ access_token ]}",
@@ -1702,7 +2041,7 @@
         "body": {
           "text": "{\n  \"branch_id\": \"00000000-0000-4000-8000-000000000000\",\n  \"device_id\": \"00000000-0000-4000-8000-000000000000\"\n}"
         },
-        "sortPriority": 42.0,
+        "sortPriority": 52.0,
         "authenticationType": "bearer",
         "authentication": {
           "token": "${[ access_token ]}",
@@ -1735,7 +2074,7 @@
         "headers": [],
         "bodyType": null,
         "body": {},
-        "sortPriority": 43.0,
+        "sortPriority": 53.0,
         "authenticationType": "bearer",
         "authentication": {
           "token": "${[ access_token ]}",
@@ -1770,7 +2109,7 @@
         "body": {
           "text": "{\n  \"cart_id\": \"${[ response.body.path(request='rq_63e22048373dac83',path='$.data.id',behavior='never') ]}\",\n  \"branch_id\": \"${[ branch_id ]}\",\n  \"fulfillment_type\": \"pickup\",\n  \"payment_method\": \"cash\",\n  \"customer_phone\": \"${[ customer_phone ]}\",\n  \"customer_name\": \"${[ customer_name ]}\"\n}"
         },
-        "sortPriority": 44.0,
+        "sortPriority": 54.0,
         "authenticationType": null,
         "authentication": {}
       },
@@ -1782,16 +2121,71 @@
         "createdAt": "2026-01-01T00:00:00",
         "updatedAt": "2026-01-01T00:00:00",
         "name": "GET /client/orders/active",
-        "description": "Активные заказы\n\nЗаказы текущей сессии, которые ещё не завершены и созданы не раньше нескольких часов назад. Статус берётся из CRM, если заказ обрабатывается в ней.",
+        "description": "Активные заказы\n\nБез scope сохраняется прежняя выборка недавних заказов. scope=all возвращает страницу всех незавершённых заказов владельца.",
         "method": "GET",
         "url": "${[ base_url ]}/client/orders/active",
-        "urlParameters": [],
+        "urlParameters": [
+          {
+            "enabled": false,
+            "name": "scope",
+            "value": "${[ scope ]}"
+          },
+          {
+            "enabled": false,
+            "name": "limit",
+            "value": "${[ limit ]}"
+          },
+          {
+            "enabled": false,
+            "name": "cursor",
+            "value": "${[ cursor ]}"
+          }
+        ],
         "headers": [],
         "bodyType": null,
         "body": {},
-        "sortPriority": 45.0,
+        "sortPriority": 55.0,
         "authenticationType": null,
         "authentication": {}
+      },
+      {
+        "model": "http_request",
+        "id": "rq_6cd18d2f499e337a",
+        "workspaceId": "wk_622847eedfd0ed8d",
+        "folderId": "fl_2e6ba6e643d33eef",
+        "createdAt": "2026-01-01T00:00:00",
+        "updatedAt": "2026-01-01T00:00:00",
+        "name": "GET /client/orders/recovery",
+        "description": "Найти результат оформления в Android\n\nВозвращает ID заказа по исходному ключу оформления и филиалу в действующей Android-сессии владельца. Заказ и оплата не меняются.",
+        "method": "GET",
+        "url": "${[ base_url ]}/client/orders/recovery",
+        "urlParameters": [
+          {
+            "enabled": true,
+            "name": "branch_id",
+            "value": "${[ branch_id ]}"
+          }
+        ],
+        "headers": [
+          {
+            "enabled": true,
+            "name": "x-delivest-app-id",
+            "value": "${[ x_delivest_app_id ]}"
+          },
+          {
+            "enabled": true,
+            "name": "Idempotency-Key",
+            "value": "${[ uuid.v4() ]}"
+          }
+        ],
+        "bodyType": null,
+        "body": {},
+        "sortPriority": 56.0,
+        "authenticationType": "bearer",
+        "authentication": {
+          "token": "${[ access_token ]}",
+          "prefix": "Bearer"
+        }
       },
       {
         "model": "http_request",
@@ -1814,7 +2208,7 @@
         "headers": [],
         "bodyType": null,
         "body": {},
-        "sortPriority": 46.0,
+        "sortPriority": 57.0,
         "authenticationType": null,
         "authentication": {}
       },
@@ -1839,7 +2233,7 @@
         "headers": [],
         "bodyType": null,
         "body": {},
-        "sortPriority": 47.0,
+        "sortPriority": 58.0,
         "authenticationType": null,
         "authentication": {}
       },
@@ -1872,7 +2266,7 @@
         "body": {
           "text": "{}"
         },
-        "sortPriority": 48.0,
+        "sortPriority": 59.0,
         "authenticationType": null,
         "authentication": {}
       },
@@ -1905,7 +2299,7 @@
         "body": {
           "text": "{\n  \"endpoint\": \"https://example.test\",\n  \"keys\": {\n    \"auth\": \"x\",\n    \"p256dh\": \"x\"\n  }\n}"
         },
-        "sortPriority": 49.0,
+        "sortPriority": 60.0,
         "authenticationType": null,
         "authentication": {}
       },
@@ -1924,7 +2318,7 @@
         "headers": [],
         "bodyType": null,
         "body": {},
-        "sortPriority": 50.0,
+        "sortPriority": 61.0,
         "authenticationType": null,
         "authentication": {}
       },
@@ -1949,7 +2343,7 @@
         "headers": [],
         "bodyType": null,
         "body": {},
-        "sortPriority": 51.0,
+        "sortPriority": 62.0,
         "authenticationType": null,
         "authentication": {}
       },
@@ -1974,7 +2368,7 @@
         "headers": [],
         "bodyType": null,
         "body": {},
-        "sortPriority": 52.0,
+        "sortPriority": 63.0,
         "authenticationType": "bearer",
         "authentication": {
           "token": "${[ access_token ]}",
@@ -2004,7 +2398,7 @@
         "body": {
           "text": "{\n  \"endpoint\": \"https://example.test\",\n  \"keys\": {\n    \"auth\": \"x\",\n    \"p256dh\": \"x\"\n  }\n}"
         },
-        "sortPriority": 53.0,
+        "sortPriority": 64.0,
         "authenticationType": "bearer",
         "authentication": {
           "token": "${[ access_token ]}",
@@ -2026,7 +2420,7 @@
         "headers": [],
         "bodyType": null,
         "body": {},
-        "sortPriority": 54.0,
+        "sortPriority": 65.0,
         "authenticationType": null,
         "authentication": {}
       },
@@ -2057,7 +2451,7 @@
         ],
         "bodyType": null,
         "body": {},
-        "sortPriority": 55.0,
+        "sortPriority": 66.0,
         "authenticationType": null,
         "authentication": {}
       },
@@ -2069,14 +2463,14 @@
         "createdAt": "2026-01-01T00:00:00",
         "updatedAt": "2026-01-01T00:00:00",
         "name": "GET /client/socket_token",
-        "description": "Токен для подключения к сокету\n\nПодключение: `/socket/websocket?token=...`. Каналы `orders` (событие `order`) и `auth:<confirmation_id>` (событие `confirmed`, после него токены забираются через `/client/auth/call/{id}/complete`).",
+        "description": "Токен для подключения к сокету\n\nПодключение: `/socket/websocket?token=...`. Для Android требуется действующая сессия устройства. Мобильный токен действует 60 секунд для подключения к каналу `orders` (событие `order`). Браузерные клиенты также могут подключаться к каналам витрины и `auth:<confirmation_id>` (событие `confirmed`, после него токены забираются через `/client/auth/call/{id}/complete`).",
         "method": "GET",
         "url": "${[ base_url ]}/client/socket_token",
         "urlParameters": [],
         "headers": [],
         "bodyType": null,
         "body": {},
-        "sortPriority": 56.0,
+        "sortPriority": 67.0,
         "authenticationType": null,
         "authentication": {}
       },
@@ -2111,7 +2505,7 @@
         "headers": [],
         "bodyType": null,
         "body": {},
-        "sortPriority": 57.0,
+        "sortPriority": 68.0,
         "authenticationType": null,
         "authentication": {}
       },
@@ -2136,7 +2530,7 @@
         "headers": [],
         "bodyType": null,
         "body": {},
-        "sortPriority": 58.0,
+        "sortPriority": 69.0,
         "authenticationType": null,
         "authentication": {}
       },
@@ -2177,7 +2571,7 @@
         ],
         "bodyType": null,
         "body": {},
-        "sortPriority": 59.0,
+        "sortPriority": 70.0,
         "authenticationType": null,
         "authentication": {}
       },
@@ -2202,7 +2596,7 @@
         "headers": [],
         "bodyType": null,
         "body": {},
-        "sortPriority": 60.0,
+        "sortPriority": 71.0,
         "authenticationType": null,
         "authentication": {}
       },
@@ -2227,7 +2621,7 @@
         "headers": [],
         "bodyType": null,
         "body": {},
-        "sortPriority": 61.0,
+        "sortPriority": 72.0,
         "authenticationType": null,
         "authentication": {}
       },
@@ -2246,7 +2640,7 @@
         "headers": [],
         "bodyType": null,
         "body": {},
-        "sortPriority": 62.0,
+        "sortPriority": 73.0,
         "authenticationType": null,
         "authentication": {},
         "settingFollowRedirects": {
@@ -2288,7 +2682,7 @@
         "body": {
           "text": "{}"
         },
-        "sortPriority": 63.0,
+        "sortPriority": 74.0,
         "authenticationType": null,
         "authentication": {}
       },
@@ -2326,7 +2720,7 @@
         "body": {
           "text": "{}"
         },
-        "sortPriority": 64.0,
+        "sortPriority": 75.0,
         "authenticationType": null,
         "authentication": {}
       },
@@ -2351,7 +2745,7 @@
         "headers": [],
         "bodyType": null,
         "body": {},
-        "sortPriority": 65.0,
+        "sortPriority": 76.0,
         "authenticationType": "bearer",
         "authentication": {
           "token": "${[ yandex_access_token ]}",
@@ -2379,7 +2773,7 @@
         "headers": [],
         "bodyType": null,
         "body": {},
-        "sortPriority": 66.0,
+        "sortPriority": 77.0,
         "authenticationType": "bearer",
         "authentication": {
           "token": "${[ yandex_access_token ]}",
@@ -2409,7 +2803,7 @@
         "body": {
           "text": "{\n  \"deliveryInfo\": {\n    \"courierArrivementDate\": \"2026-01-01T00:00:00Z\"\n  },\n  \"discriminator\": \"yandex\",\n  \"eatsId\": \"x\",\n  \"items\": [\n    {\n      \"id\": \"x\",\n      \"price\": 0,\n      \"quantity\": 1\n    }\n  ],\n  \"paymentInfo\": {\n    \"itemsCost\": 0,\n    \"paymentType\": \"CARD\"\n  },\n  \"restaurantId\": \"x\"\n}"
         },
-        "sortPriority": 67.0,
+        "sortPriority": 78.0,
         "authenticationType": "bearer",
         "authentication": {
           "token": "${[ yandex_access_token ]}",
@@ -2445,7 +2839,7 @@
         "body": {
           "text": "{}"
         },
-        "sortPriority": 68.0,
+        "sortPriority": 79.0,
         "authenticationType": "bearer",
         "authentication": {
           "token": "${[ yandex_access_token ]}",
@@ -2473,7 +2867,7 @@
         "headers": [],
         "bodyType": null,
         "body": {},
-        "sortPriority": 69.0,
+        "sortPriority": 80.0,
         "authenticationType": "bearer",
         "authentication": {
           "token": "${[ yandex_access_token ]}",
@@ -2501,7 +2895,7 @@
         "headers": [],
         "bodyType": null,
         "body": {},
-        "sortPriority": 70.0,
+        "sortPriority": 81.0,
         "authenticationType": "bearer",
         "authentication": {
           "token": "${[ yandex_access_token ]}",
@@ -2537,7 +2931,7 @@
         "body": {
           "text": "{}"
         },
-        "sortPriority": 71.0,
+        "sortPriority": 82.0,
         "authenticationType": "bearer",
         "authentication": {
           "token": "${[ yandex_access_token ]}",
@@ -2565,7 +2959,7 @@
         "headers": [],
         "bodyType": null,
         "body": {},
-        "sortPriority": 72.0,
+        "sortPriority": 83.0,
         "authenticationType": "bearer",
         "authentication": {
           "token": "${[ yandex_access_token ]}",
@@ -2601,7 +2995,7 @@
         "body": {
           "text": "{\n  \"status\": \"TAKEN_BY_COURIER\"\n}"
         },
-        "sortPriority": 73.0,
+        "sortPriority": 84.0,
         "authenticationType": "bearer",
         "authentication": {
           "token": "${[ yandex_access_token ]}",
@@ -2629,7 +3023,7 @@
         "headers": [],
         "bodyType": null,
         "body": {},
-        "sortPriority": 74.0,
+        "sortPriority": 85.0,
         "authenticationType": "bearer",
         "authentication": {
           "token": "${[ yandex_access_token ]}",
@@ -2657,7 +3051,7 @@
         "headers": [],
         "bodyType": null,
         "body": {},
-        "sortPriority": 75.0,
+        "sortPriority": 86.0,
         "authenticationType": "bearer",
         "authentication": {
           "token": "${[ yandex_access_token ]}",
@@ -2685,7 +3079,7 @@
         "headers": [],
         "bodyType": null,
         "body": {},
-        "sortPriority": 76.0,
+        "sortPriority": 87.0,
         "authenticationType": "bearer",
         "authentication": {
           "token": "${[ yandex_access_token ]}",
@@ -2707,7 +3101,7 @@
         "headers": [],
         "bodyType": null,
         "body": {},
-        "sortPriority": 77.0,
+        "sortPriority": 88.0,
         "authenticationType": "bearer",
         "authentication": {
           "token": "${[ yandex_access_token ]}",
@@ -2729,7 +3123,7 @@
         "headers": [],
         "bodyType": null,
         "body": {},
-        "sortPriority": 78.0,
+        "sortPriority": 89.0,
         "authenticationType": "bearer",
         "authentication": {
           "token": "${[ yandex_access_token ]}",
@@ -2759,7 +3153,7 @@
         "body": {
           "text": "{\n  \"client_id\": \"${[ client_id ]}\",\n  \"client_secret\": \"${[ client_secret ]}\",\n  \"grant_type\": \"client_credentials\"\n}"
         },
-        "sortPriority": 79.0,
+        "sortPriority": 90.0,
         "authenticationType": null,
         "authentication": {}
       },
@@ -2786,7 +3180,7 @@
         "body": {
           "text": "{\n  \"feedback\": {\n    \"rating\": 1\n  }\n}"
         },
-        "sortPriority": 80.0,
+        "sortPriority": 91.0,
         "authenticationType": "bearer",
         "authentication": {
           "token": "${[ yandex_access_token ]}",
@@ -2822,7 +3216,7 @@
         "body": {
           "text": "{}"
         },
-        "sortPriority": 81.0,
+        "sortPriority": 92.0,
         "authenticationType": null,
         "authentication": {}
       },
@@ -2867,7 +3261,7 @@
         "headers": [],
         "bodyType": null,
         "body": {},
-        "sortPriority": 82.0,
+        "sortPriority": 93.0,
         "authenticationType": null,
         "authentication": {}
       },
@@ -2886,7 +3280,7 @@
         "headers": [],
         "bodyType": null,
         "body": {},
-        "sortPriority": 83.0,
+        "sortPriority": 94.0,
         "authenticationType": null,
         "authentication": {}
       }
