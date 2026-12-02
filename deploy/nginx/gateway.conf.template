@@ -55,6 +55,18 @@ server {
     server_name _;
     access_log /var/log/nginx/access.log delivest_safe;
 
+    location = /.well-known/assetlinks.json {
+        proxy_pass http://delivest_server;
+    }
+
+    location ^~ /mobile/orders/ {
+        proxy_pass http://delivest_server;
+    }
+
+    location ^~ /mobile/campaign/ {
+        proxy_pass http://delivest_server;
+    }
+
     location / {
         proxy_pass http://delivest_client;
     }

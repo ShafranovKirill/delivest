@@ -10,7 +10,7 @@ test('order intake opens a centered dialog and restores focus on Escape', async 
     await page.goto(`${adminUrl}/staff/branches/${branchSlug}/edit`)
     await page.locator('[data-phx-main].phx-connected').waitFor()
 
-    const dialog = page.getByRole('dialog', { name: 'Приём заказа', exact: true })
+    const dialog = page.getByRole('dialog', { name: 'Приём заказов', exact: true })
     const sidebarOpen = await page.locator('html').evaluate((root) => root.hasAttribute('data-sidebar-open'))
     await page.locator('#intake-menu').click()
     await expect(dialog).toBeVisible()
