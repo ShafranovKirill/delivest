@@ -10,7 +10,7 @@ test('order intake opens a centered dialog and restores focus on Escape', async 
     await page.goto(`${adminUrl}/staff/branches/${branchSlug}/edit`)
     await page.locator('[data-phx-main].phx-connected').waitFor()
 
-    const dialog = page.getByRole('dialog', { name: 'Приём заказа', exact: true })
+    const dialog = page.getByRole('dialog', { name: 'Приём заказов', exact: true })
     const sidebarOpen = await page.locator('html').evaluate((root) => root.hasAttribute('data-sidebar-open'))
     await page.locator('#intake-menu').click()
     await expect(dialog).toBeVisible()
@@ -19,7 +19,7 @@ test('order intake opens a centered dialog and restores focus on Escape', async 
     const reason = dialog.locator('#intake-pause-form input[name="reason"]')
     await expect(reason).toBeVisible()
     await reason.scrollIntoViewIfNeeded()
-    await expect.poll(() => dialog.locator('.modal-box').evaluate((element) => {
+    await expect.poll(() => dialog.locator('.staff-dialog-content').evaluate((element) => {
       const rect = element.getBoundingClientRect()
       const overlay = element.closest('dialog')!.getBoundingClientRect()
       return Math.abs(rect.left + rect.width / 2 - overlay.width / 2) < 2 &&

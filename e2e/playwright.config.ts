@@ -30,6 +30,7 @@ export default defineConfig({
         CLIENT_ORIGIN: `http://localhost:${clientPort}`,
         DEFAULT_LOCALE: 'ru',
         ATOL_HOST: `http://localhost:${serverPort}/dev/atol/possystem/v5/`,
+        ATOL_KKT_HOST: `http://localhost:${serverPort}/dev/atol/api/`,
       },
       reuseExistingServer: !process.env.CI,
       timeout: 240_000,

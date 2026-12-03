@@ -28,7 +28,7 @@ stop:
 	-tmux kill-session -t $(SESSION)
 
 infra:
-	@$(COMPOSE) up -d --build postgres s3 agent 2> >(grep -v 'No services to build' >&2)
+	@$(COMPOSE) up -d --build postgres s3 2> >(grep -v 'No services to build' >&2)
 	@until docker exec delivest-postgres pg_isready -U $(DB_USER) >/dev/null 2>&1; do sleep 1; done
 
 infra-down:

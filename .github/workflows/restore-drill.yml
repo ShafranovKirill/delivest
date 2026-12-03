@@ -17,20 +17,18 @@ jobs:
         with:
           submodules: recursive
       - uses: docker/setup-buildx-action@v3
-      - uses: erlef/setup-beam@v1
+      - name: Check out pinned Node snapshot tools
+        uses: actions/checkout@v4
         with:
-          otp-version: '28.4.2'
-          elixir-version: '1.19.5-otp-28'
-      - name: Install local drill dependencies
-        run: |
-          cd agent
-          mix local.hex --force
-          mix local.rebar --force
-          mix deps.get
+          repository: ShafranovKirill/delivest-node
+          ref: 1e6f4f5699df941905cff40e6ca93cd9e7e6975d # v0.4.0
+          path: .restore-node
+          persist-credentials: false
       - name: Build server from this revision
         run: docker build -f Dockerfile.server -t delivest-server:restore-drill .
       - name: Restore PostgreSQL and object storage in isolated Compose
         env:
+          DRILL_NODE_DIR: ${{ github.workspace }}/.restore-node
           DRILL_SERVER_IMAGE: delivest-server:restore-drill
           DRILL_REPORT_DIR: ${{ runner.temp }}/restore-drill-report
         run: bash scripts/restore-drill.sh --run

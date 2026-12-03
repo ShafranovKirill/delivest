@@ -49,12 +49,12 @@ test('product creation, editing and filtered return keep menu data', async ({ st
   await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight))
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(0)
   await row.getByRole('link', { name, exact: true }).click()
-  await expect.poll(() => page.locator('main #staff-page-header h1').evaluate(element =>
-    element.getBoundingClientRect().top,
-  )).toBeGreaterThan(56)
+  const details = page.getByRole('dialog', { name, exact: true })
+  await expect(details.getByRole('heading', { name, exact: true })).toBeVisible()
   await page.setViewportSize({ width: 1440, height: 900 })
-  await expect(page.locator('#product-form fieldset[disabled]')).toBeVisible()
-  await expect(page.locator('#product-form button[phx-click="open_upload_modal"]')).toHaveCount(0)
+  await expect(details.locator('#product-details-content')).toBeVisible()
+  await expect(details.getByRole('textbox')).toHaveCount(0)
+  await expect(details.locator('button[phx-click="open_upload_modal"]')).toHaveCount(0)
   await page.locator('#product-edit-link').click()
   await expect(page.locator('#product-edit-page #product-form')).toBeVisible()
   await expect(page.locator('#product-dish-section')).toBeVisible()
@@ -70,13 +70,14 @@ test('product creation, editing and filtered return keep menu data', async ({ st
   await expect(page).toHaveURL(`${filteredUrl}#${rowAnchor}`)
   await expect.poll(() => page.locator(`#${rowAnchor}`).evaluate(element => {
     const rect = element.getBoundingClientRect()
-    return rect.top >= 56 && rect.top < window.innerHeight
+    const headerBottom = document.querySelector('#staff-header')!.getBoundingClientRect().bottom
+    return rect.top >= headerBottom && rect.top < window.innerHeight
   })).toBe(true)
 
   await page.setViewportSize({ width: 390, height: 844 })
   await page.evaluate(() => { document.documentElement.dataset.theme = 'dark' })
   await page.locator('#products tr', { hasText: name }).getByRole('link', { name, exact: true }).click()
-  await expect(page.locator('main h1:visible')).toHaveCount(1)
+  await expect(details.getByRole('heading', { name, exact: true })).toBeVisible()
   await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(1)
   await page.screenshot({ path: '/tmp/admin-stage4-product-edit-mobile-dark.png', fullPage: true })
   expect(errors).toEqual([])

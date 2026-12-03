@@ -133,28 +133,13 @@ jobs:
             echo "Server contract: $CONTRACT_RESULT; analysis: $ANALYSIS_RESULT; tests: $TESTS_RESULT"
             exit 1
           fi
-  agent:
+  release-tools:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
-        with:
-          submodules: recursive
-      - uses: erlef/setup-beam@v1
-        with:
-          elixir-version: '1.19.5-otp-28'
-          otp-version: '28.4.2'
-      - uses: actions/cache@v4
-        with:
-          path: |
-            agent/deps
-            agent/_build/test
-          key: ${{ runner.os }}-agent-mix-${{ hashFiles('agent/mix.lock') }}
-      - run: mix deps.get
-        working-directory: agent
-      - run: mix format --check-formatted && mix compile --warnings-as-errors && mix test
-        working-directory: agent
-        env:
-          MIX_ENV: test
+      - run: ./scripts/test-release-images.sh
+      - run: python3 scripts/test-release-upgrade.py
+      - run: python3 scripts/test-install-release.py
   client:
     runs-on: ubuntu-24.04
     steps:
@@ -189,7 +174,7 @@ jobs:
         run: node --experimental-default-type=module --test server/assets/js/hooks/copy_link.test.mjs
       - name: Check gitlinks
         run: |
-          for name in server client agent; do
+          for name in server client; do
             test "$(git rev-parse "HEAD:$name")" = "$(git -C "$name" rev-parse HEAD)"
           done
       - name: Check shell and workflows
@@ -204,8 +189,6 @@ jobs:
           mkdir -p "$RUNNER_TEMP/actionlint"
           curl -fsSL https://github.com/rhysd/actionlint/releases/download/v1.7.10/actionlint_1.7.10_linux_amd64.tar.gz | tar -xz -C "$RUNNER_TEMP/actionlint" actionlint
           "$RUNNER_TEMP/actionlint/actionlint"
-          ./scripts/test-release-images.sh
-          python3 scripts/test-release-upgrade.py
       - name: Check nginx configuration
         run: |
           docker run --rm --add-host server:127.0.0.1 --add-host client:127.0.0.1 --add-host s3:127.0.0.1 \

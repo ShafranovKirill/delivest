@@ -79,7 +79,10 @@ test('the cashier sells for cash, the kitchen cooks and the cashier hands the or
   // Fiscal completion is delivered asynchronously after the order is completed.
   await expect(async () => {
     await operator.reload()
-    await expect(card.locator('[id^="receipt-"]').first()).toContainText('Пробит', {
+    if (!await operator.locator('#shown-order').isVisible()) {
+      await card.locator('[id^="order-view-"]').click()
+    }
+    await expect(operator.locator('#shown-order [id^="receipt-"]').first()).toContainText('Пробит', {
       timeout: 2_000,
     })
   }).toPass({ timeout: 120_000 })

@@ -55,7 +55,7 @@ for (const width of [390, 1024]) {
       const dialog = page.getByRole('dialog')
       await expect(dialog.getByRole('status')).toBeVisible()
       await expect(dialog.getByRole('status')).toHaveText('')
-      await expect(dialog.locator('img[src="/placeholder/product-placeholder.svg"]')).toBeVisible()
+      await expect(dialog.getByTestId('product-placeholder')).toBeVisible()
       await expect(page.getByText('Загружаем товар', { exact: true })).toHaveCount(0)
       await page.screenshot({ path: `../artifacts/menu-background/pending-${width}.png` })
       await dialog.getByRole('button', { name: /вернуться|return/i }).click()

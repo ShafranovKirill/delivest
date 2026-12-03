@@ -82,6 +82,29 @@ test('kitchen displays lost connection and recovers on mobile', async ({ staff }
   await expect(page.locator('#kitchen-offline')).toBeHidden()
 })
 
+test('kitchen upcoming orders can be reopened after resizing and fullscreen controls fit at 320px', async ({ staff }) => {
+  const page = await staff('e2e_kitchen')
+  await page.setViewportSize({ width: 320, height: 568 })
+  await branchPage(page, 'kitchen')
+
+  const upcoming = page.locator('#kitchen-upcoming details')
+  const toggle = upcoming.locator('summary')
+  await toggle.click()
+  await expect(upcoming).toHaveJSProperty('open', false)
+  await page.setViewportSize({ width: 1280, height: 800 })
+  await expect(toggle).toBeVisible()
+  await toggle.focus()
+  await page.keyboard.press('Enter')
+  await expect(upcoming).toHaveJSProperty('open', true)
+
+  await page.setViewportSize({ width: 320, height: 568 })
+  await page.locator('#kitchen-start').click()
+  const exit = page.locator('#kitchen-stop')
+  await expect(exit).toBeInViewport({ ratio: 1 })
+  await exit.click()
+  await expect(page.locator('#kitchen-fullscreen-toolbar')).toBeHidden()
+})
+
 test('POS modifier and quantity controls are operable by keyboard', async ({ staff }) => {
   const page: Page = await staff('e2e_cashier')
   await page.setViewportSize({ width: 390, height: 650 })

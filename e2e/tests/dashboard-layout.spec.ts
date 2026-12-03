@@ -79,7 +79,7 @@ test('dashboard shares its saved widgets across scopes and adapts without horizo
 
   const statisticsAction = page.locator('#dashboard-action-statistics')
   await expect(statisticsAction).toHaveAttribute('aria-pressed', 'true')
-  await page.locator('#dashboard-add-cumulative_revenue').click()
+  await page.locator('#dashboard-widget-visible-cumulative_revenue').check()
   await expect(widget('cumulative_revenue').locator('canvas').first()).toBeVisible()
   await page.locator('#dashboard-remove-hourly').click()
   await expect(page.locator('#dashboard-header-statistics')).toBeVisible()
@@ -127,8 +127,8 @@ test('dashboard shares its saved widgets across scopes and adapts without horizo
   await expect(grid).toHaveClass(/\bgs-2\b/)
   await expect(grid).toHaveClass(/\bdashboard-grid-ready\b/)
   await expect(widget('top_products').locator('#dashboard-top-products-plot, #dashboard-top-products-empty')).toBeVisible()
-  await expect(widget('branch_summary').locator('.dashboard-branch-row').first()).toBeVisible()
-  await expect(widget('latest_orders').locator('.dashboard-latest-row').first()).toBeVisible()
+  await expect(widget('branch_summary').locator('#dashboard-branches-table tbody tr').first()).toBeVisible()
+  await expect(widget('latest_orders').locator('#dashboard-latest-table tbody tr').first()).toBeVisible()
   await expect.poll(() => grid.evaluate(element => {
     const cards = ['revenue', 'orders', 'avg_check', 'in_work'].map(id => {
       const widget = element.querySelector(`[data-widget-id="${id}"]`)!
@@ -158,7 +158,7 @@ test('dashboard shares its saved widgets across scopes and adapts without horizo
       hourly: '[data-chart], #dashboard-hourly-empty',
       latest_orders: '.dashboard-latest-list',
       top_products: '#dashboard-top-products-plot, #dashboard-top-products-empty',
-      branch_summary: '.dashboard-branch-list',
+      branch_summary: '.staff-table-scroll',
     }
     return Object.entries(content).flatMap(([id, selector]) => {
       const widget = element.querySelector(`[data-widget-id="${id}"]`)
@@ -172,8 +172,10 @@ test('dashboard shares its saved widgets across scopes and adapts without horizo
           bodyBox.top < cardBox.top - 1 || bodyBox.bottom > cardBox.bottom + 1) {
         errors.push(`${id}: content outside card`)
       }
-      if (body.scrollWidth > body.clientWidth + 1) errors.push(`${id}: horizontal overflow`)
-      if (id === 'branch_summary' && Array.from(body.querySelectorAll('.dashboard-branch-metrics > div'))
+      const tableScroll = body.classList.contains('staff-table-scroll') &&
+        /auto|scroll/.test(getComputedStyle(body).overflowX)
+      if (!tableScroll && body.scrollWidth > body.clientWidth + 1) errors.push(`${id}: horizontal overflow`)
+      if (id === 'branch_summary' && Array.from(body.querySelectorAll('tbody td'))
         .some(metric => metric.scrollWidth > metric.clientWidth + 1)) {
         errors.push(`${id}: metric text overflow`)
       }

@@ -25,7 +25,7 @@ test('staff product pagination preserves pages, filters, sorting, and browser hi
   expect(firstPageNames).toHaveLength(10)
   expect(firstPageNames).not.toContain('Pagination Hidden')
 
-  await page.locator('.join a').last().click()
+  await page.locator('[data-slot=pagination] a[rel=next]').click()
   await expect(page).toHaveURL(/(?:\?|&)page=2(?:&|$)/)
   await expect(rows(page)).toHaveCount(1)
   const secondPageNames = await names(page)

@@ -69,6 +69,8 @@ class InstallReleaseTest(unittest.TestCase):
                     ref = installer.validate(manifest, manifest["version"])[component]
                     self.assertIn(f"${{DELIVEST_{component.upper()}_IMAGE:-{ref}}}", compose)
                 self.assertNotIn(":latest", compose)
+                self.assertIn("SEAWEEDFS_SMALL_DISK=${SEAWEEDFS_SMALL_DISK:-false}", compose)
+                self.assertIn("-volume.max=12 -master.volumeSizeLimitMB=1024", compose)
                 self.assertEqual(json.load(package.extractfile("release-manifest.json")), manifest)
 
     def package_git_output(self, command, **_kwargs):
