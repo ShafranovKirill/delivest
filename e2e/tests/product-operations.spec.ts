@@ -9,10 +9,17 @@ const productsUrl = (slug: string) => `${adminUrl}/staff/b/${slug}/products`
 const productRows = (page: import('@playwright/test').Page) => page.locator('tbody#products tr[id]')
 
 const previewCounts = async (page: import('@playwright/test').Page) => {
-  const text = await page.locator('#operations-preview h2').innerText()
-  const counts = text.match(/новых\s+(\d+),\s+совпадений\s+(\d+),\s+ошибок\s+(\d+)/)
-  expect(counts, text).not.toBeNull()
-  return { created: Number(counts![1]), matched: Number(counts![2]), errors: Number(counts![3]) }
+  const preview = page.locator('#operations-preview')
+  const count = async (label: string) => {
+    const badge = preview.getByText(new RegExp(`^${label} \\d+$`))
+    const text = await badge.innerText()
+    return Number(text.slice(label.length).trim())
+  }
+  return {
+    created: await count('Новых'),
+    matched: await count('Совпадений'),
+    errors: await count('Ошибок'),
+  }
 }
 
 const expectResult = async (page: import('@playwright/test').Page, created: number, updated: number, skipped: number) => {
@@ -52,7 +59,7 @@ test('product operations copy idempotently and round-trip a downloaded workbook'
   await page.goto(operationsUrl(targetSlug))
   const [download] = await Promise.all([
     page.waitForEvent('download'),
-    page.locator('#workbook-export a').click(),
+    page.locator('#workbook-export').getByRole('link', { name: 'Скачать .xlsx' }).click(),
   ])
   expect(download.suggestedFilename()).toMatch(/\.xlsx$/)
   const workbook = await readFile(await download.path())
