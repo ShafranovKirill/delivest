@@ -2,20 +2,28 @@
 set -euo pipefail
 
 if [[ "${1:-}" != '--run' || $# -ne 1 ]]; then
-  echo "usage: DRILL_SERVER_IMAGE=<image> DRILL_REPORT_DIR=<directory> $0 --run" >&2
+  echo "usage: DRILL_SERVER_IMAGE=<image> DRILL_NODE_DIR=<Node source directory> DRILL_REPORT_DIR=<directory> $0 --run" >&2
   exit 2
 fi
 
-for tool in docker mix python3 timeout openssl; do
+for tool in docker python3 timeout openssl sha256sum; do
   command -v "$tool" >/dev/null || { echo "missing required tool: $tool" >&2; exit 2; }
 done
 : "${DRILL_SERVER_IMAGE:?set DRILL_SERVER_IMAGE to the server image under test}"
+: "${DRILL_NODE_DIR:?set DRILL_NODE_DIR to the Node source directory}"
+node_dir=$(cd "$DRILL_NODE_DIR" && pwd)
+for helper in backup-instance.py restore-instance.py; do
+  [[ -f "$node_dir/priv/$helper" ]] || { echo "missing Node helper: $helper" >&2; exit 2; }
+done
 docker info >/dev/null
 repo=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
 work=$(mktemp -d "${RUNNER_TEMP:-/tmp}/delivest-restore-drill.XXXXXX")
 project="restore-drill-$(basename "$work" | tr '[:upper:]' '[:lower:]' | tr -cd 'a-z0-9')"
-compose="$work/compose.yml"
-archive="$work/full.tar"
+source_project=$project
+compose="$work/docker-compose.yml"
+archive="$work/full.tar.gz"
+recovery="$work/recovery"
+recovery_project=''
 report_dir=${DRILL_REPORT_DIR:-"${RUNNER_TEMP:-/tmp}/restore-drill-report"}
 mkdir -p "$report_dir"
 started_at=$(date +%s)
@@ -67,7 +75,13 @@ p.write_text(json.dumps({
   }
 }, indent=2) + '\n')
 PY
-  timeout 60 docker compose -p "$project" -f "$compose" down -v --remove-orphans >/dev/null 2>&1 || true
+  if [[ -z "$recovery_project" && -r "$recovery/recovery.json" ]]; then
+    recovery_project=$(python3 -c 'import json, sys; print(json.load(open(sys.argv[1]))["recovery_project"])' "$recovery/recovery.json") || true
+  fi
+  if [[ "$recovery_project" =~ ^delivest-recovery-[a-f0-9]{32}$ ]]; then
+    timeout 60 docker compose -p "$recovery_project" -f "$compose" down -v --remove-orphans >/dev/null 2>&1 || true
+  fi
+  timeout 60 docker compose -p "$source_project" -f "$compose" down -v --remove-orphans >/dev/null 2>&1 || true
   rm -rf "$work"
   if (( status != 0 )); then echo "restore drill failed; report: $report_dir/report.json" >&2; fi
   exit "$status"
@@ -90,7 +104,7 @@ services:
       POSTGRES_PASSWORD: drill-local-only
       POSTGRES_DB: drill
     volumes:
-      - postgres_data:/var/lib/postgresql/data
+      - postgres_prod_data:/var/lib/postgresql/data
   s3:
     image: chrislusf/seaweedfs:4.50@sha256:c2658820e763294a9e9de7b36c81e59b879e3459148351aee4e31a126ca64860
     entrypoint:
@@ -123,13 +137,29 @@ services:
       CLIENT_ORIGIN: http://shop.restore.local
     volumes:
       - ${DRILL_FIXTURES:?}:/ci-fixtures:ro
+      - public_site_state:/drill-public-site-state
+      - instance_backups:/drill-instance-backups
     depends_on:
       - postgres
       - s3
 volumes:
-  postgres_data:
+  postgres_prod_data:
   s3_data:
+  public_site_state:
+  instance_backups:
 YAML
+
+# Record synthetic package identity so the real Node snapshot tools can verify it.
+(
+  umask 077
+  mkdir -p "$work/release" "$work/deploy/nginx"
+  printf '%s\n' 'DB_NAME=drill' 'DB_USER=drill' > "$work/.env"
+  cp "$repo/deploy/nginx/gateway.conf.template" "$work/deploy/nginx/gateway.conf.template"
+  printf '%s\n' '{"version":"0.0.0"}' > "$work/release/release-manifest.json"
+  package_sha=$(sha256sum "$compose" | cut -d ' ' -f1)
+  printf '%s\n' "$package_sha" > "$work/release/.package-sha256"
+  printf '{"release_version":"0.0.0","release_sha256":"%s"}\n' "$package_sha" > "$work/reservation.json"
+)
 
 phase=starting
 # All resources belong to this unique Compose project; no host or production volumes are mounted.
@@ -164,35 +194,37 @@ fixture create before
 fixture read before
 pre_backup_check=passed
 
-run_backup() {
-  local action=$1 source=$2
-  (cd "$repo/agent" &&
-    DRILL_PROJECT_DIR="$work" DRILL_PROJECT_NAME="$project" DRILL_COMPOSE_FILE="$compose" \
-    DRILL_ACTION="$action" DRILL_ARCHIVE="$source" S3_PRIVATE_BUCKET=drill-private \
-    MIX_ENV=dev timeout 900 mix run -e '
-      p = %DelivestAgent.Project{name: System.fetch_env!("DRILL_PROJECT_NAME"), dir: System.fetch_env!("DRILL_PROJECT_DIR"), files: [System.fetch_env!("DRILL_COMPOSE_FILE")], agent_service: "agent"}
-      archive = System.fetch_env!("DRILL_ARCHIVE")
-      result = case System.fetch_env!("DRILL_ACTION") do
-        "export" -> DelivestAgent.FullBackup.export(p, archive)
-        "import" -> DelivestAgent.FullBackup.import(p, archive, replace: true)
-      end
-      IO.inspect(result, label: "full backup result")
-      unless match?({:ok, _}, result), do: System.halt(1)
-    ')
-}
-
 phase=exporting_backup
 step_start=$(date +%s)
-run_backup export "$archive"
+# Node exports a stopped project. Stop the application and both data services
+# so the volume archives reflect a consistent point in time.
+dc stop server postgres s3
+DELIVEST_BACKUP_INSTANCE=$(python3 -c '
+import json, sys, uuid
+print(json.dumps({"project_dir": sys.argv[1], "project_name": sys.argv[2],
+                  "instance_id": str(uuid.uuid4()), "placement_revision": 1}))
+' "$work" "$source_project")
+DELIVEST_BACKUP_COMPOSE=$(dc config --format json)
+export DELIVEST_BACKUP_INSTANCE DELIVEST_BACKUP_COMPOSE
+backup_result=$(timeout 900 python3 "$node_dir/priv/backup-instance.py" "$archive" "$(date -u +%FT%TZ)")
+backup_sha=$(python3 -c 'import json, sys; print(json.load(sys.stdin)["sha256"])' <<< "$backup_result")
+unset DELIVEST_BACKUP_INSTANCE DELIVEST_BACKUP_COMPOSE
 backup_seconds=$(( $(date +%s) - step_start ))
-# FullBackup stops and restarts the application itself; no app_stopped override is used.
+
 phase=creating_post_backup_order
+dc start postgres s3 server
 wait_server
 fixture create after
 fixture read after
+dc stop server postgres s3
+
 phase=restoring_data
 step_start=$(date +%s)
-run_backup import "$archive"
+timeout 900 python3 "$node_dir/priv/restore-instance.py" "$archive" --sha256 "$backup_sha" --output "$recovery"
+recovery_project=$(python3 -c 'import json, sys; print(json.load(open(sys.argv[1]))["recovery_project"])' "$recovery/recovery.json")
+[[ "$recovery_project" =~ ^delivest-recovery-[a-f0-9]{32}$ ]]
+project=$recovery_project
+timeout 300 docker compose -p "$project" -f "$compose" up -d --pull missing postgres s3 server
 restore_seconds=$(( $(date +%s) - step_start ))
 phase=verifying_restore
 wait_server
