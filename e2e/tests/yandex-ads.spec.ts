@@ -65,11 +65,11 @@ test('Yandex settings and advertising report work in the existing staff shell', 
   await expect(costsToggle).toHaveAttribute('aria-checked', 'false')
   await costsToggle.click()
 
-  const confirmation = admin.locator('#feature-confirmation')
+  const confirmation = admin.getByRole('alertdialog')
   await expect.poll(async () =>
     (await costsToggle.getAttribute('aria-checked')) === 'true' || (await confirmation.isVisible()),
   ).toBe(true)
-  if (await confirmation.isVisible()) await admin.locator('#feature-confirm').click()
+  if (await confirmation.isVisible()) await confirmation.getByRole('button', { name: /Включить|Enable/ }).click()
   await expect(costsToggle).toHaveAttribute('aria-checked', 'true')
 
   await admin.goto(`${adminUrl}/staff/analytics/advertising`)

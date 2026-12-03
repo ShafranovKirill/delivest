@@ -38,7 +38,7 @@ async function expectSectionPage(page: Page, section: Section) {
   else await expect(actions).toHaveCount(0)
   await expect.poll(() => page.locator('#staff-header').evaluate((element) =>
     Math.round(element.getBoundingClientRect().height),
-  )).toBe(56)
+  )).toBe(48)
   await expect.poll(() => page.evaluate(() =>
     document.documentElement.scrollWidth - document.documentElement.clientWidth,
   )).toBeLessThanOrEqual(1)
@@ -66,7 +66,7 @@ test('product tabs and page title render before JavaScript connects', async ({ b
     await expect(toolbar.locator('.staff-page-toolbar-actions a[href$="/products/tags/new"]')).toBeVisible()
     await expect.poll(() => page.locator('#staff-header').evaluate(e =>
       Math.round(e.getBoundingClientRect().height),
-    )).toBe(56)
+    )).toBe(48)
   } finally {
     await context.close()
   }
@@ -149,9 +149,9 @@ test('product actions and query survive page navigation', async ({ staff }) => {
 
   await page.locator('#create-product').click()
   await expect(page).toHaveURL(/\/products\/new\?.*search=header/)
-  await expect(page.locator('#product-slideover-toggle')).toBeChecked()
-  await expectSectionPage(page, sections[0])
-  await page.locator('.drawer:has(#product-slideover-toggle) .drawer-side > div > div:first-child button').click()
+  await expect(page.locator('#product-edit-page #product-form')).toBeVisible()
+  await expect(page.locator('button[type=submit][form=product-form]')).toBeVisible()
+  await page.locator('#product-back-to-list').click()
   await expect(page).toHaveURL(/\/products\?.*search=header/)
 })
 
@@ -175,10 +175,12 @@ test('mobile keeps selected product tab visible in local navigation', async ({ s
   await nav.evaluate((element) => element.scrollTo({ left: 0, behavior: 'instant' }))
   await expect.poll(() => nav.evaluate((element) => element.scrollLeft)).toBeLessThanOrEqual(1)
   await page.locator('main #products-toolbar .staff-page-toolbar-actions #create-product').click()
-  await expect(page.locator('#product-slideover-toggle')).toBeChecked()
+  await expect(page).toHaveURL(/\/products\/new(?:\?|$)/)
+  await expect(page.locator('#product-edit-page #product-form')).toBeVisible()
+  await expect(page.locator('#product-back-to-list')).toBeVisible()
 })
 
-test('sidebar accordion saves desktop width and hidden sidebar keeps the navigation row', async ({ staff }) => {
+test('sidebar accordion and compact icon rail keep the navigation row', async ({ staff }) => {
   const page = await staff('e2e_admin')
   await page.setViewportSize({ width: 390, height: 844 })
   await branchPage(page, 'products')
@@ -188,9 +190,9 @@ test('sidebar accordion saves desktop width and hidden sidebar keeps the navigat
   await expect.poll(() => navigation.evaluate(element => {
     const box = element.getBoundingClientRect()
     return { x: Math.round(box.x), y: Math.round(box.y), width: Math.round(box.width) }
-  })).toEqual({ x: 0, y: 56, width: 390 })
+  })).toEqual({ x: 0, y: 48, width: 390 })
   await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight))
-  await expect.poll(async () => (await navigation.boundingBox())?.y).toBe(56)
+  await expect.poll(async () => (await navigation.boundingBox())?.y).toBe(48)
   await expect.poll(async () => (await header.boundingBox())?.y).toBe(0)
   await page.screenshot({ path: test.info().outputPath('navigation-mobile.png'), animations: 'disabled' })
 
@@ -198,7 +200,7 @@ test('sidebar accordion saves desktop width and hidden sidebar keeps the navigat
     await page.setViewportSize({ width, height: 1080 })
     await page.evaluate(() => window.scrollTo(0, 0))
     await expect(navigation).toBeVisible()
-    await expect.poll(async () => (await navigation.boundingBox())?.y).toBe(56)
+    await expect.poll(async () => (await navigation.boundingBox())?.y).toBe(48)
     await expect(page.locator('#main-sidebar #sidebar-product-section-tab-products')).toBeVisible()
     await expect(page.locator('#main-sidebar #sidebar-product-section-tab-products')).toHaveAttribute('aria-current', 'page')
     expect(await page.evaluate(() => {
@@ -244,12 +246,14 @@ test('sidebar accordion saves desktop width and hidden sidebar keeps the navigat
   await page.screenshot({ path: test.info().outputPath('navigation-desktop-accordion.png'), animations: 'disabled' })
 
   await page.locator('#header-sidebar-toggle').click()
-  await expect(page.locator('#main-sidebar')).toBeHidden()
+  await expect(page.locator('#main-sidebar')).toBeVisible()
+  await expect(page.locator('#sidebar-product-section-tab-products')).toBeHidden()
   await expect(navigation).toBeVisible()
-  await expect.poll(async () => (await navigation.boundingBox())?.x).toBe(0)
-  await expect.poll(async () => (await navigation.boundingBox())?.width).toBe(1920)
-  await expect.poll(async () => (await navigation.boundingBox())?.y).toBe(56)
-  await page.screenshot({ path: test.info().outputPath('navigation-desktop-hidden-sidebar.png'), animations: 'disabled' })
+  await expect(navigation.locator('a svg')).toHaveCount(0)
+  await expect.poll(async () => (await navigation.boundingBox())?.x).toBe(64)
+  await expect.poll(async () => (await navigation.boundingBox())?.width).toBe(1856)
+  await expect.poll(async () => (await navigation.boundingBox())?.y).toBe(48)
+  await page.screenshot({ path: test.info().outputPath('navigation-desktop-icon-sidebar.png'), animations: 'disabled' })
   await page.locator('#header-sidebar-toggle').click()
   await expect(page.locator('#main-sidebar')).toBeVisible()
   await expect(navigation).toBeVisible()
@@ -268,6 +272,35 @@ test('sidebar accordion saves desktop width and hidden sidebar keeps the navigat
   await expect(page.getByRole('link', { name: 'Назад' })).toHaveAttribute('href', '/staff/b/e2e/delivery')
 })
 
+test('row menu cancels a cold open and keeps the native menu when the module fails', async ({ staff }) => {
+  const page = await staff('e2e_admin')
+  await branchPage(page, 'products')
+  const trigger = page.locator('#products [id^="product-row-more-"]').first()
+  const sourceId = await trigger.getAttribute('aria-controls')
+  const source = page.locator(`[id="${sourceId}"]`)
+  const popup = page.locator(`[id="${sourceId}-popup"]`)
+  let finishRequest!: () => void
+  const paused = new Promise<void>(resolve => { finishRequest = resolve })
+  await page.route('**/assets/js/staff_menus.js', async route => {
+    await paused
+    await route.abort()
+  })
+  const requested = page.waitForRequest('**/assets/js/staff_menus.js')
+  await trigger.focus()
+  await trigger.press('ArrowDown')
+  await requested
+  await page.keyboard.press('Escape')
+  finishRequest()
+  await expect(trigger).toHaveAttribute('aria-expanded', 'false')
+  await expect(popup).toHaveCount(0)
+  await trigger.click()
+  await expect(source).toBeVisible()
+  await expect(source.getByRole('menuitem').first()).toBeFocused()
+  await page.keyboard.press('Escape')
+  await expect(source).toBeHidden()
+  await expect(trigger).toBeFocused()
+})
+
 test('product row actions open from the right edge without clipping', async ({ staff }) => {
   const page = await staff('e2e_admin')
   await page.setViewportSize({ width: 720, height: 900 })
@@ -280,7 +313,11 @@ test('product row actions open from the right edge without clipping', async ({ s
   }
   if (await more.getAttribute('open') !== null) await more.locator(':scope > summary').click()
   await expect(more).not.toHaveAttribute('open', '')
-  const row = page.locator('tbody#products tr[id]').first()
+  const availableRow = page.locator('tbody#products tr[id]').filter({
+    has: page.getByRole('button', { name: /^В стоп:/ })
+  }).first()
+  await expect(availableRow).toBeVisible()
+  const row = page.locator(`#${await availableRow.getAttribute('id')}`)
   const moreActions = row.locator('[id^="product-row-more-"]')
   await expect(moreActions).toBeVisible()
   await expect(moreActions).toHaveAttribute('aria-label', /Действия для товара/)
@@ -292,29 +329,33 @@ test('product row actions open from the right edge without clipping', async ({ s
   await expect.poll(() => scroller.evaluate(element => element.scrollLeft)).toBeGreaterThan(0)
   await expect.poll(async () => Math.abs(Math.round((await moreActions.boundingBox())!.x - initialX))).toBeLessThanOrEqual(1)
   await moreActions.click()
-  const menu = row.locator('[popover="auto"]')
+  const menu = page.getByRole('menu', { name: await moreActions.getAttribute('aria-label') || '' })
   await expect(menu).toBeVisible()
   const menuBox = await menu.boundingBox()
   expect(menuBox).not.toBeNull()
   expect(menuBox!.x).toBeGreaterThanOrEqual(0)
   expect(menuBox!.x + menuBox!.width).toBeLessThanOrEqual(720)
-  await expect(menu.locator('[id^="product-edit-"]')).toBeVisible()
-  await expect(menu.locator('[id^="product-delete-"]')).toBeVisible()
-  await expect(menu.getByRole('button', { name: /До конца дня/ })).toBeVisible()
+  await expect(menu.getByRole('menuitem', { name: /^Редактировать/ })).toBeVisible()
+  await expect(menu.getByRole('menuitem', { name: /^Удалить/ })).toBeVisible()
   await page.screenshot({ path: test.info().outputPath('product-actions-720.png'), animations: 'disabled' })
-  await menu.getByRole('button', { name: /До конца дня/ }).click()
-  await expect(menu).toBeHidden()
-  await expect(row.locator('td[data-label="Стоп-лист"]')).toContainText('Стоп до')
-  await moreActions.click()
-  await expect(menu).toBeVisible()
-  await menu.getByRole('button', { name: 'Снять' }).click()
-  await expect(menu).toBeHidden()
-  await expect(row.locator('td[data-label="Стоп-лист"]')).not.toContainText('Стоп до')
-  await moreActions.click()
   await page.keyboard.press('Escape')
   await expect(menu).toBeHidden()
+  await moreActions.focus()
+  await page.keyboard.press('Tab')
+  const following = await page.evaluateHandle(() => document.activeElement)
   await moreActions.click()
-  await menu.locator('[id^="product-edit-"]').click()
+  await expect(menu).toBeVisible()
+  await page.keyboard.press('Tab')
+  await expect(menu).toBeHidden()
+  expect(await following.evaluate(element => element === document.activeElement)).toBe(true)
+  const stop = row.locator('td[data-label="Стоп-лист"]')
+  await stop.getByRole('button', { name: /^В стоп:/ }).click()
+  await page.getByRole('menuitem', { name: /До конца дня/ }).click()
+  await expect(stop).toContainText('Стоп до')
+  await stop.getByRole('button', { name: /Снять/ }).click()
+  await expect(stop).not.toContainText('Стоп до')
+  await moreActions.click()
+  await menu.getByRole('menuitem', { name: /^Редактировать/ }).click()
   await expect(page).toHaveURL(/\/products\/[^/]+\/edit/)
 })
 

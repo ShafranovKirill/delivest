@@ -6,7 +6,32 @@ test('a delivery order goes from the customer through the kitchen to the courier
   page,
   staff,
 }) => {
-  const number = await placeOrder(page, 'delivery')
+  // Hold the revised cart until the checkout form is visible.
+  let releaseContext!: () => void
+  const contextGate = new Promise<void>(resolve => { releaseContext = resolve })
+  let attempts = 0
+  await page.route('**/client/cart/*/context', async route => {
+    if (++attempts === 1) {
+      await route.fulfill({ status: 503, json: { error: 'unavailable' } })
+      return
+    }
+    const response = await route.fetch()
+    await contextGate
+    await route.fulfill({ response })
+  })
+  const placed = placeOrder(page, 'delivery')
+  const submit = page.getByRole('button', { name: 'Оформить заказ' })
+  try {
+    const error = page.getByRole('alert').filter({ hasText: 'Не удалось обновить корзину' })
+    await Promise.race([expect(error).toBeVisible(), placed])
+    await expect(submit).toBeDisabled()
+    await error.getByRole('button', { name: 'Попробовать снова' }).click()
+    await expect.poll(() => attempts).toBe(2)
+    await expect(submit).toBeDisabled()
+  } finally {
+    releaseContext()
+  }
+  const number = await placed
 
   const operator = await staff('e2e_operator')
   await branchPage(operator, 'orders')
@@ -28,13 +53,21 @@ test('a delivery order goes from the customer through the kitchen to the courier
   await expectStatus(card, 'Готов', 30_000)
 
   const courier = await staff('e2e_courier')
-  courier.on('dialog', (dialog) => dialog.accept())
   await branchPage(courier, 'deliveries')
   const delivery = courier.locator('[id^="delivery-"]', { hasText: tagged(number) }).first()
   await delivery.locator('[id^="take-"]').click()
   await delivery.locator('[id^="pick-up-"]').click()
   await expectStatus(card, 'Доставляется')
-  await delivery.locator('[id^="hand-over-"]').click()
+  const handOver = delivery.locator('[id^="hand-over-"]')
+  const requiresConfirmation = await handOver.getAttribute('data-confirm')
+  await handOver.click()
+  if (requiresConfirmation) {
+    const prompt = courier.locator('#staff-action-confirmation')
+    await prompt.getByRole('button', { name: 'Отмена', exact: true }).click()
+    await expectStatus(card, 'Доставляется')
+    await handOver.click()
+    await prompt.getByRole('button', { name: 'Подтвердить', exact: true }).click()
+  }
   await expectStatus(card, 'Выполнен')
   await expect(courier.locator('#courier-mine', { hasText: tagged(number) })).toBeHidden()
 })

@@ -6,7 +6,7 @@ import { test } from '../support/test'
 async function expectPageFrame(page: Page, headingCount = 1) {
   await expect.poll(() => page.locator('#staff-header').evaluate((header) =>
     Math.round(header.getBoundingClientRect().height),
-  )).toBe(56)
+  )).toBe(48)
   await expect(page.locator('#staff-header h1')).toHaveCount(0)
   await expect(page.locator('main h1:not(.sr-only):visible')).toHaveCount(headingCount)
   await expect.poll(() => page.evaluate(() =>
@@ -59,7 +59,13 @@ test('mobile settings and order navigation stay directly below the global header
 
   const settings = page.locator('#settings-navigation')
   await expect(settings).toBeVisible()
-  await expect.poll(async () => (await page.locator('#staff-context-navigation').boundingBox())?.y).toBe(56)
+  const header = page.locator('#staff-header')
+  const navigationBar = page.locator('#staff-context-navigation')
+  await expect(header).toHaveCSS('border-bottom-width', '0px')
+  await expect(navigationBar).toHaveCSS('border-bottom-width', '1px')
+  const headerBackground = await header.evaluate(element => getComputedStyle(element).backgroundColor)
+  await expect(navigationBar).toHaveCSS('background-color', headerBackground)
+  await expect.poll(async () => (await navigationBar.boundingBox())?.y).toBe(48)
   await expect(settings.locator('[aria-current="page"]')).toHaveCount(1)
   await expectPageFrame(page)
 
@@ -69,9 +75,9 @@ test('mobile settings and order navigation stay directly below the global header
   await expect(page.locator('main #orders-filters #order-status-tabs')).toBeVisible()
   await expect(page.locator('#main-sidebar #order-status-tabs, #main-sidebar #sidebar-order-status-tabs, #staff-context-navigation #order-status-tabs')).toHaveCount(0)
   await expect(page.locator('#sidebar-group-orders a[href*="status="], #staff-context-navigation a[href*="status="]')).toHaveCount(0)
-  await expect.poll(async () => (await page.locator('#staff-context-navigation').boundingBox())?.y).toBe(56)
+  await expect.poll(async () => (await page.locator('#staff-context-navigation').boundingBox())?.y).toBe(48)
   await page.locator('main #order-status-select').click()
-  await page.locator('main #order-status-tab-cancelled').click()
+  await page.locator('[data-action-id="order-status-tab-cancelled"]').click()
   await expect(page).toHaveURL(/status=cancelled/)
   await expect(page.locator('main #order-status-tab-cancelled')).toBeHidden()
   await expect(page.locator('main #order-status-tab-cancelled')).toHaveAttribute('aria-current', 'page')
@@ -91,7 +97,7 @@ test('orders keep their authorized sections in the shared navigation on direct l
     await page.goto(`${adminUrl}/staff/b/${branchSlug}/orders`)
     await page.locator('[data-phx-main].phx-connected').waitFor()
     await expect(navigation).toBeVisible()
-    await expect.poll(async () => (await navigation.boundingBox())?.y).toBe(56)
+    await expect.poll(async () => (await navigation.boundingBox())?.y).toBe(48)
     await expect(allOrders).toHaveAttribute('aria-current', 'page')
     await expect(newOrder).toHaveAttribute('href', `/staff/b/${branchSlug}/orders/new`)
     await expect(pos).toHaveAttribute('href', `/staff/b/${branchSlug}/pos`)
@@ -108,10 +114,12 @@ test('orders keep their authorized sections in the shared navigation on direct l
         colors.push(await navigation.evaluate((element, selectedTheme) => {
           document.documentElement.dataset.theme = selectedTheme
           const active = element.querySelector('[aria-current="page"]')!
+          const inactive = element.querySelector('a:not([aria-current])')!
           return {
             background: getComputedStyle(element.parentElement!).backgroundColor,
             active: getComputedStyle(active).color,
             underline: getComputedStyle(active).borderBottomColor,
+            inactiveUnderline: getComputedStyle(inactive).borderBottomColor,
             underlineWidth: getComputedStyle(active).borderBottomWidth,
             underlineBottom: active.getBoundingClientRect().bottom,
             navigationBottom: element.getBoundingClientRect().bottom,
@@ -120,7 +128,7 @@ test('orders keep their authorized sections in the shared navigation on direct l
       }
       expect(colors[0]).not.toEqual(colors[1])
       for (const color of colors) {
-        expect(color.underline).toBe(color.active)
+        expect(color.underline).not.toBe(color.inactiveUnderline)
         expect(color.underlineWidth).toBe('2px')
         expect(color.underlineBottom).toBeLessThanOrEqual(color.navigationBottom + 1)
       }
@@ -145,25 +153,54 @@ test('closing order details restores the list position and the original action',
   await page.goto(`${adminUrl}/staff/b/${branchSlug}/orders?period=all`)
   await page.locator('[data-phx-main].phx-connected').waitFor()
 
-  const open = page.locator('#orders [id^="order-view-"]').nth(5)
-  await open.scrollIntoViewIfNeeded()
-  const id = await open.getAttribute('id')
-  const position = await page.evaluate(() => window.scrollY)
-  expect(position).toBeGreaterThan(0)
+  for (const selector of ['[id^="order-view-"]', '[id^="order-open-"]']) {
+    const open = page.locator('#orders article').nth(5).locator(selector)
+    await open.scrollIntoViewIfNeeded()
+    const id = await open.getAttribute('id')
+    const position = await page.evaluate(() => window.scrollY)
+    expect(position).toBeGreaterThan(0)
 
-  await open.click()
-  await expect(page.locator('#order-slideover-toggle')).toBeChecked()
-  const close = page.locator('#order-slideover-toggle + .drawer-side button').first()
-  await expect(close).toHaveAttribute('aria-label', 'Закрыть')
-  await expect(close).toBeFocused()
-  await close.click()
-  await expect(page).toHaveURL(`${adminUrl}/staff/b/${branchSlug}/orders?period=all`)
-  await expect(page.locator(`#${id}`)).toBeFocused()
-  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThanOrEqual(position - 2)
-  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeLessThanOrEqual(position + 2)
+    await open.click()
+    await expect(page.locator('#order-slideover-sheet')).toHaveAttribute('data-open', 'true')
+    const close = page.locator('#order-slideover-sheet [data-sheet-close]')
+    await expect(close).toHaveAttribute('aria-label', 'Закрыть')
+    await expect(close).toBeFocused()
+    await close.click()
+    await expect(page).toHaveURL(`${adminUrl}/staff/b/${branchSlug}/orders?period=all`)
+    await expect(page.locator(`#${id}`)).toBeFocused()
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThanOrEqual(position - 2)
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBeLessThanOrEqual(position + 2)
+  }
 })
 
-test('orders keep the one-row toolbar visible at narrow widths and in fullscreen', async ({ staff }) => {
+test('operator and kitchen can return to their filtered queue with the same order focused', async ({ staff }) => {
+  for (const login of ['e2e_operator', 'e2e_kitchen']) {
+    const page = await staff(login)
+    await page.setViewportSize({ width: 390, height: 844 })
+    await branchPage(page, 'orders?period=all&receiving=pickup')
+    const first = page.locator('#orders [data-order-open][title]').first()
+    const number = await first.getAttribute('title')
+    if (!number) throw new Error('The pickup order has no order number')
+    const search = page.locator('#orders-search')
+    await search.fill(number)
+    await expect.poll(() => new URL(page.url()).searchParams.get('search')).toBe(number)
+    const filtered = page.url()
+    const opener = page.locator('#orders [data-order-open]').and(page.getByTitle(number, { exact: true }))
+    await opener.click()
+    const sheet = page.locator('#shown-order')
+    await expect(sheet).toBeVisible()
+    if (login === 'e2e_kitchen') {
+      await expect(sheet.locator('form[phx-change="update_payment"]')).toHaveCount(0)
+      await expect(sheet.locator('a[href*="/edit"]')).toHaveCount(0)
+    }
+    await page.keyboard.press('Escape')
+    await expect(page).toHaveURL(filtered)
+    await expect(search).toHaveValue(number)
+    await expect(opener).toBeFocused()
+  }
+})
+
+test('orders toolbar keeps the control order on one or two rows and in fullscreen', async ({ staff }) => {
   const page = await staff('e2e_admin')
   await page.setViewportSize({ width: 1280, height: 800 })
   await branchPage(page, 'orders')
@@ -174,9 +211,16 @@ test('orders keep the one-row toolbar visible at narrow widths and in fullscreen
   const status = toolbar.locator('#order-status-select')
   const fullscreen = toolbar.locator('#orders-fullscreen')
   const newOrder = toolbar.getByRole('link', { name: 'Новый заказ' })
-  await expect(orders.getByRole('heading', { name: 'Заказы', exact: true })).toHaveCount(0)
-  await expect(orders.locator('#intake-menu')).toHaveCount(0)
+  await expect(orders.locator('h1:not(.sr-only):visible')).toHaveCount(0)
+  await expect(orders.locator('#intake-menu, #receipt-alerts, #orders-sort-urgency, #orders-sort-time')).toHaveCount(0)
   await page.locator('#orders').evaluate(element => { element.style.minHeight = '200vh' })
+
+  const pick = async (id: string, value: string) => {
+    const source = toolbar.locator('#' + id)
+    const label = await source.locator('option[value="' + value + '"]').textContent()
+    await toolbar.locator('#' + id + '-trigger').click()
+    await toolbar.locator('#' + id + '-picker').getByRole('option', { name: label!.trim(), exact: true }).click()
+  }
 
   const expectToolbarAligned = async () => {
     await expect.poll(async () => {
@@ -189,12 +233,12 @@ test('orders keep the one-row toolbar visible at narrow widths and in fullscreen
     }).toBe(true)
   }
 
-  for (const width of [1280, 640, 320]) {
+  for (const width of [1440, 768, 640, 390, 320]) {
     await page.setViewportSize({ width, height: 800 })
     await page.evaluate(() => window.scrollTo(0, 0))
     await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0)
     await expectToolbarAligned()
-    if (width < 1024) {
+    if (width < 720) {
       await expect.poll(() => page.locator('.staff-shell-content').evaluate((element) =>
         getComputedStyle(element).marginLeft,
       )).toBe('0px')
@@ -202,15 +246,29 @@ test('orders keep the one-row toolbar visible at narrow widths and in fullscreen
     await expect.poll(() => newOrder.evaluate((element) =>
       element.getBoundingClientRect().right <= window.innerWidth,
     )).toBe(true)
-    const controls = [toolbar.locator('#orders-search'), toolbar.locator('#orders-period'), status, filters, fullscreen, newOrder]
+    const controls = [toolbar.locator('#orders-search'), toolbar.locator('#orders-period-trigger'), status, filters, fullscreen, newOrder]
     const boxes = await Promise.all(controls.map(control => control.boundingBox()))
     const centers = boxes.map(box => {
       expect(box).not.toBeNull()
       return box!.y + box!.height / 2
     })
-    expect(Math.max(...centers) - Math.min(...centers)).toBeLessThan(4)
-    expect(boxes[0]!.width).toBeGreaterThanOrEqual(36)
+    const orderedHorizontally = (start: number, end: number) => {
+      for (let index = start; index < end; index++) expect(boxes[index]!.x).toBeLessThan(boxes[index + 1]!.x)
+    }
+    const sameRow = (values: number[]) => expect(Math.max(...values) - Math.min(...values)).toBeLessThan(4)
+    if (width === 1440) {
+      sameRow(centers)
+      orderedHorizontally(0, 5)
+    } else {
+      sameRow(centers.slice(0, 2))
+      sameRow(centers.slice(2))
+      expect(centers[2]).toBeGreaterThan(centers[0] + 20)
+      orderedHorizontally(0, 1)
+      orderedHorizontally(2, 5)
+    }
+    expect(boxes[0]!.width).toBeGreaterThanOrEqual(100)
     expect(boxes[5]!.x + boxes[5]!.width).toBeLessThanOrEqual(width)
+    await expect(newOrder).toContainText('Новый заказ')
     await expectPageFrame(page, 0)
     await page.evaluate(() => window.scrollTo(0, 24))
     await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(0)
@@ -228,15 +286,15 @@ test('orders keep the one-row toolbar visible at narrow widths and in fullscreen
   await expect.poll(() => toolbar.evaluate(element =>
     Math.round(element.getBoundingClientRect().top),
   )).toBe(0)
-  await toolbar.locator('#orders-period').selectOption('all')
+  await pick('orders-period', 'all')
   await expect(page).toHaveURL(/period=all/)
   await status.click()
-  await toolbar.locator('#order-status-tab-preparing').click()
+  await page.locator('[data-action-id="order-status-tab-preparing"]').click()
   await expect(page).toHaveURL(/status=preparing/)
   await expect(toolbar.locator('#orders-receiving')).toBeHidden()
   await filters.click()
-  await expect(toolbar.locator('#orders-receiving')).toBeVisible()
-  await toolbar.locator('#orders-receiving').selectOption('delivery')
+  await expect(toolbar.locator('#orders-receiving-trigger')).toBeVisible()
+  await pick('orders-receiving', 'delivery')
   await expect(page).toHaveURL(/receiving=delivery/)
   await expect(fullscreen).toHaveAttribute('aria-pressed', 'true')
   await fullscreen.click()
@@ -244,9 +302,15 @@ test('orders keep the one-row toolbar visible at narrow widths and in fullscreen
   await expect(toolbar.locator('#orders-period')).toHaveValue('all')
 
   await page.setViewportSize({ width: 1024, height: 720 })
-  await toolbar.locator('#orders-period').selectOption('custom')
-  await expect(toolbar.locator('input[name="date_from"]')).toBeVisible()
-  await expect(toolbar.locator('input[name="date_to"]')).toBeVisible()
+  await pick('orders-period', 'custom')
+  const start = toolbar.locator('input[name="date_from"]')
+  const end = toolbar.locator('input[name="date_to"]')
+  await expect(start).toBeVisible()
+  await expect(end).toBeVisible()
+  await start.fill('2026-12-01')
+  await expect(page).toHaveURL(/date_from=2026-12-01/)
+  await end.fill('2026-12-03')
+  await expect(page).toHaveURL(/date_to=2026-12-03/)
   await page.evaluate(() => {
     document.querySelector('#orders')!.setAttribute('style', 'min-height: 200vh')
     window.scrollTo(0, document.documentElement.scrollHeight)
@@ -265,7 +329,7 @@ test('the active status count has readable contrast in the dark theme', async ({
   await page.evaluate(() => { document.documentElement.dataset.theme = 'dark' })
 
   await page.locator('#order-status-select').click()
-  const count = page.locator('#order-status-tab-all .badge')
+  const count = page.locator('[data-action-id="order-status-tab-all"] .staff-badge')
   await expect(count).toBeVisible()
   await expect(count).toHaveText(/^\s*\d+\s*$/)
   const contrast = await count.evaluate(element => {
@@ -294,38 +358,45 @@ test('the active status count has readable contrast in the dark theme', async ({
 test('dark page actions use white buttons while dashboard shortcuts stay dark', async ({ staff }) => {
   const page = await staff('e2e_admin')
   await branchPage(page, 'dashboard')
-  await page.evaluate(() => { document.documentElement.dataset.theme = 'dark' })
+  await page.locator('#staff-profile-trigger').click()
+  await page.locator('#header-theme-dark').click()
+  await page.keyboard.press('Escape')
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark')
 
   const dashboardAction = page.locator('#dashboard-edit')
   const shortcut = page.locator('.dashboard-action-link').first()
   await expect(dashboardAction).toBeVisible()
   await expect(shortcut).toBeVisible()
-  await expect.poll(() => dashboardAction.evaluate(element => {
-    const style = getComputedStyle(element)
-    return { background: style.backgroundColor, color: style.color }
-  })).toEqual({ background: 'rgb(255, 255, 255)', color: 'rgb(0, 0, 0)' })
-
-  const shortcutColors = await shortcut.evaluate(element => {
+  // Browsers serialize the theme tokens as either RGB or OKLCH.
+  const colors = (element: Element) => {
     const style = getComputedStyle(element)
     const canvas = document.createElement('canvas')
     canvas.width = canvas.height = 1
     const context = canvas.getContext('2d')!
-    context.fillStyle = style.color
-    context.fillRect(0, 0, 1, 1)
-    const text = Array.from(context.getImageData(0, 0, 1, 1).data).slice(0, 3)
-    return { background: style.backgroundColor, text }
-  })
-  expect(shortcutColors.background).not.toBe('rgb(255, 255, 255)')
+    const channels = (color: string) => {
+      context.clearRect(0, 0, 1, 1)
+      context.fillStyle = color
+      context.fillRect(0, 0, 1, 1)
+      return Array.from(context.getImageData(0, 0, 1, 1).data).slice(0, 3)
+    }
+    return { background: channels(style.backgroundColor), text: channels(style.color) }
+  }
+  const expectLightAction = async (control: typeof dashboardAction) => {
+    await expect.poll(async () => {
+      const actual = await control.evaluate(colors)
+      return Math.min(...actual.background) >= 250 && Math.max(...actual.text) < 70
+    }).toBe(true)
+  }
+  await expectLightAction(dashboardAction)
+  const shortcutColors = await shortcut.evaluate(colors)
+  expect(Math.max(...shortcutColors.background)).toBeLessThan(120)
   expect(Math.min(...shortcutColors.text)).toBeGreaterThan(180)
 
   await branchPage(page, 'products')
-  await page.evaluate(() => { document.documentElement.dataset.theme = 'dark' })
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark')
   const create = page.locator('#create-product')
   await expect(create).toBeVisible()
-  await expect.poll(() => create.evaluate(element => {
-    const style = getComputedStyle(element)
-    return { background: style.backgroundColor, color: style.color }
-  })).toEqual({ background: 'rgb(255, 255, 255)', color: 'rgb(0, 0, 0)' })
+  await expectLightAction(create)
 })
 
 test('promotion action opens the scenario route', async ({ staff }) => {
