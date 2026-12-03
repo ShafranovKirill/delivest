@@ -26,7 +26,8 @@ test('delivery quality draws daily rates and opens the selected day', async ({ s
   }
   await chart.locator('summary').click()
   await page.locator('#statistics-delivery-quality-data tbody tr').first().getByRole('button').click()
-  await expect(page.locator('#statistics-delivery-quality-detail')).toContainText(data.days[0].date)
+  const details = page.getByRole('dialog', { name: data.days[0].date, exact: true })
+  await expect(details.locator('#statistics-delivery-quality-detail')).toBeVisible()
   await page.setViewportSize({ width: 390, height: 844 })
   await expectNoPageOverflow(page)
   expect(errors).toEqual([])
@@ -150,6 +151,9 @@ test('sales heatmap follows the charts, filters fulfillment and opens four dated
   expect(values.map(Number).reduce((sum, count) => sum + count, 0)).toBe(cell!.total)
   await expect(details.locator('tbody tr td:first-child').first()).toContainText(/\d{4}-\d{2}-\d{2}/)
 
+  await admin.keyboard.press('Escape')
+  await expect(details).toHaveCount(0)
+
   const touchContext = await admin.context().browser()!.newContext({
     viewport: { width: 390, height: 844 },
     hasTouch: true,
@@ -176,6 +180,8 @@ test('sales heatmap follows the charts, filters fulfillment and opens four dated
     const totals = (await rows.locator('td:last-child').allInnerTexts()).map(Number)
     expect(totals.reduce((sum, count) => sum + count, 0)).toBe(selected.total)
     if (selected.total === 0) expect(totals).toEqual([0, 0, 0, 0])
+    await mobile.locator('#statistics-heatmap-sheet-dialog [data-sheet-close]').click()
+    await expect(rows).toHaveCount(0)
   }
   await admin.setViewportSize({ width: 390, height: 844 })
   for (const mode of ['light', 'dark'] as const) {

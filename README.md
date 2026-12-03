@@ -1,6 +1,6 @@
 # Delivest
 
-**Delivest** is a food delivery platform: a Phoenix server (API, staff admin, integrations), a Vue client (customer site) and a deployment agent. All three live in submodules and ship as Docker images published to **GitHub Container Registry (GHCR)**.
+**Delivest** is a food delivery platform: a Phoenix server (API, staff admin, integrations), a Vue client (customer site). Both live in submodules and ship as Docker images published to **GitHub Container Registry (GHCR)**.
 
 | Part     | Image                                          |
 | -------- | ---------------------------------------------- |
@@ -9,7 +9,6 @@
 | Client   | `ghcr.io/shafranovkirill/delivest-client`      |
 | Database | `postgres:16-alpine`                           |
 | Files    | `chrislusf/seaweedfs` (S3 compatible storage)  |
-| Agent    | `ghcr.io/shafranovkirill/delivest-agent`       |
 
 Only the gateway publishes a port (`127.0.0.1:${GATEWAY_PORT}`). It routes requests by domain to the server, the client and the file storage and holds all proxy settings: websockets, upload limits, gzip and long caching of product images. The host nginx only terminates TLS and forwards the three domains to the gateway, so several deployments can live on one server side by side.
 
@@ -17,13 +16,13 @@ Only the gateway publishes a port (`127.0.0.1:${GATEWAY_PORT}`). It routes reque
 browser ──https──▶ host nginx (TLS, certbot) ──▶ 127.0.0.1:GATEWAY_PORT ──▶ gateway ──▶ server / client / s3
 ```
 
-`main` is production. Every push to `main` runs the server and agent tests, client type-check and lint, and Playwright E2E tests. Only after all checks pass, it releases a new version:
+`main` is production. Every push to `main` runs the server and release tooling tests, client type-check and lint, and Playwright E2E tests. Only after all checks pass, it releases a new version:
 
 1. `scripts/next-version.sh` picks the next version from the commits since the last `v*` tag: a `!` or `BREAKING CHANGE` bumps the major, a `feat:` bumps the minor, anything else bumps the patch.
 2. The commit is tagged `vX.Y.Z` and a GitHub Release is published with the notes from `scripts/release-notes.sh` (new features and fixes since the last tag).
-3. The server, client and agent images are pushed with the tags `X.Y.Z`, `X.Y` and `latest` and carry the version in the `org.opencontainers.image.version` label. The server also gets it as `APP_VERSION` and shows it at the bottom of the admin sidebar.
+3. The server and client images are pushed with the tags `X.Y.Z`, `X.Y` and `latest` and carry the version in the `org.opencontainers.image.version` label. The server also gets it as `APP_VERSION` and shows it at the bottom of the admin sidebar.
 
-The agent reports the version of every running container, and the bastion shows the version of each site next to the newest one in the registry.
+The standalone [Delivest Node service](https://github.com/ShafranovKirill/delivest-node) reports the deployed version to Bastion and manages registered installations.
 
 ---
 
@@ -37,7 +36,7 @@ The agent reports the version of every running container, and the bastion shows 
 
 ## Local development
 
-Needs Docker, Elixir with Erlang, Node with pnpm and tmux. Postgres, S3 storage and the backup agent run in Docker (`server/docker-compose.yml`); the server and client run in the console with code reloading. `make infra` builds and starts the local agent. Keep `server/.instance-backups` on the host: it carries backup jobs and archives shared with the Phoenix process. The local Seaweed image is pinned to the same version as production, and `make infra` updates it before backups are used. Restart the local Phoenix process after updating the backup setup; `make dev` only attaches to an existing tmux session and does not restart it.
+Needs Docker, Elixir with Erlang, Node with pnpm and tmux. Postgres and S3 storage run in Docker (`server/docker-compose.yml`); the server and client run in the console with code reloading. Managed installations use the standalone Delivest Node service. Keep `server/.instance-backups` on the host: it carries backup jobs and archives shared with the Phoenix process. The local Seaweed image is pinned to the same version as production, and `make infra` updates it before backups are used. Restart the local Phoenix process after updating the backup setup; `make dev` only attaches to an existing tmux session and does not restart it.
 
 First run:
 
@@ -270,7 +269,9 @@ With several deployments on one server, repeat the update in each directory.
 
 ---
 
-## Agent
+## Legacy agent installations
+
+These instructions refer to deployments created from historical releases. Current managed deployments use Delivest Node.
 
 The `agent` service connects this deployment to the bastion over a websocket at `BASTION_URL/agent/websocket` and registers itself with `BASTION_TOKEN`; the instance id is kept in the `agent_data` volume. Every 30 seconds it reports the containers with their image revisions and how many times docker restarted them after a crash, its own image and revision, the free disk space, the CPU, memory and load of the host, whether the API and the site answer through the gateway, and the names of the variables from `.env.example` that are missing in `.env` (never their values). One query to postgres adds the orders of the last day that failed to reach the CRM or have been waiting for it for more than 5 minutes, the orders of the last hour with the average for the same hour of the previous 4 weeks, the application errors of the last 5 minutes and hour with the latest messages, and the size of the database. The bastion keeps the load for a month and alerts about high load, orders that finally failed to reach the CRM, an hour without orders when they usually come, bursts of errors, crashing containers and an almost full disk.
 
@@ -295,6 +296,8 @@ An administrator can populate missing role presets from **Staff → Roles → Cr
 ---
 
 ## Backups
+
+For Node-managed installations, create and restore snapshots in Bastion. The staff backup screen and the CLI described below use the historical agent archive format.
 
 Administrators can use **Staff → Franchise → Full instance backup** to create and download a `.tar` archive of the entire PostgreSQL database and SeaweedFS storage, then restore it with an explicit full replacement confirmation. The site disconnects during restore; sign in afterward with staff credentials from the source archive. Branch and franchise ZIP snapshots are a separate legacy format and cannot be imported here. Source and target application releases must be compatible, and target migrations must include those recorded in the archive; start and migrate a fresh target before uploading. The source and target must use the same SeaweedFS image ID and bucket names. The target deployment environment remains in place. Jobs and archives live in the shared `instance_backups` volume in production or `server/.instance-backups` during local development. The default upload limit is 20 GiB (`INSTANCE_BACKUP_MAX_ARCHIVE` in bytes). Unsafe interrupted jobs keep the application stopped for operator review. The previous database and a directory copy of the previous storage contents remain as recovery artifacts after replacement. Completed jobs and archives also remain in the shared volume; remove them according to a retention policy after verifying the restored site to avoid filling the disk. The CLI fallback is `scripts/full-backup` (`--replace` for import, `--leave-stopped` for cutover export).
 

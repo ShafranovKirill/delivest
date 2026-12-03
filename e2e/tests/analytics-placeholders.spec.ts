@@ -1,3 +1,4 @@
+import type { Page } from '@playwright/test'
 import { expect, test } from '../support/test'
 import { adminUrl, branchSlug } from '../support/env'
 import { branchPage } from '../support/staff'
@@ -10,18 +11,25 @@ const sections = [
   { key: 'comparison', title: 'Сравнение филиалов', route: '/staff/analytics/comparison' },
 ]
 
+async function selectE2eBranch(page: Page) {
+  const branch = page.locator('#branch-select-table tbody').getByRole('row').filter({
+    has: page.getByText('E2E', { exact: true }),
+  })
+  await branch.getByRole('link', { name: 'Перейти' }).click()
+}
+
 test('analytics sidebar opens sales, acquisition and buyers with report drilldowns', async ({ staff }) => {
   const page = await staff('e2e_admin')
   await page.setViewportSize({ width: 1440, height: 900 })
   await branchPage(page, 'products')
   const group = page.locator('#sidebar-group-analytics')
-  const settings = page.locator('#nav-section-main #sidebar-group-settings')
-  await expect(settings).toHaveCount(1)
-  const groups = await page.locator('#nav-section-main > ul > li > details[id]').evaluateAll(elements => elements.map(element => element.id))
-  expect(groups.slice(-2)).toEqual(['sidebar-group-analytics', 'sidebar-group-settings'])
-  const analyticsBox = await group.boundingBox()
-  const settingsBox = await settings.boundingBox()
-  expect(settingsBox!.y - analyticsBox!.y - analyticsBox!.height).toBeLessThanOrEqual(8)
+  const settingsSection = page.locator('#nav-section-main > ul + #nav-section-settings')
+  const settings = settingsSection.locator('#sidebar-group-settings')
+  await expect(settings).toBeVisible()
+  await expect(settingsSection).toHaveCSS('border-top-width', '1px')
+  const groups = await page.locator('#nav-section-main > ul:not(#nav-section-settings) > li > details[id]')
+    .evaluateAll(elements => elements.map(element => element.id))
+  expect(groups.at(-1)).toBe('sidebar-group-analytics')
   await expect(group).not.toHaveAttribute('open', '')
   await group.locator('summary').click()
   await expect(group.locator('a')).toHaveCount(3)
@@ -40,10 +48,7 @@ test('analytics sidebar opens sales, acquisition and buyers with report drilldow
   }
   await statistics.click()
   await expect(page.locator('main #branch-select-page')).toBeVisible()
-  const e2eCard = page.locator('[id^="branch-select-card-"]').filter({
-    has: page.getByRole('heading', { name: 'E2E', exact: true }),
-  })
-  await e2eCard.locator('[id^="branch-select-go-"]').filter({ hasText: 'Перейти' }).click()
+  await selectE2eBranch(page)
   await expect(page).toHaveURL(`${adminUrl}/staff/b/${branchSlug}/statistics`)
   await expect(page.locator('#statistics-sales-detail')).toBeVisible()
 
@@ -86,10 +91,7 @@ test('mobile analytics keeps sidebar destinations and in-page report drilldowns'
   await page.locator('#sidebar-section-nav-statistics').click()
   await expect(page.locator('#main-sidebar')).toBeHidden()
   await expect(page.locator('main #branch-select-page')).toBeVisible()
-  const e2eCard = page.locator('[id^="branch-select-card-"]').filter({
-    has: page.getByRole('heading', { name: 'E2E', exact: true }),
-  })
-  await e2eCard.locator('[id^="branch-select-go-"]').filter({ hasText: 'Перейти' }).click()
+  await selectE2eBranch(page)
   await expect(page).toHaveURL(`${adminUrl}/staff/b/${branchSlug}/statistics`)
   const navigation = page.locator('#staff-section-navigation')
   await expect(navigation).toBeVisible()

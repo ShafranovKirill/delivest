@@ -16,7 +16,7 @@ async function searchFor(page: Page, query: string) {
   await page.locator('#staff-header #command-palette-trigger').click()
   const palette = page.locator('#command-palette')
   await expect(palette).toBeVisible()
-  await palette.locator('#command-palette-input').fill(query)
+  await palette.getByRole('combobox').fill(query)
   return palette
 }
 
@@ -54,7 +54,7 @@ test('setting aliases in search open canonical editors with the correct scope', 
   for (const item of settings) {
     await branchPage(page, 'dashboard')
     const palette = await searchFor(page, item.query)
-    const result = palette.locator(`#command-item-page-${item.id}`)
+    const result = palette.locator(`[data-command-result="page-${item.id}"]`)
     await expect(result).toHaveAttribute('href', item.path)
     await result.click()
     await expect(page).toHaveURL(`${adminUrl}${item.path}`)
@@ -62,6 +62,23 @@ test('setting aliases in search open canonical editors with the correct scope', 
     await expect(page.locator('main h1:visible')).toHaveCount(1)
     await expect(page.locator('#settings-navigation [aria-current="page"], #staff-section-navigation [aria-current="page"]')).toHaveCount(1)
   }
+})
+
+test('keyboard search opens the selected authorized result', async ({ staff }) => {
+  const page = await staff('e2e_admin')
+  await branchPage(page, 'dashboard')
+  await page.keyboard.press('ControlOrMeta+k')
+  const palette = page.locator('#command-palette')
+  const input = palette.getByRole('combobox')
+  await expect(input).toBeFocused()
+  await page.keyboard.press('ArrowDown')
+  await expect(input).toHaveAttribute('aria-activedescendant', /.+/)
+  await input.fill('фронтпад')
+  const frontpad = palette.locator('[data-command-result="page-frontpad"]')
+  await expect(frontpad).toBeVisible()
+  await expect(frontpad).toHaveAttribute('aria-selected', 'true')
+  await input.press('Enter')
+  await expect(page).toHaveURL(`${adminUrl}/staff/b/e2e/integrations/frontpad`)
 })
 
 test('settings menu and search resolve through the same destinations', async ({ staff }) => {
@@ -76,7 +93,7 @@ test('settings menu and search resolve through the same destinations', async ({ 
     await expect(menuLink).toBeVisible()
     const href = await menuLink.getAttribute('href')
     const palette = await searchFor(page, query)
-    await expect(palette.locator(`#command-item-page-${id}`)).toHaveAttribute('href', href!)
+    await expect(palette.locator(`[data-command-result="page-${id}"]`)).toHaveAttribute('href', href!)
     await page.keyboard.press('Escape')
   }
 })
@@ -155,7 +172,7 @@ test('settings use the existing desktop sidebar and a mobile navigation row', as
     expect(mainPadding).toBe(24)
     expect(mainBox!.x - (sidebar!.x + sidebar!.width)).toBeCloseTo(8, 0)
     expect(content!.x).toBeCloseTo(mainBox!.x + mainPadding, 0)
-    await expect.poll(async () => (await page.locator('#staff-context-navigation').boundingBox())?.y).toBe(56)
+    await expect.poll(async () => (await page.locator('#staff-context-navigation').boundingBox())?.y).toBe(48)
     expect(content!.x + content!.width).toBeGreaterThan(1850)
     if (expectedLinks) {
       expect(links.map(link => link.id)).toEqual(expectedLinks.map(link => link.id))
@@ -243,8 +260,8 @@ test('network navigation asks for a branch before opening a scoped section', asy
 
   await page.locator('#command-palette-trigger').click()
   await expect(page.locator('#command-palette')).toBeVisible()
-  await page.locator('#command-palette-input').fill('Новый заказ')
-  const newOrder = page.locator('#command-item-page-orders_new')
+  await page.locator('#command-palette').getByRole('combobox').fill('Новый заказ')
+  const newOrder = page.locator('[data-command-result="page-orders_new"]')
   await expect(newOrder).toHaveAttribute('href', /orders%2Fnew/)
   await newOrder.click()
   await expect(page).toHaveURL(/\/staff\/branches\/select\?/)
@@ -253,10 +270,10 @@ test('network navigation asks for a branch before opening a scoped section', asy
   expect(newOrderChooser.searchParams.get('return_to')).toBe('/staff/dashboard')
   await expect(page.locator('main #branch-select-page')).toBeVisible()
   await expect(page.locator('#branch-select-all')).toBeHidden()
-  const boardCard = page.locator('[id^="branch-select-card-"]').filter({
-    has: page.getByRole('heading', { name: 'E2E Board', exact: true }),
+  const boardRow = page.locator('#branch-select-table tbody tr').filter({
+    has: page.getByText('E2E Board', { exact: true }),
   })
-  await boardCard.locator('[id^="branch-select-go-"]').filter({ hasText: 'Перейти' }).click()
+  await boardRow.getByRole('link', { name: 'Перейти' }).click()
   await expect(page).toHaveURL(`${adminUrl}/staff/b/e2e-board/orders/new`)
 
   await page.goto(`${adminUrl}/staff/franchise/brand`)
@@ -293,7 +310,7 @@ test('employees live after finance and outside settings', async ({ staff }) => {
 })
 
 for (const width of [1440, 390]) {
-  test(`data transfer opens a page with snapshot cards at width ${width}`, async ({ staff }) => {
+  test(`data transfer opens snapshot directions at width ${width}`, async ({ staff }) => {
     const page = await staff('e2e_admin')
     await page.setViewportSize({ width, height: 900 })
     await page.goto(`${adminUrl}/staff/settings?branch=e2e`)
@@ -321,9 +338,9 @@ for (const width of [1440, 390]) {
     const branch = page.locator('#data-transfer-branch')
     const franchise = page.locator('#data-transfer-franchise')
     await expect(branch).toBeVisible()
-    await expect(branch).toContainText('Слепок филиала')
+    await expect(page.getByRole('row').filter({ has: branch })).toContainText('Слепок филиала')
     await expect(branch).toHaveAttribute('href', '/staff/branches/e2e/edit/snapshot')
-    await expect(franchise).toContainText('Слепок франшизы')
+    await expect(page.getByRole('row').filter({ has: franchise })).toContainText('Слепок франшизы')
     await expect(franchise).toHaveAttribute('href', '/staff/franchise/snapshot')
     await page.screenshot({ path: test.info().outputPath('data-transfer-page.png'), animations: 'disabled' })
     await branch.click()
@@ -364,10 +381,10 @@ test('data transfer updates the branch snapshot destination when scope changes',
   expect(chooser.searchParams.get('from')).toMatch(/^\/staff\/branches\/[a-z0-9-]+\/edit\/snapshot$/)
   expect(chooser.searchParams.get('return_to')).toBe('/staff/settings/data-transfer')
   await expect(page.locator('#branch-select-all')).toBeHidden()
-  const boardCard = page.locator('[id^="branch-select-card-"]').filter({
-    has: page.getByRole('heading', { name: 'E2E Board', exact: true }),
+  const boardRow = page.locator('#branch-select-table tbody tr').filter({
+    has: page.getByText('E2E Board', { exact: true }),
   })
-  await boardCard.locator('[id^="branch-select-go-"]').filter({ hasText: 'Перейти' }).click()
+  await boardRow.getByRole('link', { name: 'Перейти' }).click()
   await expect(page).toHaveURL(`${adminUrl}/staff/branches/e2e-board/edit/snapshot`)
 })
 
@@ -375,13 +392,13 @@ test('data transfer search uses actual scope instead of the preferred branch', a
   const page = await staff('e2e_admin')
   await branchPage(page, 'dashboard')
   let palette = await searchFor(page, 'Перенос данных')
-  await expect(palette.locator('#command-item-page-data_transfer')).toHaveAttribute('href', '/staff/settings/data-transfer?branch=e2e')
+  await expect(palette.locator('[data-command-result="page-data_transfer"]')).toHaveAttribute('href', '/staff/settings/data-transfer?branch=e2e')
   await page.keyboard.press('Escape')
   await page.goto(`${adminUrl}/staff/franchise`)
   await page.locator('[data-phx-main].phx-connected').waitFor()
   palette = await searchFor(page, 'Перенос данных')
-  await expect(palette.locator('#command-item-page-data_transfer')).toHaveAttribute('href', '/staff/settings/data-transfer')
-  await palette.locator('#command-item-page-data_transfer').click()
+  await expect(palette.locator('[data-command-result="page-data_transfer"]')).toHaveAttribute('href', '/staff/settings/data-transfer')
+  await palette.locator('[data-command-result="page-data_transfer"]').click()
   await expect(page).toHaveURL(`${adminUrl}/staff/settings/data-transfer`)
   await expect(page.locator('#data-transfer-branch')).toHaveAttribute('href', /\/staff\/branches\/select\?/)
 })

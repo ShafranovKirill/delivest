@@ -26,7 +26,7 @@ test('product bulk selection is scoped to the visible page and filters', async (
   await expect(rows.and(page.locator(':checked'))).toHaveCount(10)
   await expect(bar.getByRole('status')).toContainText(/\b10\b/)
 
-  await page.locator('.join a').last().click()
+  await page.locator('[data-slot=pagination] nav a').last().click()
   await expect(page).toHaveURL(/(?:\?|&)page=2(?:&|$)/)
   await expect(rows).toHaveCount(1)
   await expect(rows.first()).not.toBeChecked()
@@ -50,7 +50,7 @@ test('product bulk actions fit a narrow screen and can be cleared by keyboard', 
   await page.locator('#product-select-page').click()
 
   const bar = page.locator('#product-selection-bar')
-  const pagination = page.locator('.join').last()
+  const pagination = page.locator('[data-slot=pagination] nav').last()
   await expect(bar).toBeInViewport()
   await expect.poll(() => page.evaluate(() =>
     document.documentElement.scrollWidth - document.documentElement.clientWidth,
@@ -64,7 +64,7 @@ test('product bulk actions fit a narrow screen and can be cleared by keyboard', 
   }).toBe(true)
 
   await bar.getByRole('button', { name: 'Удалить' }).click()
-  const confirmation = page.locator('#bulk-delete-products-modal')
+  const confirmation = page.locator('#bulk-delete-products-modal [data-slot=alert-dialog-content]')
   await expect(confirmation).toBeVisible()
   await page.keyboard.press('Escape')
   await expect(confirmation).toBeHidden()

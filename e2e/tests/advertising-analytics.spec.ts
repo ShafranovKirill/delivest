@@ -11,10 +11,12 @@ async function createLink(staff: Page) {
   await staff.locator('#advertising-link-form input[name="link[campaign]"]').fill(slug)
   await staff.locator('#advertising-link-form input[name="link[name]"]').fill(slug)
   await staff.locator('main #staff-header-actions button[form="advertising-link-form"]').click()
-  const row = staff.locator('#advertising-links > div', { hasText: slug })
+  const row = staff.locator('#advertising-links').getByRole('row').filter({ hasText: slug })
   await expect(row).toBeVisible()
   const url = await row.locator('input[readonly]').inputValue()
-  expect(url).toMatch(/^http:\/\/localhost:4100\/r\/[A-Za-z0-9_-]+$/)
+  const redirect = new URL(url)
+  expect(redirect.origin).toBe(new URL(adminUrl).origin)
+  expect(redirect.pathname).toMatch(/^\/r\/[A-Za-z0-9_-]+$/)
   const linkId = (await row.locator('button[id^="advertising-copy-"]').getAttribute('id'))!
     .replace('advertising-copy-', '')
   return { row, url, linkId, slug }

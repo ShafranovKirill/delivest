@@ -19,7 +19,7 @@ test('order intake opens a centered dialog and restores focus on Escape', async 
     const reason = dialog.locator('#intake-pause-form input[name="reason"]')
     await expect(reason).toBeVisible()
     await reason.scrollIntoViewIfNeeded()
-    await expect.poll(() => dialog.locator('.modal-box').evaluate((element) => {
+    await expect.poll(() => dialog.locator('.staff-dialog-content').evaluate((element) => {
       const rect = element.getBoundingClientRect()
       const overlay = element.closest('dialog')!.getBoundingClientRect()
       return Math.abs(rect.left + rect.width / 2 - overlay.width / 2) < 2 &&

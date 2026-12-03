@@ -4,6 +4,3 @@
 [submodule "client"]
 	path = client
 	url = https://github.com/ShafranovKirill/delivest-web.git
-[submodule "agent"]
-	path = agent
-	url = https://github.com/ShafranovKirill/delivest-agent.git
