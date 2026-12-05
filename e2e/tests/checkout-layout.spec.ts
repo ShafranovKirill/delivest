@@ -58,6 +58,46 @@ function paymentPicker(page: Page) {
   return page.getByText('Способ оплаты', { exact: true }).locator('..').getByRole('button')
 }
 
+test('checkout retries fulfillment once and preserves phone keyboard focus and analytics', async ({ page }) => {
+  const updates: string[] = []
+  const checkoutEvents: string[] = []
+  await page.route('**/client/cart/*/context', async (route) => {
+    updates.push(route.request().postDataJSON().fulfillment_type)
+    if (updates.length === 1) {
+      await route.fulfill({ status: 500, json: { error: 'internal_server_error' } })
+      return
+    }
+    await route.continue()
+  })
+  await page.route('**/client/analytics/events/batch', async (route) => {
+    const body = route.request().postDataJSON() as { events: Array<{ event: string }> }
+    checkoutEvents.push(...body.events.map(({ event }) => event).filter((event) => event === 'checkout_start'))
+    await route.continue()
+  })
+
+  await openCheckout(page, 'pickup')
+  const submit = page.getByRole('button', { name: 'Оформить заказ' })
+  const syncError = page.getByRole('alert').filter({ hasText: 'Не удалось обновить корзину' })
+  await expect(syncError).toBeVisible()
+  await expect(submit).toBeDisabled()
+  await syncError.getByRole('button', { name: 'Попробовать снова' }).press('Enter')
+  await expect(syncError).toBeHidden()
+  await expect(submit).toBeEnabled()
+  expect(updates).toEqual(['pickup', 'pickup'])
+
+  const phone = page.locator('#checkout-phone')
+  await submit.press('Enter')
+  await expect(page.getByText('Введите номер телефона полностью')).toBeVisible()
+  await expect(phone).toBeFocused()
+  await phone.pressSequentially('9990001122')
+  await expect(phone).toHaveValue('+7 (999) 000-11-22')
+  await expect(page.getByText('Введите номер телефона полностью')).toBeHidden()
+
+  // Flush the checkout analytics batch through the same listener used on navigation.
+  await page.evaluate(() => window.dispatchEvent(new Event('pagehide')))
+  await expect.poll(() => checkoutEvents).toEqual(['checkout_start'])
+})
+
 for (const fulfillment of ['pickup', 'delivery'] as const) {
   test('mobile ' + fulfillment + ' checkout selects an exact time and keeps the summary concise', async ({ page }) => {
     const timeButton = await openCheckout(page, fulfillment)
