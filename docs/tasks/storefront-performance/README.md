@@ -1,5 +1,7 @@
 # Storefront startup measurements
 
+Raw traces from the original measurement runs are available in the [pinned Git snapshot](https://github.com/ShafranovKirill/delivest/tree/fe63565b7534a6b85a05f009014270abe0ae4add/docs/tasks/storefront-performance). The baseline and aggregate reports are included here.
+
 Work in progress, 19 November 2026 (Europe/Moscow). This file records actual
 measurements; target budgets are not measured results.
 
