@@ -6,11 +6,11 @@
 
 - Baseline root `727b492`, server `760dcf6`, ветки `codex/refactor-s1`; исходные деревья были чистые. Root fast-forward до плановой базы `8b87d13`, delivery commit `9df49b861b1146d4e07e53c57024e5d5cbaf13ba`; server commits `a4958af` (catalog), `640b0ea` (pricing), `f4fc69de8dcf2d9a1c46d6b5a5c1cea0b3d05c88` (test isolation), `a1c28b5` (D04 UI/atomic CRM) и `8559b05246adc836c593f7a69e5e4ab04d606465` (logs). Gitlinks `origin/develop`: server `4fce7b3`, client `cde8e9e`, agent `9f75a63`. PR аудита №16 и client auth №13 открыты; client/agent не менялись.
 - Тестовая БД использовала `TEST_DB_HOST=127.0.0.1` и новые `MIX_TEST_PARTITION=s1_20261106_*`; стандартная тестовая БД не сбрасывалась. Исходный catalog suite: 42 tests, 0 failures (`/tmp/delivest-s1-baseline.log`). Добавленные до fix negative repro D01/D03: 36 tests, 2 ожидаемых падения (`/tmp/delivest-s1-repro.log`).
-- Read-only [preflight SQL](support/s1-stop-conflicts.sql) на изолированной БД: 0 `NULL branch_id`, 0 stop rows без связи Branch/Product, 0 дублей нового ключа stop/CRM ID и 0 cross-branch rollback collisions (`/tmp/delivest-s1-preflight-final.log`). Это не отчёт production данных; выполнить SQL на целевой БД до rollout.
+- Read-only [preflight SQL](../support/s1-stop-conflicts.sql) на изолированной БД: 0 `NULL branch_id`, 0 stop rows без связи Branch/Product, 0 дублей нового ключа stop/CRM ID и 0 cross-branch rollback collisions (`/tmp/delivest-s1-preflight-final.log`). Это не отчёт production данных; выполнить SQL на целевой БД до rollout.
 
 ## Решение и реализация
 
-- [ADR](ADR-S1-CATALOG-OWNERSHIP.md): общие Product/Category сохраняются, shared поля требуют permission всех владельцев; orphan mutation только admin. Modifier/Tag глобальны и меняются через `catalog.global.manage`; Client permissions остаются installation-global.
+- [ADR](../ADR-S1-CATALOG-OWNERSHIP.md): общие Product/Category сохраняются, shared поля требуют permission всех владельцев; orphan mutation только admin. Modifier/Tag глобальны и меняются через `catalog.global.manage`; Client permissions остаются installation-global.
 - Stop unique key `(branch_id, product_id, source)`, branch-scoped stop/resume/external sync. CRM ID unique key `(entity_type, entity_id, branch_id, provider)` и branch-scoped read/write в экспорте, UI и адаптерах. Существующие `branch_id` сохраняются.
 - Импорт проверяет требуемые create/update/delete/category/global permissions и всех владельцев до side effects. Snapshot branch import проверяет global capability до загрузки blobs. Общие изменения инвалидируют все затронутые филиалы.
 - CSV user-text с начальными `= + - @` после whitespace/control получает `'` только при экспорте; БД не меняется.
@@ -28,7 +28,7 @@
 | pool queue total, ms | 181.07 | 190.11 |
 | ошибок | 0 | 0 |
 
-Cart harness: 50 warmup + 250 mutation/read, отдельные fresh DB. Mutation: SQL 8→9, p50 2.05→2.30 ms, p95 2.58→3.07 ms. Read: SQL 1→1, p50 0.14→0.16 ms, p95 0.23→0.28 ms. Все операции завершились без ошибок; финальный read проверяет `%CartView{}`. Дополнительный SQL mutation нужен для version stamp; это наблюдаемая регрессия. [Order harness](support/s1-order-bench.exs), [cart harness](support/s1-cart-bench.exs), логи `/tmp/delivest-s1-order-{before,final2}.log`, `/tmp/delivest-s1-cart-{before,final2}.log`. CPU и SQL attribution по группам не измерены.
+Cart harness: 50 warmup + 250 mutation/read, отдельные fresh DB. Mutation: SQL 8→9, p50 2.05→2.30 ms, p95 2.58→3.07 ms. Read: SQL 1→1, p50 0.14→0.16 ms, p95 0.23→0.28 ms. Все операции завершились без ошибок; финальный read проверяет `%CartView{}`. Дополнительный SQL mutation нужен для version stamp; это наблюдаемая регрессия. [Order harness](../support/s1-order-bench.exs), [cart harness](../support/s1-cart-bench.exs), логи `/tmp/delivest-s1-order-{before,final2}.log`, `/tmp/delivest-s1-cart-{before,final2}.log`. CPU и SQL attribution по группам не измерены.
 
 ## Миграция и откат
 

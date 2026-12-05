@@ -69,7 +69,7 @@ merged в develop (`26f7b3b`). Root PR №24 затем merged в develop (`f85f
   41.58/62.26/70.60 мс, cart: 47.32/82.79/84.86 мс, order:
   70.99/88.46/90.70 мс. Все согласованные короткие exploratory gates
   пройдены. Полные условия, raw evidence и ограничения:
-  [load results](../runbooks/load-results-2026-11-07.md).
+  [load results](../../runbooks/load-results-2026-11-07.md).
 
 ## Открытые gates
 

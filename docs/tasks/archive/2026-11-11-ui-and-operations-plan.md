@@ -1,6 +1,6 @@
 # План UI и операций — 11 ноября 2026 года
 
-Этот план фиксирует согласованные требования к текущему rollout и семи следующим задачам. Он дополняет [основной план](SESSION_PLAN.md), не меняя статусы его этапов и [реестр покрытия](COVERAGE.md). Статус **planned** означает требование к будущей работе, а не готовый код, пройденные тесты или поставку.
+Этот план фиксирует согласованные требования к текущему rollout и семи следующим задачам. Он дополняет [основной план](SESSION_PLAN.md), не меняя статусы его этапов и [реестр покрытия](../COVERAGE.md). Статус **planned** означает требование к будущей работе, а не готовый код, пройденные тесты или поставку.
 
 ## Статусы и порядок
 
@@ -15,7 +15,7 @@
 | P5 | Тяжёлые фоновые операции в 03:00 | **planned** | 6 |
 | P4 | Обновление стоп-листа FrontPad в 06:00 и по событию | **planned** | 7 |
 
-Для каждой задачи — отдельная ветка `codex/<понятное-имя>` от актуального `develop`, целевые тесты, ревью и PR в `develop` по [правилам репозитория](../../AGENTS.md). Этот план не разрешает релиз в `main` или production. Внешние и клиентские репозитории при необходимости меняются через собственные ветки и PR; gitlink обновляется только после коммита в подмодуле.
+Для каждой задачи — отдельная ветка `codex/<понятное-имя>` от актуального `develop`, целевые тесты, ревью и PR в `develop` по [правилам репозитория](../../../AGENTS.md). Этот план не разрешает релиз в `main` или production. Внешние и клиентские репозитории при необходимости меняются через собственные ветки и PR; gitlink обновляется только после коммита в подмодуле.
 
 ## H0 — Header/Sidebar staff-страниц · done
 
@@ -28,7 +28,7 @@
 
 ## P6 — Пагинация товаров и аудит списков · planned
 
-Контекст: [staff products](../../server/lib/delivest_web/live/staff/product_live/products.ex), [доменный список товаров](../../server/lib/delivest/net/products.ex). Сообщение о проблеме относится к пагинации товаров; неисправность остальных списков ещё не установлена.
+Контекст: [staff products](../../../server/lib/delivest_web/live/staff/product_live/products.ex), [доменный список товаров](../../../server/lib/delivest/net/products.ex). Сообщение о проблеме относится к пагинации товаров; неисправность остальных списков ещё не установлена.
 
 - [ ] Воспроизвести дефект товаров и проследить UI → URL-состояние → запрос, включая лимит, общее число, фильтры, сортировку и область филиала.
 - [ ] Исправить установленную причину и проверить аудитом пагинацию заказов, клиентов, логов, статистики, сегментов, а также API/frontend бесконечные списки и уведомления. Исправления независимых дефектов оформлять в явном объёме задачи.
@@ -39,7 +39,7 @@
 
 ## P7 — Общий dashboard после входа · planned
 
-Контекст: [маршруты staff](../../server/lib/delivest_web/router.ex), [HomeController](../../server/lib/delivest_web/controllers/staff/staff_home_controller.ex), [StaffPath](../../server/lib/delivest_web/hooks/staff_path.ex), [dashboard](../../server/lib/delivest_web/live/staff/dashboard_live/index.ex). Текущий dashboard завязан на один `current_branch.id`; цепочку редиректов и состояние сессии нужно проверить перед реализацией.
+Контекст: [маршруты staff](../../../server/lib/delivest_web/router.ex), [HomeController](../../../server/lib/delivest_web/controllers/staff/staff_home_controller.ex), [StaffPath](../../../server/lib/delivest_web/hooks/staff_path.ex), [dashboard](../../../server/lib/delivest_web/live/staff/dashboard_live/index.ex). Текущий dashboard завязан на один `current_branch.id`; цепочку редиректов и состояние сессии нужно проверить перед реализацией.
 
 - [ ] После входа без выбранного филиала показывать общий dashboard по **всем доступным** пользователю филиалам, без произвольного выбора первого.
 - [ ] При явном выборе филиала ограничивать им **все** карточки и списки dashboard; дать выбор «Все филиалы» и корректный сброс области.
@@ -51,7 +51,7 @@
 
 ## P3 — Цвет скутера при первой загрузке · planned
 
-Контекст: [useBrandColor](../../client/src/modules/franchise/composables/useBrandColor.ts) следит за цветами франшизы; [branch.store](../../client/src/modules/branch/stores/branch.store.ts) загружает активный филиал отдельно; точки старта — [main.ts](../../client/src/main.ts) и [App.vue](../../client/src/App.vue). Компонент скутера и причина расхождения пока не установлены.
+Контекст: [useBrandColor](../../../client/src/modules/franchise/composables/useBrandColor.ts) следит за цветами франшизы; [branch.store](../../../client/src/modules/branch/stores/branch.store.ts) загружает активный филиал отдельно; точки старта — [main.ts](../../../client/src/main.ts) и [App.vue](../../../client/src/App.vue). Компонент скутера и причина расхождения пока не установлены.
 
 - [ ] Найти фактический loader и источник выбранного в админке цвета: проверить, относится ли он к франшизе или филиалу, и сохранить принятую модель темы.
 - [ ] Подать правильный цвет до первого видимого кадра без вспышки старого/стандартного цвета.
@@ -62,7 +62,7 @@
 
 ## P1 — Принятие цены из CRM · planned
 
-Контекст: [CatalogCheck](../../server/lib/delivest/integrations/crm/catalog_check.ex) уже сравнивает `app_price` и `crm_price`. Существующий [MenuImport](../../server/lib/delivest/net/menu_import.ex) — отдельный массовый процесс; его не следует смешивать с примирением одной цены.
+Контекст: [CatalogCheck](../../../server/lib/delivest/integrations/crm/catalog_check.ex) уже сравнивает `app_price` и `crm_price`. Существующий [MenuImport](../../../server/lib/delivest/net/menu_import.ex) — отдельный массовый процесс; его не следует смешивать с примирением одной цены.
 
 - [ ] Показать для несовпадающей цены один CTA «Принять цену из CRM» для выбранного товара и филиала.
 - [ ] По одному действию перенести **актуальную** цену CRM в локальную цену Delivest после повторного сравнения значения; CRM не изменять. Владелец исправляет ошибку CRM самостоятельно в CRM.
@@ -74,7 +74,7 @@
 
 ## P2 — Раздел товарных операций · planned
 
-Контекст: текущий [MenuExport](../../server/lib/delivest/net/menu_export.ex) и [UI товаров](../../server/lib/delivest_web/live/staff/product_live/products.ex) выгружают **CSV**, а не `.xlsx`. [CopyComponent](../../server/lib/delivest_web/live/staff/product_live/copy_component.ex) и [ProductCopier](../../server/lib/delivest/net/product_copier.ex) уже дают основу копирования; CRM ID при копировании не переносится. Импорт Excel локального каталога — новый процесс, отдельный от CRM MenuImport.
+Контекст: текущий [MenuExport](../../../server/lib/delivest/net/menu_export.ex) и [UI товаров](../../../server/lib/delivest_web/live/staff/product_live/products.ex) выгружают **CSV**, а не `.xlsx`. [CopyComponent](../../../server/lib/delivest_web/live/staff/product_live/copy_component.ex) и [ProductCopier](../../../server/lib/delivest/net/product_copier.ex) уже дают основу копирования; CRM ID при копировании не переносится. Импорт Excel локального каталога — новый процесс, отдельный от CRM MenuImport.
 
 - [ ] Объединить в одном разделе три операции: экспорт Excel `.xlsx`, импорт Excel `.xlsx`, копирование товаров в другой филиал. Исходные товары при копировании остаются на месте.
 - [ ] Определить явный шаблон и перечень полей для round trip; неизвестные/неподдерживаемые поля объяснять до применения. Сохранить совместимость существующей CSV-выгрузки.
@@ -88,7 +88,7 @@
 
 ## P5 — Тяжёлые фоновые операции в 03:00 · planned
 
-Контекст: [конфигурация очередей](../../server/config/config.exs), [Background dispatcher](../../server/lib/delivest/background/dispatcher.ex) и [schedule](../../server/lib/delivest/background/schedule.ex). Перед переносом нужно составить реестр фактических автоматических тяжёлых задач. Это расписание связано с P4, но область и поставка у задач отдельные.
+Контекст: [конфигурация очередей](../../../server/config/config.exs), [Background dispatcher](../../../server/lib/delivest/background/dispatcher.ex) и [schedule](../../../server/lib/delivest/background/schedule.ex). Перед переносом нужно составить реестр фактических автоматических тяжёлых задач. Это расписание связано с P4, но область и поставка у задач отдельные.
 
 - [ ] Классифицировать автоматические batch-операции обслуживания, отчётов, сегментов и маркетинговых пересчётов; переносить только подтверждённые тяжёлые операции на ежедневные **03:00 по часовому поясу филиала**, без эвристики «минимальной нагрузки».
 - [ ] Сохранить оперативные заказы, платежи, статусы, polling и retries на их рабочих расписаниях. FrontPad стоп-лист в 06:00 остаётся отдельным исключением P4.
@@ -100,7 +100,7 @@
 
 ## P4 — Стоп-лист FrontPad в 06:00 и по событию · planned
 
-Контекст: [stop_poller](../../server/lib/delivest/integrations/crm/stop_poller.ex) использует общий интервал из [config.exs](../../server/config/config.exs), сейчас 600 секунд; [StopSync](../../server/lib/delivest/integrations/crm/stop_sync.ex) хранит последнее успешное состояние. Изменение относится только к **FrontPad**.
+Контекст: [stop_poller](../../../server/lib/delivest/integrations/crm/stop_poller.ex) использует общий интервал из [config.exs](../../../server/config/config.exs), сейчас 600 секунд; [StopSync](../../../server/lib/delivest/integrations/crm/stop_sync.ex) хранит последнее успешное состояние. Изменение относится только к **FrontPad**.
 
 - [ ] Автоматически получать стоп-лист FrontPad ежедневно в **06:00 по часовому поясу филиала** с суточной идемпотентностью.
 - [ ] Дать пользователю ручное действие «Обновить» с видимым результатом/ошибкой; ошибка сохраняет последнее успешное состояние.
