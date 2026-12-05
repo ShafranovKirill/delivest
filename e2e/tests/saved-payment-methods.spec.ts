@@ -149,6 +149,71 @@ test("saving a new method requires unchecked-by-default consent from a signed-in
   expect(payloads[1]).not.toHaveProperty("saved_payment_method_id");
 });
 
+test("returning from the payment provider reloads the same order", async ({ page }) => {
+  await enableOnlinePayment(page);
+  await page.goto("/e2e");
+  await signIn(page, phone());
+  await openCheckout(page);
+  await pickPayment(page, "Онлайн, картой или СБП");
+
+  const orderId = "7066f799-7588-4f8b-9cff-e8d43168bcbc";
+  const orderPath = `/e2e/checkout/order/${orderId}`;
+  const providerPath = "/mock-payment-provider";
+  const confirmationUrl = new URL(providerPath, page.url()).href;
+  const order = {
+    id: orderId,
+    short_number: "123",
+    status: "created",
+    payment_method: "online",
+    total_amount: 59000,
+    subtotal_amount: 59000,
+    discount_amount: 0,
+    delivery_amount: 0,
+    fulfillment_type: "pickup",
+    items: [],
+    promotions: [],
+    inserted_at: new Date().toISOString(),
+  };
+  let submissions = 0;
+  let orderReads = 0;
+  let orderScope: { branch_id: string; cart_id: string } | undefined;
+  await page.route("**/client/orders", async (route) => {
+    if (route.request().method() !== "POST") return route.continue();
+    submissions++;
+    const request = route.request().postDataJSON();
+    expect(request).toMatchObject({ payment_method: "online", fulfillment_type: "pickup" });
+    orderScope = { branch_id: request.branch_id, cart_id: request.cart_id };
+    await route.fulfill({
+      json: {
+        data: {
+          ...order,
+          ...orderScope,
+          awaiting_payment: true,
+          payment: { confirmation_url: confirmationUrl },
+        },
+      },
+    });
+  });
+  await page.route(`**/client/orders/${orderId}`, async (route) => {
+    orderReads++;
+    await route.fulfill({ json: { data: { ...order, ...orderScope, awaiting_payment: false } } });
+  });
+  await page.route(`**${providerPath}`, (route) => route.fulfill({
+    contentType: "text/html; charset=utf-8",
+    body: `<a href="${orderPath}">Вернуться к заказу</a>`,
+  }));
+
+  await page.getByRole("button", { name: "Оформить заказ" }).click();
+  await expect(page).toHaveURL(confirmationUrl);
+  const readsBeforeReturn = orderReads;
+  await page.getByRole("link", { name: "Вернуться к заказу" }).click();
+  await expect(page).toHaveURL(new RegExp(`${orderPath}$`));
+  await expect(page.getByText("Заказ 123", { exact: true })).toBeVisible();
+  await expect(page.getByText("Ждёт подтверждения", { exact: true })).toBeVisible();
+  expect(submissions).toBe(1);
+  expect(orderReads).toBeGreaterThan(readsBeforeReturn);
+});
+
 test("pending saved payment offers ordinary fallback on the same order only when server allows it", async ({
   page,
 }) => {

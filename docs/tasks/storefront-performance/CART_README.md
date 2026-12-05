@@ -1,5 +1,7 @@
 # Корзина: продолжение оптимизации
 
+Сырые замеры корзины доступны в [снимке каталога в Git](https://github.com/ShafranovKirill/delivest/tree/fe63565b7534a6b85a05f009014270abe0ae4add/docs/tasks/storefront-performance).
+
 ## Актуальное состояние — 19 ноября 2026
 
 Продолжение находится в `codex/cart-completion` (root/server). Исходный checkpoint

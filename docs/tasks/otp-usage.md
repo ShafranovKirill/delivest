@@ -20,7 +20,7 @@
 
 ## 1. credo и dialyxir
 
-В `mix.exs` нет ни `credo`, ни `dialyxir`. В `ci.yml` есть шаг кэша PLT для dialyzer, но самого запуска нет: шаги — формат, компиляция с `--warnings-as-errors`, тесты. В [бэклоге](BACKLOG.md) пункт 1 говорит «прогнать credo и dialyzer», запускать пока нечем. `@spec` стоит в 147 местах на 563 модуля.
+В `mix.exs` нет ни `credo`, ни `dialyxir`. В `ci.yml` есть шаг кэша PLT для dialyzer, но самого запуска нет: шаги — формат, компиляция с `--warnings-as-errors`, тесты. В [бэклоге](archive/BACKLOG.md) пункт 1 говорит «прогнать credo и dialyzer», запускать пока нечем. `@spec` стоит в 147 местах на 563 модуля.
 
 - Добавить `{:credo, "~> 1.7", only: [:dev, :test], runtime: false}` и `{:dialyxir, "~> 1.4", only: [:dev, :test], runtime: false}`.
 - `.credo.exs` в строгом режиме без правил про комментарии и `@moduledoc`: в проекте их не пишем.
