@@ -1,6 +1,13 @@
 import { expect, test, type Page } from '@playwright/test'
 
+let authSession = 0
+
 async function signIn(page: Page, phone: string) {
+  const ip = `198.19.90.${++authSession}`
+  // Keep the real login flow while separating its IP quota from other browser tests.
+  await page.route('**/client/auth/**', (route) =>
+    route.continue({ headers: { ...route.request().headers(), 'x-forwarded-for': ip } }),
+  )
   await page.goto('/e2e')
   await page.locator('header').getByRole('button', { name: 'Войти' }).click()
   await page.getByRole('dialog').locator('input[name="phone"]').fill(phone)
