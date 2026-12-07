@@ -59,7 +59,7 @@ test('Yandex settings and advertising report work in the existing staff shell', 
   await expect(admin).toHaveURL(`${adminUrl}/staff/dashboard`)
   await expect(admin.locator('#advertising-coverage')).toHaveCount(0)
 
-  await admin.goto(`${adminUrl}/staff/settings`)
+  await admin.goto(`${adminUrl}/staff/settings/features`)
   await admin.locator('[data-phx-main].phx-connected').waitFor()
   const costsToggle = admin.locator('#feature-toggle-yandex_costs')
   await expect(costsToggle).toHaveAttribute('aria-checked', 'false')

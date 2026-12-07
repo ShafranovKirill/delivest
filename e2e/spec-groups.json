@@ -7,6 +7,7 @@
     "menu-performance.spec.ts",
     "map-lazy.spec.ts",
     "product-modal-loading.spec.ts",
+    "storefront-accessibility.spec.ts",
     "storefront-bootstrap.spec.ts",
     "storefront-maintenance.spec.ts",
     "s2-client.spec.ts",
@@ -16,6 +17,7 @@
     "checkout-address-sizing.spec.ts",
     "checkout-layout.spec.ts",
     "checkout-return.spec.ts",
+    "checkout-validation.spec.ts",
     "delivery-address-mode.spec.ts",
     "delivery-priority-client.spec.ts",
     "menu-icon-transfer.spec.ts",
@@ -50,7 +52,8 @@
   "settings-integrations": [
     "settings.spec.ts",
     "staff-integration-availability.spec.ts",
-    "staff-settings-navigation.spec.ts"
+    "staff-settings-navigation.spec.ts",
+    "staff-save-and-leave.spec.ts"
   ],
   "analytics-ads": [
     "analytics-charts.spec.ts",

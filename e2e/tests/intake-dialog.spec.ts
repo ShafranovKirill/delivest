@@ -7,7 +7,7 @@ test('order intake opens a centered dialog and restores focus on Escape', async 
 
   for (const width of [320, 390, 1440]) {
     await page.setViewportSize({ width, height: 844 })
-    await page.goto(`${adminUrl}/staff/branches/${branchSlug}/edit`)
+    await page.goto(width === 390 ? `${adminUrl}/staff/branches/${branchSlug}/edit` : `${adminUrl}/staff/b/${branchSlug}/orders`)
     await page.locator('[data-phx-main].phx-connected').waitFor()
 
     const dialog = page.getByRole('dialog', { name: 'Приём заказов', exact: true })

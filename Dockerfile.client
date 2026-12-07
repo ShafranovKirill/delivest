@@ -1,4 +1,7 @@
-FROM node:20-alpine AS builder
+ARG BUILDER_IMAGE=node:20-alpine
+ARG RUNNER_IMAGE=nginx:alpine
+
+FROM ${BUILDER_IMAGE} AS builder
 WORKDIR /app
 
 COPY client/package.json client/pnpm-lock.yaml* client/package-lock.json* ./
@@ -8,7 +11,7 @@ RUN pnpm install --frozen-lockfile
 COPY client/ ./
 RUN pnpm build
 
-FROM nginx:alpine
+FROM ${RUNNER_IMAGE}
 
 RUN apk add --no-cache dos2unix
 

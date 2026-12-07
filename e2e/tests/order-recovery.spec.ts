@@ -1,5 +1,5 @@
 import type { Page, WebSocketRoute } from '@playwright/test'
-import { placeOrder } from '../support/customer'
+import { openCheckout, placeOrder } from '../support/customer'
 import { advance, branchPage, expectStatus, orderCard } from '../support/staff'
 import { expect, test } from '../support/test'
 
@@ -25,7 +25,10 @@ async function controlLiveConnection(page: Page) {
   }
 }
 
-test('checkout retry and staff reconnect recover the same order', async ({ page, staff }) => {
+test('checkout verifies a lost response automatically and staff reconnect recovers the same order', async ({
+  page,
+  staff,
+}) => {
   const operator = await staff('e2e_operator')
   const confirmer = await staff('e2e_operator')
   const kitchen = await staff('e2e_kitchen')
@@ -42,36 +45,38 @@ test('checkout retry and staff reconnect recover the same order', async ({ page,
   await expect(operatorView).not.toHaveClass(/phx-connected/)
   await expect(kitchenView).not.toHaveClass(/phx-connected/)
 
-  let responseDropped!: () => void
-  const dropped = new Promise<void>((resolve) => {
-    responseDropped = resolve
+  let allowReplay!: () => void
+  const replayReady = new Promise<void>((resolve) => {
+    allowReplay = resolve
   })
-  const attempts: { id: string; key: string }[] = []
+  const attempts: { id: string; key: string; body: string | null }[] = []
 
   await page.route('**/client/orders', async (route) => {
     if (route.request().method() !== 'POST') return route.continue()
 
+    if (attempts.length === 1) await replayReady
     const response = await route.fetch()
     expect(response.ok()).toBeTruthy()
     const { data } = await response.json()
-    attempts.push({ id: data.id, key: route.request().headers()['idempotency-key'] })
+    attempts.push({
+      id: data.id,
+      key: route.request().headers()['idempotency-key'],
+      body: route.request().postData(),
+    })
 
     if (attempts.length === 1) {
       await route.abort('timedout')
-      responseDropped()
     } else {
       await route.fulfill({ response })
     }
   })
 
   const checkout = placeOrder(page, 'pickup')
-  await Promise.race([
-    dropped,
-    checkout.then(() => {
-      throw new Error('Checkout finished before the response was dropped')
-    }),
-  ])
-  await page.getByRole('button', { name: 'Оформить заказ' }).click()
+  try {
+    await expect(page.getByText('Проверяем, принят ли заказ…')).toBeVisible()
+  } finally {
+    allowReplay()
+  }
   const number = await checkout
 
   expect(attempts).toHaveLength(2)
@@ -88,4 +93,48 @@ test('checkout retry and staff reconnect recover the same order', async ({ page,
   await expect(orderCard(operator, number)).toHaveCount(1)
   await expectStatus(orderCard(operator, number), 'Готовится')
   await expect(kitchen.locator(`#ticket-${attempts[0].id}`)).toBeVisible()
+})
+
+test('checkout preserves the same request after reload when automatic verification fails', async ({
+  page,
+  staff,
+}) => {
+  const operator = await staff('e2e_operator')
+  await branchPage(operator, 'orders')
+  const attempts: { id: string; key: string; body: string | null }[] = []
+
+  await page.route('**/client/orders', async (route) => {
+    if (route.request().method() !== 'POST') return route.continue()
+    const response = await route.fetch()
+    expect(response.ok()).toBeTruthy()
+    const { data } = await response.json()
+    attempts.push({
+      id: data.id,
+      key: route.request().headers()['idempotency-key'],
+      body: route.request().postData(),
+    })
+    if (attempts.length <= 2) await route.abort('timedout')
+    else await route.fulfill({ response })
+  })
+
+  await openCheckout(page, 'pickup')
+  await page.locator('input[name=phone]').fill('+79990001122')
+  await page.getByRole('button', { name: 'Оформить заказ' }).click()
+  const check = page.getByRole('button', { name: 'Проверить заказ' })
+  await expect(check).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Оформить заказ' })).toBeHidden()
+  expect(attempts).toHaveLength(2)
+
+  await page.reload()
+  await expect(check).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Оформить заказ' })).toBeHidden()
+  await check.click()
+  await expect(page).toHaveURL(/\/checkout\/order\/[^/]+$/)
+  const heading = page.getByText(/^Заказ \d+$/)
+  await expect(heading).toBeVisible()
+  const number = (await heading.innerText()).replace('Заказ ', '')
+
+  expect(attempts).toEqual([attempts[0], attempts[0], attempts[0]])
+  expect(attempts[0].key).toBeTruthy()
+  await expect(orderCard(operator, number)).toHaveCount(1)
 })
