@@ -43,6 +43,7 @@ test('the delivery estimate uses the selected branch mode in checkout', async ({
     await admin.locator('[data-phx-main].phx-connected').waitFor()
     await admin.locator('#delivery-time-section').click()
     await expect(admin).toHaveURL(timingPath)
+    await admin.locator('[data-phx-main].phx-connected').waitFor()
     await expect(fixed).toBeChecked()
     await expect(field('fixed_delivery_minutes')).toHaveValue('47')
     await field('fixed_delivery_minutes').fill('48')

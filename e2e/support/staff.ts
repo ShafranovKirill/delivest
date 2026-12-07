@@ -20,7 +20,7 @@ export const signIn = async (browser: Browser, login: string) => {
   await page.locator('#user_login').fill(login)
   await page.locator('#user_password').fill(staffPassword)
   await page.locator('#user_password').press('Enter')
-  await page.waitForURL((url) => !url.pathname.startsWith('/staff/auth'))
+  await expect(page).toHaveURL((url) => !url.pathname.startsWith('/staff/auth'))
   await page.locator('[data-phx-main].phx-connected').waitFor()
   await page.waitForLoadState('networkidle')
   return page
