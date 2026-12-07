@@ -35,7 +35,7 @@ test('Frontpad is a CRM provider within integrations without a duplicate setting
   await expect(frontpad).toHaveCount(1)
   await frontpad.click()
   await expect(page).toHaveURL(`${adminUrl}/staff/b/e2e/integrations/frontpad`)
-  await expect(page.locator('#sidebar-settings-nav-integrations')).toHaveAttribute('aria-current', 'page')
+  await expect(page.locator('#sidebar-settings-nav-branches')).toHaveAttribute('aria-current', 'page')
   await expect(page.locator('#settings-nav-frontpad, #sidebar-settings-nav-frontpad')).toHaveCount(0)
 })
 

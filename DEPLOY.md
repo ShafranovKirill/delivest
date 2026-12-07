@@ -41,7 +41,7 @@ ufw --force enable
 cd /root
 git clone https://github.com/ShafranovKirill/delivest.git
 cd delivest
-cp .env.example .env
+install -m 600 .env.example .env
 ```
 
 ## 3. Заполнить `.env`
@@ -291,12 +291,13 @@ Release запускает `scripts/release-upgrade.sh` после провер�
 
 ### Репетиция восстановления
 
-Раз в неделю и по ручному запуску GitHub Actions `Restore drill` собирает server из текущего SHA и в отдельном Compose-проекте проверяет `DelivestAgent.FullBackup.export/import`. Создаются заказ и связанные с ним файлы в публичном и приватном S3. После backup создаётся второй заказ; после восстановления первый заказ и байты обоих файлов должны сохраниться, второй заказ должен отсутствовать. Это показывает границу потери данных: заказы, принятые после точки backup, при восстановлении этого архива исчезнут.
+Раз в неделю и по ручному запуску GitHub Actions `Restore drill` собирает server из текущего SHA и проверяет экспорт и восстановление инструментами Delivest Node. В исходном Compose-проекте создаются заказ и связанные с ним файлы в публичном и приватном S3. Скрипт останавливает сервисы на время экспорта снимка, затем создаёт второй заказ. После восстановления в отдельный набор томов первый заказ и содержимое обоих файлов должны сохраниться. Второй заказ, созданный после точки снимка, должен отсутствовать.
 
-Локально требуются Docker Compose, Elixir/Mix с зависимостями `agent`, Python 3, `timeout` и `openssl`. Запускайте с выбранным точным образом server (digest из manifest):
+Локально требуются Docker Compose, Python 3, `timeout`, `openssl` и `sha256sum`. Укажите в `NODE_SOURCE_DIR` абсолютный путь к исходникам Delivest Node v0.4.0 (коммит `1e6f4f5699df941905cff40e6ca93cd9e7e6975d`, как в CI) с файлами `priv/backup-instance.py` и `priv/restore-instance.py`. В `SERVER_IMAGE_REF` укажите полный адрес проверяемого образа server по digest из manifest. Запустите из корня Delivest:
 
 ```bash
-DRILL_SERVER_IMAGE=ghcr.io/shafranovkirill/delivest-server@sha256:<digest> \
+DRILL_SERVER_IMAGE="${SERVER_IMAGE_REF:?set SERVER_IMAGE_REF to the server image by digest}" \
+DRILL_NODE_DIR="${NODE_SOURCE_DIR:?set NODE_SOURCE_DIR to the Delivest Node sources}" \
 DRILL_REPORT_DIR=/tmp/delivest-restore-report \
 bash scripts/restore-drill.sh --run
 ```

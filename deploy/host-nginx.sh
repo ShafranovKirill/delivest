@@ -63,8 +63,13 @@ CONF
 fi
 
 cat > /etc/nginx/conf.d/delivest-access-log.conf <<'CONF'
+map $uri $delivest_log_uri {
+    default $uri;
+    ~^/integrations/zvonok(?:/|$) /integrations/zvonok/[REDACTED];
+}
+
 log_format delivest_safe '$remote_addr - $remote_user [$time_local] '
-                         '"$request_method $uri $server_protocol" $status $body_bytes_sent';
+                         '"$request_method $delivest_log_uri $server_protocol" $status $body_bytes_sent';
 CONF
 
 proxy_location() {

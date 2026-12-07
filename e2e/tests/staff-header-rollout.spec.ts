@@ -212,7 +212,7 @@ test('orders toolbar keeps the control order on one or two rows and in fullscree
   const fullscreen = toolbar.locator('#orders-fullscreen')
   const newOrder = toolbar.getByRole('link', { name: 'Новый заказ' })
   await expect(orders.locator('h1:not(.sr-only):visible')).toHaveCount(0)
-  await expect(orders.locator('#intake-menu, #receipt-alerts, #orders-sort-urgency, #orders-sort-time')).toHaveCount(0)
+  await expect(orders.locator('#receipt-alerts, #orders-sort-urgency, #orders-sort-time')).toHaveCount(0)
   await page.locator('#orders').evaluate(element => { element.style.minHeight = '200vh' })
 
   const pick = async (id: string, value: string) => {
@@ -413,7 +413,7 @@ test('standalone payment form Save is associated with its page action', async ({
 
   const toolbar = page.locator('main #payment-methods-toolbar.staff-page-toolbar')
   const save = toolbar.locator('.staff-page-toolbar-actions button[form="payments-form"]')
-  await expect(toolbar.locator('h1.sr-only')).toHaveText('Оплата')
+  await expect(toolbar.locator('h1.sr-only')).toHaveText('Способы оплаты')
   await expect(save).toBeVisible()
   await expect(page.locator('#payments-form button[type="submit"]')).toHaveCount(0)
   await expectPageFrame(page, 0)

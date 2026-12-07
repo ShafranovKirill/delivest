@@ -1,9 +1,9 @@
 import { test, expect } from '../support/test'
 import { adminUrl } from '../support/env'
 
-test('maintenance switches by branch and franchise, updates an open tab, and renders in both themes and on mobile', async ({ page, browser, staff }, testInfo) => {
+test('maintenance switches by branch and franchise, updates an open tab, and renders in both themes and on mobile', async ({ page, browser, staff, baseURL }, testInfo) => {
   const admin = await staff('e2e_admin')
-  const branchUrl = `${adminUrl}/staff/branches/e2e/edit/general`
+  const branchUrl = `${adminUrl}/staff/branches/e2e/edit/status`
   const franchiseUrl = `${adminUrl}/staff/franchise/maintenance`
   const branchToggle = admin.locator('input[type="checkbox"][name="branch_form[maintenance_enabled]"]')
   const franchiseToggle = admin.locator('input[type="checkbox"][name="settings[maintenance_enabled]"]')
@@ -73,7 +73,7 @@ test('maintenance switches by branch and franchise, updates an open tab, and ren
     expect((await darkContrast()).description).toBeGreaterThanOrEqual(4.5)
     await page.screenshot({ path: testInfo.outputPath('rf01-desktop-dark.png'), fullPage: true, animations: 'disabled' })
 
-    await mobilePage.goto('http://localhost:3100/e2e')
+    await mobilePage.goto(new URL('/e2e', baseURL).href)
     await expect(mobilePage.locator('#storefront-maintenance')).toBeVisible()
     await mobilePage.screenshot({ path: testInfo.outputPath('rf01-mobile-light.png'), fullPage: true, animations: 'disabled' })
     await mobilePage.evaluate(() => document.documentElement.classList.add('dark'))
@@ -89,7 +89,7 @@ test('maintenance switches by branch and franchise, updates an open tab, and ren
 
     await saveFranchise(true)
     await expect(maintenance).toBeVisible({ timeout: 25_000 })
-    await mobilePage.goto('http://localhost:3100/select-branch')
+    await mobilePage.goto(new URL('/select-branch', baseURL).href)
     await expect(mobilePage.locator('#storefront-maintenance')).toBeVisible()
 
     await saveFranchise(false)
