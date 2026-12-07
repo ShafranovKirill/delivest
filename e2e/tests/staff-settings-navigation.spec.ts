@@ -7,6 +7,9 @@ const settings = [
   { query: 'фронтпад', id: 'frontpad', path: '/staff/b/e2e/integrations/frontpad', scope: 'E2E' },
   { query: 'зоны', id: 'delivery_settings', path: '/staff/b/e2e/delivery', scope: 'E2E' },
   { query: 'график', id: 'branch_settings', path: '/staff/branches/e2e/edit', scope: 'E2E' },
+  { query: 'авторизация', id: 'checkout_sign_in', path: '/staff/franchise/auth', scope: 'Сеть' },
+  { query: 'ввод адреса', id: 'address_selection', path: '/staff/b/e2e/delivery/address', scope: 'E2E' },
+  { query: 'эквайринг', id: 'payment_methods', path: '/staff/b/e2e/finance/payments', scope: 'E2E' },
   { query: 'бренд', id: 'franchise', path: '/staff/franchise', scope: 'Сеть' },
   { query: 'бонусы', id: 'loyalty', path: '/staff/marketing/bonuses?branch=e2e', scope: 'E2E' },
   { query: 'права', id: 'roles', path: '/staff/roles', scope: 'Сеть' },
@@ -86,8 +89,8 @@ test('settings menu and search resolve through the same destinations', async ({ 
   await page.goto(`${adminUrl}/staff/settings`)
   await page.locator('[data-phx-main].phx-connected').waitFor()
   await expect(page.locator('#sidebar-settings-navigation')).toBeVisible()
-  await expect(page.locator('#sidebar-settings-nav-features[aria-current="page"]')).toBeVisible()
-  await expect(page.locator('#settings-features')).toBeVisible()
+  await expect(page.locator('#settings-home-system')).toBeVisible()
+  await expect(page.locator('#settings-home-branches')).toBeVisible()
   for (const { id, query } of settings.filter((item) => item.id === 'franchise')) {
     const menuLink = page.locator(`#sidebar-settings-nav-${id}`)
     await expect(menuLink).toBeVisible()
@@ -179,10 +182,8 @@ test('settings use the existing desktop sidebar and a mobile navigation row', as
       if (path === '/staff/franchise/brand') {
         for (let index = 0; index < links.length; index++) {
           const original = expectedLinks[index]
-          if (original.id === 'sidebar-settings-nav-features') {
-            expect(['/staff/settings?branch=e2e', '/staff/settings?branch=e2e-board']).toContain(links[index].href)
-          } else if (original.href.startsWith('/staff/settings/data-system?')) {
-            expect(links[index].href).toBe('/staff/settings/data-system')
+          if (original.id === 'sidebar-settings-nav-settings' || original.id === 'sidebar-settings-nav-system') {
+            expect(links[index].href).toBe(original.href.split('?')[0])
           } else if (original.href.startsWith('/staff/b/') || /^\/staff\/branches\/[^/]+\/edit/.test(original.href)) {
             expect(links[index].href).toContain('/staff/branches/select?')
             expect(links[index].href).toContain('from=')
@@ -208,7 +209,7 @@ test('settings use the existing desktop sidebar and a mobile navigation row', as
     await page.locator('[data-phx-main].phx-connected').waitFor()
     if (path.startsWith('/staff/settings?')) {
       await expect(page.locator('#settings-navigation [aria-current="page"]')).toHaveCount(1)
-      await expect(page.locator('#settings-nav-features')).toHaveAttribute('aria-current', 'page')
+      await expect(page.locator('#settings-nav-settings')).toHaveAttribute('aria-current', 'page')
     } else {
       await expect.poll(async () => {
         return page.locator('#settings-navigation').evaluate(nav => {
@@ -319,33 +320,30 @@ for (const width of [1440, 390]) {
     const nav = page.locator(`#${prefix}settings-navigation`)
     await expect(nav).toBeVisible()
     await expect(nav.locator(`#${prefix}settings-nav-franchise`)).toHaveAttribute('href', '/staff/franchise')
-    await expect(nav.locator(`#${prefix}settings-nav-franchise`)).toHaveText('Франшиза')
-    await expect(nav.locator(`#${prefix}settings-nav-features`)).toHaveAttribute('href', '/staff/settings?branch=e2e')
-    await expect(nav.locator(`#${prefix}settings-nav-features`)).toHaveText('Возможности')
+    await expect(nav.locator(`#${prefix}settings-nav-franchise`)).toHaveText('Сеть')
     for (const removed of ['brand', 'hours', 'delivery_zones', 'order_settings', 'loyalty_settings', 'team', 'roles_settings', 'delivery_settings', 'branch_settings']) {
       await expect(nav.locator(`#${prefix}settings-nav-${removed}`)).toHaveCount(0)
     }
-    const group = nav.locator(`#${prefix}settings-nav-data_system`)
+    const group = nav.locator(`#${prefix}settings-nav-system`)
     await group.click()
-    await expect(page.locator('#data-system-action-events')).toHaveAttribute('aria-current', 'page')
-    const transfer = page.locator('#data-system-action-data_transfer')
+    const transfer = page.locator('#settings-home-data_transfer')
     await expect(transfer).toHaveAttribute('href', '/staff/settings/data-transfer?branch=e2e')
     await expect(nav.locator(`#${prefix}settings-nav-site_snapshot, #${prefix}settings-nav-instance_backup`)).toHaveCount(0)
     await transfer.click()
     await expect(page).toHaveURL(`${adminUrl}/staff/settings/data-transfer?branch=e2e`)
-    await expect(transfer).toHaveAttribute('aria-current', 'page')
+    await expect(page.locator('#data-system-action-data_transfer')).toHaveAttribute('aria-current', 'page')
     await expect(page.locator('main h1')).toHaveText('Перенос данных')
     const branch = page.locator('#data-transfer-branch')
     const franchise = page.locator('#data-transfer-franchise')
     await expect(branch).toBeVisible()
     await expect(page.getByRole('row').filter({ has: branch })).toContainText('Слепок филиала')
     await expect(branch).toHaveAttribute('href', '/staff/branches/e2e/edit/snapshot')
-    await expect(page.getByRole('row').filter({ has: franchise })).toContainText('Слепок франшизы')
+    await expect(page.getByRole('row').filter({ has: franchise })).toContainText('Полный слепок инстанса')
     await expect(franchise).toHaveAttribute('href', '/staff/franchise/snapshot')
     await page.screenshot({ path: test.info().outputPath('data-transfer-page.png'), animations: 'disabled' })
     await branch.click()
     await expect(page).toHaveURL(/\/staff\/branches\/e2e\/edit\/snapshot$/)
-    await expect(group).toHaveAttribute('aria-current', 'page')
+    await expect(nav.locator(`#${prefix}settings-nav-branches`)).toHaveAttribute('aria-current', 'page')
     await group.click()
     await transfer.click()
     await expect(branch).toBeVisible()
@@ -413,11 +411,23 @@ test('franchise groups appearance and exposes full backup through data transfer'
     await expect(appearance.locator(`#franchise-section-${section}`)).toHaveAttribute('href', `/staff/franchise/${section}`)
   }
   await expect(page.locator('#franchise-section-snapshot')).toHaveCount(0)
-  await expect(page.locator('[id^="sidebar-settings-nav-"]').filter({
-    hasText: /Интеграции|Возможности|Данные и система/,
-  })).toHaveText(['Интеграции', 'Возможности', 'Данные и система'])
-  await page.locator('#sidebar-settings-nav-data_system').click()
-  await page.locator('#data-system-action-data_transfer').click()
+  await expect(page.locator('#sidebar-settings-nav-franchise')).toHaveAttribute('aria-current', 'page')
+  await page.locator('#sidebar-settings-nav-system').click()
+  await page.locator('#settings-home-data_transfer').click()
   await expect(page.locator('#data-transfer-franchise')).toBeVisible()
   await expect(page.locator('#data-transfer-franchise')).toHaveAttribute('href', '/staff/franchise/snapshot')
+})
+
+test('branch settings lead to the network editor for a shared integration permission', async ({ staff }) => {
+  const page = await staff('e2e_admin')
+  await page.goto(`${adminUrl}/staff/settings?branch=e2e`)
+  await page.locator('#settings-home-system').click()
+  await page.locator('#settings-home-features').click()
+  await expect(page).toHaveURL(`${adminUrl}/staff/settings/features?branch=e2e`)
+  await expect(page.locator('#feature-toggle-integration_yookassa')).toHaveCount(0)
+  await page.locator('#feature-network-integration_yookassa').click()
+  await expect(page).toHaveURL(`${adminUrl}/staff/settings/features?feature=integration_yookassa`)
+  await expect(page.locator('#staff-header #header-branch')).toContainText('Сеть')
+  await expect(page.locator('#feature-toggle-integration_yookassa')).toBeVisible()
+  await expect(page.locator('[id^="feature-toggle-"]')).toHaveCount(1)
 })

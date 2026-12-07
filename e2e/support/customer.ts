@@ -17,7 +17,7 @@ const chooseFulfillment = async (page: Page, fulfillment: Fulfillment) => {
   else await page.getByRole('button', { name: 'Подтвердить адрес' }).click()
 };
 
-export const placeOrder = async (page: Page, fulfillment: Fulfillment, mobile = false) => {
+export const openCheckout = async (page: Page, fulfillment: Fulfillment, mobile = false) => {
   if (fulfillment === 'delivery') await mockDeliveryAddressSuggestion(page)
   await page.goto(`/${branchSlug}`);
   const menuProduct = page.getByRole("button", { name: "590 ₽" });
@@ -42,7 +42,10 @@ export const placeOrder = async (page: Page, fulfillment: Fulfillment, mobile = 
     const composition = page.getByRole("heading", { name: "Состав заказа" }).locator("..");
     await expect(composition.getByText("Маргарита")).toBeVisible();
   }
+};
 
+export const placeOrder = async (page: Page, fulfillment: Fulfillment, mobile = false) => {
+  await openCheckout(page, fulfillment, mobile);
   const phoneInput = page.locator("input[name=phone]");
   await expect(phoneInput).toBeVisible({ timeout: 30_000 });
   await page.getByRole("button", { name: "Оформить заказ" }).click();

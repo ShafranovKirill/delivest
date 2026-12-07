@@ -16,13 +16,13 @@ test('the delivery estimate uses the selected branch mode in checkout', async ({
     const data = await response.json()
     return data.selected_branch?.branch_info
   }
-  const save = async (button = '#timing-save') => {
+  const save = async () => {
     await admin.evaluate(() => {
       const state = window as Window & { timingSaved?: boolean }
       state.timingSaved = false
       window.addEventListener('phx:staff:form-saved', () => { state.timingSaved = true }, { once: true })
     })
-    await admin.locator(button).click()
+    await admin.locator('#timing-save').click()
     await expect.poll(() => admin.evaluate(() => (window as Window & { timingSaved?: boolean }).timingSaved)).toBe(true)
   }
 
@@ -32,7 +32,7 @@ test('the delivery estimate uses the selected branch mode in checkout', async ({
   const originalKitchen = await admin.locator('#timing_kitchen_minutes').inputValue()
   await admin.locator('#timing-advanced summary').click()
   const originalPacking = await field('packing_minutes').inputValue()
-  let originalTravel: string | undefined
+  const originalTravel = await field('travel_minutes').inputValue()
 
   try {
     await fixed.check()
@@ -41,15 +41,13 @@ test('the delivery estimate uses the selected branch mode in checkout', async ({
 
     await admin.goto(`${adminUrl}/staff/b/e2e/delivery/zones`)
     await admin.locator('[data-phx-main].phx-connected').waitFor()
-    await expect(admin.locator('#delivery-timing-fixed')).toBeChecked()
-    const deliveryField = admin.locator('#order_timing_fixed_delivery_minutes')
-    originalTravel = await admin.locator('#order_timing_travel_minutes').inputValue()
-    await expect(deliveryField).toHaveValue('47')
-    await deliveryField.fill('48')
-    await save('#delivery-timing-save')
-    await admin.goto(timingPath)
+    await admin.locator('#delivery-time-section').click()
+    await expect(admin).toHaveURL(timingPath)
     await admin.locator('[data-phx-main].phx-connected').waitFor()
-    await expect(field('fixed_delivery_minutes')).toHaveValue('48')
+    await expect(fixed).toBeChecked()
+    await expect(field('fixed_delivery_minutes')).toHaveValue('47')
+    await field('fixed_delivery_minutes').fill('48')
+    await save()
     await expect.poll(publicTiming).toMatchObject({ timing_mode: 'fixed', fixed_delivery_minutes: 48 })
 
     await mockDeliveryAddressSuggestion(page)
@@ -63,13 +61,8 @@ test('the delivery estimate uses the selected branch mode in checkout', async ({
     await expect(page).toHaveURL(/\/e2e\/checkout$/)
     await expect(page.getByTestId('checkout-eta-duration')).toContainText(/48\s*мин/)
 
-    await admin.goto(`${adminUrl}/staff/b/e2e/delivery/zones`)
-    await admin.locator('[data-phx-main].phx-connected').waitFor()
-    await admin.locator('#order_timing_travel_minutes').fill('32')
-    await save('#delivery-timing-save')
-    await admin.goto(timingPath)
-    await admin.locator('[data-phx-main].phx-connected').waitFor()
     await calculated.check()
+    await field('travel_minutes').fill('32')
     await admin.locator('#timing_kitchen_minutes').fill('26')
     await admin.locator('#timing-advanced summary').click()
     await field('packing_minutes').fill('3')
@@ -97,14 +90,9 @@ test('the delivery estimate uses the selected branch mode in checkout', async ({
     await admin.locator('#timing-advanced summary').click()
     await field('packing_minutes').fill(originalPacking)
     await field('fixed_delivery_minutes').fill(originalFixed)
+    await field('travel_minutes').fill(originalTravel)
     await save()
-    if (originalTravel !== undefined) {
-      await admin.goto(`${adminUrl}/staff/b/e2e/delivery/zones`)
-      await admin.locator('[data-phx-main].phx-connected').waitFor()
-      await admin.locator('#order_timing_travel_minutes').fill(originalTravel)
-      if (originalMode === 'fixed') await admin.locator('#delivery-timing-fixed').check()
-      await save('#delivery-timing-save')
-    } else if (originalMode === 'fixed') {
+    if (originalMode === 'fixed') {
       await fixed.check()
       await save()
     }
