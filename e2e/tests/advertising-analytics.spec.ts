@@ -90,6 +90,7 @@ test('optional analytics requests failing do not block cash checkout', async ({ 
 test('advertising redirect, verified phone, checkout and OMS completion preserve the source', async ({
   page,
   staff,
+  baseURL,
 }) => {
   const admin = await staff('e2e_admin')
   const errors: Error[] = []
@@ -97,7 +98,7 @@ test('advertising redirect, verified phone, checkout and OMS completion preserve
   const { url, linkId, slug } = await createLink(admin)
 
   await page.goto(url)
-  await expect(page).toHaveURL(/localhost:3100\/e2e\/?$/)
+  await expect(page).toHaveURL((url) => url.origin === new URL(baseURL!).origin && /^\/e2e\/?$/.test(url.pathname))
   expect((await page.context().cookies()).some((cookie) => cookie.name === 'analytics_owner')).toBe(true)
 
   const unique = String(Date.now() % 10_000_000).padStart(7, '0')
