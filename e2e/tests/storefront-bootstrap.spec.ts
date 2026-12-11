@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
+import { adminUrl } from '../support/env'
 import { selectPickupLocation } from '../support/pickup'
 
 const path = (url: string) => new URL(url).pathname
@@ -15,7 +16,7 @@ function collectClientGets(page: Page) {
 }
 
 test('known branch opens with one public and one private request, without public credentials', async ({ page, context }) => {
-  await context.addCookies([{ name: 'bootstrap_marker', value: 'present', url: 'http://localhost:4100' }])
+  await context.addCookies([{ name: 'bootstrap_marker', value: 'present', url: adminUrl }])
   const gets = collectClientGets(page)
   let publicHeaders: Record<string, string> | undefined
   await page.route('**/client/storefront/v1/bootstrap?*', async route => {
