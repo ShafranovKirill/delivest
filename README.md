@@ -84,6 +84,12 @@ The client must run on port 3000, the server accepts requests only from `http://
 | `make pull`       | Fast-forward this repository and every submodule                   |
 | `make logs`       | Logs of postgres and S3                                            |
 
+### Required GitHub checks
+
+Run all checks in GitHub Actions on every pull request to `develop` and `main`. The server test partitions and Playwright spec groups run in parallel on separate runners. Each Playwright group starts its own stack and seeds its own database. Add each new E2E spec to exactly one group in `e2e/spec-groups.json`. The Spec coverage job checks that every spec belongs to a group.
+
+Merge only when all checks are green on the latest PR commit, including the aggregate `server` and `Playwright` checks. If a group fails, inspect its logs and artifacts, fix the failure, and verify the checks on the new commit. The Release workflow runs Checks and E2E again on the production commit before building and publishing the images.
+
 Run `make preflight` before pushing to `develop` and again before releasing to `main`. Start local Postgres and S3 first. Each run creates a fresh timestamped `delivest_e2e_preflight_*` database, migrates and seeds it, installs client and E2E dependencies with frozen lockfiles, checks their types, and runs Playwright against its own server and client on ports 4100 and 3100. It does not drop a database or start Docker. Previous preflight databases remain and can be removed manually when no longer needed. You can set `PREFLIGHT_DATABASE` to a fresh name beginning with `delivest_e2e` for a diagnostic run; reuse of a database after Playwright is not supported because tests change the seed data. To run a focused E2E check, pass Playwright arguments, for example `make preflight PLAYWRIGHT_ARGS=tests/checkout-return.spec.ts`.
 
 Optionally run `make install-pre-push` to check automatically before each push. The installer leaves an existing pre-push hook unchanged. The hook runs the full preflight and requires local Postgres and S3 to be available.

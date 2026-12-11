@@ -28,6 +28,21 @@ test('on mobile a new order scrolls inside the catalog and the checkout form', a
   await checkoutTab.click()
   const form = workspace.locator('#order-checkout-scroll')
   await expect(form).toBeVisible()
+  const fulfillment = form.locator('#order-fulfillment')
+  const delivery = fulfillment.locator('input[value="delivery"]')
+  const pickup = fulfillment.locator('input[value="pickup"]')
+  const street = form.locator('[name="order[address][street]"]')
+
+  await fulfillment.scrollIntoViewIfNeeded()
+  const position = async () => Math.round((await fulfillment.boundingBox())!.y)
+  const originalPosition = await position()
+  await delivery.check()
+  await expect(street).toBeVisible()
+  expect(await position()).toBe(originalPosition)
+  await pickup.check()
+  await expect(street).toHaveCount(0)
+  expect(await position()).toBe(originalPosition)
+
   const formBox = (await form.boundingBox())!
   await operator.mouse.move(formBox.x + formBox.width / 2, formBox.y + formBox.height / 2)
   await operator.mouse.wheel(0, 600)
