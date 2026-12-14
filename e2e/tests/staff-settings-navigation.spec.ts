@@ -31,7 +31,7 @@ test('weekly schedule persists a day off and restores its opening times', async 
   const enabled = page.locator('input[type="checkbox"][name="branch_form[working_hours][monday][enabled]"]')
   const open = page.locator('input[name="branch_form[working_hours][monday][open]"]')
   const close = page.locator('input[name="branch_form[working_hours][monday][close]"]')
-  const save = page.locator('#staff-header-actions button[form="branch-form"]')
+  const save = page.locator('#branch-form #branch-save')
   await expect(enabled).toBeChecked()
   const originalOpen = await open.inputValue()
   const originalClose = await close.inputValue()
@@ -62,7 +62,13 @@ test('setting aliases in search open canonical editors with the correct scope', 
     await result.click()
     await expect(page).toHaveURL(`${adminUrl}${item.path}`)
     await expect(page.locator('#staff-header #header-branch')).toContainText(item.scope)
-    await expect(page.locator('main h1:visible')).toHaveCount(1)
+    if (item.id === 'loyalty' || item.id === 'roles') {
+      await expect(page.locator('#staff-header h1')).toHaveCount(0)
+      await expect(page.locator('main h1:visible')).toHaveCount(1)
+    } else {
+      await expect(page.locator('#staff-header h1#staff-header-page-title')).toBeVisible()
+      await expect(page.locator('#staff-header h1, main h1')).toHaveCount(1)
+    }
     await expect(page.locator('#settings-navigation [aria-current="page"], #staff-section-navigation [aria-current="page"]')).toHaveCount(1)
   }
 })
@@ -332,7 +338,10 @@ for (const width of [1440, 390]) {
     await transfer.click()
     await expect(page).toHaveURL(`${adminUrl}/staff/settings/data-transfer?branch=e2e`)
     await expect(page.locator('#data-system-action-data_transfer')).toHaveAttribute('aria-current', 'page')
-    await expect(page.locator('main h1')).toHaveText('Перенос данных')
+    const title = page.locator('#staff-header h1#staff-header-page-title')
+    await expect(title).toBeVisible()
+    await expect(title).toHaveText('Перенос данных')
+    await expect(page.locator('#staff-header h1, main h1')).toHaveCount(1)
     const branch = page.locator('#data-transfer-branch')
     const franchise = page.locator('#data-transfer-franchise')
     await expect(branch).toBeVisible()

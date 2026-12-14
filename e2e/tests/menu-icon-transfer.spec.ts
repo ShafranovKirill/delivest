@@ -42,7 +42,7 @@ for (const mode of ['pickup', 'delivery']) {
     })
     if (mode === 'delivery') await mockDeliveryAddressSuggestion(page)
     await page.goto('/e2e')
-    await page.getByRole('button', { name: '590 ₽', exact: true }).click()
+    await page.getByRole('button', { name: 'В корзину за 590 ₽: Маргарита', exact: true }).click()
     if (mode === 'pickup') {
       await page.getByText('Заберу самостоятельно').click()
       await selectPickupLocation(page)
@@ -51,7 +51,7 @@ for (const mode of ['pickup', 'delivery']) {
       await selectDeliveryAddress(page)
       await page.getByRole('button', { name: 'Подтвердить адрес' }).click()
     }
-    await page.getByRole('button', { name: '590 ₽', exact: true }).click()
+    await page.getByRole('button', { name: 'Корзина, 590 ₽', exact: true }).click()
     await page.screenshot({ path: `${output}/${mode}-cart.png` })
     await page.getByRole('button', { name: 'К оформлению заказа' }).click()
     const time = page.getByRole('button', { name: new RegExp(`^Время ${mode === 'pickup' ? 'самовывоза' : 'доставки'}:`) })
