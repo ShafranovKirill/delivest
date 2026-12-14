@@ -7,7 +7,7 @@ const pages = [
   { name: 'clients', path: '/staff/clients', marker: '#clients-filter-form', toolbar: '#clients-toolbar', visibleHeadings: 0 },
   { name: 'receipts', path: `/staff/b/${branchSlug}/finance/receipts`, marker: '#receipts-filter-form', toolbar: '#receipts-toolbar', visibleHeadings: 0 },
   { name: 'analytics', path: `/staff/b/${branchSlug}/analytics/sources?period=today`, marker: '#statistics-report', visibleHeadings: 1 },
-  { name: 'settings', path: `/staff/branches/${branchSlug}/edit/general`, marker: '#branch-form', visibleHeadings: 1 },
+  { name: 'settings', path: `/staff/branches/${branchSlug}/edit/general`, marker: '#branch-form', headerTitle: 'Основное' },
 ] as const
 
 for (const size of [
@@ -25,7 +25,14 @@ for (const size of [
         await page.goto(`${adminUrl}${item.path}`)
         await page.locator('[data-phx-main].phx-connected').waitFor()
         await page.evaluate(value => { document.documentElement.dataset.theme = value }, theme)
-        await expect(page.locator('main h1:not(.sr-only):visible')).toHaveCount(item.visibleHeadings)
+        if ('headerTitle' in item) {
+          const title = page.locator('#staff-header h1#staff-header-page-title')
+          await expect(title).toBeVisible()
+          await expect(title).toHaveText(item.headerTitle)
+          await expect(page.locator('#staff-header h1, main h1')).toHaveCount(1)
+        } else {
+          await expect(page.locator('main h1:not(.sr-only):visible')).toHaveCount(item.visibleHeadings)
+        }
         if ('toolbar' in item) {
           await expect(page.locator(`main ${item.toolbar}.staff-page-toolbar h1.sr-only`)).toHaveCount(1)
           await expect(page.locator(`${item.marker} button[type="submit"]`)).toHaveCount(0)
