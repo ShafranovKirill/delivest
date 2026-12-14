@@ -3,7 +3,8 @@ import { adminUrl } from '../support/env'
 
 test('maintenance switches by branch and franchise, updates an open tab, and renders in both themes and on mobile', async ({ page, browser, staff, baseURL }, testInfo) => {
   const admin = await staff('e2e_admin')
-  const branchUrl = `${adminUrl}/staff/branches/e2e/edit/status`
+  const branchSettingsUrl = `${adminUrl}/staff/branches/e2e/edit`
+  const branchStatusUrl = `${branchSettingsUrl}/status`
   const franchiseUrl = `${adminUrl}/staff/franchise/maintenance`
   const branchToggle = admin.locator('input[type="checkbox"][name="branch_form[maintenance_enabled]"]')
   const franchiseToggle = admin.locator('input[type="checkbox"][name="settings[maintenance_enabled]"]')
@@ -12,12 +13,13 @@ test('maintenance switches by branch and franchise, updates an open tab, and ren
   const mobilePage = await mobile.newPage()
 
   async function saveBranch(enabled: boolean) {
-    await admin.goto(branchUrl)
+    await admin.goto(branchStatusUrl)
     await admin.locator('[data-phx-main].phx-connected').waitFor()
     if (await branchToggle.isChecked() === enabled) return
     if (enabled) await branchToggle.check()
     else await branchToggle.uncheck()
-    await admin.locator('#staff-header-actions button[form="branch-form"]').click()
+    await admin.locator('#branch-form #branch-save').click()
+    await expect(admin).toHaveURL(branchSettingsUrl)
     await expect(admin.locator('#flash-group')).toContainText(/сохран|saved/i)
   }
 
@@ -29,6 +31,7 @@ test('maintenance switches by branch and franchise, updates an open tab, and ren
     else await franchiseToggle.uncheck()
     await admin.locator('#franchise-settings-form button[type="submit"]').click()
     await expect(admin.locator('#flash-group')).toContainText(/сохран|saved/i)
+    await expect(admin).toHaveURL(franchiseUrl)
   }
 
   try {

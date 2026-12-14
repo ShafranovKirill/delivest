@@ -3,7 +3,6 @@ import { expect, test } from '@playwright/test'
 test.use({ viewport: { width: 390, height: 844 },
   video: process.env.MENU_CAPTURE ? 'on' : 'off' })
 
-const cards = '[id^="category-"] [role="button"]'
 const title = 'Картофель по-деревенски'
 
 for (const [width, name] of [[320, title], [768, title], [1024, title],
@@ -17,7 +16,7 @@ for (const [width, name] of [[320, title], [768, title], [1024, title],
       await route.fulfill({ response, json: body })
     })
     await page.goto('/e2e')
-    await page.locator(cards).first().click()
+    await page.getByRole('button', { name, exact: true }).first().click()
     const dialog = page.getByRole('dialog').first()
     await expect(dialog.getByRole('heading', { name, exact: true })).toBeVisible()
     const geometry = await dialog.evaluate(element => {
@@ -51,7 +50,8 @@ for (const width of [390, 1024]) {
     })
     try {
       await page.goto('/e2e')
-      await page.locator(cards).first().click()
+      const product = page.getByRole('button', { name: 'Маргарита', exact: true }).first()
+      await product.click()
       const dialog = page.getByRole('dialog')
       await expect(dialog.getByRole('status')).toBeVisible()
       await expect(dialog.getByRole('status')).toHaveText('')
@@ -61,7 +61,7 @@ for (const width of [390, 1024]) {
       await dialog.getByRole('button', { name: /вернуться|return/i }).click()
       release()
       await expect(page.getByRole('dialog')).toHaveCount(0)
-      await expect(page.locator(cards).first()).toBeVisible()
+      await expect(product).toBeVisible()
     } finally { release?.() }
   })
 }

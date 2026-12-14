@@ -11,7 +11,7 @@ test.beforeEach(async ({ page }) => { await page.emulateMedia({ reducedMotion: '
 const bootstrapUrl = /\/client\/storefront\/v1\/bootstrap(?:\?|$)/
 const menuSectionUrl = /\/client\/storefront\/v1\/sections\/menu(?:\?|$)/
 const manifestUrl = /\/client\/storefront\/v1\/manifest(?:\?|$)/
-const cards = (page: Page) => page.locator('[id^="category-"] [role="button"]')
+const cards = (page: Page) => page.locator('[id^="category-"] .p-card')
 
 async function bootstrap(page: Page, change: (body: any, slug: string | null) => any) {
   await page.route(bootstrapUrl, async route => {
@@ -75,8 +75,9 @@ test('large menu reveals late cards, category jump and product route work', asyn
   await page.locator('.sticky button[data-id]').last().click()
   await expect(lastCategory).toBeInViewport()
   await expect(lastCategory.getByRole('img').first()).toBeVisible()
-  await lastCategory.locator('[role="button"]').last().scrollIntoViewIfNeeded()
-  await expect(lastCategory.locator('[role="button"]').last()).toBeVisible()
+  const lastCard = lastCategory.locator('.p-card').last()
+  await lastCard.scrollIntoViewIfNeeded()
+  await expect(lastCard).toBeVisible()
 
   // The seeded slug remains reachable independent of the large menu mock.
   await page.goto('/e2e/product/e2e-1')
@@ -162,7 +163,7 @@ test('closing during the product modal chunk download ignores late completion', 
   try {
     await page.goto('/e2e')
     await expect(cards(page).first()).toBeVisible()
-    await cards(page).first().click()
+    await cards(page).first().getByRole('button', { name: 'Маргарита', exact: true }).click()
     await expect(page.getByRole('dialog').getByRole('status')).toBeVisible()
     await expect.poll(() => requested).toBe(true)
     await page.getByRole('dialog').getByRole('button', { name: /вернуться|return/i }).click()
@@ -191,12 +192,13 @@ for (const dpr of [1, 2]) {
 test('failed responsive photo falls back and preserves card geometry', async ({ page }) => {
   await page.route('**/images/menu-performance-192.webp', route => route.fulfill({ status: 404, body: '' }))
   await page.goto('/e2e')
-  const card = page.getByRole('button', { name: 'Маргарита', exact: true }).first()
+  const product = page.getByRole('button', { name: 'Маргарита', exact: true })
+  const card = cards(page).filter({ has: product }).first()
   const image = card.getByRole('img')
   await expect.poll(() => image.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth)).toBe(800)
   const before = await card.boundingBox()
   expect(await image.evaluate((img: HTMLImageElement) => img.currentSrc)).toContain('menu-performance-800.webp')
-  await card.click()
+  await card.getByRole('button', { name: 'Маргарита', exact: true }).click()
   await expect(page.getByRole('dialog').first()).toBeVisible()
   await page.keyboard.press('Escape')
   await expect(page.getByRole('dialog')).toHaveCount(0)

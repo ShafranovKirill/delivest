@@ -7,14 +7,15 @@ test('save and leave waits for a valid network settings save before returning', 
   await page.goto(`${adminUrl}/staff/franchise/seller`)
   const inn = page.locator('#franchise-settings-form input[name="settings[inn]"]')
   const save = page.locator('#franchise-settings-form button[type="submit"]')
-  const back = page.locator('main a[href="/staff/franchise"]').first()
+  const networkSettings = page.locator('#settings-navigation #settings-nav-franchise')
   const saveAndLeave = page.locator('#staff-unsaved-save')
   const initial = await inn.inputValue()
   const next = initial === '7700000000' ? '7800000000' : '7700000000'
+  await expect(networkSettings).toHaveAttribute('href', '/staff/franchise')
 
   try {
     await inn.fill('123')
-    await back.click()
+    await networkSettings.click()
     await expect(saveAndLeave).toBeVisible()
     await saveAndLeave.click()
     await expect(inn).toHaveClass(/input-error/)
@@ -22,7 +23,7 @@ test('save and leave waits for a valid network settings save before returning', 
     await expect(inn).toHaveValue('123')
 
     await inn.fill(next)
-    await back.click()
+    await networkSettings.click()
     await saveAndLeave.click()
     await expect(page).toHaveURL(/\/staff\/franchise$/)
     await page.locator('#franchise-section-seller').click()

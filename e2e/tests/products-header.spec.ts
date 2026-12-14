@@ -268,8 +268,15 @@ test('sidebar accordion and compact icon rail keep the navigation row', async ({
   await expect(page.locator('#sidebar-section-nav-couriers')).toBeVisible()
   await expect(deliveryNav.locator('a[href$="/delivery/zones"]')).toHaveCount(0)
   await branchPage(page, 'delivery/zones')
-  await expect(page.getByRole('heading', { name: 'Зоны доставки' })).toBeVisible()
-  await expect(page.getByRole('link', { name: 'Назад' })).toHaveAttribute('href', '/staff/b/e2e/delivery')
+  const title = page.locator('#staff-header h1#staff-header-page-title')
+  await expect(title).toBeVisible()
+  await expect(title).toHaveText('Зоны доставки')
+  await expect(page.locator('#staff-header h1, main h1')).toHaveCount(1)
+  await expect(page.locator('main').getByRole('link', { name: 'Назад' })).toHaveCount(0)
+  const branchSettings = page.locator('#settings-navigation #settings-nav-branches')
+  await expect(branchSettings).toBeVisible()
+  await expect(branchSettings).toHaveAttribute('href', '/staff/branches')
+  await expect(branchSettings).toHaveAttribute('aria-current', 'page')
 })
 
 test('row menu cancels a cold open and keeps the native menu when the module fails', async ({ staff }) => {

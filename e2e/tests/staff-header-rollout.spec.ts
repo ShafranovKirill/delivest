@@ -3,12 +3,19 @@ import { adminUrl, branchSlug } from '../support/env'
 import { branchPage } from '../support/staff'
 import { test } from '../support/test'
 
-async function expectPageFrame(page: Page, headingCount = 1) {
+async function expectPageFrame(page: Page, heading: number | string) {
   await expect.poll(() => page.locator('#staff-header').evaluate((header) =>
     Math.round(header.getBoundingClientRect().height),
   )).toBe(48)
-  await expect(page.locator('#staff-header h1')).toHaveCount(0)
-  await expect(page.locator('main h1:not(.sr-only):visible')).toHaveCount(headingCount)
+  if (typeof heading === 'string') {
+    const title = page.locator('#staff-header h1#staff-header-page-title')
+    await expect(title).toBeVisible()
+    await expect(title).toHaveText(heading)
+    await expect(page.locator('#staff-header h1, main h1')).toHaveCount(1)
+  } else {
+    await expect(page.locator('#staff-header h1')).toHaveCount(0)
+    await expect(page.locator('main h1:not(.sr-only):visible')).toHaveCount(heading)
+  }
   await expect.poll(() => page.evaluate(() =>
     document.documentElement.scrollWidth - document.documentElement.clientWidth,
   )).toBeLessThanOrEqual(1)
@@ -35,7 +42,7 @@ test('staff page navigation and actions are present in the initial HTML', async 
     const page = await context.newPage()
     await page.goto(`${adminUrl}/staff/branches/${branchSlug}/edit`)
     await expect(page.locator('#settings-navigation [aria-current="page"]')).toBeVisible()
-    await expectPageFrame(page)
+    await expectPageFrame(page, 'Настройки филиала')
 
     await page.goto(`${adminUrl}/staff/b/${branchSlug}/orders`)
     await page.locator('main #order-status-select').click()
@@ -67,7 +74,7 @@ test('mobile settings and order navigation stay directly below the global header
   await expect(navigationBar).toHaveCSS('background-color', headerBackground)
   await expect.poll(async () => (await navigationBar.boundingBox())?.y).toBe(48)
   await expect(settings.locator('[aria-current="page"]')).toHaveCount(1)
-  await expectPageFrame(page)
+  await expectPageFrame(page, 'Настройки филиала')
 
   await branchPage(page, 'orders')
   const orders = page.locator('#staff-context-navigation #staff-section-navigation')
@@ -413,10 +420,9 @@ test('standalone payment form Save is associated with its page action', async ({
 
   const toolbar = page.locator('main #payment-methods-toolbar.staff-page-toolbar')
   const save = toolbar.locator('.staff-page-toolbar-actions button[form="payments-form"]')
-  await expect(toolbar.locator('h1.sr-only')).toHaveText('Способы оплаты')
   await expect(save).toBeVisible()
   await expect(page.locator('#payments-form button[type="submit"]')).toHaveCount(0)
-  await expectPageFrame(page, 0)
+  await expectPageFrame(page, 'Способы оплаты')
   expect(await save.evaluate((button: HTMLButtonElement) => button.form?.id)).toBe('payments-form')
   await expect(save).toBeDisabled()
   const cash = page.locator('#payments-form input[name="payments[cash]"][type="checkbox"]')
