@@ -7,7 +7,7 @@ const pages = [
   { name: 'clients', path: '/staff/clients', marker: '#clients-filter-form', toolbar: '#clients-toolbar', visibleHeadings: 0 },
   { name: 'receipts', path: `/staff/b/${branchSlug}/finance/receipts`, marker: '#receipts-filter-form', toolbar: '#receipts-toolbar', visibleHeadings: 0 },
   { name: 'analytics', path: `/staff/b/${branchSlug}/analytics/sources?period=today`, marker: '#statistics-report', visibleHeadings: 1 },
-  { name: 'settings', path: `/staff/branches/${branchSlug}/edit/general`, marker: '#branch-form', headerTitle: 'Основное' },
+  { name: 'settings', path: `/staff/branches/${branchSlug}/edit/general`, marker: '#branch-form', headerTitle: 'Данные филиала' },
 ] as const
 
 for (const size of [

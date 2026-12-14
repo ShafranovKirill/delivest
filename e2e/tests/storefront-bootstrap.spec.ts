@@ -75,7 +75,7 @@ test('first add waits for a delayed private response and succeeds', async ({ pag
     await entered
     const card = page.getByRole('button', { name: 'Маргарита', exact: true }).first()
     await expect(card).toBeVisible()
-    await card.getByRole('button', { name: '590 ₽' }).click()
+    await page.getByRole('button', { name: 'В корзину за 590 ₽: Маргарита', exact: true }).click()
     release()
     await expect(page.locator('header').getByRole('button', { name: '590 ₽' })).toBeVisible()
   } finally { release() }
@@ -89,7 +89,7 @@ test('product route and warm checkout do not repeat private bootstrap or cart GE
   await card.click()
   await expect(page).toHaveURL(/\?product=/)
   await page.keyboard.press('Escape')
-  await card.getByRole('button', { name: '590 ₽' }).click()
+  await page.getByRole('button', { name: 'В корзину за 590 ₽: Маргарита', exact: true }).click()
   await page.getByText('Заберу самостоятельно').click()
   await selectPickupLocation(page)
   await page.locator('header').getByRole('button', { name: '590 ₽' }).click()

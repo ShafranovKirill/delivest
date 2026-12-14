@@ -10,7 +10,7 @@ function deferred() {
   return { promise, release }
 }
 
-const cards = (page: Page) => page.locator('[id^="category-"] [role="button"]')
+const cards = (page: Page) => page.locator('[id^="category-"] .p-card')
 const otherId = 'e4b4bfee-8273-4aaa-857c-904782f8b882'
 
 async function photoFixture(page: Page, firstWaveHeld = true) {
