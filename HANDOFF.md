@@ -1,5 +1,9 @@
 # Передача работы
 
+## 30 декабря 2026 · Афина 05
+
+[Отчёт, контракт и откат](docs/athena/05.md) · [карточка](https://app.notion.com/p/43a31ec95e4481c8a9bae346b660053f) · `codex://threads/01a2c426-e7f0-70e0-9f8d-78f76737bcb0`. База ef56608, server fcfa4ef2, client 0e242e7. 494 ExUnit, сборки, формат, Credo, граф 1517, ratchet, UI guard и 12 тестов выпуска прошли. Для 06 сохранить Payments.prepare_checkout_context/3, POST после commit, сверку неизвестного результата и однократное открытие заказа. Не запускать пересборку параллельно тестам. Проверить candidate_server_sha перед отправкой. Без публикации, preflight и E2E.
+
 ## 30 декабря 2026 · Афина 04
 
 [Отчёт и откат](docs/athena/04.md) · [карточка](https://app.notion.com/p/43a31ec95e4481ad9d4dff157c49388c) · `codex://threads/01a2c41a-70f6-72c3-9c30-604700df2db6`. База 1657e1a, server 237cd37f, client 0e242e7. Итог проверяется до номера заказа, повтор расхода и возврата баллов защищён. 525 ExUnit, 290 Vitest, обе сборки и графы, UI guard, OpenAPI и политика выпуска прошли. [Примеры 07 и 09](server/test/fixtures/athena04.json). Для 05 сохранить проверку до платежа и replay до проверки корзины. Старые клиенты могут не передавать полный итог. При смене server обновить candidate_server_sha. Без публикации, preflight и E2E.
