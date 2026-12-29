@@ -1,0 +1,477 @@
+{
+  "date": "2026-12-29T22:21:54.946Z",
+  "runs": [
+    {
+      "theme": "light",
+      "run": 0,
+      "first": {
+        "#staff-header": {
+          "x": 256,
+          "y": 0,
+          "width": 1184,
+          "height": 48,
+          "background": "rgb(247, 247, 248)"
+        },
+        "#main-sidebar": {
+          "x": 8,
+          "y": 8,
+          "width": 240,
+          "height": 984,
+          "background": "rgb(255, 255, 255)"
+        }
+      },
+      "loaded": {
+        "#staff-header": {
+          "x": 256,
+          "y": 0,
+          "width": 1184,
+          "height": 48,
+          "background": "rgb(247, 247, 248)"
+        },
+        "#main-sidebar": {
+          "x": 8,
+          "y": 8,
+          "width": 240,
+          "height": 984,
+          "background": "rgb(255, 255, 255)"
+        }
+      },
+      "fcp": 148,
+      "cls": 0,
+      "styles": [
+        "http://localhost:4100/assets/css/app.css"
+      ],
+      "font": true
+    },
+    {
+      "theme": "light",
+      "run": 1,
+      "first": {
+        "#staff-header": {
+          "x": 256,
+          "y": 0,
+          "width": 1184,
+          "height": 48,
+          "background": "rgb(247, 247, 248)"
+        },
+        "#main-sidebar": {
+          "x": 8,
+          "y": 8,
+          "width": 240,
+          "height": 984,
+          "background": "rgb(255, 255, 255)"
+        }
+      },
+      "loaded": {
+        "#staff-header": {
+          "x": 256,
+          "y": 0,
+          "width": 1184,
+          "height": 48,
+          "background": "rgb(247, 247, 248)"
+        },
+        "#main-sidebar": {
+          "x": 8,
+          "y": 8,
+          "width": 240,
+          "height": 984,
+          "background": "rgb(255, 255, 255)"
+        }
+      },
+      "fcp": 116,
+      "cls": 0,
+      "styles": [
+        "http://localhost:4100/assets/css/app.css"
+      ],
+      "font": true
+    },
+    {
+      "theme": "light",
+      "run": 2,
+      "first": {
+        "#staff-header": {
+          "x": 256,
+          "y": 0,
+          "width": 1184,
+          "height": 48,
+          "background": "rgb(247, 247, 248)"
+        },
+        "#main-sidebar": {
+          "x": 8,
+          "y": 8,
+          "width": 240,
+          "height": 984,
+          "background": "rgb(255, 255, 255)"
+        }
+      },
+      "loaded": {
+        "#staff-header": {
+          "x": 256,
+          "y": 0,
+          "width": 1184,
+          "height": 48,
+          "background": "rgb(247, 247, 248)"
+        },
+        "#main-sidebar": {
+          "x": 8,
+          "y": 8,
+          "width": 240,
+          "height": 984,
+          "background": "rgb(255, 255, 255)"
+        }
+      },
+      "fcp": 124,
+      "cls": 0,
+      "styles": [
+        "http://localhost:4100/assets/css/app.css"
+      ],
+      "font": true
+    },
+    {
+      "theme": "light",
+      "run": 3,
+      "first": {
+        "#staff-header": {
+          "x": 256,
+          "y": 0,
+          "width": 1184,
+          "height": 48,
+          "background": "rgb(247, 247, 248)"
+        },
+        "#main-sidebar": {
+          "x": 8,
+          "y": 8,
+          "width": 240,
+          "height": 984,
+          "background": "rgb(255, 255, 255)"
+        }
+      },
+      "loaded": {
+        "#staff-header": {
+          "x": 256,
+          "y": 0,
+          "width": 1184,
+          "height": 48,
+          "background": "rgb(247, 247, 248)"
+        },
+        "#main-sidebar": {
+          "x": 8,
+          "y": 8,
+          "width": 240,
+          "height": 984,
+          "background": "rgb(255, 255, 255)"
+        }
+      },
+      "fcp": 116,
+      "cls": 0,
+      "styles": [
+        "http://localhost:4100/assets/css/app.css"
+      ],
+      "font": true
+    },
+    {
+      "theme": "light",
+      "run": 4,
+      "first": {
+        "#staff-header": {
+          "x": 256,
+          "y": 0,
+          "width": 1184,
+          "height": 48,
+          "background": "rgb(247, 247, 248)"
+        },
+        "#main-sidebar": {
+          "x": 8,
+          "y": 8,
+          "width": 240,
+          "height": 984,
+          "background": "rgb(255, 255, 255)"
+        }
+      },
+      "loaded": {
+        "#staff-header": {
+          "x": 256,
+          "y": 0,
+          "width": 1184,
+          "height": 48,
+          "background": "rgb(247, 247, 248)"
+        },
+        "#main-sidebar": {
+          "x": 8,
+          "y": 8,
+          "width": 240,
+          "height": 984,
+          "background": "rgb(255, 255, 255)"
+        }
+      },
+      "fcp": 124,
+      "cls": 0,
+      "styles": [
+        "http://localhost:4100/assets/css/app.css"
+      ],
+      "font": true
+    },
+    {
+      "theme": "dark",
+      "run": 0,
+      "first": {
+        "#staff-header": {
+          "x": 256,
+          "y": 0,
+          "width": 1184,
+          "height": 48,
+          "background": "rgb(24, 24, 28)"
+        },
+        "#main-sidebar": {
+          "x": 8,
+          "y": 8,
+          "width": 240,
+          "height": 984,
+          "background": "rgb(35, 35, 39)"
+        }
+      },
+      "loaded": {
+        "#staff-header": {
+          "x": 256,
+          "y": 0,
+          "width": 1184,
+          "height": 48,
+          "background": "rgb(24, 24, 28)"
+        },
+        "#main-sidebar": {
+          "x": 8,
+          "y": 8,
+          "width": 240,
+          "height": 984,
+          "background": "rgb(35, 35, 39)"
+        }
+      },
+      "fcp": 128,
+      "cls": 0,
+      "styles": [
+        "http://localhost:4100/assets/css/app.css"
+      ],
+      "font": true
+    },
+    {
+      "theme": "dark",
+      "run": 1,
+      "first": {
+        "#staff-header": {
+          "x": 256,
+          "y": 0,
+          "width": 1184,
+          "height": 48,
+          "background": "rgb(24, 24, 28)"
+        },
+        "#main-sidebar": {
+          "x": 8,
+          "y": 8,
+          "width": 240,
+          "height": 984,
+          "background": "rgb(35, 35, 39)"
+        }
+      },
+      "loaded": {
+        "#staff-header": {
+          "x": 256,
+          "y": 0,
+          "width": 1184,
+          "height": 48,
+          "background": "rgb(24, 24, 28)"
+        },
+        "#main-sidebar": {
+          "x": 8,
+          "y": 8,
+          "width": 240,
+          "height": 984,
+          "background": "rgb(35, 35, 39)"
+        }
+      },
+      "fcp": 128,
+      "cls": 0,
+      "styles": [
+        "http://localhost:4100/assets/css/app.css"
+      ],
+      "font": true
+    },
+    {
+      "theme": "dark",
+      "run": 2,
+      "first": {
+        "#staff-header": {
+          "x": 256,
+          "y": 0,
+          "width": 1184,
+          "height": 48,
+          "background": "rgb(24, 24, 28)"
+        },
+        "#main-sidebar": {
+          "x": 8,
+          "y": 8,
+          "width": 240,
+          "height": 984,
+          "background": "rgb(35, 35, 39)"
+        }
+      },
+      "loaded": {
+        "#staff-header": {
+          "x": 256,
+          "y": 0,
+          "width": 1184,
+          "height": 48,
+          "background": "rgb(24, 24, 28)"
+        },
+        "#main-sidebar": {
+          "x": 8,
+          "y": 8,
+          "width": 240,
+          "height": 984,
+          "background": "rgb(35, 35, 39)"
+        }
+      },
+      "fcp": 120,
+      "cls": 0,
+      "styles": [
+        "http://localhost:4100/assets/css/app.css"
+      ],
+      "font": true
+    },
+    {
+      "theme": "dark",
+      "run": 3,
+      "first": {
+        "#staff-header": {
+          "x": 256,
+          "y": 0,
+          "width": 1184,
+          "height": 48,
+          "background": "rgb(24, 24, 28)"
+        },
+        "#main-sidebar": {
+          "x": 8,
+          "y": 8,
+          "width": 240,
+          "height": 984,
+          "background": "rgb(35, 35, 39)"
+        }
+      },
+      "loaded": {
+        "#staff-header": {
+          "x": 256,
+          "y": 0,
+          "width": 1184,
+          "height": 48,
+          "background": "rgb(24, 24, 28)"
+        },
+        "#main-sidebar": {
+          "x": 8,
+          "y": 8,
+          "width": 240,
+          "height": 984,
+          "background": "rgb(35, 35, 39)"
+        }
+      },
+      "fcp": 128,
+      "cls": 0,
+      "styles": [
+        "http://localhost:4100/assets/css/app.css"
+      ],
+      "font": true
+    },
+    {
+      "theme": "dark",
+      "run": 4,
+      "first": {
+        "#staff-header": {
+          "x": 256,
+          "y": 0,
+          "width": 1184,
+          "height": 48,
+          "background": "rgb(24, 24, 28)"
+        },
+        "#main-sidebar": {
+          "x": 8,
+          "y": 8,
+          "width": 240,
+          "height": 984,
+          "background": "rgb(35, 35, 39)"
+        }
+      },
+      "loaded": {
+        "#staff-header": {
+          "x": 256,
+          "y": 0,
+          "width": 1184,
+          "height": 48,
+          "background": "rgb(24, 24, 28)"
+        },
+        "#main-sidebar": {
+          "x": 8,
+          "y": 8,
+          "width": 240,
+          "height": 984,
+          "background": "rgb(35, 35, 39)"
+        }
+      },
+      "fcp": 124,
+      "cls": 0,
+      "styles": [
+        "http://localhost:4100/assets/css/app.css"
+      ],
+      "font": true
+    }
+  ],
+  "warm": [
+    {
+      "theme": "light",
+      "elapsed": 286,
+      "geometry": {
+        "#staff-header": {
+          "x": 256,
+          "y": 0,
+          "width": 1184,
+          "height": 48,
+          "background": "rgb(247, 247, 248)"
+        },
+        "#main-sidebar": {
+          "x": 8,
+          "y": 8,
+          "width": 240,
+          "height": 984,
+          "background": "rgb(255, 255, 255)"
+        }
+      }
+    },
+    {
+      "theme": "dark",
+      "elapsed": 251,
+      "geometry": {
+        "#staff-header": {
+          "x": 256,
+          "y": 0,
+          "width": 1184,
+          "height": 48,
+          "background": "rgb(24, 24, 28)"
+        },
+        "#main-sidebar": {
+          "x": 8,
+          "y": 8,
+          "width": 240,
+          "height": 984,
+          "background": "rgb(35, 35, 39)"
+        }
+      }
+    }
+  ],
+  "failure": [
+    {
+      "case": "offline",
+      "connected": false
+    },
+    {
+      "case": "recovered",
+      "connected": true
+    }
+  ]
+}
