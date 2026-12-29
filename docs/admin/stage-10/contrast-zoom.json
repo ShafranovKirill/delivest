@@ -1,4 +1,8 @@
 {
+  "contrast": [
+    {"theme": "light", "checked": 11, "below_4_5": []},
+    {"theme": "dark", "checked": 11, "below_4_5": []}
+  ],
   "zoom": {
     "before": {
       "innerWidth": 1440,

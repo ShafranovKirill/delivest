@@ -1,1 +1,27 @@
-{}
+{
+  "record_type": "aggregate observations from Playwright tool results; individual rows were not persisted",
+  "slices": {
+    "count": 66,
+    "themes": ["light", "dark"],
+    "actual_theme_verified": true,
+    "widths": [360, 390, 640, 641, 760, 761, 768, 1024, 1280, 1440, 1920],
+    "paths": ["/staff/b/demo-center/products/stops", "/staff/branches/demo-center/edit", "/staff/network/money?from=2026-11-01&to=2026-11-07"],
+    "failures": []
+  },
+  "network": {
+    "count": 38,
+    "themes": ["light", "dark"],
+    "width": 390,
+    "period": ["2026-11-01", "2026-11-07"],
+    "reports": ["", "comparison", "sales", "products", "categories", "orders", "cancellations", "money", "payments", "refunds", "receipts", "channels", "sources", "funnel", "customers", "advertising", "delivery", "promotions", "loyalty"],
+    "checks": ["HTTP 200", "actual theme", "one visible h1", "document overflow", "main select/input branch filter"],
+    "failures": []
+  },
+  "keyboard": {
+    "before": "Стоп-лист",
+    "collapsed": "Меню",
+    "restored": "Стоп-лист",
+    "mobileEnterExpanded": "true",
+    "escapeFocus": "header-sidebar-toggle"
+  }
+}
