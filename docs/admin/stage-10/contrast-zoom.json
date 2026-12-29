@@ -1,0 +1,15 @@
+{
+  "zoom": {
+    "before": {
+      "innerWidth": 1440,
+      "outerWidth": 1440,
+      "dpr": 1
+    },
+    "afterTwoControlPlus": {
+      "innerWidth": 1440,
+      "outerWidth": 1440,
+      "dpr": 1
+    },
+    "accepted": false
+  }
+}

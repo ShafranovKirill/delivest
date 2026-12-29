@@ -16,7 +16,10 @@ export COMPOSE_IGNORE_ORPHANS := 1
 SESSION := delivest
 COMPOSE := docker compose -p delivest-ex -f server/docker-compose.yml
 
-.PHONY: dev stop infra infra-down setup server client roles admin branch menu stocks demo-menu seed db-reset test e2e-db e2e preflight install-pre-push contract check schema pull logs
+.PHONY: dev stop infra infra-down setup server client roles admin branch menu stocks demo-menu seed db-reset test e2e-db e2e preflight install-pre-push contract check schema pull logs admin-ui-check
+
+admin-ui-check:
+	cd server && python3 scripts/admin_ui_guard.py --selftest && python3 scripts/admin_ui_guard.py && python3 scripts/admin_ui_audit.py --check
 
 dev: infra
 	@tmux has-session -t $(SESSION) 2>/dev/null || \
