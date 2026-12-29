@@ -1,0 +1,82 @@
+{
+  "parents": [
+    [
+      "DIV",
+      ""
+    ],
+    [
+      "MAIN",
+      "flex-1 min-w-0 p-4 sm:p-6 "
+    ]
+  ],
+  "vars": [
+    [
+      "--staff-ring",
+      "oklch(0.73 0.112 251)"
+    ],
+    [
+      "--staff-card",
+      "oklch(0.205 0.022 260)"
+    ],
+    [
+      "--staff-border",
+      "oklch(0.30 0.025 256)"
+    ],
+    [
+      "--staff-foreground",
+      "oklch(0.96 0.008 251)"
+    ],
+    [
+      "--staff-accent",
+      "oklch(0.31 0.042 255)"
+    ],
+    [
+      "--staff-muted-bg",
+      "oklch(0.245 0.022 258)"
+    ],
+    [
+      "--staff-sidebar-rail-width",
+      "4rem"
+    ],
+    [
+      "--staff-destructive",
+      "oklch(0.76 0.149 23)"
+    ],
+    [
+      "--staff-radius",
+      "0.625rem"
+    ],
+    [
+      "--staff-primary-fg",
+      "oklch(0.21 0.048 259)"
+    ],
+    [
+      "--staff-primary",
+      "oklch(0.88 0.045 251)"
+    ],
+    [
+      "--staff-input",
+      "oklch(0.39 0.032 256)"
+    ],
+    [
+      "--staff-popover",
+      "oklch(0.24 0.026 260)"
+    ],
+    [
+      "--staff-muted-fg",
+      "oklch(0.73 0.027 251)"
+    ],
+    [
+      "--staff-background",
+      "oklch(0.15 0.019 260)"
+    ],
+    [
+      "--staff-header-height",
+      "3rem"
+    ],
+    [
+      "--staff-sidebar-width",
+      "16rem"
+    ]
+  ]
+}

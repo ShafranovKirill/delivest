@@ -1,0 +1,151 @@
+{
+  "url": "http://localhost:4000/panel/companies/3/settings?branch=1",
+  "time": "2026-12-29T13:42:25.232Z",
+  "innerWidth": 390,
+  "innerHeight": 1000,
+  "dpr": 1,
+  "theme": "light",
+  "scrollWidth": 390,
+  "h1Count": 1,
+  "elements": [
+    {
+      "selector": "body",
+      "tag": "BODY",
+      "text": "Загрузка данных\n  \n    \n      \n        \n        \n          \n        \n      \n      \n        \n        ",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 1992.984375
+      },
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "color": "rgb(35, 35, 41)",
+      "background": "rgb(247, 247, 248)",
+      "border": "rgb(35, 35, 41)",
+      "fontSize": "15px",
+      "fontWeight": "400",
+      "lineHeight": "22.5px",
+      "padding": "0px",
+      "gap": "normal"
+    },
+    {
+      "selector": "main",
+      "tag": "MAIN",
+      "text": "Моя локация\n      \n      \n        \n          \n          \n            Настройки локации\n            А",
+      "rect": {
+        "x": 0,
+        "y": 45,
+        "width": 390,
+        "height": 1947.984375
+      },
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "color": "rgb(35, 35, 41)",
+      "background": "rgba(0, 0, 0, 0)",
+      "border": "rgb(35, 35, 41)",
+      "fontSize": "15px",
+      "fontWeight": "400",
+      "lineHeight": "22.5px",
+      "padding": "15px 12px",
+      "gap": "17.25px"
+    },
+    {
+      "selector": "aside",
+      "tag": "ASIDE",
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      },
+      "scrollWidth": 0,
+      "clientWidth": 0,
+      "color": "rgb(35, 35, 41)",
+      "background": "rgb(255, 255, 255)",
+      "border": "rgb(222, 222, 227)",
+      "fontSize": "15px",
+      "fontWeight": "400",
+      "lineHeight": "22.5px",
+      "padding": "0px",
+      "gap": "normal"
+    },
+    {
+      "selector": "header",
+      "tag": "HEADER",
+      "text": "Настройки",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 45
+      },
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "color": "rgb(35, 35, 41)",
+      "background": "rgba(0, 0, 0, 0)",
+      "border": "rgb(35, 35, 41) rgb(35, 35, 41) rgb(222, 222, 227)",
+      "fontSize": "15px",
+      "fontWeight": "400",
+      "lineHeight": "22.5px",
+      "padding": "5px 4px",
+      "gap": "6px 12px"
+    },
+    {
+      "selector": "h1",
+      "tag": "H1",
+      "text": "Настройки",
+      "rect": {
+        "x": 53.75,
+        "y": 9.65625,
+        "width": 101.390625,
+        "height": 24.6875
+      },
+      "scrollWidth": 101,
+      "clientWidth": 101,
+      "color": "rgb(35, 35, 41)",
+      "background": "rgba(0, 0, 0, 0)",
+      "border": "rgb(35, 35, 41)",
+      "fontSize": "19px",
+      "fontWeight": "620",
+      "lineHeight": "24.7px",
+      "padding": "0px",
+      "gap": "normal"
+    },
+    {
+      "selector": "input:not([type=hidden])",
+      "missing": true
+    },
+    {
+      "selector": "button",
+      "tag": "BUTTON",
+      "text": "Sorella Space\n        Центр",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 0,
+        "height": 0
+      },
+      "scrollWidth": 0,
+      "clientWidth": 0,
+      "color": "rgb(35, 35, 41)",
+      "background": "rgba(0, 0, 0, 0)",
+      "border": "rgb(35, 35, 41)",
+      "fontSize": "15px",
+      "fontWeight": "400",
+      "lineHeight": "22.5px",
+      "padding": "5.625px 7.5px",
+      "gap": "9.75px"
+    },
+    {
+      "selector": "[role=tablist]",
+      "missing": true
+    },
+    {
+      "selector": "[role=dialog]",
+      "missing": true
+    }
+  ],
+  "overflow": []
+}

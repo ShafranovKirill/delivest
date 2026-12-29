@@ -1,0 +1,315 @@
+{
+  "url": "http://localhost:4000/panel/companies/3/settings?branch=1",
+  "theme": "light",
+  "width": 1440,
+  "variables": [
+    {
+      "name": "--border",
+      "value": "#dedee3"
+    },
+    {
+      "name": "--control-border-width",
+      "value": "1px"
+    },
+    {
+      "name": "--accent",
+      "value": "#eee"
+    },
+    {
+      "name": "--ritmica-border-width",
+      "value": "1px"
+    },
+    {
+      "name": "--error-border",
+      "value": "#efcbd3"
+    },
+    {
+      "name": "--warning-border",
+      "value": "#eedeb5"
+    },
+    {
+      "name": "--ritmica-border-light",
+      "value": "#dedee3"
+    },
+    {
+      "name": "--warning-surface",
+      "value": "#fcf3dd"
+    },
+    {
+      "name": "--tw-border-spacing-x",
+      "value": "0"
+    },
+    {
+      "name": "--schedule-dated-border",
+      "value": "#78a5dc"
+    },
+    {
+      "name": "--background",
+      "value": "#f7f7f8"
+    },
+    {
+      "name": "--muted",
+      "value": "#65656e"
+    },
+    {
+      "name": "--field-border",
+      "value": "#dedee3"
+    },
+    {
+      "name": "--error-surface",
+      "value": "#fff0f2"
+    },
+    {
+      "name": "--focus",
+      "value": "#484848"
+    },
+    {
+      "name": "--success-surface",
+      "value": "#e6f6ec"
+    },
+    {
+      "name": "--on-primary",
+      "value": "#fff"
+    },
+    {
+      "name": "--schedule-dated-surface",
+      "value": "#dceaff"
+    },
+    {
+      "name": "--ritmica-border-dark",
+      "value": "#404047"
+    },
+    {
+      "name": "--primary-hover",
+      "value": "#484848"
+    },
+    {
+      "name": "--schedule-booked-surface",
+      "value": "color-mix(in srgb, #232329 16%, #fff)"
+    },
+    {
+      "name": "--control-focus",
+      "value": "3px solid #484848"
+    },
+    {
+      "name": "--tw-border-spacing-y",
+      "value": "0"
+    },
+    {
+      "name": "--success-border",
+      "value": "#c2e5cf"
+    },
+    {
+      "name": "--primary",
+      "value": "#484848"
+    },
+    {
+      "name": "--surface",
+      "value": "#fff"
+    },
+    {
+      "name": "--ritmica-border-radius",
+      "value": "8px"
+    }
+  ],
+  "elements": [
+    {
+      "tag": "BODY",
+      "id": "",
+      "classes": "",
+      "color": "rgb(35, 35, 41)",
+      "colorRGBA": [
+        35,
+        35,
+        41,
+        255
+      ],
+      "background": "rgb(247, 247, 248)",
+      "backgroundRGBA": [
+        247,
+        247,
+        248,
+        255
+      ],
+      "border": "rgb(35, 35, 41)",
+      "fontSize": "15px",
+      "lineHeight": "22.5px"
+    },
+    {
+      "tag": "ASIDE",
+      "id": "workplace-sidebar",
+      "classes": "work-sidebar",
+      "color": "rgb(35, 35, 41)",
+      "colorRGBA": [
+        35,
+        35,
+        41,
+        255
+      ],
+      "background": "rgb(255, 255, 255)",
+      "backgroundRGBA": [
+        255,
+        255,
+        255,
+        255
+      ],
+      "border": "rgb(222, 222, 227)",
+      "fontSize": "15px",
+      "lineHeight": "22.5px"
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "classes": "inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:ring-ring focus-visible:outline-none focus-visible:ring-1 disabled:pointer-events-none disabled:opacity-50 h-9 px-4 py-2 bg-primary text-primary-foreground shadow hover:bg-primary/90 work-branch-trigger",
+      "color": "rgb(35, 35, 41)",
+      "colorRGBA": [
+        35,
+        35,
+        41,
+        255
+      ],
+      "background": "rgba(0, 0, 0, 0)",
+      "backgroundRGBA": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "border": "rgb(35, 35, 41)",
+      "fontSize": "15px",
+      "lineHeight": "22.5px"
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "classes": "inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:ring-ring focus-visible:outline-none focus-visible:ring-1 disabled:pointer-events-none disabled:opacity-50 h-9 px-4 py-2 border border-input bg-background shadow-sm hover:bg-accent hover:text-accent-foreground work-account-trigger",
+      "color": "rgb(35, 35, 41)",
+      "colorRGBA": [
+        35,
+        35,
+        41,
+        255
+      ],
+      "background": "rgba(0, 0, 0, 0)",
+      "backgroundRGBA": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "border": "rgb(35, 35, 41)",
+      "fontSize": "13.65px",
+      "lineHeight": "20.475px"
+    },
+    {
+      "tag": "HEADER",
+      "id": "",
+      "classes": "admin-heading admin-page-heading",
+      "color": "rgb(35, 35, 41)",
+      "colorRGBA": [
+        35,
+        35,
+        41,
+        255
+      ],
+      "background": "rgba(0, 0, 0, 0)",
+      "backgroundRGBA": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "border": "rgb(35, 35, 41) rgb(35, 35, 41) rgb(222, 222, 227)",
+      "fontSize": "15px",
+      "lineHeight": "22.5px"
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "classes": "inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:ring-ring focus-visible:outline-none focus-visible:ring-1 disabled:pointer-events-none disabled:opacity-50 h-9 px-4 py-2 border border-input bg-background shadow-sm hover:bg-accent hover:text-accent-foreground work-menu-toggle",
+      "color": "rgb(35, 35, 41)",
+      "colorRGBA": [
+        35,
+        35,
+        41,
+        255
+      ],
+      "background": "rgb(255, 255, 255)",
+      "backgroundRGBA": [
+        255,
+        255,
+        255,
+        255
+      ],
+      "border": "rgb(222, 222, 227)",
+      "fontSize": "15px",
+      "lineHeight": "22.5px"
+    },
+    {
+      "tag": "H1",
+      "id": "",
+      "classes": "",
+      "color": "rgb(35, 35, 41)",
+      "colorRGBA": [
+        35,
+        35,
+        41,
+        255
+      ],
+      "background": "rgba(0, 0, 0, 0)",
+      "backgroundRGBA": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "border": "rgb(35, 35, 41)",
+      "fontSize": "22px",
+      "lineHeight": "28.6px"
+    },
+    {
+      "tag": "BUTTON",
+      "id": "branch-panel-star",
+      "classes": "inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:ring-ring focus-visible:outline-none focus-visible:ring-1 disabled:pointer-events-none disabled:opacity-50 h-9 px-4 py-2 border border-input bg-background shadow-sm hover:bg-accent hover:text-accent-foreground branch-header-star",
+      "color": "rgb(101, 101, 110)",
+      "colorRGBA": [
+        101,
+        101,
+        110,
+        255
+      ],
+      "background": "rgba(0, 0, 0, 0)",
+      "backgroundRGBA": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "border": "rgb(101, 101, 110)",
+      "fontSize": "15px",
+      "lineHeight": "22.5px"
+    },
+    {
+      "tag": "MAIN",
+      "id": "",
+      "classes": "work-main admin-main admin-stack",
+      "color": "rgb(35, 35, 41)",
+      "colorRGBA": [
+        35,
+        35,
+        41,
+        255
+      ],
+      "background": "rgba(0, 0, 0, 0)",
+      "backgroundRGBA": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "border": "rgb(35, 35, 41)",
+      "fontSize": "15px",
+      "lineHeight": "22.5px"
+    }
+  ]
+}

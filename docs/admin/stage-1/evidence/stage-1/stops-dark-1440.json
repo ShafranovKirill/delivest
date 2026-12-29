@@ -1,0 +1,212 @@
+{
+  "url": "http://localhost:4100/staff/b/demo-center/products/stops",
+  "time": "2026-12-29T13:44:32.721Z",
+  "innerWidth": 1440,
+  "innerHeight": 1000,
+  "dpr": 1,
+  "theme": "dark",
+  "scrollWidth": 1440,
+  "h1Count": 1,
+  "elements": [
+    {
+      "selector": "body",
+      "tag": "BODY",
+      "text": "К основному содержимому\n  \n  \n  \n    \n      Подтвердить\n      \n      \n        \n          Отмена\n    ",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 1000
+      },
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "color": "oklch(0.97807 0.029 256.847)",
+      "background": "rgba(0, 0, 0, 0)",
+      "border": "oklch(0.97807 0.029 256.847)",
+      "fontSize": "16px",
+      "fontWeight": "400",
+      "lineHeight": "24px",
+      "padding": "0px",
+      "gap": "normal"
+    },
+    {
+      "selector": "main",
+      "tag": "MAIN",
+      "text": "Отсутствует подключение к интернету\n      \n    Попытка повторного подключения\n    \n  \n\n  \n    \n    \n",
+      "rect": {
+        "x": 256,
+        "y": 81,
+        "width": 1184,
+        "height": 919
+      },
+      "scrollWidth": 1184,
+      "clientWidth": 1184,
+      "color": "oklch(0.96 0.008 251)",
+      "background": "rgba(0, 0, 0, 0)",
+      "border": "oklch(0.96 0.008 251)",
+      "fontSize": "16px",
+      "fontWeight": "400",
+      "lineHeight": "24px",
+      "padding": "24px",
+      "gap": "normal"
+    },
+    {
+      "selector": "aside",
+      "tag": "ASIDE",
+      "text": "Delivest\n        \n      \n      \n  \n  \n\n  \n\n\n\n    \n  \n\n  \n    \n      \n        \n          \n           ",
+      "rect": {
+        "x": 8,
+        "y": 8,
+        "width": 240,
+        "height": 984
+      },
+      "scrollWidth": 238,
+      "clientWidth": 238,
+      "color": "oklch(0.96 0.008 251)",
+      "background": "oklch(0.205 0.022 260)",
+      "border": "oklch(0.3 0.025 256)",
+      "fontSize": "14px",
+      "fontWeight": "400",
+      "lineHeight": "21px",
+      "padding": "0px",
+      "gap": "normal"
+    },
+    {
+      "selector": "header",
+      "tag": "HEADER",
+      "text": "Центр\n      \n    \n    \n  \n\n  \n\n  \n    Филиалы\n    \n    \n\n    \n      \n        \n          \n  \n\n       ",
+      "rect": {
+        "x": 256,
+        "y": 0,
+        "width": 1184,
+        "height": 48
+      },
+      "scrollWidth": 1184,
+      "clientWidth": 1184,
+      "color": "oklch(0.96 0.008 251)",
+      "background": "oklch(0.15 0.019 260)",
+      "border": "oklch(0.96 0.008 251)",
+      "fontSize": "16px",
+      "fontWeight": "400",
+      "lineHeight": "24px",
+      "padding": "0px 12px 0px 24px",
+      "gap": "8px"
+    },
+    {
+      "selector": "h1",
+      "tag": "H1",
+      "text": "Стоп-лист",
+      "rect": {
+        "x": 280,
+        "y": 137,
+        "width": 1136,
+        "height": 30
+      },
+      "scrollWidth": 1136,
+      "clientWidth": 1136,
+      "color": "oklch(0.96 0.008 251)",
+      "background": "rgba(0, 0, 0, 0)",
+      "border": "oklch(0.96 0.008 251)",
+      "fontSize": "24px",
+      "fontWeight": "600",
+      "lineHeight": "30px",
+      "padding": "0px",
+      "gap": "normal"
+    },
+    {
+      "selector": "input:not([type=hidden])",
+      "tag": "INPUT",
+      "text": "",
+      "rect": {
+        "x": 280,
+        "y": 183,
+        "width": 817.078125,
+        "height": 40
+      },
+      "scrollWidth": 815,
+      "clientWidth": 815,
+      "color": "oklch(0.96 0.008 251)",
+      "background": "oklch(0.205 0.022 260)",
+      "border": "oklch(0.39 0.032 256)",
+      "fontSize": "14px",
+      "fontWeight": "400",
+      "lineHeight": "21px",
+      "padding": "6px 10px 6px 32px",
+      "gap": "normal"
+    },
+    {
+      "selector": "button",
+      "tag": "BUTTON",
+      "text": "",
+      "rect": {
+        "x": 280,
+        "y": 8,
+        "width": 32,
+        "height": 32
+      },
+      "scrollWidth": 30,
+      "clientWidth": 30,
+      "color": "oklch(0.96 0.008 251)",
+      "background": "oklch(0.205 0.022 260)",
+      "border": "oklch(0.3 0.025 256)",
+      "fontSize": "14px",
+      "fontWeight": "550",
+      "lineHeight": "16.8px",
+      "padding": "6px",
+      "gap": "8px"
+    },
+    {
+      "selector": "[role=tablist]",
+      "missing": true
+    },
+    {
+      "selector": "[role=dialog]",
+      "tag": "DIV",
+      "text": "Филиалы\n    \n    \n\n    \n      \n        \n          \n  \n\n          Все филиалы\n          \n        \n   ",
+      "rect": {
+        "x": 329,
+        "y": 40,
+        "width": 320,
+        "height": 187
+      },
+      "scrollWidth": 318,
+      "clientWidth": 318,
+      "color": "oklch(0.96 0.008 251)",
+      "background": "oklch(0.24 0.026 260)",
+      "border": "oklch(0.3 0.025 256)",
+      "fontSize": "14px",
+      "fontWeight": "400",
+      "lineHeight": "20px",
+      "padding": "4px",
+      "gap": "normal"
+    }
+  ],
+  "overflow": [
+    {
+      "tag": "LABEL",
+      "id": "",
+      "text": "Поиск",
+      "clientWidth": 1,
+      "scrollWidth": 48,
+      "rect": {
+        "x": 279,
+        "y": 182,
+        "width": 1,
+        "height": 1
+      }
+    },
+    {
+      "tag": "INPUT",
+      "id": "base-ui-_r_0_-hidden-input",
+      "text": "",
+      "clientWidth": 1,
+      "scrollWidth": 18,
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1,
+        "height": 1
+      }
+    }
+  ]
+}
