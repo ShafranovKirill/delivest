@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-29",
+  "base_url": "http://localhost:4100",
+  "second_device": {"isolated_context": true, "fresh_login_restored": "/staff/b/demo-center/dashboard", "branch": "Центр"},
+  "shared_clients": {"search": "185", "before_branch": "Центр", "after_branch": "Север", "same_url": "/staff/clients?search=185", "same_row_id": "clients-41079acf-2433-4b93-a697-e46f91098e42"},
+  "shared_card": {"before_branch": "Север", "after_branch": "Центр", "same_url": "/staff/clients/41079acf-2433-4b93-a697-e46f91098e42?search=185"},
+  "cancel_switch": {"page": "/staff/branches/demo-center/edit/preorders", "initial": "2", "draft": "4", "target": "Север", "dialog": "Несохранённые изменения", "choice": "Остаться", "url_unchanged": true, "draft_preserved": true, "next_home": "/staff/b/demo-center/dashboard"},
+  "writes": "Only explicit working-branch preference selections; no client/branch settings or role draft saved.",
+  "synchronization": "Final samples awaited phx-connected. One earlier card picker click happened before hook readiness and was repeated after synchronization."
+}
