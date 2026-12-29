@@ -1,5 +1,9 @@
 # Передача работы
 
+## 30 декабря 2026 · Афина 02
+
+[Отчёт, воспроизведение и откат](docs/athena/02.md) · [карточка](https://app.notion.com/p/43a31ec95e44818cb010c0da3f7c7b28) · `codex://threads/01a2c3fd-f004-76f0-b2a9-ecba1bccb7d9`. База 94fb649, server 723bc106, client 477eb89. Статусы через Integrations, форма через Identity, реактивная сумма и отмена старых запросов. 69 ExUnit, 285 Vitest, графы, UI guard и сборки прошли. SQL 5/9/5. Без браузерного E2E, полного preflight, публикации и production. Далее 03 в новой сессии.
+
 ## 30 декабря 2026 · Афина 01
 
 [Срезы и проверки](docs/athena/01.md) · [карточка](https://app.notion.com/p/43a31ec95e44814cbb1ce1f8c68ebacf) · сессия `codex://threads/01a2c3ef-97ed-7542-8b68-977b207a50cb`. База 31d5d37. Server 907ece89, client 5f55734. Графы, контроль исключений PR, Boundary на Health, 40 ExUnit и 39 Vitest, UI guard и selftest прошли локально. SQL сети 5, филиала 9, реестра 2. Повторный mount по URL, без обрыва WebSocket. Удалённый CI, полный preflight и E2E не запускались. Откат вместе с обоими gitlink по отчёту. Далее 02 в отдельной сессии.
