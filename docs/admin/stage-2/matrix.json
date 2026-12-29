@@ -1,0 +1,722 @@
+[
+  {
+    "theme": "light",
+    "collapsed": false,
+    "width": 360,
+    "scroll": 360,
+    "h1": [
+      "Меню"
+    ],
+    "nav": "block"
+  },
+  {
+    "theme": "light",
+    "collapsed": false,
+    "width": 570,
+    "scroll": 570,
+    "h1": [
+      "Меню"
+    ],
+    "nav": "block"
+  },
+  {
+    "theme": "light",
+    "collapsed": false,
+    "width": 571,
+    "scroll": 571,
+    "h1": [
+      "Меню"
+    ],
+    "nav": "block"
+  },
+  {
+    "theme": "light",
+    "collapsed": false,
+    "width": 640,
+    "scroll": 640,
+    "h1": [
+      "Меню"
+    ],
+    "nav": "block"
+  },
+  {
+    "theme": "light",
+    "collapsed": false,
+    "width": 641,
+    "scroll": 641,
+    "h1": [
+      "Меню"
+    ],
+    "nav": "block"
+  },
+  {
+    "theme": "light",
+    "collapsed": false,
+    "width": 719,
+    "scroll": 719,
+    "h1": [
+      "Меню"
+    ],
+    "nav": "block"
+  },
+  {
+    "theme": "light",
+    "collapsed": false,
+    "width": 720,
+    "scroll": 720,
+    "h1": [
+      "Стоп-лист"
+    ],
+    "nav": "none"
+  },
+  {
+    "theme": "light",
+    "collapsed": false,
+    "width": 760,
+    "scroll": 760,
+    "h1": [
+      "Стоп-лист"
+    ],
+    "nav": "none"
+  },
+  {
+    "theme": "light",
+    "collapsed": false,
+    "width": 761,
+    "scroll": 761,
+    "h1": [
+      "Стоп-лист"
+    ],
+    "nav": "none"
+  },
+  {
+    "theme": "light",
+    "collapsed": false,
+    "width": 768,
+    "scroll": 768,
+    "h1": [
+      "Стоп-лист"
+    ],
+    "nav": "none"
+  },
+  {
+    "theme": "light",
+    "collapsed": false,
+    "width": 899,
+    "scroll": 899,
+    "h1": [
+      "Стоп-лист"
+    ],
+    "nav": "none"
+  },
+  {
+    "theme": "light",
+    "collapsed": false,
+    "width": 900,
+    "scroll": 900,
+    "h1": [
+      "Стоп-лист"
+    ],
+    "nav": "none"
+  },
+  {
+    "theme": "light",
+    "collapsed": false,
+    "width": 960,
+    "scroll": 960,
+    "h1": [
+      "Стоп-лист"
+    ],
+    "nav": "none"
+  },
+  {
+    "theme": "light",
+    "collapsed": false,
+    "width": 1024,
+    "scroll": 1024,
+    "h1": [
+      "Стоп-лист"
+    ],
+    "nav": "none"
+  },
+  {
+    "theme": "light",
+    "collapsed": false,
+    "width": 1152,
+    "scroll": 1152,
+    "h1": [
+      "Стоп-лист"
+    ],
+    "nav": "none"
+  },
+  {
+    "theme": "light",
+    "collapsed": false,
+    "width": 1280,
+    "scroll": 1280,
+    "h1": [
+      "Стоп-лист"
+    ],
+    "nav": "none"
+  },
+  {
+    "theme": "light",
+    "collapsed": false,
+    "width": 1440,
+    "scroll": 1440,
+    "h1": [
+      "Стоп-лист"
+    ],
+    "nav": "none"
+  },
+  {
+    "theme": "light",
+    "collapsed": false,
+    "width": 1920,
+    "scroll": 1920,
+    "h1": [
+      "Стоп-лист"
+    ],
+    "nav": "none"
+  },
+  {
+    "theme": "light",
+    "collapsed": true,
+    "width": 360,
+    "scroll": 360,
+    "h1": [
+      "Меню"
+    ],
+    "nav": "block"
+  },
+  {
+    "theme": "light",
+    "collapsed": true,
+    "width": 570,
+    "scroll": 570,
+    "h1": [
+      "Меню"
+    ],
+    "nav": "block"
+  },
+  {
+    "theme": "light",
+    "collapsed": true,
+    "width": 571,
+    "scroll": 571,
+    "h1": [
+      "Меню"
+    ],
+    "nav": "block"
+  },
+  {
+    "theme": "light",
+    "collapsed": true,
+    "width": 640,
+    "scroll": 640,
+    "h1": [
+      "Меню"
+    ],
+    "nav": "block"
+  },
+  {
+    "theme": "light",
+    "collapsed": true,
+    "width": 641,
+    "scroll": 641,
+    "h1": [
+      "Меню"
+    ],
+    "nav": "block"
+  },
+  {
+    "theme": "light",
+    "collapsed": true,
+    "width": 719,
+    "scroll": 719,
+    "h1": [
+      "Меню"
+    ],
+    "nav": "block"
+  },
+  {
+    "theme": "light",
+    "collapsed": true,
+    "width": 720,
+    "scroll": 720,
+    "h1": [
+      "Меню"
+    ],
+    "nav": "block"
+  },
+  {
+    "theme": "light",
+    "collapsed": true,
+    "width": 760,
+    "scroll": 760,
+    "h1": [
+      "Меню"
+    ],
+    "nav": "block"
+  },
+  {
+    "theme": "light",
+    "collapsed": true,
+    "width": 761,
+    "scroll": 761,
+    "h1": [
+      "Меню"
+    ],
+    "nav": "block"
+  },
+  {
+    "theme": "light",
+    "collapsed": true,
+    "width": 768,
+    "scroll": 768,
+    "h1": [
+      "Меню"
+    ],
+    "nav": "block"
+  },
+  {
+    "theme": "light",
+    "collapsed": true,
+    "width": 899,
+    "scroll": 899,
+    "h1": [
+      "Меню"
+    ],
+    "nav": "block"
+  },
+  {
+    "theme": "light",
+    "collapsed": true,
+    "width": 900,
+    "scroll": 900,
+    "h1": [
+      "Меню"
+    ],
+    "nav": "block"
+  },
+  {
+    "theme": "light",
+    "collapsed": true,
+    "width": 960,
+    "scroll": 960,
+    "h1": [
+      "Меню"
+    ],
+    "nav": "block"
+  },
+  {
+    "theme": "light",
+    "collapsed": true,
+    "width": 1024,
+    "scroll": 1024,
+    "h1": [
+      "Меню"
+    ],
+    "nav": "block"
+  },
+  {
+    "theme": "light",
+    "collapsed": true,
+    "width": 1152,
+    "scroll": 1152,
+    "h1": [
+      "Меню"
+    ],
+    "nav": "block"
+  },
+  {
+    "theme": "light",
+    "collapsed": true,
+    "width": 1280,
+    "scroll": 1280,
+    "h1": [
+      "Меню"
+    ],
+    "nav": "block"
+  },
+  {
+    "theme": "light",
+    "collapsed": true,
+    "width": 1440,
+    "scroll": 1440,
+    "h1": [
+      "Меню"
+    ],
+    "nav": "block"
+  },
+  {
+    "theme": "light",
+    "collapsed": true,
+    "width": 1920,
+    "scroll": 1920,
+    "h1": [
+      "Меню"
+    ],
+    "nav": "block"
+  },
+  {
+    "theme": "dark",
+    "collapsed": false,
+    "width": 360,
+    "scroll": 360,
+    "h1": [
+      "Меню"
+    ],
+    "nav": "block"
+  },
+  {
+    "theme": "dark",
+    "collapsed": false,
+    "width": 570,
+    "scroll": 570,
+    "h1": [
+      "Меню"
+    ],
+    "nav": "block"
+  },
+  {
+    "theme": "dark",
+    "collapsed": false,
+    "width": 571,
+    "scroll": 571,
+    "h1": [
+      "Меню"
+    ],
+    "nav": "block"
+  },
+  {
+    "theme": "dark",
+    "collapsed": false,
+    "width": 640,
+    "scroll": 640,
+    "h1": [
+      "Меню"
+    ],
+    "nav": "block"
+  },
+  {
+    "theme": "dark",
+    "collapsed": false,
+    "width": 641,
+    "scroll": 641,
+    "h1": [
+      "Меню"
+    ],
+    "nav": "block"
+  },
+  {
+    "theme": "dark",
+    "collapsed": false,
+    "width": 719,
+    "scroll": 719,
+    "h1": [
+      "Меню"
+    ],
+    "nav": "block"
+  },
+  {
+    "theme": "dark",
+    "collapsed": false,
+    "width": 720,
+    "scroll": 720,
+    "h1": [
+      "Стоп-лист"
+    ],
+    "nav": "none"
+  },
+  {
+    "theme": "dark",
+    "collapsed": false,
+    "width": 760,
+    "scroll": 760,
+    "h1": [
+      "Стоп-лист"
+    ],
+    "nav": "none"
+  },
+  {
+    "theme": "dark",
+    "collapsed": false,
+    "width": 761,
+    "scroll": 761,
+    "h1": [
+      "Стоп-лист"
+    ],
+    "nav": "none"
+  },
+  {
+    "theme": "dark",
+    "collapsed": false,
+    "width": 768,
+    "scroll": 768,
+    "h1": [
+      "Стоп-лист"
+    ],
+    "nav": "none"
+  },
+  {
+    "theme": "dark",
+    "collapsed": false,
+    "width": 899,
+    "scroll": 899,
+    "h1": [
+      "Стоп-лист"
+    ],
+    "nav": "none"
+  },
+  {
+    "theme": "dark",
+    "collapsed": false,
+    "width": 900,
+    "scroll": 900,
+    "h1": [
+      "Стоп-лист"
+    ],
+    "nav": "none"
+  },
+  {
+    "theme": "dark",
+    "collapsed": false,
+    "width": 960,
+    "scroll": 960,
+    "h1": [
+      "Стоп-лист"
+    ],
+    "nav": "none"
+  },
+  {
+    "theme": "dark",
+    "collapsed": false,
+    "width": 1024,
+    "scroll": 1024,
+    "h1": [
+      "Стоп-лист"
+    ],
+    "nav": "none"
+  },
+  {
+    "theme": "dark",
+    "collapsed": false,
+    "width": 1152,
+    "scroll": 1152,
+    "h1": [
+      "Стоп-лист"
+    ],
+    "nav": "none"
+  },
+  {
+    "theme": "dark",
+    "collapsed": false,
+    "width": 1280,
+    "scroll": 1280,
+    "h1": [
+      "Стоп-лист"
+    ],
+    "nav": "none"
+  },
+  {
+    "theme": "dark",
+    "collapsed": false,
+    "width": 1440,
+    "scroll": 1440,
+    "h1": [
+      "Стоп-лист"
+    ],
+    "nav": "none"
+  },
+  {
+    "theme": "dark",
+    "collapsed": false,
+    "width": 1920,
+    "scroll": 1920,
+    "h1": [
+      "Стоп-лист"
+    ],
+    "nav": "none"
+  },
+  {
+    "theme": "dark",
+    "collapsed": true,
+    "width": 360,
+    "scroll": 360,
+    "h1": [
+      "Меню"
+    ],
+    "nav": "block"
+  },
+  {
+    "theme": "dark",
+    "collapsed": true,
+    "width": 570,
+    "scroll": 570,
+    "h1": [
+      "Меню"
+    ],
+    "nav": "block"
+  },
+  {
+    "theme": "dark",
+    "collapsed": true,
+    "width": 571,
+    "scroll": 571,
+    "h1": [
+      "Меню"
+    ],
+    "nav": "block"
+  },
+  {
+    "theme": "dark",
+    "collapsed": true,
+    "width": 640,
+    "scroll": 640,
+    "h1": [
+      "Меню"
+    ],
+    "nav": "block"
+  },
+  {
+    "theme": "dark",
+    "collapsed": true,
+    "width": 641,
+    "scroll": 641,
+    "h1": [
+      "Меню"
+    ],
+    "nav": "block"
+  },
+  {
+    "theme": "dark",
+    "collapsed": true,
+    "width": 719,
+    "scroll": 719,
+    "h1": [
+      "Меню"
+    ],
+    "nav": "block"
+  },
+  {
+    "theme": "dark",
+    "collapsed": true,
+    "width": 720,
+    "scroll": 720,
+    "h1": [
+      "Меню"
+    ],
+    "nav": "block"
+  },
+  {
+    "theme": "dark",
+    "collapsed": true,
+    "width": 760,
+    "scroll": 760,
+    "h1": [
+      "Меню"
+    ],
+    "nav": "block"
+  },
+  {
+    "theme": "dark",
+    "collapsed": true,
+    "width": 761,
+    "scroll": 761,
+    "h1": [
+      "Меню"
+    ],
+    "nav": "block"
+  },
+  {
+    "theme": "dark",
+    "collapsed": true,
+    "width": 768,
+    "scroll": 768,
+    "h1": [
+      "Меню"
+    ],
+    "nav": "block"
+  },
+  {
+    "theme": "dark",
+    "collapsed": true,
+    "width": 899,
+    "scroll": 899,
+    "h1": [
+      "Меню"
+    ],
+    "nav": "block"
+  },
+  {
+    "theme": "dark",
+    "collapsed": true,
+    "width": 900,
+    "scroll": 900,
+    "h1": [
+      "Меню"
+    ],
+    "nav": "block"
+  },
+  {
+    "theme": "dark",
+    "collapsed": true,
+    "width": 960,
+    "scroll": 960,
+    "h1": [
+      "Меню"
+    ],
+    "nav": "block"
+  },
+  {
+    "theme": "dark",
+    "collapsed": true,
+    "width": 1024,
+    "scroll": 1024,
+    "h1": [
+      "Меню"
+    ],
+    "nav": "block"
+  },
+  {
+    "theme": "dark",
+    "collapsed": true,
+    "width": 1152,
+    "scroll": 1152,
+    "h1": [
+      "Меню"
+    ],
+    "nav": "block"
+  },
+  {
+    "theme": "dark",
+    "collapsed": true,
+    "width": 1280,
+    "scroll": 1280,
+    "h1": [
+      "Меню"
+    ],
+    "nav": "block"
+  },
+  {
+    "theme": "dark",
+    "collapsed": true,
+    "width": 1440,
+    "scroll": 1440,
+    "h1": [
+      "Меню"
+    ],
+    "nav": "block"
+  },
+  {
+    "theme": "dark",
+    "collapsed": true,
+    "width": 1920,
+    "scroll": 1920,
+    "h1": [
+      "Меню"
+    ],
+    "nav": "block"
+  }
+]

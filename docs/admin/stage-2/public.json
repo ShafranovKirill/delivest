@@ -1,0 +1,16 @@
+[
+  {
+    "theme": "light",
+    "marker": null,
+    "bg": "rgba(0, 0, 0, 0)",
+    "color": "oklch(0.21 0.006 285.885)",
+    "font": "16px"
+  },
+  {
+    "theme": "dark",
+    "marker": null,
+    "bg": "rgba(0, 0, 0, 0)",
+    "color": "oklch(0.97807 0.029 256.847)",
+    "font": "16px"
+  }
+]

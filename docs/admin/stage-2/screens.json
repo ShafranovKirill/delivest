@@ -1,0 +1,82 @@
+[
+  {
+    "url": "http://localhost:4100/staff/b/demo-center/products",
+    "theme": "light",
+    "width": 390,
+    "scroll": 390,
+    "h1": [
+      "Меню"
+    ],
+    "nav": "block"
+  },
+  {
+    "url": "http://localhost:4100/staff/b/demo-center/products",
+    "theme": "light",
+    "width": 1440,
+    "scroll": 1440,
+    "h1": [
+      "Товары"
+    ],
+    "nav": "none"
+  },
+  {
+    "url": "http://localhost:4100/staff/b/demo-center/products/stops",
+    "theme": "light",
+    "width": 390,
+    "scroll": 390,
+    "h1": [
+      "Меню"
+    ],
+    "nav": "block"
+  },
+  {
+    "url": "http://localhost:4100/staff/b/demo-center/products/stops",
+    "theme": "light",
+    "width": 1440,
+    "scroll": 1440,
+    "h1": [
+      "Стоп-лист"
+    ],
+    "nav": "none"
+  },
+  {
+    "url": "http://localhost:4100/staff/b/demo-center/products",
+    "theme": "dark",
+    "width": 390,
+    "scroll": 390,
+    "h1": [
+      "Меню"
+    ],
+    "nav": "block"
+  },
+  {
+    "url": "http://localhost:4100/staff/b/demo-center/products",
+    "theme": "dark",
+    "width": 1440,
+    "scroll": 1440,
+    "h1": [
+      "Товары"
+    ],
+    "nav": "none"
+  },
+  {
+    "url": "http://localhost:4100/staff/b/demo-center/products/stops",
+    "theme": "dark",
+    "width": 390,
+    "scroll": 390,
+    "h1": [
+      "Меню"
+    ],
+    "nav": "block"
+  },
+  {
+    "url": "http://localhost:4100/staff/b/demo-center/products/stops",
+    "theme": "dark",
+    "width": 1440,
+    "scroll": 1440,
+    "h1": [
+      "Стоп-лист"
+    ],
+    "nav": "none"
+  }
+]
