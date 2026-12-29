@@ -1,0 +1,21 @@
+{
+  "draft": "preserved",
+  "saves": "1",
+  "fallback": "first",
+  "arrow": "second",
+  "end": "third",
+  "home": "first",
+  "native": {
+    "valid": false,
+    "focus": "gallery-tabs-required",
+    "key": "first"
+  },
+  "independent": "two",
+  "url": "http://localhost:4100/staff/foundation-gallery?view=forms",
+  "serverError": {
+    "key": "second",
+    "focus": "gallery-tabs-invalid",
+    "saves": 0
+  },
+  "realFrontpadDraft": "54321 preserved across panels + validate; no demo save"
+}
