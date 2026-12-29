@@ -1,5 +1,9 @@
 # Передача работы
 
+## 30 декабря 2026 · Афина 01
+
+[Срезы и проверки](docs/athena/01.md) · [карточка](https://app.notion.com/p/43a31ec95e44814cbb1ce1f8c68ebacf) · сессия `codex://threads/01a2c3ef-97ed-7542-8b68-977b207a50cb`. База 31d5d37. Server 907ece89, client 5f55734. Графы, контроль исключений PR, Boundary на Health, 40 ExUnit и 39 Vitest, UI guard и selftest прошли локально. SQL сети 5, филиала 9, реестра 2. Повторный mount по URL, без обрыва WebSocket. Удалённый CI, полный preflight и E2E не запускались. Откат вместе с обоими gitlink по отчёту. Далее 02 в отдельной сессии.
+
 ## 30 декабря 2026 · Афина 00
 
 [Карта](.agents/00-index.md) · [пять проб и зависимости для 01](.agents/acceptance.md) · [карточка](https://app.notion.com/p/43a31ec95e44817d8ad5d214fc458064). База UI-10 6fe66f1. Только инструкции и gitlink документации. Server 682b0056, client 6fbb840, Mobile 2ba2ac5, Node 771c872, Bastion e5c40f3 в codex/athena-00. Проверены пути, ссылки, Git workflow и diff. Тесты приложения не запускались. Далее этап 01, отдельно проверить гонку отзыва до ответа. Откат документации сборки через возврат изменений этого коммита вместе с gitlink.
