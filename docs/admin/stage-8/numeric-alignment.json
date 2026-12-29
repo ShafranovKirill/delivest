@@ -1,0 +1,254 @@
+[
+  {
+    "theme": "light",
+    "width": 390,
+    "report": "money",
+    "numericHeaders": [
+      "right",
+      "right",
+      "right"
+    ],
+    "overflow": false
+  },
+  {
+    "theme": "light",
+    "width": 390,
+    "report": "payments",
+    "numericHeaders": [
+      "right"
+    ],
+    "overflow": false
+  },
+  {
+    "theme": "light",
+    "width": 390,
+    "report": "refunds",
+    "numericHeaders": [
+      "right"
+    ],
+    "overflow": false
+  },
+  {
+    "theme": "light",
+    "width": 390,
+    "report": "receipts",
+    "numericHeaders": [
+      "right"
+    ],
+    "overflow": false
+  },
+  {
+    "theme": "light",
+    "width": 390,
+    "report": "delivery",
+    "numericHeaders": [],
+    "overflow": false
+  },
+  {
+    "theme": "light",
+    "width": 390,
+    "report": "promotions",
+    "numericHeaders": [
+      "right"
+    ],
+    "overflow": false
+  },
+  {
+    "theme": "light",
+    "width": 390,
+    "report": "loyalty",
+    "numericHeaders": [
+      "right"
+    ],
+    "overflow": false
+  },
+  {
+    "theme": "light",
+    "width": 1440,
+    "report": "money",
+    "numericHeaders": [
+      "right",
+      "right",
+      "right"
+    ],
+    "overflow": false
+  },
+  {
+    "theme": "light",
+    "width": 1440,
+    "report": "payments",
+    "numericHeaders": [
+      "right"
+    ],
+    "overflow": false
+  },
+  {
+    "theme": "light",
+    "width": 1440,
+    "report": "refunds",
+    "numericHeaders": [
+      "right"
+    ],
+    "overflow": false
+  },
+  {
+    "theme": "light",
+    "width": 1440,
+    "report": "receipts",
+    "numericHeaders": [
+      "right"
+    ],
+    "overflow": false
+  },
+  {
+    "theme": "light",
+    "width": 1440,
+    "report": "delivery",
+    "numericHeaders": [],
+    "overflow": false
+  },
+  {
+    "theme": "light",
+    "width": 1440,
+    "report": "promotions",
+    "numericHeaders": [
+      "right"
+    ],
+    "overflow": false
+  },
+  {
+    "theme": "light",
+    "width": 1440,
+    "report": "loyalty",
+    "numericHeaders": [
+      "right"
+    ],
+    "overflow": false
+  },
+  {
+    "theme": "dark",
+    "width": 390,
+    "report": "money",
+    "numericHeaders": [
+      "right",
+      "right",
+      "right"
+    ],
+    "overflow": false
+  },
+  {
+    "theme": "dark",
+    "width": 390,
+    "report": "payments",
+    "numericHeaders": [
+      "right"
+    ],
+    "overflow": false
+  },
+  {
+    "theme": "dark",
+    "width": 390,
+    "report": "refunds",
+    "numericHeaders": [
+      "right"
+    ],
+    "overflow": false
+  },
+  {
+    "theme": "dark",
+    "width": 390,
+    "report": "receipts",
+    "numericHeaders": [
+      "right"
+    ],
+    "overflow": false
+  },
+  {
+    "theme": "dark",
+    "width": 390,
+    "report": "delivery",
+    "numericHeaders": [],
+    "overflow": false
+  },
+  {
+    "theme": "dark",
+    "width": 390,
+    "report": "promotions",
+    "numericHeaders": [
+      "right"
+    ],
+    "overflow": false
+  },
+  {
+    "theme": "dark",
+    "width": 390,
+    "report": "loyalty",
+    "numericHeaders": [
+      "right"
+    ],
+    "overflow": false
+  },
+  {
+    "theme": "dark",
+    "width": 1440,
+    "report": "money",
+    "numericHeaders": [
+      "right",
+      "right",
+      "right"
+    ],
+    "overflow": false
+  },
+  {
+    "theme": "dark",
+    "width": 1440,
+    "report": "payments",
+    "numericHeaders": [
+      "right"
+    ],
+    "overflow": false
+  },
+  {
+    "theme": "dark",
+    "width": 1440,
+    "report": "refunds",
+    "numericHeaders": [
+      "right"
+    ],
+    "overflow": false
+  },
+  {
+    "theme": "dark",
+    "width": 1440,
+    "report": "receipts",
+    "numericHeaders": [
+      "right"
+    ],
+    "overflow": false
+  },
+  {
+    "theme": "dark",
+    "width": 1440,
+    "report": "delivery",
+    "numericHeaders": [],
+    "overflow": false
+  },
+  {
+    "theme": "dark",
+    "width": 1440,
+    "report": "promotions",
+    "numericHeaders": [
+      "right"
+    ],
+    "overflow": false
+  },
+  {
+    "theme": "dark",
+    "width": 1440,
+    "report": "loyalty",
+    "numericHeaders": [
+      "right"
+    ],
+    "overflow": false
+  }
+]

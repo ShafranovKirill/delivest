@@ -1,0 +1,1158 @@
+{
+  "date": "2026-12-29",
+  "environment": "synthetic loopback demo localhost:4100, isolated context admin-ui-stage8",
+  "routes": [
+    {
+      "page": "summary",
+      "status": 200,
+      "url": "/staff/network",
+      "title": "Сводка · Delivest",
+      "h1": [
+        "Сводка"
+      ],
+      "overflow": false,
+      "error": false,
+      "active": [
+        "/staff/network?period=month"
+      ],
+      "branchSelect": false
+    },
+    {
+      "page": "comparison",
+      "status": 200,
+      "url": "/staff/network/comparison",
+      "title": "Сравнение филиалов · Delivest",
+      "h1": [
+        "Сравнение филиалов"
+      ],
+      "overflow": false,
+      "error": false,
+      "active": [
+        "/staff/network/comparison?period=month"
+      ],
+      "branchSelect": false
+    },
+    {
+      "page": "sales",
+      "status": 200,
+      "url": "/staff/network/sales",
+      "title": "Продажи · Delivest",
+      "h1": [
+        "Продажи"
+      ],
+      "overflow": false,
+      "error": false,
+      "active": [
+        "/staff/network/sales?period=month"
+      ],
+      "branchSelect": false
+    },
+    {
+      "page": "products",
+      "status": 200,
+      "url": "/staff/network/products",
+      "title": "Товары · Delivest",
+      "h1": [
+        "Товары"
+      ],
+      "overflow": false,
+      "error": false,
+      "active": [
+        "/staff/network/products?period=month"
+      ],
+      "branchSelect": false
+    },
+    {
+      "page": "categories",
+      "status": 200,
+      "url": "/staff/network/categories",
+      "title": "Категории · Delivest",
+      "h1": [
+        "Категории"
+      ],
+      "overflow": false,
+      "error": false,
+      "active": [
+        "/staff/network/categories?period=month"
+      ],
+      "branchSelect": false
+    },
+    {
+      "page": "orders",
+      "status": 200,
+      "url": "/staff/network/orders",
+      "title": "Завершённые заказы · Delivest",
+      "h1": [
+        "Завершённые заказы"
+      ],
+      "overflow": false,
+      "error": false,
+      "active": [
+        "/staff/network/orders?period=month"
+      ],
+      "branchSelect": false
+    },
+    {
+      "page": "cancellations",
+      "status": 200,
+      "url": "/staff/network/cancellations",
+      "title": "Отмены · Delivest",
+      "h1": [
+        "Отмены"
+      ],
+      "overflow": false,
+      "error": false,
+      "active": [
+        "/staff/network/cancellations?period=month"
+      ],
+      "branchSelect": false
+    },
+    {
+      "page": "channels",
+      "status": 200,
+      "url": "/staff/network/channels",
+      "title": "Каналы продаж · Delivest",
+      "h1": [
+        "Каналы продаж"
+      ],
+      "overflow": false,
+      "error": false,
+      "active": [
+        "/staff/network/channels?period=month"
+      ],
+      "branchSelect": false
+    },
+    {
+      "page": "sources",
+      "status": 200,
+      "url": "/staff/network/sources",
+      "title": "Источники · Delivest",
+      "h1": [
+        "Источники"
+      ],
+      "overflow": false,
+      "error": false,
+      "active": [
+        "/staff/network/sources?period=month"
+      ],
+      "branchSelect": false
+    },
+    {
+      "page": "funnel",
+      "status": 200,
+      "url": "/staff/network/funnel",
+      "title": "Воронка заказа · Delivest",
+      "h1": [
+        "Воронка заказа"
+      ],
+      "overflow": false,
+      "error": false,
+      "active": [
+        "/staff/network/funnel?period=month"
+      ],
+      "branchSelect": false
+    },
+    {
+      "page": "customers",
+      "status": 200,
+      "url": "/staff/network/customers",
+      "title": "Покупатели · Delivest",
+      "h1": [
+        "Покупатели"
+      ],
+      "overflow": false,
+      "error": false,
+      "active": [
+        "/staff/network/customers?period=month"
+      ],
+      "branchSelect": false
+    },
+    {
+      "page": "advertising",
+      "status": 200,
+      "url": "/staff/network/advertising",
+      "title": "Рекламная аналитика · Delivest",
+      "h1": [
+        "Рекламная аналитика"
+      ],
+      "overflow": false,
+      "error": false,
+      "active": [
+        "/staff/network/advertising?period=month"
+      ],
+      "branchSelect": false
+    },
+    {
+      "page": "money",
+      "status": 200,
+      "url": "/staff/network/money",
+      "title": "Деньги · Delivest",
+      "h1": [
+        "Деньги"
+      ],
+      "overflow": false,
+      "error": false,
+      "active": [
+        "/staff/network/money?period=month"
+      ],
+      "branchSelect": false
+    },
+    {
+      "page": "payments",
+      "status": 200,
+      "url": "/staff/network/payments",
+      "title": "Платежи · Delivest",
+      "h1": [
+        "Платежи"
+      ],
+      "overflow": false,
+      "error": false,
+      "active": [
+        "/staff/network/payments?period=month"
+      ],
+      "branchSelect": false
+    },
+    {
+      "page": "refunds",
+      "status": 200,
+      "url": "/staff/network/refunds",
+      "title": "Возвраты · Delivest",
+      "h1": [
+        "Возвраты"
+      ],
+      "overflow": false,
+      "error": false,
+      "active": [
+        "/staff/network/refunds?period=month"
+      ],
+      "branchSelect": false
+    },
+    {
+      "page": "receipts",
+      "status": 200,
+      "url": "/staff/network/receipts",
+      "title": "Чеки · Delivest",
+      "h1": [
+        "Чеки"
+      ],
+      "overflow": false,
+      "error": false,
+      "active": [
+        "/staff/network/receipts?period=month"
+      ],
+      "branchSelect": false
+    },
+    {
+      "page": "delivery",
+      "status": 200,
+      "url": "/staff/network/delivery",
+      "title": "Доставка · Delivest",
+      "h1": [
+        "Доставка"
+      ],
+      "overflow": false,
+      "error": false,
+      "active": [
+        "/staff/network/delivery?period=month"
+      ],
+      "branchSelect": false
+    },
+    {
+      "page": "promotions",
+      "status": 200,
+      "url": "/staff/network/promotions",
+      "title": "Акции · Delivest",
+      "h1": [
+        "Акции"
+      ],
+      "overflow": false,
+      "error": false,
+      "active": [
+        "/staff/network/promotions?period=month"
+      ],
+      "branchSelect": false
+    },
+    {
+      "page": "loyalty",
+      "status": 200,
+      "url": "/staff/network/loyalty",
+      "title": "Бонусы · Delivest",
+      "h1": [
+        "Бонусы"
+      ],
+      "overflow": false,
+      "error": false,
+      "active": [
+        "/staff/network/loyalty?period=month"
+      ],
+      "branchSelect": false
+    }
+  ],
+  "matrix": [
+    {
+      "theme": "light",
+      "width": 390,
+      "report": "money",
+      "status": 200,
+      "h1": 1,
+      "overflow": false,
+      "error": false,
+      "rows": 4,
+      "active": 1,
+      "branchHeaderBackground": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "theme": "light",
+      "width": 390,
+      "report": "payments",
+      "status": 200,
+      "h1": 1,
+      "overflow": false,
+      "error": false,
+      "rows": 20,
+      "active": 1,
+      "branchHeaderBackground": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "theme": "light",
+      "width": 390,
+      "report": "refunds",
+      "status": 200,
+      "h1": 1,
+      "overflow": false,
+      "error": false,
+      "rows": 0,
+      "active": 1,
+      "branchHeaderBackground": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "theme": "light",
+      "width": 390,
+      "report": "receipts",
+      "status": 200,
+      "h1": 1,
+      "overflow": false,
+      "error": false,
+      "rows": 6,
+      "active": 1,
+      "branchHeaderBackground": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "theme": "light",
+      "width": 390,
+      "report": "delivery",
+      "status": 200,
+      "h1": 1,
+      "overflow": false,
+      "error": false,
+      "rows": 3,
+      "active": 1,
+      "branchHeaderBackground": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "theme": "light",
+      "width": 390,
+      "report": "promotions",
+      "status": 200,
+      "h1": 1,
+      "overflow": false,
+      "error": false,
+      "rows": 1,
+      "active": 1,
+      "branchHeaderBackground": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "theme": "light",
+      "width": 390,
+      "report": "loyalty",
+      "status": 200,
+      "h1": 1,
+      "overflow": false,
+      "error": false,
+      "rows": 0,
+      "active": 1,
+      "branchHeaderBackground": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "theme": "light",
+      "width": 768,
+      "report": "money",
+      "status": 200,
+      "h1": 1,
+      "overflow": false,
+      "error": false,
+      "rows": 4,
+      "active": 1,
+      "branchHeaderBackground": "rgb(255, 255, 255)"
+    },
+    {
+      "theme": "light",
+      "width": 768,
+      "report": "payments",
+      "status": 200,
+      "h1": 1,
+      "overflow": false,
+      "error": false,
+      "rows": 20,
+      "active": 1,
+      "branchHeaderBackground": "rgb(255, 255, 255)"
+    },
+    {
+      "theme": "light",
+      "width": 768,
+      "report": "refunds",
+      "status": 200,
+      "h1": 1,
+      "overflow": false,
+      "error": false,
+      "rows": 0,
+      "active": 1,
+      "branchHeaderBackground": "rgb(255, 255, 255)"
+    },
+    {
+      "theme": "light",
+      "width": 768,
+      "report": "receipts",
+      "status": 200,
+      "h1": 1,
+      "overflow": false,
+      "error": false,
+      "rows": 6,
+      "active": 1,
+      "branchHeaderBackground": "rgb(255, 255, 255)"
+    },
+    {
+      "theme": "light",
+      "width": 768,
+      "report": "delivery",
+      "status": 200,
+      "h1": 1,
+      "overflow": false,
+      "error": false,
+      "rows": 3,
+      "active": 1,
+      "branchHeaderBackground": "rgb(255, 255, 255)"
+    },
+    {
+      "theme": "light",
+      "width": 768,
+      "report": "promotions",
+      "status": 200,
+      "h1": 1,
+      "overflow": false,
+      "error": false,
+      "rows": 1,
+      "active": 1,
+      "branchHeaderBackground": "rgb(255, 255, 255)"
+    },
+    {
+      "theme": "light",
+      "width": 768,
+      "report": "loyalty",
+      "status": 200,
+      "h1": 1,
+      "overflow": false,
+      "error": false,
+      "rows": 0,
+      "active": 1,
+      "branchHeaderBackground": "rgb(255, 255, 255)"
+    },
+    {
+      "theme": "light",
+      "width": 1280,
+      "report": "money",
+      "status": 200,
+      "h1": 1,
+      "overflow": false,
+      "error": false,
+      "rows": 4,
+      "active": 1,
+      "branchHeaderBackground": "rgb(255, 255, 255)"
+    },
+    {
+      "theme": "light",
+      "width": 1280,
+      "report": "payments",
+      "status": 200,
+      "h1": 1,
+      "overflow": false,
+      "error": false,
+      "rows": 20,
+      "active": 1,
+      "branchHeaderBackground": "rgb(255, 255, 255)"
+    },
+    {
+      "theme": "light",
+      "width": 1280,
+      "report": "refunds",
+      "status": 200,
+      "h1": 1,
+      "overflow": false,
+      "error": false,
+      "rows": 0,
+      "active": 1,
+      "branchHeaderBackground": "rgb(255, 255, 255)"
+    },
+    {
+      "theme": "light",
+      "width": 1280,
+      "report": "receipts",
+      "status": 200,
+      "h1": 1,
+      "overflow": false,
+      "error": false,
+      "rows": 6,
+      "active": 1,
+      "branchHeaderBackground": "rgb(255, 255, 255)"
+    },
+    {
+      "theme": "light",
+      "width": 1280,
+      "report": "delivery",
+      "status": 200,
+      "h1": 1,
+      "overflow": false,
+      "error": false,
+      "rows": 3,
+      "active": 1,
+      "branchHeaderBackground": "rgb(255, 255, 255)"
+    },
+    {
+      "theme": "light",
+      "width": 1280,
+      "report": "promotions",
+      "status": 200,
+      "h1": 1,
+      "overflow": false,
+      "error": false,
+      "rows": 1,
+      "active": 1,
+      "branchHeaderBackground": "rgb(255, 255, 255)"
+    },
+    {
+      "theme": "light",
+      "width": 1280,
+      "report": "loyalty",
+      "status": 200,
+      "h1": 1,
+      "overflow": false,
+      "error": false,
+      "rows": 0,
+      "active": 1,
+      "branchHeaderBackground": "rgb(255, 255, 255)"
+    },
+    {
+      "theme": "light",
+      "width": 1440,
+      "report": "money",
+      "status": 200,
+      "h1": 1,
+      "overflow": false,
+      "error": false,
+      "rows": 4,
+      "active": 1,
+      "branchHeaderBackground": "rgb(255, 255, 255)"
+    },
+    {
+      "theme": "light",
+      "width": 1440,
+      "report": "payments",
+      "status": 200,
+      "h1": 1,
+      "overflow": false,
+      "error": false,
+      "rows": 20,
+      "active": 1,
+      "branchHeaderBackground": "rgb(255, 255, 255)"
+    },
+    {
+      "theme": "light",
+      "width": 1440,
+      "report": "refunds",
+      "status": 200,
+      "h1": 1,
+      "overflow": false,
+      "error": false,
+      "rows": 0,
+      "active": 1,
+      "branchHeaderBackground": "rgb(255, 255, 255)"
+    },
+    {
+      "theme": "light",
+      "width": 1440,
+      "report": "receipts",
+      "status": 200,
+      "h1": 1,
+      "overflow": false,
+      "error": false,
+      "rows": 6,
+      "active": 1,
+      "branchHeaderBackground": "rgb(255, 255, 255)"
+    },
+    {
+      "theme": "light",
+      "width": 1440,
+      "report": "delivery",
+      "status": 200,
+      "h1": 1,
+      "overflow": false,
+      "error": false,
+      "rows": 3,
+      "active": 1,
+      "branchHeaderBackground": "rgb(255, 255, 255)"
+    },
+    {
+      "theme": "light",
+      "width": 1440,
+      "report": "promotions",
+      "status": 200,
+      "h1": 1,
+      "overflow": false,
+      "error": false,
+      "rows": 1,
+      "active": 1,
+      "branchHeaderBackground": "rgb(255, 255, 255)"
+    },
+    {
+      "theme": "light",
+      "width": 1440,
+      "report": "loyalty",
+      "status": 200,
+      "h1": 1,
+      "overflow": false,
+      "error": false,
+      "rows": 0,
+      "active": 1,
+      "branchHeaderBackground": "rgb(255, 255, 255)"
+    },
+    {
+      "theme": "light",
+      "width": 1920,
+      "report": "money",
+      "status": 200,
+      "h1": 1,
+      "overflow": false,
+      "error": false,
+      "rows": 4,
+      "active": 1,
+      "branchHeaderBackground": "rgb(255, 255, 255)"
+    },
+    {
+      "theme": "light",
+      "width": 1920,
+      "report": "payments",
+      "status": 200,
+      "h1": 1,
+      "overflow": false,
+      "error": false,
+      "rows": 20,
+      "active": 1,
+      "branchHeaderBackground": "rgb(255, 255, 255)"
+    },
+    {
+      "theme": "light",
+      "width": 1920,
+      "report": "refunds",
+      "status": 200,
+      "h1": 1,
+      "overflow": false,
+      "error": false,
+      "rows": 0,
+      "active": 1,
+      "branchHeaderBackground": "rgb(255, 255, 255)"
+    },
+    {
+      "theme": "light",
+      "width": 1920,
+      "report": "receipts",
+      "status": 200,
+      "h1": 1,
+      "overflow": false,
+      "error": false,
+      "rows": 6,
+      "active": 1,
+      "branchHeaderBackground": "rgb(255, 255, 255)"
+    },
+    {
+      "theme": "light",
+      "width": 1920,
+      "report": "delivery",
+      "status": 200,
+      "h1": 1,
+      "overflow": false,
+      "error": false,
+      "rows": 3,
+      "active": 1,
+      "branchHeaderBackground": "rgb(255, 255, 255)"
+    },
+    {
+      "theme": "light",
+      "width": 1920,
+      "report": "promotions",
+      "status": 200,
+      "h1": 1,
+      "overflow": false,
+      "error": false,
+      "rows": 1,
+      "active": 1,
+      "branchHeaderBackground": "rgb(255, 255, 255)"
+    },
+    {
+      "theme": "light",
+      "width": 1920,
+      "report": "loyalty",
+      "status": 200,
+      "h1": 1,
+      "overflow": false,
+      "error": false,
+      "rows": 0,
+      "active": 1,
+      "branchHeaderBackground": "rgb(255, 255, 255)"
+    },
+    {
+      "theme": "dark",
+      "width": 390,
+      "report": "money",
+      "status": 200,
+      "h1": 1,
+      "overflow": false,
+      "error": false,
+      "rows": 4,
+      "active": 1,
+      "branchHeaderBackground": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "theme": "dark",
+      "width": 390,
+      "report": "payments",
+      "status": 200,
+      "h1": 1,
+      "overflow": false,
+      "error": false,
+      "rows": 20,
+      "active": 1,
+      "branchHeaderBackground": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "theme": "dark",
+      "width": 390,
+      "report": "refunds",
+      "status": 200,
+      "h1": 1,
+      "overflow": false,
+      "error": false,
+      "rows": 0,
+      "active": 1,
+      "branchHeaderBackground": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "theme": "dark",
+      "width": 390,
+      "report": "receipts",
+      "status": 200,
+      "h1": 1,
+      "overflow": false,
+      "error": false,
+      "rows": 6,
+      "active": 1,
+      "branchHeaderBackground": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "theme": "dark",
+      "width": 390,
+      "report": "delivery",
+      "status": 200,
+      "h1": 1,
+      "overflow": false,
+      "error": false,
+      "rows": 3,
+      "active": 1,
+      "branchHeaderBackground": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "theme": "dark",
+      "width": 390,
+      "report": "promotions",
+      "status": 200,
+      "h1": 1,
+      "overflow": false,
+      "error": false,
+      "rows": 1,
+      "active": 1,
+      "branchHeaderBackground": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "theme": "dark",
+      "width": 390,
+      "report": "loyalty",
+      "status": 200,
+      "h1": 1,
+      "overflow": false,
+      "error": false,
+      "rows": 0,
+      "active": 1,
+      "branchHeaderBackground": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "theme": "dark",
+      "width": 768,
+      "report": "money",
+      "status": 200,
+      "h1": 1,
+      "overflow": false,
+      "error": false,
+      "rows": 4,
+      "active": 1,
+      "branchHeaderBackground": "rgb(35, 35, 39)"
+    },
+    {
+      "theme": "dark",
+      "width": 768,
+      "report": "payments",
+      "status": 200,
+      "h1": 1,
+      "overflow": false,
+      "error": false,
+      "rows": 20,
+      "active": 1,
+      "branchHeaderBackground": "rgb(35, 35, 39)"
+    },
+    {
+      "theme": "dark",
+      "width": 768,
+      "report": "refunds",
+      "status": 200,
+      "h1": 1,
+      "overflow": false,
+      "error": false,
+      "rows": 0,
+      "active": 1,
+      "branchHeaderBackground": "rgb(35, 35, 39)"
+    },
+    {
+      "theme": "dark",
+      "width": 768,
+      "report": "receipts",
+      "status": 200,
+      "h1": 1,
+      "overflow": false,
+      "error": false,
+      "rows": 6,
+      "active": 1,
+      "branchHeaderBackground": "rgb(35, 35, 39)"
+    },
+    {
+      "theme": "dark",
+      "width": 768,
+      "report": "delivery",
+      "status": 200,
+      "h1": 1,
+      "overflow": false,
+      "error": false,
+      "rows": 3,
+      "active": 1,
+      "branchHeaderBackground": "rgb(35, 35, 39)"
+    },
+    {
+      "theme": "dark",
+      "width": 768,
+      "report": "promotions",
+      "status": 200,
+      "h1": 1,
+      "overflow": false,
+      "error": false,
+      "rows": 1,
+      "active": 1,
+      "branchHeaderBackground": "rgb(35, 35, 39)"
+    },
+    {
+      "theme": "dark",
+      "width": 768,
+      "report": "loyalty",
+      "status": 200,
+      "h1": 1,
+      "overflow": false,
+      "error": false,
+      "rows": 0,
+      "active": 1,
+      "branchHeaderBackground": "rgb(35, 35, 39)"
+    },
+    {
+      "theme": "dark",
+      "width": 1280,
+      "report": "money",
+      "status": 200,
+      "h1": 1,
+      "overflow": false,
+      "error": false,
+      "rows": 4,
+      "active": 1,
+      "branchHeaderBackground": "rgb(35, 35, 39)"
+    },
+    {
+      "theme": "dark",
+      "width": 1280,
+      "report": "payments",
+      "status": 200,
+      "h1": 1,
+      "overflow": false,
+      "error": false,
+      "rows": 20,
+      "active": 1,
+      "branchHeaderBackground": "rgb(35, 35, 39)"
+    },
+    {
+      "theme": "dark",
+      "width": 1280,
+      "report": "refunds",
+      "status": 200,
+      "h1": 1,
+      "overflow": false,
+      "error": false,
+      "rows": 0,
+      "active": 1,
+      "branchHeaderBackground": "rgb(35, 35, 39)"
+    },
+    {
+      "theme": "dark",
+      "width": 1280,
+      "report": "receipts",
+      "status": 200,
+      "h1": 1,
+      "overflow": false,
+      "error": false,
+      "rows": 6,
+      "active": 1,
+      "branchHeaderBackground": "rgb(35, 35, 39)"
+    },
+    {
+      "theme": "dark",
+      "width": 1280,
+      "report": "delivery",
+      "status": 200,
+      "h1": 1,
+      "overflow": false,
+      "error": false,
+      "rows": 3,
+      "active": 1,
+      "branchHeaderBackground": "rgb(35, 35, 39)"
+    },
+    {
+      "theme": "dark",
+      "width": 1280,
+      "report": "promotions",
+      "status": 200,
+      "h1": 1,
+      "overflow": false,
+      "error": false,
+      "rows": 1,
+      "active": 1,
+      "branchHeaderBackground": "rgb(35, 35, 39)"
+    },
+    {
+      "theme": "dark",
+      "width": 1280,
+      "report": "loyalty",
+      "status": 200,
+      "h1": 1,
+      "overflow": false,
+      "error": false,
+      "rows": 0,
+      "active": 1,
+      "branchHeaderBackground": "rgb(35, 35, 39)"
+    },
+    {
+      "theme": "dark",
+      "width": 1440,
+      "report": "money",
+      "status": 200,
+      "h1": 1,
+      "overflow": false,
+      "error": false,
+      "rows": 4,
+      "active": 1,
+      "branchHeaderBackground": "rgb(35, 35, 39)"
+    },
+    {
+      "theme": "dark",
+      "width": 1440,
+      "report": "payments",
+      "status": 200,
+      "h1": 1,
+      "overflow": false,
+      "error": false,
+      "rows": 20,
+      "active": 1,
+      "branchHeaderBackground": "rgb(35, 35, 39)"
+    },
+    {
+      "theme": "dark",
+      "width": 1440,
+      "report": "refunds",
+      "status": 200,
+      "h1": 1,
+      "overflow": false,
+      "error": false,
+      "rows": 0,
+      "active": 1,
+      "branchHeaderBackground": "rgb(35, 35, 39)"
+    },
+    {
+      "theme": "dark",
+      "width": 1440,
+      "report": "receipts",
+      "status": 200,
+      "h1": 1,
+      "overflow": false,
+      "error": false,
+      "rows": 6,
+      "active": 1,
+      "branchHeaderBackground": "rgb(35, 35, 39)"
+    },
+    {
+      "theme": "dark",
+      "width": 1440,
+      "report": "delivery",
+      "status": 200,
+      "h1": 1,
+      "overflow": false,
+      "error": false,
+      "rows": 3,
+      "active": 1,
+      "branchHeaderBackground": "rgb(35, 35, 39)"
+    },
+    {
+      "theme": "dark",
+      "width": 1440,
+      "report": "promotions",
+      "status": 200,
+      "h1": 1,
+      "overflow": false,
+      "error": false,
+      "rows": 1,
+      "active": 1,
+      "branchHeaderBackground": "rgb(35, 35, 39)"
+    },
+    {
+      "theme": "dark",
+      "width": 1440,
+      "report": "loyalty",
+      "status": 200,
+      "h1": 1,
+      "overflow": false,
+      "error": false,
+      "rows": 0,
+      "active": 1,
+      "branchHeaderBackground": "rgb(35, 35, 39)"
+    },
+    {
+      "theme": "dark",
+      "width": 1920,
+      "report": "money",
+      "status": 200,
+      "h1": 1,
+      "overflow": false,
+      "error": false,
+      "rows": 4,
+      "active": 1,
+      "branchHeaderBackground": "rgb(35, 35, 39)"
+    },
+    {
+      "theme": "dark",
+      "width": 1920,
+      "report": "payments",
+      "status": 200,
+      "h1": 1,
+      "overflow": false,
+      "error": false,
+      "rows": 20,
+      "active": 1,
+      "branchHeaderBackground": "rgb(35, 35, 39)"
+    },
+    {
+      "theme": "dark",
+      "width": 1920,
+      "report": "refunds",
+      "status": 200,
+      "h1": 1,
+      "overflow": false,
+      "error": false,
+      "rows": 0,
+      "active": 1,
+      "branchHeaderBackground": "rgb(35, 35, 39)"
+    },
+    {
+      "theme": "dark",
+      "width": 1920,
+      "report": "receipts",
+      "status": 200,
+      "h1": 1,
+      "overflow": false,
+      "error": false,
+      "rows": 6,
+      "active": 1,
+      "branchHeaderBackground": "rgb(35, 35, 39)"
+    },
+    {
+      "theme": "dark",
+      "width": 1920,
+      "report": "delivery",
+      "status": 200,
+      "h1": 1,
+      "overflow": false,
+      "error": false,
+      "rows": 3,
+      "active": 1,
+      "branchHeaderBackground": "rgb(35, 35, 39)"
+    },
+    {
+      "theme": "dark",
+      "width": 1920,
+      "report": "promotions",
+      "status": 200,
+      "h1": 1,
+      "overflow": false,
+      "error": false,
+      "rows": 1,
+      "active": 1,
+      "branchHeaderBackground": "rgb(35, 35, 39)"
+    },
+    {
+      "theme": "dark",
+      "width": 1920,
+      "report": "loyalty",
+      "status": 200,
+      "h1": 1,
+      "overflow": false,
+      "error": false,
+      "rows": 0,
+      "active": 1,
+      "branchHeaderBackground": "rgb(35, 35, 39)"
+    }
+  ],
+  "screenshots": [
+    "money-light-390.png",
+    "money-light-1440.png",
+    "money-dark-390.png",
+    "money-dark-1440.png",
+    "payments-light-390.png",
+    "payments-light-1440.png",
+    "delivery-light-1440.png",
+    "delivery-dark-1440.png"
+  ],
+  "independent_sql": {
+    "period": {
+      "from": "2026-11-30",
+      "to": "2026-12-29",
+      "timezone": "Europe/Moscow"
+    },
+    "paid_minor": 4753200,
+    "refunds_minor": 0,
+    "difference_minor": 4753200,
+    "payment_rows": 80,
+    "deliveries": 2,
+    "internal_bonus_balance": 970,
+    "log": "/tmp/admin-ui-stage8-demo-sql.log"
+  },
+  "limits": "No full manual zoom/keyboard/contrast/role matrix or full E2E; these remain stage 10. Historical event coverage is explicitly unknown; missing delivery facts are shown as missing."
+}

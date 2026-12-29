@@ -1,0 +1,37 @@
+{
+  "history_and_reconnect": {
+    "history": [
+      "http://localhost:4100/staff/network/money?period=custom&from=2026-11-01&to=2026-11-07",
+      "http://localhost:4100/staff/network/payments?from=2026-11-01&period=custom&to=2026-11-07",
+      "http://localhost:4100/staff/network/receipts?from=2026-11-01&period=custom&to=2026-11-07",
+      "http://localhost:4100/staff/network/payments?from=2026-11-01&period=custom&to=2026-11-07"
+    ],
+    "disconnected": true,
+    "reconnected": true,
+    "url": "http://localhost:4100/staff/network/payments?from=2026-11-01&period=custom&to=2026-11-07",
+    "period": "custom",
+    "from": "2026-11-01",
+    "to": "2026-11-07"
+  },
+  "working_branch": [
+    {
+      "branch": "demo-north",
+      "summary": "Подтверждённые платежи\n\n47 532 ₽\n\nУспешные возвраты\n\n0 ₽\n\nРазница\n\n47 532 ₽\n\nРазница — подтверждённые платежи за период за вычетом успешных возвратов. Это не прибыль и не остаток на банковском счёте. Платежи относятся к дате подтверждения. Выручка от продаж учитывает завершённые заказы по дате создания заказа.",
+      "return": "/staff/b/demo-north/dashboard"
+    },
+    {
+      "branch": "demo-center",
+      "summary": "Подтверждённые платежи\n\n47 532 ₽\n\nУспешные возвраты\n\n0 ₽\n\nРазница\n\n47 532 ₽\n\nРазница — подтверждённые платежи за период за вычетом успешных возвратов. Это не прибыль и не остаток на банковском счёте. Платежи относятся к дате подтверждения. Выручка от продаж учитывает завершённые заказы по дате создания заказа.",
+      "return": "/staff/b/demo-center/dashboard"
+    }
+  ],
+  "preference_restored": "demo-center",
+  "page_size": {
+    "from": 20,
+    "to": 50,
+    "rows_after_load": 50,
+    "total": 80,
+    "url": "/staff/network/payments?page=1&page_size=50&period=month"
+  },
+  "notes": "No demo role, feature or business settings changes. Explicit branch choice restored to Center."
+}
