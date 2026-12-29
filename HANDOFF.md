@@ -1,5 +1,10 @@
 # Передача работы
 
+## 30 декабря 2026 · Афина 00
+
+[Карта](.agents/00-index.md) · [пять проб и зависимости для 01](.agents/acceptance.md) · [карточка](https://app.notion.com/p/43a31ec95e44817d8ad5d214fc458064). База UI-10 6fe66f1. Только инструкции и gitlink документации. Server 682b0056, client 6fbb840, Mobile 2ba2ac5, Node 771c872, Bastion e5c40f3 в codex/athena-00. Проверены пути, ссылки, Git workflow и diff. Тесты приложения не запускались. Далее этап 01, отдельно проверить гонку отзыва до ответа. Откат документации сборки через возврат изменений этого коммита вместе с gitlink.
+
+
 - [Рабочие заметки до 1 декабря 2026 года](docs/tasks/archive/HANDOFF-2026-12-01.md).
 - [Архив этапов, задач и результатов проверок](docs/tasks/archive/README.md).
 - [Текущие задачи Delivest в Notion](https://app.notion.com/p/3e931ec95e44805fb97ac7d80efe6664).
