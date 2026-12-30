@@ -26,11 +26,14 @@ async function expectGlobalHeader(page: Page, controlHeight: 36 | 44 = 36) {
   await expect(header.locator('#header-branch')).toBeVisible()
   await expect(header.locator('#command-palette-trigger')).toBeVisible()
   await expect(header.locator('#staff-header-separator')).toBeHidden()
-  for (const selector of ['#header-sidebar-toggle', '#header-branch summary', '#command-palette-trigger']) {
+  for (const selector of ['#header-sidebar-toggle', '#command-palette-trigger']) {
     const control = header.locator(selector)
     await expect.poll(() => control.evaluate(element => element.getBoundingClientRect().height)).toBe(controlHeight)
     if (selector !== '#command-palette-trigger') await expect(control).toHaveCSS('border-top-width', '1px')
   }
+  const branchSummary = header.locator('#header-branch summary')
+  await expect.poll(() => branchSummary.evaluate(element => element.getBoundingClientRect().height)).toBe(controlHeight === 44 ? 44 : 48)
+  await expect(branchSummary).toHaveCSS('border-top-width', controlHeight === 44 ? '1px' : '0px')
   await expect(header.locator('h1#staff-header-page-title')).toBeVisible()
   await expect(page.locator('main h1:visible')).toHaveCount(0)
   await expect.poll(() => header.evaluate((element) =>
@@ -50,7 +53,16 @@ test('desktop shell separates global controls, page title and sidebar footer', a
   await expect(page.locator('#staff-header h1:visible')).toHaveCount(1)
   await expect(page.locator('#staff-header h1:visible')).not.toBeEmpty()
   await expect(page.locator('#main-sidebar #sidebar-home')).toHaveAttribute('href', /\/staff$/)
-  await page.locator('#main-sidebar #sidebar-home').click()
+  await expect(page.locator('#main-sidebar #sidebar-home')).toBeHidden()
+  const branchDetails = page.locator('#staff-header #header-branch')
+  const branchSummary = branchDetails.locator('summary')
+  const sidebarBox = (await page.locator('#main-sidebar').boundingBox())!
+  const branchBox = (await branchSummary.boundingBox())!
+  expect(branchBox.x - sidebarBox.x).toBe(8)
+  expect(branchBox.y - sidebarBox.y).toBe(8)
+  expect(sidebarBox.x + sidebarBox.width - branchBox.x - branchBox.width).toBe(8)
+  await branchSummary.click()
+  await page.locator('#branch-picker-home[href="/staff"]').click()
   await expect(page).toHaveURL(`${adminUrl}/staff/branches/select`)
   await page.locator('#branch-select-table tbody').getByRole('row').filter({
     has: page.getByText('E2E', { exact: true }),
@@ -59,12 +71,12 @@ test('desktop shell separates global controls, page title and sidebar footer', a
   await page.locator('[data-phx-main].phx-connected').waitFor()
   await expect(page.locator('#main-sidebar #nav-section-settings')).toBeVisible()
   await expect(page.locator('#main-sidebar .staff-sidebar-footer #staff-profile')).toBeVisible()
-  await expect(page.locator('#main-sidebar #header-branch, #main-sidebar #command-palette-trigger')).toHaveCount(0)
+  await expect(page.locator('#main-sidebar #command-palette-trigger')).toHaveCount(0)
 
-  const branchDetails = page.locator('#staff-header #header-branch')
-  const branchSummary = branchDetails.locator('summary')
   await expect(branchSummary).toContainText('E2E')
-  expect((await branchSummary.boundingBox())!.width).toBeLessThan(145)
+  await expect(branchSummary).not.toContainText('Delivest')
+  await expect(branchSummary.locator('img.staff-branch-mark:visible')).toHaveCount(1)
+  await expect(branchSummary.locator('svg')).toHaveCount(1)
   await expect.poll(() => branchSummary.locator('.staff-branch-label').evaluate(
     label => label.scrollWidth - label.clientWidth,
   )).toBeLessThanOrEqual(1)
@@ -147,6 +159,8 @@ test('profile, theme, search, and sidebar collapse work together', async ({ staf
   const group = sidebar.locator('#sidebar-group-menu-toggle')
   const submenu = sidebar.locator('#sidebar-product-section-tab-products')
   await expect(sidebar).toBeVisible()
+  await expect(sidebar.locator('#sidebar-home')).toBeVisible()
+  await expect(page.locator('#header-branch summary')).toHaveCSS('border-top-width', '1px')
   await expect(group.locator('.staff-sidebar-menu-icon')).toBeVisible()
   await expect(group.locator('span')).toBeHidden()
   await expect(submenu).toBeHidden()
