@@ -191,7 +191,9 @@ test('settings use the existing desktop sidebar and a mobile navigation row', as
         }
       } else expect(links).toEqual(expectedLinks)
     } else expectedLinks = links
-    expect(sidebar!.width).toBe(240)
+    expect(sidebar!.x).toBe(8)
+    expect(sidebar!.width).toBe(208)
+    expect(mainBox!.x).toBe(224)
     expect(box!.x).toBeGreaterThanOrEqual(sidebar!.x)
     expect(box!.x + box!.width).toBeLessThanOrEqual(sidebar!.x + sidebar!.width)
 
@@ -199,6 +201,9 @@ test('settings use the existing desktop sidebar and a mobile navigation row', as
     const summary = await page.locator('#staff-header #header-branch summary').boundingBox()
     expect(header).not.toBeNull()
     expect(summary).not.toBeNull()
+    expect(header!.x).toBe(224)
+    expect(summary!.x - sidebar!.x).toBe(8)
+    expect(sidebar!.x + sidebar!.width - summary!.x - summary!.width).toBe(8)
     expect(summary!.y).toBeGreaterThanOrEqual(sidebar!.y)
     expect(summary!.y + summary!.height).toBeLessThanOrEqual(sidebar!.y + sidebar!.height)
   }

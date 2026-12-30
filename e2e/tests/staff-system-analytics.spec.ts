@@ -127,3 +127,45 @@ test('network overview compares two branches without changing the working branch
     .not.toBe(await page.locator('#network-compare-right').inputValue())
   await expect(page.locator('#header-branch summary')).toContainText('E2E')
 })
+
+test('network header controls keep their size and palette on desktop and mobile', async ({ staff }) => {
+  const page = await staff('e2e_admin')
+  await branchPage(page, 'dashboard')
+  await page.goto(`${adminUrl}/staff/network`)
+  await page.locator('[data-phx-main].phx-connected').waitFor()
+
+  const compare = page.locator('#staff-header-page-actions #network-compare-button')
+  const toggle = page.locator('#header-sidebar-toggle')
+  const icon = toggle.locator('svg[data-lucide="panel-left"]')
+
+  for (const width of [1440, 390]) {
+    await page.setViewportSize({ width, height: 900 })
+    for (const theme of ['light', 'dark'] as const) {
+      await page.evaluate(value => { document.documentElement.dataset.theme = value }, theme)
+      const palette = theme === 'light'
+        ? { surface: 'rgb(255, 255, 255)', border: 'rgb(222, 222, 227)', ink: 'rgb(101, 101, 110)' }
+        : { surface: 'rgb(35, 35, 39)', border: 'rgb(64, 64, 71)', ink: 'rgb(182, 180, 189)' }
+
+      await expect(compare).toBeVisible()
+      await expect(compare).toHaveClass(/\bstaff-button-primary\b/)
+      await expect(compare).toHaveCSS('background-color', 'rgb(72, 72, 72)')
+      await expect(compare).toHaveCSS('color', 'rgb(255, 255, 255)')
+      await expect(compare).toHaveCSS('font-size', '14px')
+      await expect(compare).toHaveCSS('font-weight', '580')
+      await expect(compare).toHaveCSS('border-radius', '8px')
+      expect((await compare.boundingBox())?.height).toBe(36)
+
+      await expect(toggle).toBeVisible()
+      expect((await toggle.boundingBox())?.width).toBe(36)
+      expect((await toggle.boundingBox())?.height).toBe(36)
+      await expect(toggle).toHaveCSS('background-color', palette.surface)
+      await expect(toggle).toHaveCSS('border-top-color', palette.border)
+      await expect(toggle).toHaveCSS('border-radius', '8px')
+      await expect(icon).toBeVisible()
+      await expect(icon).toHaveCSS('stroke-width', '1.7px')
+      await expect(icon).toHaveCSS('width', '22px')
+      await expect(icon).toHaveCSS('height', '22px')
+      await expect(icon).toHaveCSS('color', palette.ink)
+    }
+  }
+})
