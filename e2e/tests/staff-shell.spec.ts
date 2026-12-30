@@ -61,6 +61,15 @@ test('desktop shell separates global controls, page title and sidebar footer', a
   expect(branchBox.x - sidebarBox.x).toBe(8)
   expect(branchBox.y - sidebarBox.y).toBe(8)
   expect(sidebarBox.x + sidebarBox.width - branchBox.x - branchBox.width).toBe(8)
+  await expect(branchSummary).not.toHaveCSS('box-shadow', 'none')
+  await expect(branchSummary.locator('img.staff-branch-mark')).toHaveAttribute('src', /\/images\/admin\/logo-gray(?:-[a-f0-9]+)?\.svg(?:\?.*)?$/)
+  await expect(branchSummary.locator('img.staff-branch-mark')).toHaveCSS('width', '20px')
+  await expect(branchSummary.locator('.staff-branch-label')).toHaveCSS('text-align', 'center')
+  await expect.poll(async () => {
+    const label = (await branchSummary.locator('.staff-branch-label').boundingBox())!
+    const summary = (await branchSummary.boundingBox())!
+    return Math.abs(label.x + label.width / 2 - summary.x - summary.width / 2)
+  }).toBeLessThanOrEqual(2)
   await branchSummary.click()
   await page.locator('#branch-picker-home[href="/staff"]').click()
   await expect(page).toHaveURL(`${adminUrl}/staff/branches/select`)
@@ -106,6 +115,7 @@ test('profile, theme, search, and sidebar collapse work together', async ({ staf
 
   const trigger = page.locator('#main-sidebar #staff-profile-trigger')
   const menu = page.locator('#staff-profile-menu')
+  await expect(trigger).not.toHaveCSS('box-shadow', 'none')
   await trigger.click()
   await expect(trigger).toHaveAttribute('aria-expanded', 'true')
   await expect(menu).toBeVisible()
@@ -155,7 +165,9 @@ test('profile, theme, search, and sidebar collapse work together', async ({ staf
   const sidebarToggle = page.locator('#header-sidebar-toggle')
   await sidebarToggle.click()
   await expect(page.locator('html')).toHaveAttribute('data-sidebar-collapsed', '')
+  await expect(trigger).toHaveCSS('box-shadow', 'none')
   const sidebar = page.locator('#main-sidebar')
+  await expect(sidebar.locator('#sidebar-home img')).toHaveAttribute('src', /\/images\/admin\/logo-gray(?:-[a-f0-9]+)?\.svg(?:\?.*)?$/)
   const group = sidebar.locator('#sidebar-group-menu-toggle')
   const submenu = sidebar.locator('#sidebar-product-section-tab-products')
   await expect(sidebar).toBeVisible()
@@ -266,6 +278,7 @@ test('mobile sidebar opens from header and closes after navigation', async ({ st
     await page.locator('#staff-profile-trigger').click()
     const mobileMenu = page.locator('#staff-profile-menu')
     await expect(mobileMenu).toBeVisible()
+    await expect(page.locator('#staff-profile-trigger')).not.toHaveCSS('box-shadow', 'none')
     const menuBox = await mobileMenu.boundingBox()
     expect(menuBox).not.toBeNull()
     expect(menuBox!.x + menuBox!.width).toBeLessThanOrEqual(width)
