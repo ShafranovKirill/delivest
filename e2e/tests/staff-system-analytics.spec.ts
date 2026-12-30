@@ -8,7 +8,7 @@ test('data and system exposes metrics, journal, raw logs and errors', async ({ s
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.goto(`${adminUrl}/staff/diagnostics`)
   await page.locator('[data-phx-main].phx-connected').waitFor()
-  const navigation = page.locator('main #data-system-navigation')
+  const navigation = page.locator('#staff-context-navigation #data-system-navigation')
 
   for (const path of ['/staff/logs/errors', '/staff/logs', '/staff/logs/raw', '/staff/diagnostics']) {
     const link = navigation.locator(`a[href="${path}"]`)

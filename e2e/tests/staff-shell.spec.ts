@@ -11,7 +11,6 @@ const shellIds = [
   'header-branch',
   'staff-profile-trigger',
   'staff-profile-menu',
-  'command-palette-trigger',
   'command-palette',
 ]
 
@@ -21,20 +20,23 @@ async function expectNoHorizontalOverflow(page: Page) {
   )).toBeLessThanOrEqual(1)
 }
 
-async function expectGlobalHeader(page: Page, controlHeight: 36 | 44 = 36) {
+async function expectGlobalHeader(page: Page) {
   const header = page.locator('#staff-header')
   await expect(header.locator('#header-branch')).toBeVisible()
-  await expect(header.locator('#command-palette-trigger')).toBeVisible()
+  await expect(header.locator('#command-palette-trigger')).toHaveCount(0)
   await expect(header.locator('#staff-header-separator')).toBeHidden()
-  for (const selector of ['#header-sidebar-toggle', '#command-palette-trigger']) {
-    const control = header.locator(selector)
-    await expect.poll(() => control.evaluate(element => element.getBoundingClientRect().height)).toBe(controlHeight)
-    if (selector !== '#command-palette-trigger') await expect(control).toHaveCSS('border-top-width', '1px')
-  }
+  const toggle = header.locator('#header-sidebar-toggle')
+  await expect.poll(() => toggle.evaluate(element => element.getBoundingClientRect().height)).toBe(36)
+  await expect(toggle).toHaveCSS('border-top-width', '1px')
+  await expect(toggle.locator('svg')).toHaveCSS('width', '22px')
+  await expect(toggle.locator('svg')).toHaveCSS('height', '22px')
   const branchSummary = header.locator('#header-branch summary')
-  await expect.poll(() => branchSummary.evaluate(element => element.getBoundingClientRect().height)).toBe(controlHeight === 44 ? 44 : 40)
-  await expect(branchSummary).toHaveCSS('border-top-width', controlHeight === 44 ? '1px' : '0px')
+  const mobile = page.viewportSize()!.width < 720
+  await expect.poll(() => branchSummary.evaluate(element => element.getBoundingClientRect().height)).toBe(mobile ? 44 : 40)
+  await expect(branchSummary).toHaveCSS('border-top-width', mobile ? '1px' : '0px')
   await expect(header.locator('h1#staff-header-page-title')).toBeVisible()
+  await expect(header.locator('h1#staff-header-page-title')).toHaveCSS('font-size', '18px')
+  await expect(header.locator('h1#staff-header-page-title')).toHaveCSS('font-weight', '500')
   await expect(page.locator('main h1:visible')).toHaveCount(0)
   await expect.poll(() => header.evaluate((element) =>
     Math.round(element.getBoundingClientRect().height),
@@ -174,7 +176,7 @@ test('profile, theme, search, and sidebar collapse work together', async ({ staf
   await expect(menu).toBeHidden()
 
   const palette = page.locator('dialog#command-palette')
-  await page.locator('#staff-header #command-palette-trigger').click()
+  await page.keyboard.press('ControlOrMeta+k')
   await expect(palette).toBeVisible()
   await expect(page.locator('#command-palette').getByRole('combobox')).toBeFocused()
   await page.keyboard.press('Escape')
@@ -229,7 +231,7 @@ test('profile, theme, search, and sidebar collapse work together', async ({ staf
   expect(menuBox!.y).toBeGreaterThanOrEqual(0)
   expect(menuBox!.y + menuBox!.height).toBeLessThanOrEqual(900)
   await page.keyboard.press('Escape')
-  await page.locator('#staff-header #command-palette-trigger').click()
+  await page.keyboard.press('ControlOrMeta+k')
   await expect(palette).toBeVisible()
   await page.keyboard.press('Escape')
 })
@@ -244,7 +246,7 @@ test('floating desktop sidebar stays pinned in a half-width window', async ({ st
   await expect(sidebar).toBeVisible()
   await expect(page.locator('#staff-sidebar-overlay')).toBeHidden()
   await expect(toggle).toHaveAttribute('aria-expanded', 'true')
-  await expect(page.locator('#command-palette-trigger svg[data-lucide="search"]')).toBeVisible()
+  await expect(page.locator('#command-palette-trigger')).toHaveCount(0)
   const bounds = await sidebar.boundingBox()
   expect(bounds!.x).toBeGreaterThan(0)
   expect(bounds!.y).toBeGreaterThan(0)
@@ -273,7 +275,7 @@ test('mobile sidebar opens from header and closes after navigation', async ({ st
     await expect(sidebar).toBeHidden()
     await expect(openToggle).toBeVisible()
     await expect(openToggle).toHaveAttribute('aria-expanded', 'false')
-    await expectGlobalHeader(page, 44)
+    await expectGlobalHeader(page)
     await expect.poll(async () => (await page.locator('#staff-header').boundingBox())?.x).toBe(0)
     await expect.poll(() => page.locator('.staff-shell-content').evaluate((el) => getComputedStyle(el).marginLeft)).toBe('0px')
     await expectNoHorizontalOverflow(page)

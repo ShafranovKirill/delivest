@@ -58,21 +58,15 @@ test('staff page navigation and actions are present in the initial HTML', async 
   }
 })
 
-test('mobile settings and order navigation stay directly below the global header', async ({ staff }) => {
+test('mobile settings and order navigation stay in the global header', async ({ staff }) => {
   const page = await staff('e2e_admin')
   await page.setViewportSize({ width: 390, height: 844 })
   await page.goto(`${adminUrl}/staff/branches/${branchSlug}/edit`)
   await page.locator('[data-phx-main].phx-connected').waitFor()
 
-  const settings = page.locator('#settings-navigation')
-  await expect(settings).toBeVisible()
-  const header = page.locator('#staff-header')
-  const navigationBar = page.locator('#staff-context-navigation')
-  await expect(header).toHaveCSS('border-bottom-width', '0px')
-  await expect(navigationBar).toHaveCSS('border-bottom-width', '1px')
-  const headerBackground = await header.evaluate(element => getComputedStyle(element).backgroundColor)
-  await expect(navigationBar).toHaveCSS('background-color', headerBackground)
-  await expect.poll(async () => (await navigationBar.boundingBox())?.y).toBe((await header.boundingBox())?.height)
+  const settings = page.locator('.staff-header-title-wrap .staff-header-title-picker')
+  await expect(settings.locator('summary')).toBeVisible()
+  await expect(page.locator('#branch-content-navigation')).toBeVisible()
   await expect(settings.locator('[aria-current="page"]')).toHaveCount(1)
   await expectPageFrame(page, 'Настройки филиала')
 
@@ -82,7 +76,6 @@ test('mobile settings and order navigation stay directly below the global header
   await expect(page.locator('main #orders-filters #order-status-tabs')).toBeVisible()
   await expect(page.locator('#main-sidebar #order-status-tabs, #main-sidebar #sidebar-order-status-tabs, #staff-context-navigation #order-status-tabs')).toHaveCount(0)
   await expect(page.locator('#sidebar-group-orders a[href*="status="], #staff-context-navigation a[href*="status="]')).toHaveCount(0)
-  await expect.poll(async () => (await page.locator('#staff-context-navigation').boundingBox())?.y).toBe((await header.boundingBox())?.height)
   await page.locator('main #order-status-select').click()
   await page.locator('[data-action-id="order-status-tab-cancelled"]').click()
   await expect(page).toHaveURL(/status=cancelled/)
@@ -105,7 +98,11 @@ test('orders keep their authorized sections in the shared navigation on direct l
       : mobileNavigation
     await expect(navigation).toBeVisible()
     if (width < 720) {
-      await expect.poll(async () => (await navigation.boundingBox())?.y).toBe((await page.locator('#staff-header').boundingBox())?.height)
+      await expect.poll(async () => {
+        const tab = (await navigation.locator('a[aria-current="page"]').boundingBox())!
+        const head = (await page.locator('#staff-header').boundingBox())!
+        return Math.abs(head.y + head.height - tab.y - tab.height - 8)
+      }).toBeLessThanOrEqual(1)
     }
     const allOrders = navigation.locator('a[href$="/orders"]').first()
     const newOrder = navigation.locator('a[href$="/orders/new"]').first()
@@ -484,4 +481,71 @@ test('standalone payment form Save is associated with its page action', async ({
       }
     }
   }
+})
+
+test('sibling routes move from the expanded sidebar into header tabs when collapsed', async ({ staff }) => {
+  const page = await staff('e2e_admin')
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await branchPage(page, 'products')
+
+  const tabs = page.locator('#staff-context-navigation .staff-header-route-tabs:not(.staff-header-inner-tabs)')
+  const active = tabs.locator('[aria-current="page"]')
+  await expect(tabs).toBeHidden()
+  await expect(page.locator('#main-sidebar #sidebar-product-section-tab-products')).toBeVisible()
+  await page.locator('#header-sidebar-toggle').click()
+  await expect(tabs).toBeVisible()
+  await expect(active).toHaveCount(1)
+  await expect(active).toHaveCSS('height', '32px')
+  await expect(active).toHaveCSS('font-size', '14px')
+  await expect(active.locator('svg')).toHaveCSS('width', '16px')
+  await expect(page.locator('#main-sidebar #sidebar-product-section-tab-products')).toBeHidden()
+  await page.locator('#header-sidebar-toggle').click()
+  await expect(tabs).toBeHidden()
+})
+
+test('double navigation keeps inner tabs and offers upper routes from the title', async ({ staff }) => {
+  const page = await staff('e2e_admin')
+  for (const { width, path, innerId } of [
+    { width: 1440, path: `/staff/branches/${branchSlug}/edit`, innerId: 'branch-content-navigation' },
+    { width: 390, path: `/staff/branches/${branchSlug}/edit`, innerId: 'branch-content-navigation' },
+    { width: 390, path: '/staff/settings/data-transfer?branch=e2e', innerId: 'data-system-navigation' },
+  ]) {
+    await page.setViewportSize({ width, height: 900 })
+    await page.goto(`${adminUrl}${path}`)
+    await page.locator('[data-phx-main].phx-connected').waitFor()
+    if (width === 1440) {
+      await expect(page.locator('.staff-header-title-wrap .staff-header-title-picker')).toBeHidden()
+      await page.locator('#header-sidebar-toggle').click()
+    }
+    const inner = page.locator(`#${innerId}`)
+    const upper = page.locator('#staff-context-navigation .staff-header-route-tabs:not(.staff-header-inner-tabs)')
+    const picker = page.locator('.staff-header-title-wrap .staff-header-title-picker')
+    await expect(inner).toBeVisible()
+    await expect(upper).toBeHidden()
+    await expect(picker.locator('summary')).toBeVisible()
+    await picker.locator('summary').click()
+    await expect(picker.locator('.staff-header-title-menu')).toBeVisible()
+    await expect(picker.locator('.staff-header-title-option[aria-current="page"]')).toHaveCount(1)
+    await page.keyboard.press('Escape')
+    await expect(picker.locator('.staff-header-title-menu')).toBeHidden()
+    await expect(picker.locator('summary')).toBeFocused()
+    await picker.locator('summary').click()
+    const destination = picker.locator('.staff-header-title-option:not([aria-current])').first()
+    const href = await destination.getAttribute('href')
+    await destination.click()
+    await expect(page).toHaveURL(`${adminUrl}${href}`)
+  }
+})
+
+test('mobile sibling tabs stay available without inner navigation', async ({ staff }) => {
+  const page = await staff('e2e_admin')
+  await page.setViewportSize({ width: 390, height: 844 })
+  await branchPage(page, 'products')
+  const tabs = page.locator('#staff-context-navigation .staff-header-route-tabs:not(.staff-header-inner-tabs)')
+  await expect(tabs).toBeVisible()
+  await expect(tabs.locator('[aria-current="page"]')).toHaveCount(1)
+  await expect(page.locator('#main-sidebar')).toBeHidden()
+  await expect.poll(() => page.evaluate(() =>
+    document.documentElement.scrollWidth - document.documentElement.clientWidth,
+  )).toBeLessThanOrEqual(1)
 })

@@ -252,11 +252,15 @@ test('sidebar accordion and compact icon rail keep the navigation row', async ({
   await expect(page.locator('#main-sidebar')).toBeVisible()
   await expect(page.locator('#sidebar-product-section-tab-products')).toBeHidden()
   await expect(navigation).toBeVisible()
-  await expect(navigation.locator('a svg')).toHaveCount(0)
+  await expect(navigation.locator('a svg').first()).toBeVisible()
   await expect.poll(async () => (await page.locator('#main-sidebar').boundingBox())?.width).toBe(48)
-  await expect.poll(async () => (await navigation.boundingBox())?.x).toBe(64)
-  await expect.poll(async () => (await navigation.boundingBox())?.width).toBe(1856)
-  await expect.poll(async () => (await navigation.boundingBox())?.y).toBe((await header.boundingBox())!.height)
+  await expect.poll(async () => (await navigation.boundingBox())?.x).toBeGreaterThanOrEqual((await header.boundingBox())!.x)
+  await expect.poll(async () => (await navigation.boundingBox())?.width).toBeLessThanOrEqual((await header.boundingBox())!.width)
+  await expect.poll(async () => {
+    const tab = (await navigation.locator('a[aria-current="page"]').boundingBox())!
+    const head = (await header.boundingBox())!
+    return Math.abs(head.y + head.height - tab.y - tab.height - 8)
+  }).toBeLessThanOrEqual(1)
   await page.screenshot({ path: test.info().outputPath('navigation-desktop-icon-sidebar.png'), animations: 'disabled' })
   await page.locator('#header-sidebar-toggle').click()
   await expect(page.locator('#main-sidebar')).toBeVisible()

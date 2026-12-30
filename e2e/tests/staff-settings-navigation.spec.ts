@@ -16,7 +16,7 @@ const settings = [
 ]
 
 async function searchFor(page: Page, query: string) {
-  await page.locator('#staff-header #command-palette-trigger').click()
+  await page.keyboard.press('ControlOrMeta+k')
   const palette = page.locator('#command-palette')
   await expect(palette).toBeVisible()
   await palette.getByRole('combobox').fill(query)
@@ -201,20 +201,15 @@ test('settings use the existing desktop sidebar and a mobile navigation row', as
   for (const path of paths) {
     await page.goto(`${adminUrl}${path}`)
     await page.locator('[data-phx-main].phx-connected').waitFor()
-    await expect(page.locator('#staff-context-navigation #settings-navigation')).toBeVisible()
-    if (path.startsWith('/staff/settings?')) {
-      await expect(page.locator('#settings-navigation [aria-current="page"]')).toHaveCount(1)
-      await expect(page.locator('#settings-nav-settings')).toHaveAttribute('aria-current', 'page')
+    const upper = page.locator('#staff-context-navigation #settings-navigation')
+    const picker = page.locator('.staff-header-title-wrap .staff-header-title-picker')
+    if (await picker.count()) {
+      await expect(picker.locator('summary')).toBeVisible()
+      await expect(upper).toHaveCount(0)
+      await expect(page.locator('#staff-context-navigation .staff-header-inner-tabs')).toBeVisible()
     } else {
-      await expect.poll(async () => {
-        return page.locator('#settings-navigation').evaluate(nav => {
-          const active = nav.querySelector('[aria-current="page"]')
-          if (!active) return false
-          const navRect = nav.getBoundingClientRect()
-          const activeRect = active.getBoundingClientRect()
-          return activeRect.left >= navRect.left - 2 && activeRect.right <= navRect.right + 2
-        })
-      }).toBe(true)
+      await expect(upper).toBeVisible()
+      await expect(upper.locator('[aria-current="page"]')).toHaveCount(1)
     }
     const header = await page.locator('#staff-header').boundingBox()
     const summary = await page.locator('#staff-header #header-branch summary').boundingBox()
@@ -231,7 +226,7 @@ test('network navigation keeps scoped products unavailable and asks for a branch
   await page.goto(`${adminUrl}/staff/network`)
   await page.locator('[data-phx-main].phx-connected').waitFor()
 
-  await page.locator('#command-palette-trigger').click()
+  await page.keyboard.press('ControlOrMeta+k')
   await page.locator('#command-palette').getByRole('combobox').fill('Продукты')
   const productLink = page.locator('[data-command-result="page-products"]')
   await expect(productLink).toHaveCount(0)
@@ -252,7 +247,7 @@ test('network navigation keeps scoped products unavailable and asks for a branch
   await expect(page).toHaveURL(`${adminUrl}/staff/network`)
   await page.locator('[data-phx-main].phx-connected').waitFor()
 
-  await page.locator('#command-palette-trigger').click()
+  await page.keyboard.press('ControlOrMeta+k')
   await expect(page.locator('#command-palette')).toBeVisible()
   await page.locator('#command-palette').getByRole('combobox').fill('Новый заказ')
   const newOrder = page.locator('[data-command-result="page-orders_new"]')
@@ -317,7 +312,7 @@ for (const width of [1440, 390]) {
     for (const removed of ['brand', 'hours', 'delivery_zones', 'order_settings', 'loyalty_settings', 'team', 'roles_settings', 'delivery_settings', 'branch_settings']) {
       await expect(nav.locator(`#${prefix}settings-nav-${removed}`)).toHaveCount(0)
     }
-    const group = nav.locator(`#${prefix}settings-nav-system`)
+    const group = page.locator(`#${prefix}settings-nav-system`)
     await group.click()
     const transfer = page.locator('#settings-home-data_transfer')
     await expect(transfer).toHaveAttribute('href', '/staff/settings/data-transfer?branch=e2e')
@@ -339,7 +334,8 @@ for (const width of [1440, 390]) {
     await page.screenshot({ path: test.info().outputPath('data-transfer-page.png'), animations: 'disabled' })
     await branch.click()
     await expect(page).toHaveURL(/\/staff\/branches\/e2e\/edit\/snapshot$/)
-    await expect(nav.locator(`#${prefix}settings-nav-branches`)).toHaveAttribute('aria-current', 'page')
+    await expect(page.locator(`#${prefix}settings-nav-branches`)).toHaveAttribute('aria-current', 'page')
+    if (width === 390) await page.locator('.staff-header-title-picker summary').click()
     await group.click()
     await transfer.click()
     await expect(branch).toBeVisible()
