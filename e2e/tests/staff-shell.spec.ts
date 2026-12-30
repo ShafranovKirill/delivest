@@ -63,7 +63,8 @@ test('desktop shell separates global controls, page title and sidebar footer', a
   expect(sidebarBox.x + sidebarBox.width - branchBox.x - branchBox.width).toBe(8)
   await expect(branchSummary).not.toHaveCSS('box-shadow', 'none')
   await expect(branchSummary.locator('img.staff-branch-mark')).toHaveAttribute('src', /\/images\/admin\/logo-gray(?:-[a-f0-9]+)?\.svg(?:\?.*)?$/)
-  await expect(branchSummary.locator('img.staff-branch-mark')).toHaveCSS('width', '20px')
+  await expect(branchSummary.locator('img.staff-branch-mark')).toHaveCSS('width', '30px')
+  await expect(branchSummary.locator('img.staff-branch-mark')).toHaveCSS('height', '30px')
   await expect(branchSummary.locator('.staff-branch-label')).toHaveCSS('text-align', 'left')
   await expect(branchSummary.locator('.staff-branch-label')).toHaveCSS('font-weight', '500')
   await expect.poll(async () => {
@@ -71,6 +72,11 @@ test('desktop shell separates global controls, page title and sidebar footer', a
     const label = (await branchSummary.locator('.staff-branch-label').boundingBox())!
     return label.x - mark.x - mark.width
   }).toBe(8)
+  await expect.poll(async () => {
+    const mark = (await branchSummary.locator('.staff-branch-mark').boundingBox())!
+    const label = (await branchSummary.locator('.staff-branch-label').boundingBox())!
+    return Math.abs(mark.height - label.height)
+  }).toBeLessThanOrEqual(1)
   await branchSummary.click()
   const branchMenu = page.locator('#header-branch-menu')
   const branchOptions = branchMenu.locator('a[data-branch-option]')
