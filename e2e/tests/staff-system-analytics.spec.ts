@@ -91,11 +91,28 @@ test('network overview compares two branches without changing the working branch
     await expect(page.locator('#staff-page-header')).not.toContainText(label)
   }
   await expect(page.locator('#statistics-sales-detail')).not.toContainText('Завершённые заказы учитываются по дате создания в часовом поясе сети')
-  for (const id of ['network-products-detail', 'network-categories-detail', 'network-branches-detail']) {
+  for (const id of [
+    'network-products-detail',
+    'network-categories-detail',
+    'network-branches-detail',
+    'network-sales-breakdown',
+    'statistics-chart-revenue-data',
+  ]) {
     const detail = page.locator(`#${id}`)
-    await detail.locator('summary').click()
+    const summary = detail.locator('summary')
+    const chevron = summary.locator('.staff-disclosure-chevron')
+    await expect(summary).toHaveCSS('list-style-type', 'none')
+    await expect(chevron).toBeVisible()
+    const summaryBox = await summary.boundingBox()
+    const chevronBox = await chevron.boundingBox()
+    expect(summaryBox).not.toBeNull()
+    expect(chevronBox).not.toBeNull()
+    expect(chevronBox!.x).toBeGreaterThan(summaryBox!.x + summaryBox!.width / 2)
+    await summary.click()
     await expect(detail).toHaveAttribute('open', '')
   }
+  await expect(page.getByRole('heading', { name: 'Топ-5 товаров' })).toHaveCount(0)
+  await expect(page.getByRole('heading', { name: 'Топ-5 категорий' })).toHaveCount(0)
   await headerAction.click()
   await expect(page.locator('#network-comparison-panel')).toBeVisible()
   await expect(page.locator('#network-compare-left')).toBeVisible()
