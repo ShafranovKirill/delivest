@@ -1,17 +1,17 @@
 import { adminUrl } from '../support/env'
 import { expect, test } from '../support/test'
 
-const productsUrl = `${adminUrl}/staff/b/e2e-pagination/products?page=1&page_size=10`
+const productsUrl = `${adminUrl}/staff/b/e2e-pagination/products?page=1&page_size=20`
 
 test('product bulk selection is scoped to the visible page and filters', async ({ staff }) => {
   const page = await staff('e2e_admin')
   await page.goto(productsUrl)
   await page.locator('[data-phx-main].phx-connected').waitFor()
 
-  const rows = page.locator('#products input[form="product-selection"]')
+  const rows = page.locator('tbody#products tr[id] input[form="product-selection"]')
   const bar = page.locator('#product-selection-bar')
   const selectPage = page.locator('#product-select-page-header')
-  await expect(rows).toHaveCount(10)
+  await expect(rows).toHaveCount(20)
   await expect(bar).toHaveCount(0)
 
   await rows.first().press('Space')
@@ -23,8 +23,8 @@ test('product bulk selection is scoped to the visible page and filters', async (
   await expect(bar).toHaveCount(0)
 
   await selectPage.check()
-  await expect(rows.and(page.locator(':checked'))).toHaveCount(10)
-  await expect(bar.getByRole('status')).toContainText(/\b10\b/)
+  await expect(rows.and(page.locator(':checked'))).toHaveCount(20)
+  await expect(bar.getByRole('status')).toContainText(/\b20\b/)
 
   await page.locator('[data-slot=pagination] nav a').last().click()
   await expect(page).toHaveURL(/(?:\?|&)page=2(?:&|$)/)

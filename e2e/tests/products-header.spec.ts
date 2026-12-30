@@ -20,33 +20,33 @@ const sections: Section[] = [
 ]
 
 const productNavigation = (page: Page) =>
-  page.locator('#staff-context-navigation #staff-section-navigation')
+  page.locator('#main-sidebar')
 
 async function expectSectionPage(page: Page, section: Section) {
   const toolbar = page.locator(`main #${section.toolbar}.staff-page-toolbar`)
   const nav = productNavigation(page)
-  const actions = toolbar.locator('.staff-page-toolbar-actions')
-  const selected = nav.locator(`[id$="product-section-tab-${section.key}"]`)
+  const actions = section.key === 'products' || section.key === 'stops'
+    ? page.getByRole('banner') : toolbar.locator('.staff-page-toolbar-actions')
+  const selected = nav.locator(`#sidebar-product-section-tab-${section.key}`)
 
-  await expect(page.locator('#staff-header h1')).toHaveCount(0)
+  if ((page.viewportSize()?.width ?? 1440) < 640) {
+    await expect(page.getByRole('banner').getByRole('heading', { name: 'Меню' })).toBeVisible()
+    const sectionNav = page.getByRole('banner').getByRole('navigation', { name: 'Разделы страницы' })
+    await expect(sectionNav.getByRole('link')).toHaveCount(sections.length + 1)
+    await expect(sectionNav.getByRole('link', { name: section.title, exact: true })).toHaveAttribute('aria-current', 'page')
+  } else {
+    await expect(page.getByRole('banner').getByRole('heading', { name: section.title, exact: true })).toBeVisible()
+  }
   await expect(page.locator('main h1:not(.sr-only):visible')).toHaveCount(0)
-  await expect(toolbar.locator('h1.sr-only')).toHaveText(section.title)
-  await expect(nav.locator('[id*="product-section-tab-"]')).toHaveCount(sections.length + 1)
+  if (section.key === 'collections') await expect(toolbar).toHaveCount(0)
+  else await expect(toolbar).toBeVisible()
+  await expect(nav.locator('[id^="sidebar-product-section-tab-"]')).toHaveCount(sections.length + 1)
   await expect(selected).toHaveAttribute('aria-current', 'page')
-  await expect(nav.locator('[aria-current="page"]')).toHaveCount(1)
   if (section.action) await expect(actions.locator(section.action)).toBeVisible()
-  else await expect(actions).toHaveCount(0)
-  await expect.poll(() => page.locator('#staff-header').evaluate((element) =>
-    Math.round(element.getBoundingClientRect().height),
-  )).toBe(48)
+  else await expect(toolbar.locator('.staff-page-toolbar-actions')).toHaveCount(0)
   await expect.poll(() => page.evaluate(() =>
     document.documentElement.scrollWidth - document.documentElement.clientWidth,
   )).toBeLessThanOrEqual(1)
-  await expect.poll(() => nav.evaluate((element) => {
-    const tab = element.querySelector('[aria-current="page"]')!.getBoundingClientRect()
-    const viewport = element.getBoundingClientRect()
-    return tab.left >= viewport.left - 1 && tab.right <= viewport.right + 1
-  })).toBe(true)
 }
 
 test('product tabs and page title render before JavaScript connects', async ({ browser, staff }) => {
@@ -58,15 +58,21 @@ test('product tabs and page title render before JavaScript connects', async ({ b
   try {
     const page = await context.newPage()
     await page.goto(`${adminUrl}/staff/b/e2e/products/tags`)
-    const toolbar = page.locator('main #tags-toolbar.staff-page-toolbar')
+    if (await page.locator('#branch-select-page').isVisible()) {
+      await page.locator('#branch-select-table tbody').getByRole('row').filter({
+        has: page.getByText('E2E', { exact: true }),
+      }).getByRole('link', { name: 'Перейти' }).click()
+    }
+    const toolbar = page.locator('#tags-toolbar.staff-page-toolbar')
     await expect(page.locator('main h1:not(.sr-only):visible')).toHaveCount(0)
-    await expect(toolbar.locator('h1.sr-only')).toHaveText('Теги')
-    await expect(productNavigation(page).locator('[id*="product-section-tab-"]')).toHaveCount(sections.length + 1)
-    await expect(productNavigation(page).locator('[id$="product-section-tab-tags"]')).toHaveAttribute('aria-current', 'page')
+    await expect(page.getByRole('banner').getByRole('heading', { name: 'Теги' })).toBeVisible()
+    await expect(toolbar).toBeVisible()
+    await expect(productNavigation(page).locator('[id^="sidebar-product-section-tab-"]')).toHaveCount(sections.length + 1)
+    await expect(productNavigation(page).locator('#sidebar-product-section-tab-tags')).toHaveAttribute('aria-current', 'page')
     await expect(toolbar.locator('.staff-page-toolbar-actions a[href$="/products/tags/new"]')).toBeVisible()
-    await expect.poll(() => page.locator('#staff-header').evaluate(e =>
-      Math.round(e.getBoundingClientRect().height),
-    )).toBe(48)
+    await expect.poll(() => page.locator('#staff-header').evaluate(header =>
+      Math.round(header.getBoundingClientRect().height),
+    )).toBeGreaterThanOrEqual(48)
   } finally {
     await context.close()
   }
@@ -76,13 +82,13 @@ test('all product sections keep selected local navigation and actions', async ({
   const page = await staff('e2e_admin')
   await page.setViewportSize({ width: 1440, height: 900 })
   await branchPage(page, sections[0].path)
-  const initialTabs = await productNavigation(page).locator('[id*="product-section-tab-"]').evaluateAll(elements =>
+  const initialTabs = await productNavigation(page).locator('[id^="sidebar-product-section-tab-"]').evaluateAll(elements =>
     elements.map(element => element.id))
   for (const section of sections) {
-    await productNavigation(page).locator(`[id$="product-section-tab-${section.key}"]`).click()
+    await productNavigation(page).locator(`#sidebar-product-section-tab-${section.key}`).click()
     await expectSectionPage(page, section)
     await expect(page).toHaveURL(new RegExp(`/staff/b/e2e/${section.path}$`))
-    const tabs = await productNavigation(page).locator('[id*="product-section-tab-"]').evaluateAll(elements =>
+    const tabs = await productNavigation(page).locator('[id^="sidebar-product-section-tab-"]').evaluateAll(elements =>
       elements.map(element => element.id))
     expect(tabs).toEqual(initialTabs)
   }
@@ -103,23 +109,19 @@ test('collections open separate popular and recommended settings', async ({ staf
   await expect(page.locator('#collections-suggested a[href$="/products/suggested"]')).toBeVisible()
 
   await page.locator('#collections-popular a').click()
-  await expect(productNavigation(page).locator('[id$="product-section-tab-collections"]')).toHaveAttribute('aria-current', 'page')
-  await expect(page.locator('#popular-toolbar a[href$="/products/collections"]')).toBeVisible()
-  await expect(page.locator('#popular-toolbar h1:not(.sr-only)')).toHaveText('Популярные товары')
-  await expect(page.locator('#popular-toolbar h1:not(.sr-only)')).toBeVisible()
+  await expect(productNavigation(page).locator('#sidebar-product-section-tab-collections')).toHaveAttribute('aria-current', 'page')
+  await expect(page.getByRole('banner').getByRole('heading', { name: 'Популярные товары' })).toBeVisible()
   await expect(page.locator('#collections-tab-suggested')).toHaveCount(0)
   await expect(page.locator('#popular-toolbar button[form="popular-settings"]')).toBeVisible()
 
-  await page.locator('#popular-toolbar a[href$="/products/collections"]').click()
+  await page.getByRole('banner').getByRole('link', { name: 'Назад' }).click()
   await expect(page.locator('#collections-suggested a[href$="/products/suggested"]')).toBeVisible()
   await page.locator('#collections-suggested a').click()
-  await expect(productNavigation(page).locator('[id$="product-section-tab-collections"]')).toHaveAttribute('aria-current', 'page')
-  await expect(page.locator('#suggested-toolbar a[href$="/products/collections"]')).toBeVisible()
-  await expect(page.locator('#suggested-toolbar h1:not(.sr-only)')).toHaveText('Рекомендуемые')
-  await expect(page.locator('#suggested-toolbar h1:not(.sr-only)')).toBeVisible()
+  await expect(productNavigation(page).locator('#sidebar-product-section-tab-collections')).toHaveAttribute('aria-current', 'page')
+  await expect(page.getByRole('banner').getByRole('heading', { name: 'Рекомендуемые' })).toBeVisible()
   await expect(page.locator('#collections-tab-popular')).toHaveCount(0)
   await expect(page.locator('#suggested-add-products')).toBeVisible()
-  await page.locator('#suggested-toolbar a[href$="/products/collections"]').click()
+  await page.getByRole('banner').getByRole('link', { name: 'Назад' }).click()
   await expect(page.locator('#collections-popular a[href$="/menu/popular"]')).toBeVisible()
 })
 
@@ -129,7 +131,7 @@ test('product actions and query survive page navigation', async ({ staff }) => {
   await branchPage(page, 'products?search=header')
   await expectSectionPage(page, sections[0])
   await expect(page.locator('main #products-filter')).toBeVisible()
-  await expect(page.locator('main #products-toolbar .staff-page-toolbar-actions #create-product')).toBeVisible()
+  await expect(page.getByRole('banner').locator('#create-product')).toBeVisible()
   await expect(page.locator('#products-filter button[type="submit"]')).toHaveCount(0)
   const more = page.locator('main #product-more-actions')
   await more.locator(':scope > summary').focus()
@@ -151,7 +153,7 @@ test('product actions and query survive page navigation', async ({ staff }) => {
   await expect(page).toHaveURL(/\/products\/new\?.*search=header/)
   await expect(page.locator('#product-edit-page #product-form')).toBeVisible()
   await expect(page.locator('button[type=submit][form=product-form]')).toBeVisible()
-  await page.locator('#product-back-to-list').click()
+  await page.locator('#staff-header a.staff-header-back[aria-label="Товары"]').click()
   await expect(page).toHaveURL(/\/products\?.*search=header/)
 })
 
@@ -168,16 +170,18 @@ test('mobile keeps selected product tab visible in local navigation', async ({ s
   await expect.poll(() => page.evaluate(() =>
     document.documentElement.scrollWidth - document.documentElement.clientWidth,
   )).toBeLessThanOrEqual(1)
-  const nav = productNavigation(page)
-  await expect.poll(() => nav.evaluate((element) => element.scrollWidth - element.clientWidth)).toBeGreaterThan(0)
-  await nav.evaluate((element) => element.scrollTo({ left: element.scrollWidth, behavior: 'instant' }))
-  await expect.poll(() => nav.evaluate((element) => element.scrollLeft)).toBeGreaterThan(1)
-  await nav.evaluate((element) => element.scrollTo({ left: 0, behavior: 'instant' }))
-  await expect.poll(() => nav.evaluate((element) => element.scrollLeft)).toBeLessThanOrEqual(1)
-  await page.locator('main #products-toolbar .staff-page-toolbar-actions #create-product').click()
+  const nav = page.getByRole('banner').getByRole('navigation', { name: 'Разделы страницы' })
+  await expect(nav.getByRole('link')).toHaveCount(sections.length + 1)
+  await expect(nav.getByRole('link').first()).toBeInViewport()
+  await expect.poll(() => nav.evaluate(element => element.scrollWidth - element.clientWidth)).toBeGreaterThan(0)
+  await nav.evaluate(element => element.scrollTo({ left: element.scrollWidth, behavior: 'instant' }))
+  await expect(nav.getByRole('link').last()).toBeInViewport()
+  await nav.evaluate(element => element.scrollTo({ left: 0, behavior: 'instant' }))
+  await expect(nav.getByRole('link').first()).toBeInViewport()
+  await page.getByRole('banner').locator('#create-product').click()
   await expect(page).toHaveURL(/\/products\/new(?:\?|$)/)
   await expect(page.locator('#product-edit-page #product-form')).toBeVisible()
-  await expect(page.locator('#product-back-to-list')).toBeVisible()
+  await expect(page.locator('#staff-header a.staff-header-back[aria-label="Товары"]')).toBeVisible()
 })
 
 test('sidebar accordion and compact icon rail keep the navigation row', async ({ staff }) => {
@@ -185,22 +189,21 @@ test('sidebar accordion and compact icon rail keep the navigation row', async ({
   await page.setViewportSize({ width: 390, height: 844 })
   await branchPage(page, 'products')
   const navigation = page.locator('#staff-context-navigation')
+  const mobileNav = page.getByRole('banner').getByRole('navigation', { name: 'Разделы страницы' })
   const header = page.locator('#staff-header')
 
-  await expect.poll(() => navigation.evaluate(element => {
-    const box = element.getBoundingClientRect()
-    return { x: Math.round(box.x), y: Math.round(box.y), width: Math.round(box.width) }
-  })).toEqual({ x: 0, y: 48, width: 390 })
+  await expect(mobileNav).toBeVisible()
+  await expect(mobileNav.getByRole('link')).toHaveCount(sections.length + 1)
   await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight))
-  await expect.poll(async () => (await navigation.boundingBox())?.y).toBe(48)
+  await expect.poll(async () => (await mobileNav.boundingBox())?.y).toBeGreaterThanOrEqual(0)
   await expect.poll(async () => (await header.boundingBox())?.y).toBe(0)
   await page.screenshot({ path: test.info().outputPath('navigation-mobile.png'), animations: 'disabled' })
 
   for (const width of [1440, 1920]) {
     await page.setViewportSize({ width, height: 1080 })
     await page.evaluate(() => window.scrollTo(0, 0))
-    await expect(navigation).toBeVisible()
-    await expect.poll(async () => (await navigation.boundingBox())?.y).toBe(48)
+    await expect(navigation).toBeHidden()
+    await expect.poll(async () => (await header.boundingBox())?.height).toBeGreaterThanOrEqual(48)
     await expect(page.locator('#main-sidebar #sidebar-product-section-tab-products')).toBeVisible()
     await expect(page.locator('#main-sidebar #sidebar-product-section-tab-products')).toHaveAttribute('aria-current', 'page')
     expect(await page.evaluate(() => {
@@ -250,13 +253,14 @@ test('sidebar accordion and compact icon rail keep the navigation row', async ({
   await expect(page.locator('#sidebar-product-section-tab-products')).toBeHidden()
   await expect(navigation).toBeVisible()
   await expect(navigation.locator('a svg')).toHaveCount(0)
+  await expect.poll(async () => (await page.locator('#main-sidebar').boundingBox())?.width).toBe(48)
   await expect.poll(async () => (await navigation.boundingBox())?.x).toBe(64)
   await expect.poll(async () => (await navigation.boundingBox())?.width).toBe(1856)
-  await expect.poll(async () => (await navigation.boundingBox())?.y).toBe(48)
+  await expect.poll(async () => (await navigation.boundingBox())?.y).toBe((await header.boundingBox())!.height)
   await page.screenshot({ path: test.info().outputPath('navigation-desktop-icon-sidebar.png'), animations: 'disabled' })
   await page.locator('#header-sidebar-toggle').click()
   await expect(page.locator('#main-sidebar')).toBeVisible()
-  await expect(navigation).toBeVisible()
+  await expect(navigation).toBeHidden()
 
   await page.locator('#sidebar-group-delivery-toggle').click()
   await page.locator('#sidebar-section-nav-deliveries').click()
@@ -273,7 +277,7 @@ test('sidebar accordion and compact icon rail keep the navigation row', async ({
   await expect(title).toHaveText('Зоны доставки')
   await expect(page.locator('#staff-header h1, main h1')).toHaveCount(1)
   await expect(page.locator('main').getByRole('link', { name: 'Назад' })).toHaveCount(0)
-  const branchSettings = page.locator('#settings-navigation #settings-nav-branches')
+  const branchSettings = page.locator('#main-sidebar').getByRole('link', { name: 'Филиалы', exact: true })
   await expect(branchSettings).toBeVisible()
   await expect(branchSettings).toHaveAttribute('href', '/staff/branches')
   await expect(branchSettings).toHaveAttribute('aria-current', 'page')
