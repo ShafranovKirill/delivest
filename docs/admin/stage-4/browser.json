@@ -1,0 +1,678 @@
+{
+  "passed": true,
+  "failures": [],
+  "samples": [
+    {
+      "theme": "light",
+      "width": 390,
+      "overflow": false,
+      "rows": [
+        {
+          "id": "gallery-setting-field",
+          "overflow": false,
+          "direction": "column"
+        },
+        {
+          "id": "gallery-setting-select",
+          "overflow": false,
+          "direction": "column"
+        },
+        {
+          "id": "gallery-setting-composite",
+          "overflow": false,
+          "direction": "column"
+        },
+        {
+          "id": "gallery-setting-readonly",
+          "overflow": false,
+          "direction": "column"
+        },
+        {
+          "id": "gallery-preorder-enabled-row",
+          "overflow": false,
+          "direction": "column"
+        },
+        {
+          "id": "gallery-preorder-closed-row",
+          "overflow": false,
+          "direction": "column"
+        },
+        {
+          "id": "gallery-preorder-days-row",
+          "overflow": false,
+          "direction": "column"
+        },
+        {
+          "id": "gallery-kitchen-enabled-row",
+          "overflow": false,
+          "direction": "column"
+        },
+        {
+          "id": "gallery-kitchen-lead-row",
+          "overflow": false,
+          "direction": "column"
+        }
+      ],
+      "dangling": [],
+      "unnamed": []
+    },
+    {
+      "theme": "light",
+      "width": 768,
+      "overflow": false,
+      "rows": [
+        {
+          "id": "gallery-setting-field",
+          "overflow": false,
+          "direction": "column"
+        },
+        {
+          "id": "gallery-setting-select",
+          "overflow": false,
+          "direction": "column"
+        },
+        {
+          "id": "gallery-setting-composite",
+          "overflow": false,
+          "direction": "column"
+        },
+        {
+          "id": "gallery-setting-readonly",
+          "overflow": false,
+          "direction": "column"
+        },
+        {
+          "id": "gallery-preorder-enabled-row",
+          "overflow": false,
+          "direction": "column"
+        },
+        {
+          "id": "gallery-preorder-closed-row",
+          "overflow": false,
+          "direction": "column"
+        },
+        {
+          "id": "gallery-preorder-days-row",
+          "overflow": false,
+          "direction": "column"
+        },
+        {
+          "id": "gallery-kitchen-enabled-row",
+          "overflow": false,
+          "direction": "column"
+        },
+        {
+          "id": "gallery-kitchen-lead-row",
+          "overflow": false,
+          "direction": "column"
+        }
+      ],
+      "dangling": [],
+      "unnamed": []
+    },
+    {
+      "theme": "light",
+      "width": 1280,
+      "overflow": false,
+      "rows": [
+        {
+          "id": "gallery-setting-field",
+          "overflow": false,
+          "direction": "row"
+        },
+        {
+          "id": "gallery-setting-select",
+          "overflow": false,
+          "direction": "row"
+        },
+        {
+          "id": "gallery-setting-composite",
+          "overflow": false,
+          "direction": "row"
+        },
+        {
+          "id": "gallery-setting-readonly",
+          "overflow": false,
+          "direction": "row"
+        },
+        {
+          "id": "gallery-preorder-enabled-row",
+          "overflow": false,
+          "direction": "column"
+        },
+        {
+          "id": "gallery-preorder-closed-row",
+          "overflow": false,
+          "direction": "column"
+        },
+        {
+          "id": "gallery-preorder-days-row",
+          "overflow": false,
+          "direction": "column"
+        },
+        {
+          "id": "gallery-kitchen-enabled-row",
+          "overflow": false,
+          "direction": "column"
+        },
+        {
+          "id": "gallery-kitchen-lead-row",
+          "overflow": false,
+          "direction": "column"
+        }
+      ],
+      "dangling": [],
+      "unnamed": []
+    },
+    {
+      "theme": "light",
+      "width": 1440,
+      "overflow": false,
+      "rows": [
+        {
+          "id": "gallery-setting-field",
+          "overflow": false,
+          "direction": "row"
+        },
+        {
+          "id": "gallery-setting-select",
+          "overflow": false,
+          "direction": "row"
+        },
+        {
+          "id": "gallery-setting-composite",
+          "overflow": false,
+          "direction": "row"
+        },
+        {
+          "id": "gallery-setting-readonly",
+          "overflow": false,
+          "direction": "row"
+        },
+        {
+          "id": "gallery-preorder-enabled-row",
+          "overflow": false,
+          "direction": "column"
+        },
+        {
+          "id": "gallery-preorder-closed-row",
+          "overflow": false,
+          "direction": "column"
+        },
+        {
+          "id": "gallery-preorder-days-row",
+          "overflow": false,
+          "direction": "column"
+        },
+        {
+          "id": "gallery-kitchen-enabled-row",
+          "overflow": false,
+          "direction": "column"
+        },
+        {
+          "id": "gallery-kitchen-lead-row",
+          "overflow": false,
+          "direction": "column"
+        }
+      ],
+      "dangling": [],
+      "unnamed": []
+    },
+    {
+      "theme": "light",
+      "width": 1920,
+      "overflow": false,
+      "rows": [
+        {
+          "id": "gallery-setting-field",
+          "overflow": false,
+          "direction": "row"
+        },
+        {
+          "id": "gallery-setting-select",
+          "overflow": false,
+          "direction": "row"
+        },
+        {
+          "id": "gallery-setting-composite",
+          "overflow": false,
+          "direction": "row"
+        },
+        {
+          "id": "gallery-setting-readonly",
+          "overflow": false,
+          "direction": "row"
+        },
+        {
+          "id": "gallery-preorder-enabled-row",
+          "overflow": false,
+          "direction": "row"
+        },
+        {
+          "id": "gallery-preorder-closed-row",
+          "overflow": false,
+          "direction": "row"
+        },
+        {
+          "id": "gallery-preorder-days-row",
+          "overflow": false,
+          "direction": "row"
+        },
+        {
+          "id": "gallery-kitchen-enabled-row",
+          "overflow": false,
+          "direction": "row"
+        },
+        {
+          "id": "gallery-kitchen-lead-row",
+          "overflow": false,
+          "direction": "row"
+        }
+      ],
+      "dangling": [],
+      "unnamed": []
+    },
+    {
+      "theme": "light",
+      "container": 570,
+      "direction": "column",
+      "overflow": false
+    },
+    {
+      "theme": "light",
+      "container": 571,
+      "direction": "row",
+      "overflow": false
+    },
+    {
+      "theme": "dark",
+      "width": 390,
+      "overflow": false,
+      "rows": [
+        {
+          "id": "gallery-setting-field",
+          "overflow": false,
+          "direction": "column"
+        },
+        {
+          "id": "gallery-setting-select",
+          "overflow": false,
+          "direction": "column"
+        },
+        {
+          "id": "gallery-setting-composite",
+          "overflow": false,
+          "direction": "column"
+        },
+        {
+          "id": "gallery-setting-readonly",
+          "overflow": false,
+          "direction": "column"
+        },
+        {
+          "id": "gallery-preorder-enabled-row",
+          "overflow": false,
+          "direction": "column"
+        },
+        {
+          "id": "gallery-preorder-closed-row",
+          "overflow": false,
+          "direction": "column"
+        },
+        {
+          "id": "gallery-preorder-days-row",
+          "overflow": false,
+          "direction": "column"
+        },
+        {
+          "id": "gallery-kitchen-enabled-row",
+          "overflow": false,
+          "direction": "column"
+        },
+        {
+          "id": "gallery-kitchen-lead-row",
+          "overflow": false,
+          "direction": "column"
+        }
+      ],
+      "dangling": [],
+      "unnamed": []
+    },
+    {
+      "theme": "dark",
+      "width": 768,
+      "overflow": false,
+      "rows": [
+        {
+          "id": "gallery-setting-field",
+          "overflow": false,
+          "direction": "column"
+        },
+        {
+          "id": "gallery-setting-select",
+          "overflow": false,
+          "direction": "column"
+        },
+        {
+          "id": "gallery-setting-composite",
+          "overflow": false,
+          "direction": "column"
+        },
+        {
+          "id": "gallery-setting-readonly",
+          "overflow": false,
+          "direction": "column"
+        },
+        {
+          "id": "gallery-preorder-enabled-row",
+          "overflow": false,
+          "direction": "column"
+        },
+        {
+          "id": "gallery-preorder-closed-row",
+          "overflow": false,
+          "direction": "column"
+        },
+        {
+          "id": "gallery-preorder-days-row",
+          "overflow": false,
+          "direction": "column"
+        },
+        {
+          "id": "gallery-kitchen-enabled-row",
+          "overflow": false,
+          "direction": "column"
+        },
+        {
+          "id": "gallery-kitchen-lead-row",
+          "overflow": false,
+          "direction": "column"
+        }
+      ],
+      "dangling": [],
+      "unnamed": []
+    },
+    {
+      "theme": "dark",
+      "width": 1280,
+      "overflow": false,
+      "rows": [
+        {
+          "id": "gallery-setting-field",
+          "overflow": false,
+          "direction": "row"
+        },
+        {
+          "id": "gallery-setting-select",
+          "overflow": false,
+          "direction": "row"
+        },
+        {
+          "id": "gallery-setting-composite",
+          "overflow": false,
+          "direction": "row"
+        },
+        {
+          "id": "gallery-setting-readonly",
+          "overflow": false,
+          "direction": "row"
+        },
+        {
+          "id": "gallery-preorder-enabled-row",
+          "overflow": false,
+          "direction": "column"
+        },
+        {
+          "id": "gallery-preorder-closed-row",
+          "overflow": false,
+          "direction": "column"
+        },
+        {
+          "id": "gallery-preorder-days-row",
+          "overflow": false,
+          "direction": "column"
+        },
+        {
+          "id": "gallery-kitchen-enabled-row",
+          "overflow": false,
+          "direction": "column"
+        },
+        {
+          "id": "gallery-kitchen-lead-row",
+          "overflow": false,
+          "direction": "column"
+        }
+      ],
+      "dangling": [],
+      "unnamed": []
+    },
+    {
+      "theme": "dark",
+      "width": 1440,
+      "overflow": false,
+      "rows": [
+        {
+          "id": "gallery-setting-field",
+          "overflow": false,
+          "direction": "row"
+        },
+        {
+          "id": "gallery-setting-select",
+          "overflow": false,
+          "direction": "row"
+        },
+        {
+          "id": "gallery-setting-composite",
+          "overflow": false,
+          "direction": "row"
+        },
+        {
+          "id": "gallery-setting-readonly",
+          "overflow": false,
+          "direction": "row"
+        },
+        {
+          "id": "gallery-preorder-enabled-row",
+          "overflow": false,
+          "direction": "column"
+        },
+        {
+          "id": "gallery-preorder-closed-row",
+          "overflow": false,
+          "direction": "column"
+        },
+        {
+          "id": "gallery-preorder-days-row",
+          "overflow": false,
+          "direction": "column"
+        },
+        {
+          "id": "gallery-kitchen-enabled-row",
+          "overflow": false,
+          "direction": "column"
+        },
+        {
+          "id": "gallery-kitchen-lead-row",
+          "overflow": false,
+          "direction": "column"
+        }
+      ],
+      "dangling": [],
+      "unnamed": []
+    },
+    {
+      "theme": "dark",
+      "width": 1920,
+      "overflow": false,
+      "rows": [
+        {
+          "id": "gallery-setting-field",
+          "overflow": false,
+          "direction": "row"
+        },
+        {
+          "id": "gallery-setting-select",
+          "overflow": false,
+          "direction": "row"
+        },
+        {
+          "id": "gallery-setting-composite",
+          "overflow": false,
+          "direction": "row"
+        },
+        {
+          "id": "gallery-setting-readonly",
+          "overflow": false,
+          "direction": "row"
+        },
+        {
+          "id": "gallery-preorder-enabled-row",
+          "overflow": false,
+          "direction": "row"
+        },
+        {
+          "id": "gallery-preorder-closed-row",
+          "overflow": false,
+          "direction": "row"
+        },
+        {
+          "id": "gallery-preorder-days-row",
+          "overflow": false,
+          "direction": "row"
+        },
+        {
+          "id": "gallery-kitchen-enabled-row",
+          "overflow": false,
+          "direction": "row"
+        },
+        {
+          "id": "gallery-kitchen-lead-row",
+          "overflow": false,
+          "direction": "row"
+        }
+      ],
+      "dangling": [],
+      "unnamed": []
+    },
+    {
+      "theme": "dark",
+      "container": 570,
+      "direction": "column",
+      "overflow": false
+    },
+    {
+      "theme": "dark",
+      "container": 571,
+      "direction": "row",
+      "overflow": false
+    },
+    {
+      "section": "preorders",
+      "theme": "light",
+      "rows": 3,
+      "keys": [
+        [
+          "branch_form[fulfillment][_persistent_id]",
+          "0"
+        ],
+        [
+          "branch_form[fulfillment][preorder_enabled]",
+          "false"
+        ],
+        [
+          "branch_form[fulfillment][preorder_enabled]",
+          "true"
+        ],
+        [
+          "branch_form[fulfillment][preorder_when_closed]",
+          "false"
+        ],
+        [
+          "branch_form[fulfillment][preorder_when_closed]",
+          "true"
+        ],
+        [
+          "branch_form[fulfillment][preorder_days]",
+          "2"
+        ]
+      ]
+    },
+    {
+      "section": "preorders",
+      "theme": "dark",
+      "rows": 3,
+      "keys": [
+        [
+          "branch_form[fulfillment][_persistent_id]",
+          "0"
+        ],
+        [
+          "branch_form[fulfillment][preorder_enabled]",
+          "false"
+        ],
+        [
+          "branch_form[fulfillment][preorder_enabled]",
+          "true"
+        ],
+        [
+          "branch_form[fulfillment][preorder_when_closed]",
+          "false"
+        ],
+        [
+          "branch_form[fulfillment][preorder_when_closed]",
+          "true"
+        ],
+        [
+          "branch_form[fulfillment][preorder_days]",
+          "2"
+        ]
+      ]
+    },
+    {
+      "section": "kitchen",
+      "theme": "light",
+      "rows": 2,
+      "keys": [
+        [
+          "branch_form[kitchen][_persistent_id]",
+          "0"
+        ],
+        [
+          "branch_form[kitchen][enabled]",
+          "false"
+        ],
+        [
+          "branch_form[kitchen][enabled]",
+          "true"
+        ],
+        [
+          "branch_form[kitchen][lead_minutes]",
+          "90"
+        ]
+      ]
+    },
+    {
+      "section": "kitchen",
+      "theme": "dark",
+      "rows": 2,
+      "keys": [
+        [
+          "branch_form[kitchen][_persistent_id]",
+          "0"
+        ],
+        [
+          "branch_form[kitchen][enabled]",
+          "false"
+        ],
+        [
+          "branch_form[kitchen][enabled]",
+          "true"
+        ],
+        [
+          "branch_form[kitchen][lead_minutes]",
+          "90"
+        ]
+      ]
+    }
+  ]
+}

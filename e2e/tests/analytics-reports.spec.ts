@@ -5,7 +5,7 @@ import { expect, test } from '../support/test'
 
 type HeatmapCell = { day: number; hour: number; value: number; total: number; dates: number }
 type HeatmapData = { kind: string; cells: HeatmapCell[] }
-type RankingRow = { name: string; value: number | null; days: number; completed: number }
+type RankingRow = { name: string; value: number | null; days: number; completed: number | null }
 type RankingData = { kind: string; metric: string; rows: RankingRow[] }
 
 test('delivery quality draws daily rates and opens the selected day', async ({ staff }) => {
@@ -240,8 +240,9 @@ test('monthly network comparison ranks the exact branch table while preserving c
     for (let index = 0; index < data.rows.length; index += 1) {
       const current = data.rows[index]
       const cells = table.locator('tr').nth(index)
-      expect(Number(await cells.locator('td[data-column="completed"]').textContent()))
-        .toBe(current.completed)
+      const completed = (await cells.locator('td[data-column="completed"]').textContent())?.trim()
+      if (current.completed === null) expect(completed).toBe('—')
+      else expect(Number(completed)).toBe(current.completed)
       const monetary = (await cells.locator(
         `td[data-column="${selected === 'avg_check' ? 'average' : 'revenue'}"]`,
       ).textContent() ?? '')
@@ -250,8 +251,9 @@ test('monthly network comparison ranks the exact branch table while preserving c
         expect(Number(monetary)).toBeCloseTo(current.value / 100, 2)
       }
       if (selected === 'orders_per_day') {
-        expect(Number((await cells.locator('td[data-column="per_day"]').textContent() ?? '').replace(',', '.')))
-          .toBeCloseTo(current.completed / current.days, 2)
+        const perDay = (await cells.locator('td[data-column="per_day"]').textContent())?.trim()
+        if (current.completed === null) expect(perDay).toBe('—')
+        else expect(Number(perDay?.replace(',', '.'))).toBeCloseTo(current.completed / current.days, 2)
       }
       if (index > 0) {
         const previous = data.rows[index - 1]

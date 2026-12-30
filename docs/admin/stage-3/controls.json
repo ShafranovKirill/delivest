@@ -1,0 +1,609 @@
+{
+  "passed": true,
+  "failures": [],
+  "slices": [
+    {
+      "theme": "light",
+      "width": 390,
+      "documentOverflow": false,
+      "localOverflow": false,
+      "danglingDescriptions": [],
+      "buttons": [
+        {
+          "id": "gallery-button-primary",
+          "disabled": false,
+          "height": 44,
+          "color": "rgb(255, 255, 255)",
+          "background": "rgb(72, 72, 72)"
+        },
+        {
+          "id": "gallery-button-outline",
+          "disabled": false,
+          "height": 44,
+          "color": "rgb(35, 35, 41)",
+          "background": "rgb(255, 255, 255)"
+        },
+        {
+          "id": "gallery-button-danger",
+          "disabled": false,
+          "height": 44,
+          "color": "rgb(255, 255, 255)",
+          "background": "rgb(161, 44, 60)"
+        },
+        {
+          "id": "gallery-button-icon",
+          "disabled": false,
+          "height": 44,
+          "color": "rgb(35, 35, 41)",
+          "background": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "id": "gallery-button-busy",
+          "disabled": true,
+          "height": 44,
+          "color": "rgb(255, 255, 255)",
+          "background": "rgb(72, 72, 72)"
+        },
+        {
+          "id": "gallery-button-disabled",
+          "disabled": true,
+          "height": 44,
+          "color": "rgb(35, 35, 41)",
+          "background": "rgb(255, 255, 255)"
+        },
+        {
+          "id": "gallery-component-save",
+          "disabled": false,
+          "height": 44,
+          "color": "rgb(255, 255, 255)",
+          "background": "rgb(72, 72, 72)"
+        }
+      ],
+      "accessibleH1": 1
+    },
+    {
+      "theme": "light",
+      "width": 768,
+      "documentOverflow": false,
+      "localOverflow": false,
+      "danglingDescriptions": [],
+      "buttons": [
+        {
+          "id": "gallery-button-primary",
+          "disabled": false,
+          "height": 36,
+          "color": "rgb(255, 255, 255)",
+          "background": "rgb(72, 72, 72)"
+        },
+        {
+          "id": "gallery-button-outline",
+          "disabled": false,
+          "height": 36,
+          "color": "rgb(35, 35, 41)",
+          "background": "rgb(255, 255, 255)"
+        },
+        {
+          "id": "gallery-button-danger",
+          "disabled": false,
+          "height": 36,
+          "color": "rgb(255, 255, 255)",
+          "background": "rgb(161, 44, 60)"
+        },
+        {
+          "id": "gallery-button-icon",
+          "disabled": false,
+          "height": 36,
+          "color": "rgb(35, 35, 41)",
+          "background": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "id": "gallery-button-busy",
+          "disabled": true,
+          "height": 36,
+          "color": "rgb(255, 255, 255)",
+          "background": "rgb(72, 72, 72)"
+        },
+        {
+          "id": "gallery-button-disabled",
+          "disabled": true,
+          "height": 36,
+          "color": "rgb(35, 35, 41)",
+          "background": "rgb(255, 255, 255)"
+        },
+        {
+          "id": "gallery-component-save",
+          "disabled": false,
+          "height": 36,
+          "color": "rgb(255, 255, 255)",
+          "background": "rgb(72, 72, 72)"
+        }
+      ],
+      "accessibleH1": 1
+    },
+    {
+      "theme": "light",
+      "width": 1280,
+      "documentOverflow": false,
+      "localOverflow": false,
+      "danglingDescriptions": [],
+      "buttons": [
+        {
+          "id": "gallery-button-primary",
+          "disabled": false,
+          "height": 36,
+          "color": "rgb(255, 255, 255)",
+          "background": "rgb(72, 72, 72)"
+        },
+        {
+          "id": "gallery-button-outline",
+          "disabled": false,
+          "height": 36,
+          "color": "rgb(35, 35, 41)",
+          "background": "rgb(255, 255, 255)"
+        },
+        {
+          "id": "gallery-button-danger",
+          "disabled": false,
+          "height": 36,
+          "color": "rgb(255, 255, 255)",
+          "background": "rgb(161, 44, 60)"
+        },
+        {
+          "id": "gallery-button-icon",
+          "disabled": false,
+          "height": 36,
+          "color": "rgb(35, 35, 41)",
+          "background": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "id": "gallery-button-busy",
+          "disabled": true,
+          "height": 36,
+          "color": "rgb(255, 255, 255)",
+          "background": "rgb(72, 72, 72)"
+        },
+        {
+          "id": "gallery-button-disabled",
+          "disabled": true,
+          "height": 36,
+          "color": "rgb(35, 35, 41)",
+          "background": "rgb(255, 255, 255)"
+        },
+        {
+          "id": "gallery-component-save",
+          "disabled": false,
+          "height": 36,
+          "color": "rgb(255, 255, 255)",
+          "background": "rgb(72, 72, 72)"
+        }
+      ],
+      "accessibleH1": 1
+    },
+    {
+      "theme": "light",
+      "width": 1440,
+      "documentOverflow": false,
+      "localOverflow": false,
+      "danglingDescriptions": [],
+      "buttons": [
+        {
+          "id": "gallery-button-primary",
+          "disabled": false,
+          "height": 36,
+          "color": "rgb(255, 255, 255)",
+          "background": "rgb(72, 72, 72)"
+        },
+        {
+          "id": "gallery-button-outline",
+          "disabled": false,
+          "height": 36,
+          "color": "rgb(35, 35, 41)",
+          "background": "rgb(255, 255, 255)"
+        },
+        {
+          "id": "gallery-button-danger",
+          "disabled": false,
+          "height": 36,
+          "color": "rgb(255, 255, 255)",
+          "background": "rgb(161, 44, 60)"
+        },
+        {
+          "id": "gallery-button-icon",
+          "disabled": false,
+          "height": 36,
+          "color": "rgb(35, 35, 41)",
+          "background": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "id": "gallery-button-busy",
+          "disabled": true,
+          "height": 36,
+          "color": "rgb(255, 255, 255)",
+          "background": "rgb(72, 72, 72)"
+        },
+        {
+          "id": "gallery-button-disabled",
+          "disabled": true,
+          "height": 36,
+          "color": "rgb(35, 35, 41)",
+          "background": "rgb(255, 255, 255)"
+        },
+        {
+          "id": "gallery-component-save",
+          "disabled": false,
+          "height": 36,
+          "color": "rgb(255, 255, 255)",
+          "background": "rgb(72, 72, 72)"
+        }
+      ],
+      "accessibleH1": 1
+    },
+    {
+      "theme": "light",
+      "width": 1920,
+      "documentOverflow": false,
+      "localOverflow": false,
+      "danglingDescriptions": [],
+      "buttons": [
+        {
+          "id": "gallery-button-primary",
+          "disabled": false,
+          "height": 36,
+          "color": "rgb(255, 255, 255)",
+          "background": "rgb(72, 72, 72)"
+        },
+        {
+          "id": "gallery-button-outline",
+          "disabled": false,
+          "height": 36,
+          "color": "rgb(35, 35, 41)",
+          "background": "rgb(255, 255, 255)"
+        },
+        {
+          "id": "gallery-button-danger",
+          "disabled": false,
+          "height": 36,
+          "color": "rgb(255, 255, 255)",
+          "background": "rgb(161, 44, 60)"
+        },
+        {
+          "id": "gallery-button-icon",
+          "disabled": false,
+          "height": 36,
+          "color": "rgb(35, 35, 41)",
+          "background": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "id": "gallery-button-busy",
+          "disabled": true,
+          "height": 36,
+          "color": "rgb(255, 255, 255)",
+          "background": "rgb(72, 72, 72)"
+        },
+        {
+          "id": "gallery-button-disabled",
+          "disabled": true,
+          "height": 36,
+          "color": "rgb(35, 35, 41)",
+          "background": "rgb(255, 255, 255)"
+        },
+        {
+          "id": "gallery-component-save",
+          "disabled": false,
+          "height": 36,
+          "color": "rgb(255, 255, 255)",
+          "background": "rgb(72, 72, 72)"
+        }
+      ],
+      "accessibleH1": 1
+    },
+    {
+      "theme": "dark",
+      "width": 390,
+      "documentOverflow": false,
+      "localOverflow": false,
+      "danglingDescriptions": [],
+      "buttons": [
+        {
+          "id": "gallery-button-primary",
+          "disabled": false,
+          "height": 44,
+          "color": "rgb(255, 255, 255)",
+          "background": "rgb(72, 72, 72)"
+        },
+        {
+          "id": "gallery-button-outline",
+          "disabled": false,
+          "height": 44,
+          "color": "rgb(245, 244, 244)",
+          "background": "rgb(35, 35, 39)"
+        },
+        {
+          "id": "gallery-button-danger",
+          "disabled": false,
+          "height": 44,
+          "color": "rgb(255, 255, 255)",
+          "background": "rgb(154, 50, 68)"
+        },
+        {
+          "id": "gallery-button-icon",
+          "disabled": false,
+          "height": 44,
+          "color": "rgb(245, 244, 244)",
+          "background": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "id": "gallery-button-busy",
+          "disabled": true,
+          "height": 44,
+          "color": "rgb(255, 255, 255)",
+          "background": "rgb(72, 72, 72)"
+        },
+        {
+          "id": "gallery-button-disabled",
+          "disabled": true,
+          "height": 44,
+          "color": "rgb(245, 244, 244)",
+          "background": "rgb(35, 35, 39)"
+        },
+        {
+          "id": "gallery-component-save",
+          "disabled": false,
+          "height": 44,
+          "color": "rgb(255, 255, 255)",
+          "background": "rgb(72, 72, 72)"
+        }
+      ],
+      "accessibleH1": 1
+    },
+    {
+      "theme": "dark",
+      "width": 768,
+      "documentOverflow": false,
+      "localOverflow": false,
+      "danglingDescriptions": [],
+      "buttons": [
+        {
+          "id": "gallery-button-primary",
+          "disabled": false,
+          "height": 36,
+          "color": "rgb(255, 255, 255)",
+          "background": "rgb(72, 72, 72)"
+        },
+        {
+          "id": "gallery-button-outline",
+          "disabled": false,
+          "height": 36,
+          "color": "rgb(245, 244, 244)",
+          "background": "rgb(35, 35, 39)"
+        },
+        {
+          "id": "gallery-button-danger",
+          "disabled": false,
+          "height": 36,
+          "color": "rgb(255, 255, 255)",
+          "background": "rgb(154, 50, 68)"
+        },
+        {
+          "id": "gallery-button-icon",
+          "disabled": false,
+          "height": 36,
+          "color": "rgb(245, 244, 244)",
+          "background": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "id": "gallery-button-busy",
+          "disabled": true,
+          "height": 36,
+          "color": "rgb(255, 255, 255)",
+          "background": "rgb(72, 72, 72)"
+        },
+        {
+          "id": "gallery-button-disabled",
+          "disabled": true,
+          "height": 36,
+          "color": "rgb(245, 244, 244)",
+          "background": "rgb(35, 35, 39)"
+        },
+        {
+          "id": "gallery-component-save",
+          "disabled": false,
+          "height": 36,
+          "color": "rgb(255, 255, 255)",
+          "background": "rgb(72, 72, 72)"
+        }
+      ],
+      "accessibleH1": 1
+    },
+    {
+      "theme": "dark",
+      "width": 1280,
+      "documentOverflow": false,
+      "localOverflow": false,
+      "danglingDescriptions": [],
+      "buttons": [
+        {
+          "id": "gallery-button-primary",
+          "disabled": false,
+          "height": 36,
+          "color": "rgb(255, 255, 255)",
+          "background": "rgb(72, 72, 72)"
+        },
+        {
+          "id": "gallery-button-outline",
+          "disabled": false,
+          "height": 36,
+          "color": "rgb(245, 244, 244)",
+          "background": "rgb(35, 35, 39)"
+        },
+        {
+          "id": "gallery-button-danger",
+          "disabled": false,
+          "height": 36,
+          "color": "rgb(255, 255, 255)",
+          "background": "rgb(154, 50, 68)"
+        },
+        {
+          "id": "gallery-button-icon",
+          "disabled": false,
+          "height": 36,
+          "color": "rgb(245, 244, 244)",
+          "background": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "id": "gallery-button-busy",
+          "disabled": true,
+          "height": 36,
+          "color": "rgb(255, 255, 255)",
+          "background": "rgb(72, 72, 72)"
+        },
+        {
+          "id": "gallery-button-disabled",
+          "disabled": true,
+          "height": 36,
+          "color": "rgb(245, 244, 244)",
+          "background": "rgb(35, 35, 39)"
+        },
+        {
+          "id": "gallery-component-save",
+          "disabled": false,
+          "height": 36,
+          "color": "rgb(255, 255, 255)",
+          "background": "rgb(72, 72, 72)"
+        }
+      ],
+      "accessibleH1": 1
+    },
+    {
+      "theme": "dark",
+      "width": 1440,
+      "documentOverflow": false,
+      "localOverflow": false,
+      "danglingDescriptions": [],
+      "buttons": [
+        {
+          "id": "gallery-button-primary",
+          "disabled": false,
+          "height": 36,
+          "color": "rgb(255, 255, 255)",
+          "background": "rgb(72, 72, 72)"
+        },
+        {
+          "id": "gallery-button-outline",
+          "disabled": false,
+          "height": 36,
+          "color": "rgb(245, 244, 244)",
+          "background": "rgb(35, 35, 39)"
+        },
+        {
+          "id": "gallery-button-danger",
+          "disabled": false,
+          "height": 36,
+          "color": "rgb(255, 255, 255)",
+          "background": "rgb(154, 50, 68)"
+        },
+        {
+          "id": "gallery-button-icon",
+          "disabled": false,
+          "height": 36,
+          "color": "rgb(245, 244, 244)",
+          "background": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "id": "gallery-button-busy",
+          "disabled": true,
+          "height": 36,
+          "color": "rgb(255, 255, 255)",
+          "background": "rgb(72, 72, 72)"
+        },
+        {
+          "id": "gallery-button-disabled",
+          "disabled": true,
+          "height": 36,
+          "color": "rgb(245, 244, 244)",
+          "background": "rgb(35, 35, 39)"
+        },
+        {
+          "id": "gallery-component-save",
+          "disabled": false,
+          "height": 36,
+          "color": "rgb(255, 255, 255)",
+          "background": "rgb(72, 72, 72)"
+        }
+      ],
+      "accessibleH1": 1
+    },
+    {
+      "theme": "dark",
+      "width": 1920,
+      "documentOverflow": false,
+      "localOverflow": false,
+      "danglingDescriptions": [],
+      "buttons": [
+        {
+          "id": "gallery-button-primary",
+          "disabled": false,
+          "height": 36,
+          "color": "rgb(255, 255, 255)",
+          "background": "rgb(72, 72, 72)"
+        },
+        {
+          "id": "gallery-button-outline",
+          "disabled": false,
+          "height": 36,
+          "color": "rgb(245, 244, 244)",
+          "background": "rgb(35, 35, 39)"
+        },
+        {
+          "id": "gallery-button-danger",
+          "disabled": false,
+          "height": 36,
+          "color": "rgb(255, 255, 255)",
+          "background": "rgb(154, 50, 68)"
+        },
+        {
+          "id": "gallery-button-icon",
+          "disabled": false,
+          "height": 36,
+          "color": "rgb(245, 244, 244)",
+          "background": "rgba(0, 0, 0, 0)"
+        },
+        {
+          "id": "gallery-button-busy",
+          "disabled": true,
+          "height": 36,
+          "color": "rgb(255, 255, 255)",
+          "background": "rgb(72, 72, 72)"
+        },
+        {
+          "id": "gallery-button-disabled",
+          "disabled": true,
+          "height": 36,
+          "color": "rgb(245, 244, 244)",
+          "background": "rgb(35, 35, 39)"
+        },
+        {
+          "id": "gallery-component-save",
+          "disabled": false,
+          "height": 36,
+          "color": "rgb(255, 255, 255)",
+          "background": "rgb(72, 72, 72)"
+        }
+      ],
+      "accessibleH1": 1
+    }
+  ],
+  "focus": [
+    "gallery-button-primary",
+    "gallery-button-outline",
+    "gallery-button-danger",
+    "gallery-button-icon",
+    "gallery-button-patch",
+    "gallery-mode-selected"
+  ],
+  "description": "gallery-input-unit-hint gallery-input-unit-unit",
+  "navigation": {
+    "href": "/staff/foundation-gallery?direction=asc&page=1&per_page=20&q=&scope=network&sort=name&view=list",
+    "url": "http://localhost:4100/staff/foundation-gallery?direction=asc&page=1&per_page=20&q=&scope=network&sort=name&view=list"
+  }
+}

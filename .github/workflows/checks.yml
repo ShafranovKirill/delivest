@@ -24,12 +24,26 @@ jobs:
       - uses: actions/checkout@v4
         with:
           submodules: recursive
+          fetch-depth: 0
       - uses: erlef/setup-beam@v1
         with:
           elixir-version: '1.19.5-otp-28'
           otp-version: '28.4.2'
       - run: mix deps.get
         working-directory: server
+      - name: Check Athena server graph
+        working-directory: server
+        run: |
+          MIX_ENV=dev mix compile --force --warnings-as-errors
+          python3 scripts/athena_graph.py --selftest
+          python3 scripts/athena_graph.py --check
+      - name: Reject restored Athena graph exceptions
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          python3 scripts/athena_ratchet.py --selftest
+          python3 scripts/athena_ratchet.py
       - run: mix compile --warnings-as-errors
         working-directory: server
         env:
@@ -152,7 +166,14 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22.22.2
-      - run: pnpm install --frozen-lockfile && pnpm test:auth && pnpm test:regression && pnpm build && pnpm exec eslint .
+      - run: pnpm install --frozen-lockfile
+        working-directory: client
+      - name: Check Athena client graph and quote baseline
+        working-directory: client
+        run: |
+          node --test tests/athena-module-graph.test.mjs tests/checkout-boundaries.test.mjs
+          node tools/athena-module-graph.mjs
+      - run: pnpm test:auth && pnpm test:regression && pnpm build && pnpm exec eslint .
         working-directory: client
       - name: Check generated API types
         working-directory: client

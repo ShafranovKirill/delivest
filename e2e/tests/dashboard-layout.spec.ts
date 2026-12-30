@@ -2,7 +2,7 @@ import { adminUrl } from '../support/env'
 import { branchPage } from '../support/staff'
 import { expect, test } from '../support/test'
 
-test('dashboard shares its saved widgets across scopes and adapts without horizontal scrolling', async ({ staff }) => {
+test('dashboard retains saved widgets after network navigation and adapts without horizontal scrolling', async ({ staff }) => {
   const page = await staff('e2e_admin')
   const errors: string[] = []
   page.on('pageerror', error => errors.push(error.message))
@@ -91,7 +91,15 @@ test('dashboard shares its saved widgets across scopes and adapts without horizo
 
   await page.goto(`${adminUrl}/staff/dashboard`)
   await page.locator('[data-phx-main].phx-connected').waitFor()
-  await expect(widget('quick_actions')).toHaveCount(0)
+  await expect(page.getByRole('heading', { level: 1, name: 'Сводка' })).toBeVisible()
+  await expect(page.getByRole('cell', { name: 'E2E', exact: true })).toBeVisible()
+  await expect.poll(() => page.getByRole('table', { name: 'Результаты' }).evaluate(table =>
+    Array.from(table.querySelectorAll('tbody td')).filter(cell =>
+      cell.scrollWidth > cell.clientWidth + 1).length,
+  )).toBe(0)
+  await expect(grid).toHaveCount(0)
+  await branchPage(page, 'dashboard')
+  await expect(widget('quick_actions')).toBeVisible()
   await expect(widget('hourly')).toHaveCount(0)
   await expect(widget('cumulative_revenue').locator('canvas').first()).toBeVisible()
   await expect(page.locator('#dashboard-header-statistics')).toHaveCount(0)
@@ -106,28 +114,29 @@ test('dashboard shares its saved widgets across scopes and adapts without horizo
 
   await page.locator('#dashboard-edit').click()
   await page.locator('#dashboard-move-up-revenue').click()
-  const revenueBeforeAttention = async () => {
+  const revenueBeforeQuickActions = async () => {
     const revenueCard = await widget('revenue').boundingBox()
-    const attention = await widget('attention').boundingBox()
-    return Boolean(revenueCard && attention && revenueCard.y < attention.y)
+    const quickActions = await widget('quick_actions').boundingBox()
+    return Boolean(revenueCard && quickActions && revenueCard.y < quickActions.y)
   }
-  await expect.poll(revenueBeforeAttention).toBe(true)
+  await expect.poll(revenueBeforeQuickActions).toBe(true)
   await page.locator('#dashboard-save').click()
   await expect(page.locator('#dashboard-edit')).toBeVisible()
   await page.reload()
   await expect(grid).toHaveClass(/\bgs-2\b/)
-  await expect.poll(revenueBeforeAttention).toBe(true)
+  await expect.poll(revenueBeforeQuickActions).toBe(true)
   await page.locator('#dashboard-edit').click()
   await reset()
   await page.locator('#dashboard-save').click()
   await expect(widget('hourly')).toBeVisible()
-  await expect(page).toHaveURL(`${adminUrl}/staff/dashboard`)
+  await expect(page).toHaveURL(`${adminUrl}/staff/b/e2e/dashboard`)
   await page.setViewportSize({ width: 800, height: 900 })
+  await page.goto(`${adminUrl}/staff/b/e2e-board/dashboard`)
+  await page.locator('[data-phx-main].phx-connected').waitFor()
   await expect(page.locator('#main-sidebar')).toBeVisible()
   await expect(grid).toHaveClass(/\bgs-2\b/)
   await expect(grid).toHaveClass(/\bdashboard-grid-ready\b/)
   await expect(widget('top_products').locator('#dashboard-top-products-plot, #dashboard-top-products-empty')).toBeVisible()
-  await expect(widget('branch_summary').locator('#dashboard-branches-table tbody tr').first()).toBeVisible()
   await expect(widget('latest_orders').locator('#dashboard-latest-table tbody tr').first()).toBeVisible()
   await expect.poll(() => grid.evaluate(element => {
     const cards = ['revenue', 'orders', 'avg_check', 'in_work'].map(id => {
@@ -158,7 +167,6 @@ test('dashboard shares its saved widgets across scopes and adapts without horizo
       hourly: '[data-chart], #dashboard-hourly-empty',
       latest_orders: '.dashboard-latest-list',
       top_products: '#dashboard-top-products-plot, #dashboard-top-products-empty',
-      branch_summary: '.staff-table-scroll',
     }
     return Object.entries(content).flatMap(([id, selector]) => {
       const widget = element.querySelector(`[data-widget-id="${id}"]`)
@@ -175,10 +183,6 @@ test('dashboard shares its saved widgets across scopes and adapts without horizo
       const tableScroll = body.classList.contains('staff-table-scroll') &&
         /auto|scroll/.test(getComputedStyle(body).overflowX)
       if (!tableScroll && body.scrollWidth > body.clientWidth + 1) errors.push(`${id}: horizontal overflow`)
-      if (id === 'branch_summary' && Array.from(body.querySelectorAll('tbody td'))
-        .some(metric => metric.scrollWidth > metric.clientWidth + 1)) {
-        errors.push(`${id}: metric text overflow`)
-      }
       if (id !== 'latest_orders' && cardBox.bottom - bodyBox.bottom > 85) {
         errors.push(`${id}: excess bottom space`)
       }
@@ -188,7 +192,7 @@ test('dashboard shares its saved widgets across scopes and adapts without horizo
       return errors
     })
   })).toEqual([])
-  await widget('branch_summary').scrollIntoViewIfNeeded()
+  await widget('latest_orders').scrollIntoViewIfNeeded()
   await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(0)
   await page.setViewportSize({ width: 720, height: 900 })
   await expect.poll(() => grid.evaluate(element =>

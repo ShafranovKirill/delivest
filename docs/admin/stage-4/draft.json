@@ -1,0 +1,17 @@
+{
+  "off": [
+    [
+      "branch_form[fulfillment][preorder_enabled]",
+      "false"
+    ],
+    [
+      "preorder_draft[preorder_days]",
+      "4"
+    ],
+    [
+      "preorder_draft[preorder_when_closed]",
+      "true"
+    ]
+  ],
+  "restored": "4"
+}

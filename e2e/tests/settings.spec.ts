@@ -54,7 +54,7 @@ test('unsaved courier settings guard scope and settings navigation, then a saved
   await search.selectOption(next)
 
   await page.locator('#header-branch summary').click()
-  await page.locator('#header-branch-all').click()
+  await page.getByRole('dialog', { name: 'Choose a branch' }).getByRole('link', { name: 'E2E Board' }).click()
   const dialog = page.locator('#staff-unsaved-dialog')
   await expect(dialog).toBeVisible()
   await page.locator('#staff-unsaved-stay').click()
@@ -63,10 +63,10 @@ test('unsaved courier settings guard scope and settings navigation, then a saved
   await expect(page).toHaveURL(/\/staff\/b\/e2e\/delivery\/couriers$/)
 
   await page.locator('#header-branch summary').click()
-  await page.locator('#header-branch-all').click()
+  await page.getByRole('dialog', { name: 'Choose a branch' }).getByRole('link', { name: 'E2E Board' }).click()
   await expect(dialog).toBeVisible()
   await page.locator('#staff-unsaved-leave').click()
-  await expect(page).toHaveURL(/\/staff\/dashboard$/)
+  await expect(page).toHaveURL(/\/staff\/b\/e2e-board\//)
 
   await branchPage(page, 'delivery')
   await page.locator('#delivery-couriers-card').click()
@@ -116,6 +116,8 @@ test('failed same-page brand save stays dirty, successful save clears the guard'
 
   const changed = `${initial.slice(0, 45)} E2E ${Date.now() % 100000}`
   await name.fill(changed)
+  await name.press('Tab')
+  await expect(save).toBeEnabled()
   await save.click()
   await expectBrandSave(page)
   await expect(page).toHaveURL(/\/staff\/franchise\/brand$/)

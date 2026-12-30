@@ -21,20 +21,21 @@ async function expectNoHorizontalOverflow(page: Page) {
   )).toBeLessThanOrEqual(1)
 }
 
-async function expectGlobalHeader(page: Page) {
+async function expectGlobalHeader(page: Page, controlHeight: 36 | 44 = 36) {
   const header = page.locator('#staff-header')
   await expect(header.locator('#header-branch')).toBeVisible()
   await expect(header.locator('#command-palette-trigger')).toBeVisible()
-  await expect(header.locator('#staff-header-separator')).toBeVisible()
+  await expect(header.locator('#staff-header-separator')).toBeHidden()
   for (const selector of ['#header-sidebar-toggle', '#header-branch summary', '#command-palette-trigger']) {
     const control = header.locator(selector)
-    await expect.poll(() => control.evaluate(element => element.getBoundingClientRect().height)).toBe(32)
+    await expect.poll(() => control.evaluate(element => element.getBoundingClientRect().height)).toBe(controlHeight)
     if (selector !== '#command-palette-trigger') await expect(control).toHaveCSS('border-top-width', '1px')
   }
-  await expect(header.locator('h1, #staff-header-actions, #staff-page-header-navigation')).toHaveCount(0)
+  await expect(header.locator('h1#staff-header-page-title')).toBeVisible()
+  await expect(page.locator('main h1:visible')).toHaveCount(0)
   await expect.poll(() => header.evaluate((element) =>
     Math.round(element.getBoundingClientRect().height),
-  )).toBe(48)
+  )).toBeGreaterThanOrEqual(48)
 }
 
 test('desktop shell separates global controls, page title and sidebar footer', async ({ staff }) => {
@@ -46,13 +47,14 @@ test('desktop shell separates global controls, page title and sidebar footer', a
   for (const id of shellIds) {
     expect(await page.locator(`#${id}`).count(), `${id} should be unique`).toBe(1)
   }
-  await expect(page.locator('main h1:visible')).toHaveCount(1)
-  await expect(page.locator('main h1:visible')).not.toBeEmpty()
+  await expect(page.locator('#staff-header h1:visible')).toHaveCount(1)
+  await expect(page.locator('#staff-header h1:visible')).not.toBeEmpty()
   await expect(page.locator('#main-sidebar #sidebar-home')).toHaveAttribute('href', /\/staff$/)
-  await Promise.all([
-    page.waitForEvent('framenavigated', frame => frame === page.mainFrame() && /\/staff\/b\/e2e\/dashboard$/.test(frame.url())),
-    page.locator('#main-sidebar #sidebar-home').click(),
-  ])
+  await page.locator('#main-sidebar #sidebar-home').click()
+  await expect(page).toHaveURL(`${adminUrl}/staff/branches/select`)
+  await page.locator('#branch-select-table tbody').getByRole('row').filter({
+    has: page.getByText('E2E', { exact: true }),
+  }).getByRole('link', { name: 'Перейти' }).click()
   await expect(page).toHaveURL(/\/staff\/b\/e2e\/dashboard$/)
   await page.locator('[data-phx-main].phx-connected').waitFor()
   await expect(page.locator('#main-sidebar #nav-section-settings')).toBeVisible()
@@ -115,7 +117,7 @@ test('profile, theme, search, and sidebar collapse work together', async ({ staf
   await page.keyboard.press('Escape')
   await expect(menu).toBeHidden()
   await trigger.click()
-  await page.locator('main h1').click()
+  await page.locator('#staff-header h1').click()
   await expect(menu).toBeHidden()
 
   const palette = page.locator('dialog#command-palette')
@@ -206,7 +208,7 @@ test('mobile sidebar opens from header and closes after navigation', async ({ st
     await expect(sidebar).toBeHidden()
     await expect(openToggle).toBeVisible()
     await expect(openToggle).toHaveAttribute('aria-expanded', 'false')
-    await expectGlobalHeader(page)
+    await expectGlobalHeader(page, 44)
     await expect.poll(async () => (await page.locator('#staff-header').boundingBox())?.x).toBe(0)
     await expect.poll(() => page.locator('.staff-shell-content').evaluate((el) => getComputedStyle(el).marginLeft)).toBe('0px')
     await expectNoHorizontalOverflow(page)
@@ -246,7 +248,7 @@ test('mobile sidebar opens from header and closes after navigation', async ({ st
     await page.keyboard.press('Escape')
     await expect(mobileMenu).toBeHidden()
     await expect(sidebar).toBeVisible()
-    await expect(page.locator('main h1:visible')).toHaveCount(1)
+    await expect(page.locator('#staff-header h1:visible')).toHaveCount(1)
 
     if (await page.locator('#sidebar-group-analytics').getAttribute('open') === null) {
       await page.locator('#sidebar-group-analytics-toggle').click()
@@ -279,11 +281,12 @@ test('mobile sidebar opens from header and closes after navigation', async ({ st
   }
 })
 
-test('branch selection page has the only title in main', async ({ staff }) => {
+test('branch selection page has the only visible title', async ({ staff }) => {
   const page = await staff('e2e_admin')
   await page.goto(`${adminUrl}/staff/branches/select`)
   await page.locator('[data-phx-main].phx-connected').waitFor()
-  await expect(page.locator('main h1:visible')).toHaveText('Выберите филиал')
+  await expect(page.locator('#staff-header h1:visible')).toHaveText('Выберите филиал')
+  await expect(page.locator('main h1:visible')).toHaveCount(0)
   await expect(page.locator('h1:visible')).toHaveCount(1)
   await expectGlobalHeader(page)
 })

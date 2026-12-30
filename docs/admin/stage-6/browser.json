@@ -1,0 +1,55 @@
+{
+  "date": "2026-12-29",
+  "route": "/staff/roles/new",
+  "slices": [
+    {
+      "width": 1440,
+      "theme": "light",
+      "label": "Просмотр информации по франшизе",
+      "checked": false,
+      "overflow": 0,
+      "labelOverflow": 0,
+      "h1": 2,
+      "connected": true,
+      "allBranchLinks": 0
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "label": "Просмотр информации по франшизе",
+      "checked": false,
+      "overflow": 0,
+      "labelOverflow": 0,
+      "h1": 2,
+      "connected": true,
+      "allBranchLinks": 0
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "label": "Просмотр информации по франшизе",
+      "checked": false,
+      "overflow": 0,
+      "labelOverflow": 0,
+      "h1": 2,
+      "connected": true,
+      "allBranchLinks": 0
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "label": "Просмотр информации по франшизе",
+      "checked": false,
+      "overflow": 0,
+      "labelOverflow": 0,
+      "h1": 2,
+      "connected": true,
+      "allBranchLinks": 0
+    }
+  ],
+  "notes": [
+    "Role draft was not saved.",
+    "DOM h1 count includes a pre-existing CSS-hidden legacy heading; one visible heading confirmed.",
+    "Full zoom/role/reconnect matrix remains stage 10."
+  ]
+}

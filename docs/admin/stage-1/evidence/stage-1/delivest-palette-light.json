@@ -1,0 +1,985 @@
+{
+  "url": "http://localhost:4100/staff/b/demo-center/integrations/frontpad",
+  "theme": "light",
+  "width": 1440,
+  "variables": [
+    {
+      "name": "--text-2xl",
+      "value": "1.5rem"
+    },
+    {
+      "name": "--staff-ring",
+      "value": "oklch(0.60 0.16 252)"
+    },
+    {
+      "name": "--staff-card",
+      "value": "oklch(1 0 0)"
+    },
+    {
+      "name": "--text-lg",
+      "value": "1.125rem"
+    },
+    {
+      "name": "--app-default-primary-content",
+      "value": "oklch(97.7% 0.013 236.62)"
+    },
+    {
+      "name": "--text-5xl--line-height",
+      "value": "1"
+    },
+    {
+      "name": "--staff-border",
+      "value": "oklch(0.91 0.013 253)"
+    },
+    {
+      "name": "--text-base--line-height",
+      "value": "calc(1.5 / 1)"
+    },
+    {
+      "name": "--staff-foreground",
+      "value": "oklch(0.18 0.023 261)"
+    },
+    {
+      "name": "--text-lg--line-height",
+      "value": "calc(1.75 / 1.125)"
+    },
+    {
+      "name": "--color-accent",
+      "value": "oklch(77% 0.152 181.912)"
+    },
+    {
+      "name": "--staff-accent",
+      "value": "oklch(0.944 0.024 253)"
+    },
+    {
+      "name": "--text-6xl",
+      "value": "3.75rem"
+    },
+    {
+      "name": "--staff-muted-bg",
+      "value": "oklch(0.958 0.009 251)"
+    },
+    {
+      "name": "--text-xs--line-height",
+      "value": "calc(1 / 0.75)"
+    },
+    {
+      "name": "--staff-sidebar-rail-width",
+      "value": "4rem"
+    },
+    {
+      "name": "--app-default-primary",
+      "value": "oklch(50% 0.134 242.749)"
+    },
+    {
+      "name": "--staff-destructive",
+      "value": "oklch(0.52 0.204 26)"
+    },
+    {
+      "name": "--staff-radius",
+      "value": "0.625rem"
+    },
+    {
+      "name": "--staff-primary-fg",
+      "value": "oklch(0.985 0.004 252)"
+    },
+    {
+      "name": "--text-xl",
+      "value": "1.25rem"
+    },
+    {
+      "name": "--staff-primary",
+      "value": "oklch(0.28 0.056 256)"
+    },
+    {
+      "name": "--color-primary-content",
+      "value": "oklch(97.7% 0.013 236.62)"
+    },
+    {
+      "name": "--staff-input",
+      "value": "oklch(0.85 0.018 253)"
+    },
+    {
+      "name": "--staff-popover",
+      "value": "oklch(1 0 0)"
+    },
+    {
+      "name": "--staff-muted-fg",
+      "value": "oklch(0.46 0.024 255)"
+    },
+    {
+      "name": "--text-2xl--line-height",
+      "value": "calc(2 / 1.5)"
+    },
+    {
+      "name": "--app-default-accent-content",
+      "value": "oklch(38% 0.063 188.416)"
+    },
+    {
+      "name": "--text-xl--line-height",
+      "value": "calc(1.75 / 1.25)"
+    },
+    {
+      "name": "--text-sm",
+      "value": "0.875rem"
+    },
+    {
+      "name": "--text-4xl",
+      "value": "2.25rem"
+    },
+    {
+      "name": "--tw-border-style",
+      "value": "solid"
+    },
+    {
+      "name": "--staff-background",
+      "value": "oklch(0.987 0.004 250)"
+    },
+    {
+      "name": "--text-sm--line-height",
+      "value": "calc(1.25 / 0.875)"
+    },
+    {
+      "name": "--color-primary",
+      "value": "oklch(50% 0.134 242.749)"
+    },
+    {
+      "name": "--text-3xl--line-height",
+      "value": "calc(2.25 / 1.875)"
+    },
+    {
+      "name": "--text-5xl",
+      "value": "3rem"
+    },
+    {
+      "name": "--text-3xl",
+      "value": "1.875rem"
+    },
+    {
+      "name": "--text-xs",
+      "value": "0.75rem"
+    },
+    {
+      "name": "--color-accent-content",
+      "value": "oklch(38% 0.063 188.416)"
+    },
+    {
+      "name": "--staff-header-height",
+      "value": "3rem"
+    },
+    {
+      "name": "--text-6xl--line-height",
+      "value": "1"
+    },
+    {
+      "name": "--text-4xl--line-height",
+      "value": "calc(2.5 / 2.25)"
+    },
+    {
+      "name": "--staff-sidebar-width",
+      "value": "16rem"
+    },
+    {
+      "name": "--app-default-accent",
+      "value": "oklch(77% 0.152 181.912)"
+    },
+    {
+      "name": "--text-base",
+      "value": "1rem"
+    }
+  ],
+  "elements": [
+    {
+      "tag": "BODY",
+      "id": "",
+      "classes": "",
+      "color": "oklch(0.21 0.006 285.885)",
+      "colorRGBA": [
+        24,
+        24,
+        27,
+        255
+      ],
+      "background": "rgba(0, 0, 0, 0)",
+      "backgroundRGBA": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "border": "oklch(0.21 0.006 285.885)",
+      "fontSize": "16px",
+      "lineHeight": "24px"
+    },
+    {
+      "tag": "HEADER",
+      "id": "staff-header",
+      "classes": "staff-header fixed inset-x-0 top-0 z-30 flex items-center gap-2 px-3 lg:pl-6",
+      "color": "oklch(0.18 0.023 261)",
+      "colorRGBA": [
+        12,
+        18,
+        28,
+        255
+      ],
+      "background": "oklch(0.987 0.004 250)",
+      "backgroundRGBA": [
+        249,
+        251,
+        253,
+        255
+      ],
+      "border": "oklch(0.18 0.023 261)",
+      "fontSize": "16px",
+      "lineHeight": "24px"
+    },
+    {
+      "tag": "BUTTON",
+      "id": "header-sidebar-toggle",
+      "classes": "staff-button staff-icon-button shrink-0",
+      "color": "oklch(0.18 0.023 261)",
+      "colorRGBA": [
+        12,
+        18,
+        28,
+        255
+      ],
+      "background": "oklch(1 0 0)",
+      "backgroundRGBA": [
+        255,
+        255,
+        255,
+        255
+      ],
+      "border": "oklch(0.91 0.013 253)",
+      "fontSize": "14px",
+      "lineHeight": "16.8px"
+    },
+    {
+      "tag": "H1",
+      "id": "staff-header-page-title",
+      "classes": "min-w-0 font-semibold text-base-content max-sm:line-clamp-2 max-sm:wrap-anywhere max-sm:text-[0.8125rem]/[0.9375rem] sm:truncate sm:text-base",
+      "color": "oklch(0.18 0.023 261)",
+      "colorRGBA": [
+        12,
+        18,
+        28,
+        255
+      ],
+      "background": "rgba(0, 0, 0, 0)",
+      "backgroundRGBA": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "border": "oklch(0.18 0.023 261)",
+      "fontSize": "16px",
+      "lineHeight": "24px"
+    },
+    {
+      "tag": "BUTTON",
+      "id": "command-palette-trigger",
+      "classes": "staff-button staff-command-trigger ",
+      "color": "oklch(0.18 0.023 261)",
+      "colorRGBA": [
+        12,
+        18,
+        28,
+        255
+      ],
+      "background": "color(srgb 0.928449 0.947733 0.96916 / 0.6)",
+      "backgroundRGBA": [
+        237,
+        242,
+        247,
+        153
+      ],
+      "border": "oklch(0.18 0.023 261)",
+      "fontSize": "14px",
+      "lineHeight": "16.8px"
+    },
+    {
+      "tag": "ASIDE",
+      "id": "main-sidebar",
+      "classes": "staff-sidebar fixed z-50 flex flex-col transition-[width] duration-300",
+      "color": "oklch(0.18 0.023 261)",
+      "colorRGBA": [
+        12,
+        18,
+        28,
+        255
+      ],
+      "background": "oklch(1 0 0)",
+      "backgroundRGBA": [
+        255,
+        255,
+        255,
+        255
+      ],
+      "border": "oklch(0.91 0.013 253)",
+      "fontSize": "14px",
+      "lineHeight": "21px"
+    },
+    {
+      "tag": "BUTTON",
+      "id": "staff-profile-trigger",
+      "classes": "staff-profile-trigger",
+      "color": "oklch(0.18 0.023 261)",
+      "colorRGBA": [
+        12,
+        18,
+        28,
+        255
+      ],
+      "background": "rgba(0, 0, 0, 0)",
+      "backgroundRGBA": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "border": "oklch(0.18 0.023 261)",
+      "fontSize": "14px",
+      "lineHeight": "21px"
+    },
+    {
+      "tag": "MAIN",
+      "id": "staff-main",
+      "classes": "flex-1 min-w-0 p-4 sm:p-6 staff-stage-four",
+      "color": "oklch(0.18 0.023 261)",
+      "colorRGBA": [
+        12,
+        18,
+        28,
+        255
+      ],
+      "background": "rgba(0, 0, 0, 0)",
+      "backgroundRGBA": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "border": "oklch(0.18 0.023 261)",
+      "fontSize": "16px",
+      "lineHeight": "24px"
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "classes": "staff-button staff-button-primary",
+      "color": "oklch(0.985 0.004 252)",
+      "colorRGBA": [
+        248,
+        250,
+        253,
+        255
+      ],
+      "background": "oklch(0.28 0.056 256)",
+      "backgroundRGBA": [
+        21,
+        41,
+        68,
+        255
+      ],
+      "border": "rgba(0, 0, 0, 0)",
+      "fontSize": "14px",
+      "lineHeight": "16.8px"
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "classes": "inline-flex h-8 shrink-0 items-center gap-2 whitespace-nowrap rounded-md px-3 text-sm font-medium focus-visible:outline-2 focus-visible:outline-primary bg-base-100 text-base-content shadow-sm",
+      "color": "oklch(0.18 0.023 261)",
+      "colorRGBA": [
+        12,
+        18,
+        28,
+        255
+      ],
+      "background": "oklch(1 0 0)",
+      "backgroundRGBA": [
+        255,
+        255,
+        255,
+        255
+      ],
+      "border": "oklch(0.18 0.023 261)",
+      "fontSize": "14px",
+      "lineHeight": "20px"
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "classes": "inline-flex h-8 shrink-0 items-center gap-2 whitespace-nowrap rounded-md px-3 text-sm font-medium focus-visible:outline-2 focus-visible:outline-primary text-base-content/65 hover:text-base-content",
+      "color": "oklab(0.18 -0.00359799 -0.0227168 / 0.65)",
+      "colorRGBA": [
+        12,
+        18,
+        28,
+        166
+      ],
+      "background": "rgba(0, 0, 0, 0)",
+      "backgroundRGBA": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "border": "oklab(0.18 -0.00359799 -0.0227168 / 0.65)",
+      "fontSize": "14px",
+      "lineHeight": "20px"
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "classes": "inline-flex h-8 shrink-0 items-center gap-2 whitespace-nowrap rounded-md px-3 text-sm font-medium focus-visible:outline-2 focus-visible:outline-primary text-base-content/65 hover:text-base-content",
+      "color": "oklab(0.18 -0.00359799 -0.0227168 / 0.65)",
+      "colorRGBA": [
+        12,
+        18,
+        28,
+        166
+      ],
+      "background": "rgba(0, 0, 0, 0)",
+      "backgroundRGBA": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "border": "oklab(0.18 -0.00359799 -0.0227168 / 0.65)",
+      "fontSize": "14px",
+      "lineHeight": "20px"
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "classes": "inline-flex h-8 shrink-0 items-center gap-2 whitespace-nowrap rounded-md px-3 text-sm font-medium focus-visible:outline-2 focus-visible:outline-primary text-base-content/65 hover:text-base-content",
+      "color": "oklab(0.18 -0.00359799 -0.0227168 / 0.65)",
+      "colorRGBA": [
+        12,
+        18,
+        28,
+        166
+      ],
+      "background": "rgba(0, 0, 0, 0)",
+      "backgroundRGBA": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "border": "oklab(0.18 -0.00359799 -0.0227168 / 0.65)",
+      "fontSize": "14px",
+      "lineHeight": "20px"
+    },
+    {
+      "tag": "BUTTON",
+      "id": "",
+      "classes": "inline-flex h-8 shrink-0 items-center gap-2 whitespace-nowrap rounded-md px-3 text-sm font-medium focus-visible:outline-2 focus-visible:outline-primary text-base-content/65 hover:text-base-content",
+      "color": "oklab(0.18 -0.00359799 -0.0227168 / 0.65)",
+      "colorRGBA": [
+        12,
+        18,
+        28,
+        166
+      ],
+      "background": "rgba(0, 0, 0, 0)",
+      "backgroundRGBA": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "border": "oklab(0.18 -0.00359799 -0.0227168 / 0.65)",
+      "fontSize": "14px",
+      "lineHeight": "20px"
+    },
+    {
+      "tag": "BUTTON",
+      "id": "frontpad-toggle-sending",
+      "classes": "staff-button staff-button-primary",
+      "color": "oklch(0.985 0.004 252)",
+      "colorRGBA": [
+        248,
+        250,
+        253,
+        255
+      ],
+      "background": "oklch(0.28 0.056 256)",
+      "backgroundRGBA": [
+        21,
+        41,
+        68,
+        255
+      ],
+      "border": "rgba(0, 0, 0, 0)",
+      "fontSize": "14px",
+      "lineHeight": "16.8px"
+    },
+    {
+      "tag": "BUTTON",
+      "id": "frontpad-health-check",
+      "classes": "staff-button staff-button-sm",
+      "color": "oklch(0.18 0.023 261)",
+      "colorRGBA": [
+        12,
+        18,
+        28,
+        255
+      ],
+      "background": "oklch(1 0 0)",
+      "backgroundRGBA": [
+        255,
+        255,
+        255,
+        255
+      ],
+      "border": "oklch(0.85 0.018 253)",
+      "fontSize": "14px",
+      "lineHeight": "16.8px"
+    },
+    {
+      "tag": "INPUT",
+      "id": "crm_frontpad_0_api_key",
+      "classes": "staff-input w-full",
+      "color": "oklch(0.18 0.023 261)",
+      "colorRGBA": [
+        12,
+        18,
+        28,
+        255
+      ],
+      "background": "oklch(1 0 0)",
+      "backgroundRGBA": [
+        255,
+        255,
+        255,
+        255
+      ],
+      "border": "oklch(0.85 0.018 253)",
+      "fontSize": "16px",
+      "lineHeight": "24px"
+    },
+    {
+      "tag": "INPUT",
+      "id": "crm_frontpad_0_affiliate",
+      "classes": "staff-input w-full",
+      "color": "oklch(0.18 0.023 261)",
+      "colorRGBA": [
+        12,
+        18,
+        28,
+        255
+      ],
+      "background": "oklch(1 0 0)",
+      "backgroundRGBA": [
+        255,
+        255,
+        255,
+        255
+      ],
+      "border": "oklch(0.85 0.018 253)",
+      "fontSize": "16px",
+      "lineHeight": "24px"
+    },
+    {
+      "tag": "INPUT",
+      "id": "crm_frontpad_0_price_override",
+      "classes": "staff-checkbox",
+      "color": "oklch(0.18 0.023 261)",
+      "colorRGBA": [
+        12,
+        18,
+        28,
+        255
+      ],
+      "background": "rgba(0, 0, 0, 0)",
+      "backgroundRGBA": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "border": "oklch(0.18 0.023 261)",
+      "fontSize": "14px",
+      "lineHeight": "19.6px"
+    },
+    {
+      "tag": "INPUT",
+      "id": "crm_frontpad_0_delivery_article",
+      "classes": "staff-input w-full",
+      "color": "oklch(0.18 0.023 261)",
+      "colorRGBA": [
+        12,
+        18,
+        28,
+        255
+      ],
+      "background": "oklch(1 0 0)",
+      "backgroundRGBA": [
+        255,
+        255,
+        255,
+        255
+      ],
+      "border": "oklch(0.85 0.018 253)",
+      "fontSize": "16px",
+      "lineHeight": "24px"
+    },
+    {
+      "tag": "INPUT",
+      "id": "crm_frontpad_0_sync_stops",
+      "classes": "staff-checkbox",
+      "color": "oklch(0.18 0.023 261)",
+      "colorRGBA": [
+        12,
+        18,
+        28,
+        255
+      ],
+      "background": "rgba(0, 0, 0, 0)",
+      "backgroundRGBA": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "border": "oklch(0.18 0.023 261)",
+      "fontSize": "14px",
+      "lineHeight": "19.6px"
+    },
+    {
+      "tag": "INPUT",
+      "id": "crm_frontpad_0_status_reconciliation",
+      "classes": "staff-checkbox",
+      "color": "oklch(0.18 0.023 261)",
+      "colorRGBA": [
+        12,
+        18,
+        28,
+        255
+      ],
+      "background": "rgba(0, 0, 0, 0)",
+      "backgroundRGBA": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "border": "oklch(0.18 0.023 261)",
+      "fontSize": "14px",
+      "lineHeight": "19.6px"
+    },
+    {
+      "tag": "INPUT",
+      "id": "crm_frontpad_0_statuses_0_accepted",
+      "classes": "staff-input w-full",
+      "color": "oklch(0.18 0.023 261)",
+      "colorRGBA": [
+        12,
+        18,
+        28,
+        255
+      ],
+      "background": "oklch(1 0 0)",
+      "backgroundRGBA": [
+        255,
+        255,
+        255,
+        255
+      ],
+      "border": "oklch(0.85 0.018 253)",
+      "fontSize": "16px",
+      "lineHeight": "24px"
+    },
+    {
+      "tag": "INPUT",
+      "id": "crm_frontpad_0_statuses_0_preparing",
+      "classes": "staff-input w-full",
+      "color": "oklch(0.18 0.023 261)",
+      "colorRGBA": [
+        12,
+        18,
+        28,
+        255
+      ],
+      "background": "oklch(1 0 0)",
+      "backgroundRGBA": [
+        255,
+        255,
+        255,
+        255
+      ],
+      "border": "oklch(0.85 0.018 253)",
+      "fontSize": "16px",
+      "lineHeight": "24px"
+    },
+    {
+      "tag": "INPUT",
+      "id": "crm_frontpad_0_statuses_0_ready",
+      "classes": "staff-input w-full",
+      "color": "oklch(0.18 0.023 261)",
+      "colorRGBA": [
+        12,
+        18,
+        28,
+        255
+      ],
+      "background": "oklch(1 0 0)",
+      "backgroundRGBA": [
+        255,
+        255,
+        255,
+        255
+      ],
+      "border": "oklch(0.85 0.018 253)",
+      "fontSize": "16px",
+      "lineHeight": "24px"
+    },
+    {
+      "tag": "INPUT",
+      "id": "crm_frontpad_0_statuses_0_delivering",
+      "classes": "staff-input w-full",
+      "color": "oklch(0.18 0.023 261)",
+      "colorRGBA": [
+        12,
+        18,
+        28,
+        255
+      ],
+      "background": "oklch(1 0 0)",
+      "backgroundRGBA": [
+        255,
+        255,
+        255,
+        255
+      ],
+      "border": "oklch(0.85 0.018 253)",
+      "fontSize": "16px",
+      "lineHeight": "24px"
+    },
+    {
+      "tag": "INPUT",
+      "id": "crm_frontpad_0_statuses_0_completed",
+      "classes": "staff-input w-full",
+      "color": "oklch(0.18 0.023 261)",
+      "colorRGBA": [
+        12,
+        18,
+        28,
+        255
+      ],
+      "background": "oklch(1 0 0)",
+      "backgroundRGBA": [
+        255,
+        255,
+        255,
+        255
+      ],
+      "border": "oklch(0.85 0.018 253)",
+      "fontSize": "16px",
+      "lineHeight": "24px"
+    },
+    {
+      "tag": "INPUT",
+      "id": "crm_frontpad_0_statuses_0_cancelled",
+      "classes": "staff-input w-full",
+      "color": "oklch(0.18 0.023 261)",
+      "colorRGBA": [
+        12,
+        18,
+        28,
+        255
+      ],
+      "background": "oklch(1 0 0)",
+      "backgroundRGBA": [
+        255,
+        255,
+        255,
+        255
+      ],
+      "border": "oklch(0.85 0.018 253)",
+      "fontSize": "16px",
+      "lineHeight": "24px"
+    },
+    {
+      "tag": "INPUT",
+      "id": "crm_frontpad_0_payments_0_cash",
+      "classes": "staff-input w-full",
+      "color": "oklch(0.18 0.023 261)",
+      "colorRGBA": [
+        12,
+        18,
+        28,
+        255
+      ],
+      "background": "oklch(1 0 0)",
+      "backgroundRGBA": [
+        255,
+        255,
+        255,
+        255
+      ],
+      "border": "oklch(0.85 0.018 253)",
+      "fontSize": "16px",
+      "lineHeight": "24px"
+    },
+    {
+      "tag": "INPUT",
+      "id": "crm_frontpad_0_payments_0_card_offline",
+      "classes": "staff-input w-full",
+      "color": "oklch(0.18 0.023 261)",
+      "colorRGBA": [
+        12,
+        18,
+        28,
+        255
+      ],
+      "background": "oklch(1 0 0)",
+      "backgroundRGBA": [
+        255,
+        255,
+        255,
+        255
+      ],
+      "border": "oklch(0.85 0.018 253)",
+      "fontSize": "16px",
+      "lineHeight": "24px"
+    },
+    {
+      "tag": "INPUT",
+      "id": "crm_frontpad_0_payments_0_online",
+      "classes": "staff-input w-full",
+      "color": "oklch(0.18 0.023 261)",
+      "colorRGBA": [
+        12,
+        18,
+        28,
+        255
+      ],
+      "background": "oklch(1 0 0)",
+      "backgroundRGBA": [
+        255,
+        255,
+        255,
+        255
+      ],
+      "border": "oklch(0.85 0.018 253)",
+      "fontSize": "16px",
+      "lineHeight": "24px"
+    },
+    {
+      "tag": "INPUT",
+      "id": "crm_frontpad_0_tags_0_app",
+      "classes": "staff-input w-full",
+      "color": "oklch(0.18 0.023 261)",
+      "colorRGBA": [
+        12,
+        18,
+        28,
+        255
+      ],
+      "background": "oklch(1 0 0)",
+      "backgroundRGBA": [
+        255,
+        255,
+        255,
+        255
+      ],
+      "border": "oklch(0.85 0.018 253)",
+      "fontSize": "16px",
+      "lineHeight": "24px"
+    },
+    {
+      "tag": "INPUT",
+      "id": "crm_frontpad_0_tags_0_staff",
+      "classes": "staff-input w-full",
+      "color": "oklch(0.18 0.023 261)",
+      "colorRGBA": [
+        12,
+        18,
+        28,
+        255
+      ],
+      "background": "oklch(1 0 0)",
+      "backgroundRGBA": [
+        255,
+        255,
+        255,
+        255
+      ],
+      "border": "oklch(0.85 0.018 253)",
+      "fontSize": "16px",
+      "lineHeight": "24px"
+    },
+    {
+      "tag": "INPUT",
+      "id": "crm_frontpad_0_tags_0_pos",
+      "classes": "staff-input w-full",
+      "color": "oklch(0.18 0.023 261)",
+      "colorRGBA": [
+        12,
+        18,
+        28,
+        255
+      ],
+      "background": "oklch(1 0 0)",
+      "backgroundRGBA": [
+        255,
+        255,
+        255,
+        255
+      ],
+      "border": "oklch(0.85 0.018 253)",
+      "fontSize": "16px",
+      "lineHeight": "24px"
+    },
+    {
+      "tag": "INPUT",
+      "id": "crm_frontpad_0_tags_0_yandex_eda",
+      "classes": "staff-input w-full",
+      "color": "oklch(0.18 0.023 261)",
+      "colorRGBA": [
+        12,
+        18,
+        28,
+        255
+      ],
+      "background": "oklch(1 0 0)",
+      "backgroundRGBA": [
+        255,
+        255,
+        255,
+        255
+      ],
+      "border": "oklch(0.85 0.018 253)",
+      "fontSize": "16px",
+      "lineHeight": "24px"
+    },
+    {
+      "tag": "INPUT",
+      "id": "crm_frontpad_0_tags_0_paid_online",
+      "classes": "staff-input w-full",
+      "color": "oklch(0.18 0.023 261)",
+      "colorRGBA": [
+        12,
+        18,
+        28,
+        255
+      ],
+      "background": "oklch(1 0 0)",
+      "backgroundRGBA": [
+        255,
+        255,
+        255,
+        255
+      ],
+      "border": "oklch(0.85 0.018 253)",
+      "fontSize": "16px",
+      "lineHeight": "24px"
+    }
+  ]
+}

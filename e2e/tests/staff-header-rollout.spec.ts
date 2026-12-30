@@ -6,14 +6,14 @@ import { test } from '../support/test'
 async function expectPageFrame(page: Page, heading: number | string) {
   await expect.poll(() => page.locator('#staff-header').evaluate((header) =>
     Math.round(header.getBoundingClientRect().height),
-  )).toBe(48)
+  )).toBeGreaterThanOrEqual(48)
   if (typeof heading === 'string') {
     const title = page.locator('#staff-header h1#staff-header-page-title')
     await expect(title).toBeVisible()
     await expect(title).toHaveText(heading)
     await expect(page.locator('#staff-header h1, main h1')).toHaveCount(1)
   } else {
-    await expect(page.locator('#staff-header h1')).toHaveCount(0)
+    await expect(page.locator('#staff-header h1#staff-header-page-title')).toBeVisible()
     await expect(page.locator('main h1:not(.sr-only):visible')).toHaveCount(heading)
   }
   await expect.poll(() => page.evaluate(() =>
@@ -21,12 +21,12 @@ async function expectPageFrame(page: Page, heading: number | string) {
   )).toBeLessThanOrEqual(1)
 }
 
-test('client title and action live together in the page content', async ({ staff }) => {
+test('client title and action remain available in the header and page content', async ({ staff }) => {
   const page = await staff('e2e_admin')
   await page.goto(`${adminUrl}/staff/clients`)
   await page.locator('[data-phx-main].phx-connected').waitFor()
 
-  await expect(page.locator('main #clients-toolbar.staff-page-toolbar h1.sr-only')).toHaveText('Клиенты')
+  await expect(page.locator('#staff-header-page-title')).toHaveText('Список клиентов')
   await expect(page.locator('main #clients-toolbar .staff-page-toolbar-actions').getByRole('link', { name: 'Создать клиента' })).toBeVisible()
   await expectPageFrame(page, 0)
 })
@@ -50,7 +50,7 @@ test('staff page navigation and actions are present in the initial HTML', async 
     await expectPageFrame(page, 0)
 
     await page.goto(`${adminUrl}/staff/clients`)
-    await expect(page.locator('main #clients-toolbar.staff-page-toolbar h1.sr-only')).toHaveText('Клиенты')
+    await expect(page.locator('#staff-header-page-title')).toHaveText('Список клиентов')
     await expect(page.locator('main #clients-toolbar .staff-page-toolbar-actions').getByRole('link', { name: 'Создать клиента' })).toBeVisible()
     await expectPageFrame(page, 0)
   } finally {
@@ -72,7 +72,7 @@ test('mobile settings and order navigation stay directly below the global header
   await expect(navigationBar).toHaveCSS('border-bottom-width', '1px')
   const headerBackground = await header.evaluate(element => getComputedStyle(element).backgroundColor)
   await expect(navigationBar).toHaveCSS('background-color', headerBackground)
-  await expect.poll(async () => (await navigationBar.boundingBox())?.y).toBe(48)
+  await expect.poll(async () => (await navigationBar.boundingBox())?.y).toBe((await header.boundingBox())?.height)
   await expect(settings.locator('[aria-current="page"]')).toHaveCount(1)
   await expectPageFrame(page, 'Настройки филиала')
 
@@ -82,7 +82,7 @@ test('mobile settings and order navigation stay directly below the global header
   await expect(page.locator('main #orders-filters #order-status-tabs')).toBeVisible()
   await expect(page.locator('#main-sidebar #order-status-tabs, #main-sidebar #sidebar-order-status-tabs, #staff-context-navigation #order-status-tabs')).toHaveCount(0)
   await expect(page.locator('#sidebar-group-orders a[href*="status="], #staff-context-navigation a[href*="status="]')).toHaveCount(0)
-  await expect.poll(async () => (await page.locator('#staff-context-navigation').boundingBox())?.y).toBe(48)
+  await expect.poll(async () => (await page.locator('#staff-context-navigation').boundingBox())?.y).toBe((await header.boundingBox())?.height)
   await page.locator('main #order-status-select').click()
   await page.locator('[data-action-id="order-status-tab-cancelled"]').click()
   await expect(page).toHaveURL(/status=cancelled/)
@@ -94,24 +94,29 @@ test('mobile settings and order navigation stay directly below the global header
 
 test('orders keep their authorized sections in the shared navigation on direct links', async ({ staff }) => {
   const page = await staff('e2e_admin')
-  const navigation = page.locator('#staff-context-navigation #staff-section-navigation')
-  const allOrders = navigation.locator('#section-nav-orders')
-  const newOrder = navigation.locator('#section-nav-orders_new')
-  const pos = navigation.locator('#section-nav-pos')
+  const mobileNavigation = page.locator('#staff-context-navigation #staff-section-navigation')
 
   for (const width of [1440, 390, 320]) {
     await page.setViewportSize({ width, height: 844 })
     await page.goto(`${adminUrl}/staff/b/${branchSlug}/orders`)
     await page.locator('[data-phx-main].phx-connected').waitFor()
+    const navigation = width >= 720
+      ? page.locator('#main-sidebar #sidebar-staff-section-navigation')
+      : mobileNavigation
     await expect(navigation).toBeVisible()
-    await expect.poll(async () => (await navigation.boundingBox())?.y).toBe(48)
+    if (width < 720) {
+      await expect.poll(async () => (await navigation.boundingBox())?.y).toBe((await page.locator('#staff-header').boundingBox())?.height)
+    }
+    const allOrders = navigation.locator('a[href$="/orders"]').first()
+    const newOrder = navigation.locator('a[href$="/orders/new"]').first()
+    const pos = navigation.locator('a[href$="/pos"]').first()
     await expect(allOrders).toHaveAttribute('aria-current', 'page')
     await expect(newOrder).toHaveAttribute('href', `/staff/b/${branchSlug}/orders/new`)
     await expect(pos).toHaveAttribute('href', `/staff/b/${branchSlug}/pos`)
     const firstThree = await navigation.locator('a').evaluateAll(links =>
-      links.slice(0, 3).map(link => link.id),
+      links.slice(0, 3).map(link => link.getAttribute('href')),
     )
-    expect(firstThree).toEqual(['section-nav-orders', 'section-nav-orders_new', 'section-nav-pos'])
+    expect(firstThree).toEqual([`/staff/b/${branchSlug}/orders`, `/staff/b/${branchSlug}/orders/new`, `/staff/b/${branchSlug}/pos`])
     await expect.poll(() => page.evaluate(() =>
       document.documentElement.scrollWidth - document.documentElement.clientWidth,
     )).toBeLessThanOrEqual(1)
@@ -142,6 +147,10 @@ test('orders keep their authorized sections in the shared navigation on direct l
     }
   }
 
+  const navigation = mobileNavigation
+  const allOrders = navigation.locator('a[href$="/orders"]').first()
+  const newOrder = navigation.locator('a[href$="/orders/new"]').first()
+  const pos = navigation.locator('a[href$="/pos"]').first()
   await newOrder.click()
   await expect(page).toHaveURL(`${adminUrl}/staff/b/${branchSlug}/orders/new`)
   await expect(newOrder).toHaveAttribute('aria-current', 'page')
@@ -229,14 +238,17 @@ test('orders toolbar keeps the control order on one or two rows and in fullscree
     await toolbar.locator('#' + id + '-picker').getByRole('option', { name: label!.trim(), exact: true }).click()
   }
 
-  const expectToolbarAligned = async () => {
+  const expectToolbarAligned = async (stuck = false) => {
     await expect.poll(async () => {
       const toolbarBox = await toolbar.boundingBox()
-      const navigationBox = await page.locator('#staff-context-navigation').boundingBox()
-      return Boolean(toolbarBox && navigationBox &&
-        Math.abs(toolbarBox.y - (navigationBox.y + navigationBox.height)) <= 1 &&
-        Math.abs(toolbarBox.x - navigationBox.x) <= 1 &&
-        Math.abs(toolbarBox.x + toolbarBox.width - navigationBox.x - navigationBox.width) <= 1)
+      const pageBox = await orders.boundingBox()
+      const stickyTop = await toolbar.evaluate(element => parseFloat(getComputedStyle(element).top))
+      const headerBox = await page.locator('#staff-header').boundingBox()
+      return Boolean(toolbarBox && pageBox &&
+        headerBox && Math.abs(stickyTop - headerBox.height) <= 1 &&
+        (stuck ? Math.abs(toolbarBox.y - stickyTop) <= 1 : toolbarBox.y >= stickyTop - 1) &&
+        Math.abs(toolbarBox.x - pageBox.x) <= 1 &&
+        Math.abs(toolbarBox.x + toolbarBox.width - pageBox.x - pageBox.width) <= 1)
     }).toBe(true)
   }
 
@@ -277,12 +289,12 @@ test('orders toolbar keeps the control order on one or two rows and in fullscree
     expect(boxes[5]!.x + boxes[5]!.width).toBeLessThanOrEqual(width)
     await expect(newOrder).toContainText('Новый заказ')
     await expectPageFrame(page, 0)
-    await page.evaluate(() => window.scrollTo(0, 24))
+    await page.evaluate(() => window.scrollTo(0, 80))
     await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(0)
-    await expectToolbarAligned()
+    await expectToolbarAligned(true)
     await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight))
-    await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(24)
-    await expectToolbarAligned()
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(80)
+    await expectToolbarAligned(true)
   }
 
   await page.locator('#orders').evaluate(element => { element.style.minHeight = '' })
@@ -325,8 +337,10 @@ test('orders toolbar keeps the control order on one or two rows and in fullscree
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(0)
   await expect.poll(async () => {
     const toolbarBox = await toolbar.boundingBox()
-    const navigationBox = await page.locator('#staff-context-navigation').boundingBox()
-    return Math.round(toolbarBox!.y - (navigationBox!.y + navigationBox!.height))
+    const upperEdge = await (await page.locator('#staff-context-navigation').isVisible()
+      ? page.locator('#staff-context-navigation').boundingBox()
+      : page.locator('#staff-header').boundingBox())
+    return Math.round(toolbarBox!.y - (upperEdge!.y + upperEdge!.height))
   }).toBe(0)
 })
 
@@ -362,7 +376,7 @@ test('the active status count has readable contrast in the dark theme', async ({
   expect(contrast).toBeGreaterThanOrEqual(4.5)
 })
 
-test('dark page actions use white buttons while dashboard shortcuts stay dark', async ({ staff }) => {
+test('dark page actions and dashboard shortcuts keep readable contrast', async ({ staff }) => {
   const page = await staff('e2e_admin')
   await branchPage(page, 'dashboard')
   await page.locator('#staff-profile-trigger').click()
@@ -388,22 +402,38 @@ test('dark page actions use white buttons while dashboard shortcuts stay dark', 
     }
     return { background: channels(style.backgroundColor), text: channels(style.color) }
   }
-  const expectLightAction = async (control: typeof dashboardAction) => {
+  const contrast = (background: number[], text: number[]) => {
+    const luminance = (channels: number[]) => channels.map(channel => {
+      const value = channel / 255
+      return value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4
+    }).reduce((sum, value, index) => sum + value * [0.2126, 0.7152, 0.0722][index], 0)
+    const values = [luminance(background), luminance(text)].sort((a, b) => b - a)
+    return (values[0] + 0.05) / (values[1] + 0.05)
+  }
+  const expectReadableAction = async (control: typeof dashboardAction) => {
     await expect.poll(async () => {
       const actual = await control.evaluate(colors)
-      return Math.min(...actual.background) >= 250 && Math.max(...actual.text) < 70
-    }).toBe(true)
+      return contrast(actual.background, actual.text)
+    }).toBeGreaterThanOrEqual(4.5)
   }
-  await expectLightAction(dashboardAction)
+  await expectReadableAction(dashboardAction)
+  const dashboardColors = await dashboardAction.evaluate(colors)
   const shortcutColors = await shortcut.evaluate(colors)
+  expect(contrast(shortcutColors.background, shortcutColors.text)).toBeGreaterThanOrEqual(4.5)
+  expect(Math.max(...dashboardColors.background)).toBeLessThan(120)
   expect(Math.max(...shortcutColors.background)).toBeLessThan(120)
-  expect(Math.min(...shortcutColors.text)).toBeGreaterThan(180)
 
   await branchPage(page, 'products')
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark')
   const create = page.locator('#create-product')
   await expect(create).toBeVisible()
-  await expectLightAction(create)
+  await expectReadableAction(create)
+  const createColors = await create.evaluate(colors)
+  expect(Math.min(...createColors.background)).toBeGreaterThanOrEqual(50)
+  expect(Math.max(...createColors.background)).toBeLessThan(120)
+  expect(Math.min(...createColors.text)).toBeGreaterThan(180)
+  expect(Math.min(...createColors.background)).toBeGreaterThan(Math.max(...shortcutColors.background))
+  expect(createColors.background).not.toEqual(shortcutColors.background)
 })
 
 test('promotion action opens the scenario route', async ({ staff }) => {

@@ -40,8 +40,8 @@ test('sales charts render and update when the reporting step changes', async ({ 
   await branchPage(page, `statistics?tab=overview&${period}`)
   await expect(page.locator('#statistics-overview canvas').first()).toBeVisible()
 
-  await page.goto(`${adminUrl}/staff/dashboard`)
+  await page.goto(`${adminUrl}/staff/network`)
   await page.locator('[data-phx-main].phx-connected').waitFor()
-  await expect(page.locator('#dashboard-orders-by-hour-plot canvas').first()).toBeVisible()
+  await expect(page.locator('#statistics-heatmap-chart canvas').first()).toBeVisible()
   expect(errors).toEqual([])
 })

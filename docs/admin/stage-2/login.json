@@ -1,0 +1,24 @@
+[
+  {
+    "url": "/staff/auth/login",
+    "theme": "light",
+    "font": "15px",
+    "bg": "rgb(247, 247, 248)",
+    "width": 390,
+    "scroll": 390,
+    "h1": [
+      "Войти"
+    ]
+  },
+  {
+    "url": "/staff/auth/login",
+    "theme": "dark",
+    "font": "15px",
+    "bg": "rgb(24, 24, 28)",
+    "width": 390,
+    "scroll": 390,
+    "h1": [
+      "Войти"
+    ]
+  }
+]

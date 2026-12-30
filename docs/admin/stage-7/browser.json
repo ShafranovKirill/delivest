@@ -1,0 +1,278 @@
+{
+  "date": "2026-12-29",
+  "base": "http://localhost:4100",
+  "routes": [
+    {
+      "path": "/staff/network",
+      "status": 200,
+      "title": "Сводка · Delivest",
+      "h1": "Сводка",
+      "h1Count": 1,
+      "overflow": false,
+      "branchSelectors": 0,
+      "active": [
+        "/staff/network?period=month"
+      ]
+    },
+    {
+      "path": "/staff/network/comparison",
+      "status": 200,
+      "title": "Сравнение филиалов · Delivest",
+      "h1": "Сравнение филиалов",
+      "h1Count": 1,
+      "overflow": false,
+      "branchSelectors": 0,
+      "active": [
+        "/staff/network/comparison?period=month"
+      ]
+    },
+    {
+      "path": "/staff/network/sales",
+      "status": 200,
+      "title": "Продажи · Delivest",
+      "h1": "Продажи",
+      "h1Count": 1,
+      "overflow": false,
+      "branchSelectors": 0,
+      "active": [
+        "/staff/network/sales?period=month"
+      ]
+    },
+    {
+      "path": "/staff/network/products",
+      "status": 200,
+      "title": "Товары · Delivest",
+      "h1": "Товары",
+      "h1Count": 1,
+      "overflow": false,
+      "branchSelectors": 0,
+      "active": [
+        "/staff/network/products?period=month"
+      ]
+    },
+    {
+      "path": "/staff/network/categories",
+      "status": 200,
+      "title": "Категории · Delivest",
+      "h1": "Категории",
+      "h1Count": 1,
+      "overflow": false,
+      "branchSelectors": 0,
+      "active": [
+        "/staff/network/categories?period=month"
+      ]
+    },
+    {
+      "path": "/staff/network/orders",
+      "status": 200,
+      "title": "Завершённые заказы · Delivest",
+      "h1": "Завершённые заказы",
+      "h1Count": 1,
+      "overflow": false,
+      "branchSelectors": 0,
+      "active": [
+        "/staff/network/orders?period=month"
+      ]
+    },
+    {
+      "path": "/staff/network/cancellations",
+      "status": 200,
+      "title": "Отмены · Delivest",
+      "h1": "Отмены",
+      "h1Count": 1,
+      "overflow": false,
+      "branchSelectors": 0,
+      "active": [
+        "/staff/network/cancellations?period=month"
+      ]
+    },
+    {
+      "path": "/staff/network/channels",
+      "status": 200,
+      "title": "Каналы продаж · Delivest",
+      "h1": "Каналы продаж",
+      "h1Count": 1,
+      "overflow": false,
+      "branchSelectors": 0,
+      "active": [
+        "/staff/network/channels?period=month"
+      ]
+    },
+    {
+      "path": "/staff/network/sources",
+      "status": 200,
+      "title": "Источники · Delivest",
+      "h1": "Источники",
+      "h1Count": 1,
+      "overflow": false,
+      "branchSelectors": 0,
+      "active": [
+        "/staff/network/sources?period=month"
+      ]
+    },
+    {
+      "path": "/staff/network/funnel",
+      "status": 200,
+      "title": "Воронка заказа · Delivest",
+      "h1": "Воронка заказа",
+      "h1Count": 1,
+      "overflow": false,
+      "branchSelectors": 0,
+      "active": [
+        "/staff/network/funnel?period=month"
+      ]
+    },
+    {
+      "path": "/staff/network/customers",
+      "status": 200,
+      "title": "Покупатели · Delivest",
+      "h1": "Покупатели",
+      "h1Count": 1,
+      "overflow": false,
+      "branchSelectors": 0,
+      "active": [
+        "/staff/network/customers?period=month"
+      ]
+    },
+    {
+      "path": "/staff/network/advertising",
+      "status": 200,
+      "title": "Рекламная аналитика · Delivest",
+      "h1": "Рекламная аналитика",
+      "h1Count": 1,
+      "overflow": false,
+      "branchSelectors": 0,
+      "active": [
+        "/staff/network/advertising?period=month"
+      ]
+    }
+  ],
+  "layouts": [
+    {
+      "theme": "light",
+      "width": 390,
+      "overflow": false,
+      "h1": "Обзор сети",
+      "h1Count": 1,
+      "branchSelectors": 0,
+      "periodWidth": 224,
+      "scope": "Вся сеть",
+      "returnText": "Центр"
+    },
+    {
+      "theme": "light",
+      "width": 768,
+      "overflow": false,
+      "h1": "Сводка",
+      "h1Count": 1,
+      "branchSelectors": 0,
+      "periodWidth": 224,
+      "scope": "Вся сеть",
+      "returnText": "Центр"
+    },
+    {
+      "theme": "light",
+      "width": 1280,
+      "overflow": false,
+      "h1": "Сводка",
+      "h1Count": 1,
+      "branchSelectors": 0,
+      "periodWidth": 224,
+      "scope": "Вся сеть",
+      "returnText": "Центр"
+    },
+    {
+      "theme": "light",
+      "width": 1440,
+      "overflow": false,
+      "h1": "Сводка",
+      "h1Count": 1,
+      "branchSelectors": 0,
+      "periodWidth": 224,
+      "scope": "Вся сеть",
+      "returnText": "Центр"
+    },
+    {
+      "theme": "light",
+      "width": 1920,
+      "overflow": false,
+      "h1": "Сводка",
+      "h1Count": 1,
+      "branchSelectors": 0,
+      "periodWidth": 224,
+      "scope": "Вся сеть",
+      "returnText": "Центр"
+    },
+    {
+      "theme": "dark",
+      "width": 390,
+      "overflow": false,
+      "h1": "Обзор сети",
+      "h1Count": 1,
+      "branchSelectors": 0,
+      "periodWidth": 224,
+      "scope": "Вся сеть",
+      "returnText": "Центр"
+    },
+    {
+      "theme": "dark",
+      "width": 768,
+      "overflow": false,
+      "h1": "Сводка",
+      "h1Count": 1,
+      "branchSelectors": 0,
+      "periodWidth": 224,
+      "scope": "Вся сеть",
+      "returnText": "Центр"
+    },
+    {
+      "theme": "dark",
+      "width": 1280,
+      "overflow": false,
+      "h1": "Сводка",
+      "h1Count": 1,
+      "branchSelectors": 0,
+      "periodWidth": 224,
+      "scope": "Вся сеть",
+      "returnText": "Центр"
+    },
+    {
+      "theme": "dark",
+      "width": 1440,
+      "overflow": false,
+      "h1": "Сводка",
+      "h1Count": 1,
+      "branchSelectors": 0,
+      "periodWidth": 224,
+      "scope": "Вся сеть",
+      "returnText": "Центр"
+    },
+    {
+      "theme": "dark",
+      "width": 1920,
+      "overflow": false,
+      "h1": "Сводка",
+      "h1Count": 1,
+      "branchSelectors": 0,
+      "periodWidth": 224,
+      "scope": "Вся сеть",
+      "returnText": "Центр"
+    }
+  ],
+  "comparison": [
+    {
+      "theme": "light",
+      "overflow": false,
+      "rowText": "Центр\t20\t23 490,50 ₽\nСевер\t17\t15 360 ₽\nЮг\t17\t7 000 ₽",
+      "identityCoverage": "Для 79 заказов покупатель не подтверждён. Заказы и выручка учтены; данные об уникальных покупателях неполные.",
+      "workingBranchLinks": 0
+    },
+    {
+      "theme": "dark",
+      "overflow": false,
+      "rowText": "Центр\t20\t23 490,50 ₽\nСевер\t17\t15 360 ₽\nЮг\t17\t7 000 ₽",
+      "identityCoverage": "Для 79 заказов покупатель не подтверждён. Заказы и выручка учтены; данные об уникальных покупателях неполные.",
+      "workingBranchLinks": 0
+    }
+  ]
+}

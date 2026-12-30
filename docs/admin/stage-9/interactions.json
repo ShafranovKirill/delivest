@@ -1,0 +1,54 @@
+[
+  {
+    "case": "integration-server-tabs-dirty-cancel",
+    "journalFormAbsent": true,
+    "settingsFormRestored": true,
+    "stayed": true,
+    "draftPreserved": true,
+    "discardedWithoutSave": true,
+    "finalUrl": "http://localhost:4100/staff/b/demo-center/integrations"
+  },
+  {
+    "case": "navigation-popover-branch",
+    "menuWasVisible": true,
+    "escapeClosed": true,
+    "focusReturned": true,
+    "collapsedTitle": "Меню",
+    "restoredTitle": "Товары",
+    "unchangedUrl": true,
+    "north": "http://localhost:4100/staff/b/demo-north/products?page_size=20",
+    "northPageReset": true,
+    "centerRestored": "http://localhost:4100/staff/b/demo-center/products?page_size=20"
+  },
+  {
+    "case": "pagination-client-return",
+    "legacy": [
+      {
+        "size": 10,
+        "canonical20": true,
+        "rows": 20
+      },
+      {
+        "size": 25,
+        "canonical20": true,
+        "rows": 20
+      }
+    ],
+    "selected50Loads50": true,
+    "back": "/staff/clients?order_by[]=inserted_at&order_by[]=status&order_directions[]=desc&page=2&page_size=20#clients-df5bdce0-8ff5-460b-9cb7-c63de94b47b7",
+    "returnedPage2": true,
+    "rowAnchor": true,
+    "rows": 20
+  },
+  {
+    "case": "network-period-history-reconnect",
+    "payments": "http://localhost:4100/staff/network/payments?from=2026-11-01&period=custom&to=2026-11-07",
+    "before": "http://localhost:4100/staff/network/money?period=custom&from=2026-11-01&to=2026-11-07",
+    "after": "http://localhost:4100/staff/network/money?period=custom&from=2026-11-01&to=2026-11-07",
+    "socketWasConnected": true,
+    "socketReconnected": true,
+    "from": "2026-11-01",
+    "to": "2026-11-07",
+    "scope": "Вся сеть"
+  }
+]

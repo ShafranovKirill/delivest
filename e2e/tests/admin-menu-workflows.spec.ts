@@ -11,7 +11,8 @@ test('product creation, editing and filtered return keep menu data', async ({ st
   await page.setViewportSize({ width: 1440, height: 900 })
   await branchPage(page, 'products')
   await expect(page.locator('main h1:not(.sr-only):visible')).toHaveCount(0)
-  await expect(page.locator('main #products-toolbar.staff-page-toolbar h1.sr-only')).toHaveText('Товары')
+  await expect(page.getByRole('banner').getByRole('heading', { name: 'Товары' })).toBeVisible()
+  await expect(page.locator('#products-toolbar.staff-page-toolbar')).toBeVisible()
   await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(1)
   await page.screenshot({ path: '/tmp/admin-stage4-product-list-desktop-light.png', fullPage: true })
 
@@ -66,7 +67,7 @@ test('product creation, editing and filtered return keep menu data', async ({ st
   await page.locator('#products tr', { hasText: name }).getByRole('link', { name, exact: true }).click()
   await page.locator('#product-edit-link').click()
   await expect(page.locator('#product-form input[name="product[calories]"]')).toHaveValue('42.5')
-  await page.locator('#product-back-to-list').click()
+  await page.getByRole('banner').getByRole('link', { name: 'Товары' }).click()
   await expect(page).toHaveURL(`${filteredUrl}#${rowAnchor}`)
   await expect.poll(() => page.locator(`#${rowAnchor}`).evaluate(element => {
     const rect = element.getBoundingClientRect()

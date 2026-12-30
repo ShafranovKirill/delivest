@@ -1,0 +1,50 @@
+[
+  {
+    "url": "/staff/dashboard",
+    "h1": [
+      "Дашборд"
+    ],
+    "width": 1440,
+    "scroll": 1440
+  },
+  {
+    "url": "/staff/foundation-gallery",
+    "h1": [
+      "Foundation gallery Fixture"
+    ],
+    "width": 1440,
+    "scroll": 1440
+  },
+  {
+    "url": "/staff/statistics",
+    "h1": [
+      "Продажи"
+    ],
+    "width": 1440,
+    "scroll": 1440
+  },
+  {
+    "url": "/staff/b/demo-center/kitchen",
+    "h1": [
+      "Кухня"
+    ],
+    "width": 1440,
+    "scroll": 1440
+  },
+  {
+    "url": "/staff/b/demo-center/pos",
+    "h1": [
+      "Касса"
+    ],
+    "width": 1440,
+    "scroll": 1440
+  },
+  {
+    "url": "/staff/b/demo-center/orders",
+    "h1": [
+      "Заказы"
+    ],
+    "width": 1440,
+    "scroll": 1440
+  }
+]

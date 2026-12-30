@@ -3,10 +3,10 @@ import { adminUrl, branchSlug } from '../support/env'
 import { test } from '../support/test'
 
 const pages = [
-  { name: 'orders', path: `/staff/b/${branchSlug}/orders?period=all`, marker: '#orders-search', visibleHeadings: 0 },
-  { name: 'clients', path: '/staff/clients', marker: '#clients-filter-form', toolbar: '#clients-toolbar', visibleHeadings: 0 },
-  { name: 'receipts', path: `/staff/b/${branchSlug}/finance/receipts`, marker: '#receipts-filter-form', toolbar: '#receipts-toolbar', visibleHeadings: 0 },
-  { name: 'analytics', path: `/staff/b/${branchSlug}/analytics/sources?period=today`, marker: '#statistics-report', visibleHeadings: 1 },
+  { name: 'orders', path: `/staff/b/${branchSlug}/orders?period=all`, marker: '#orders-search' },
+  { name: 'clients', path: '/staff/clients', marker: '#clients-filter-form', toolbar: '#clients-toolbar' },
+  { name: 'receipts', path: `/staff/b/${branchSlug}/finance/receipts`, marker: '#receipts-filter-form', toolbar: '#receipts-toolbar' },
+  { name: 'analytics', path: `/staff/b/${branchSlug}/analytics/sources?period=today`, marker: '#statistics-report' },
   { name: 'settings', path: `/staff/branches/${branchSlug}/edit/general`, marker: '#branch-form', headerTitle: 'Данные филиала' },
 ] as const
 
@@ -29,12 +29,11 @@ for (const size of [
           const title = page.locator('#staff-header h1#staff-header-page-title')
           await expect(title).toBeVisible()
           await expect(title).toHaveText(item.headerTitle)
-          await expect(page.locator('#staff-header h1, main h1')).toHaveCount(1)
-        } else {
-          await expect(page.locator('main h1:not(.sr-only):visible')).toHaveCount(item.visibleHeadings)
         }
+        await expect(page.locator('#staff-header h1#staff-header-page-title')).toBeVisible()
+        await expect(page.locator('#staff-header h1, main h1:visible')).toHaveCount(1)
         if ('toolbar' in item) {
-          await expect(page.locator(`main ${item.toolbar}.staff-page-toolbar h1.sr-only`)).toHaveCount(1)
+          await expect(page.locator(`main ${item.toolbar}.staff-page-toolbar`)).toBeVisible()
           await expect(page.locator(`${item.marker} button[type="submit"]`)).toHaveCount(0)
         }
         await expect(page.locator(item.marker)).toBeVisible()

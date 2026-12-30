@@ -1,0 +1,836 @@
+[
+  {
+    "path": "/staff/manifest.webmanifest",
+    "action": ":manifest",
+    "plug": "DelivestWeb.Staff.StaffPwaController",
+    "method": "GET"
+  },
+  {
+    "path": "/staff/sw.js",
+    "action": ":worker",
+    "plug": "DelivestWeb.Staff.StaffPwaController",
+    "method": "GET"
+  },
+  {
+    "path": "/staff/push/subscriptions",
+    "action": ":subscribe",
+    "plug": "DelivestWeb.Staff.StaffPushController",
+    "method": "POST"
+  },
+  {
+    "path": "/staff/push/subscriptions",
+    "action": ":unsubscribe",
+    "plug": "DelivestWeb.Staff.StaffPushController",
+    "method": "DELETE"
+  },
+  {
+    "path": "/staff/auth/log_in",
+    "action": ":create",
+    "plug": "DelivestWeb.Staff.StaffSessionController",
+    "method": "POST"
+  },
+  {
+    "path": "/staff/auth/log_out",
+    "action": ":delete",
+    "plug": "DelivestWeb.Staff.StaffSessionController",
+    "method": "DELETE"
+  },
+  {
+    "path": "/staff",
+    "action": ":show",
+    "plug": "DelivestWeb.Staff.StaffHomeController",
+    "method": "GET"
+  },
+  {
+    "path": "/staff/branches/select/:branch_id",
+    "action": ":set",
+    "plug": "DelivestWeb.Staff.StaffActiveBranchController",
+    "method": "GET"
+  },
+  {
+    "path": "/staff/branches/all",
+    "action": ":all",
+    "plug": "DelivestWeb.Staff.StaffActiveBranchController",
+    "method": "GET"
+  },
+  {
+    "path": "/staff/integrations/yandex-ads/connect",
+    "action": ":connect",
+    "plug": "DelivestWeb.Staff.YandexAdsOAuthController",
+    "method": "GET"
+  },
+  {
+    "path": "/staff/integrations/yandex-ads/callback",
+    "action": ":callback",
+    "plug": "DelivestWeb.Staff.YandexAdsOAuthController",
+    "method": "GET"
+  },
+  {
+    "path": "/staff/b/:branch_slug/products/export",
+    "action": ":show",
+    "plug": "DelivestWeb.Staff.StaffMenuExportController",
+    "method": "GET"
+  },
+  {
+    "path": "/staff/b/:branch_slug/products/workbook",
+    "action": ":show",
+    "plug": "DelivestWeb.Staff.StaffProductWorkbookController",
+    "method": "GET"
+  },
+  {
+    "path": "/staff/b/:branch_slug/printing/:type/:order_id",
+    "action": ":show",
+    "plug": "DelivestWeb.Staff.PrintingController",
+    "method": "GET"
+  },
+  {
+    "path": "/staff/b/:branch_slug/printing/:type/:order_id/print",
+    "action": ":print",
+    "plug": "DelivestWeb.Staff.PrintingController",
+    "method": "GET"
+  },
+  {
+    "path": "/staff/b/:branch_slug/finance/printing",
+    "action": ":settings_redirect",
+    "plug": "DelivestWeb.Staff.PrintingController",
+    "method": "GET"
+  },
+  {
+    "path": "/staff/b/:branch_slug/site-snapshot",
+    "action": ":show",
+    "plug": "DelivestWeb.Staff.StaffSiteSnapshotController",
+    "method": "GET"
+  },
+  {
+    "path": "/staff/franchise/site-snapshot",
+    "action": ":show_franchise",
+    "plug": "DelivestWeb.Staff.StaffSiteSnapshotController",
+    "method": "GET"
+  },
+  {
+    "path": "/staff/franchise/instance-backup/:id",
+    "action": ":download_instance",
+    "plug": "DelivestWeb.Staff.StaffSiteSnapshotController",
+    "method": "GET"
+  },
+  {
+    "path": "/staff/metrics/css-:md5",
+    "action": ":css",
+    "plug": "Phoenix.LiveDashboard.Assets",
+    "method": "GET"
+  },
+  {
+    "path": "/staff/metrics/js-:md5",
+    "action": ":js",
+    "plug": "Phoenix.LiveDashboard.Assets",
+    "method": "GET"
+  },
+  {
+    "path": "/staff/metrics",
+    "action": ":home",
+    "plug": "Phoenix.LiveView.Plug",
+    "method": "GET"
+  },
+  {
+    "path": "/staff/metrics/:page",
+    "action": ":page",
+    "plug": "Phoenix.LiveView.Plug",
+    "method": "GET"
+  },
+  {
+    "path": "/staff/metrics/:node/:page",
+    "action": ":page",
+    "plug": "Phoenix.LiveView.Plug",
+    "method": "GET"
+  },
+  {
+    "path": "/staff/auth/login",
+    "action": ":new",
+    "plug": "Phoenix.LiveView.Plug",
+    "method": "GET"
+  },
+  {
+    "path": "/staff/dashboard",
+    "action": ":all",
+    "plug": "Phoenix.LiveView.Plug",
+    "method": "GET"
+  },
+  {
+    "path": "/staff/settings",
+    "action": ":index",
+    "plug": "Phoenix.LiveView.Plug",
+    "method": "GET"
+  },
+  {
+    "path": "/staff/settings/system",
+    "action": ":system",
+    "plug": "Phoenix.LiveView.Plug",
+    "method": "GET"
+  },
+  {
+    "path": "/staff/settings/features",
+    "action": ":index",
+    "plug": "Phoenix.LiveView.Plug",
+    "method": "GET"
+  },
+  {
+    "path": "/staff/settings/data-transfer",
+    "action": ":index",
+    "plug": "Phoenix.LiveView.Plug",
+    "method": "GET"
+  },
+  {
+    "path": "/staff/settings/data-system",
+    "action": ":data_system",
+    "plug": "Phoenix.LiveView.Plug",
+    "method": "GET"
+  },
+  {
+    "path": "/staff/franchise/fiscal",
+    "action": ":index",
+    "plug": "Phoenix.LiveView.Plug",
+    "method": "GET"
+  },
+  {
+    "path": "/staff/franchise/printing",
+    "action": ":index",
+    "plug": "Phoenix.LiveView.Plug",
+    "method": "GET"
+  },
+  {
+    "path": "/staff/franchise/printing/:type",
+    "action": ":editor",
+    "plug": "Phoenix.LiveView.Plug",
+    "method": "GET"
+  },
+  {
+    "path": "/staff/foundation-gallery",
+    "action": ":index",
+    "plug": "Phoenix.LiveView.Plug",
+    "method": "GET"
+  },
+  {
+    "path": "/staff/marketing/bonuses",
+    "action": ":index",
+    "plug": "Phoenix.LiveView.Plug",
+    "method": "GET"
+  },
+  {
+    "path": "/staff/branches/select",
+    "action": ":index",
+    "plug": "Phoenix.LiveView.Plug",
+    "method": "GET"
+  },
+  {
+    "path": "/staff/branches",
+    "action": ":index",
+    "plug": "Phoenix.LiveView.Plug",
+    "method": "GET"
+  },
+  {
+    "path": "/staff/branches/new",
+    "action": ":new",
+    "plug": "Phoenix.LiveView.Plug",
+    "method": "GET"
+  },
+  {
+    "path": "/staff/branches/:slug/edit",
+    "action": ":edit",
+    "plug": "Phoenix.LiveView.Plug",
+    "method": "GET"
+  },
+  {
+    "path": "/staff/branches/:slug/edit/:section",
+    "action": ":section",
+    "plug": "Phoenix.LiveView.Plug",
+    "method": "GET"
+  },
+  {
+    "path": "/staff/employee",
+    "action": ":index",
+    "plug": "Phoenix.LiveView.Plug",
+    "method": "GET"
+  },
+  {
+    "path": "/staff/employee/:id/edit",
+    "action": ":edit",
+    "plug": "Phoenix.LiveView.Plug",
+    "method": "GET"
+  },
+  {
+    "path": "/staff/employee/new",
+    "action": ":new",
+    "plug": "Phoenix.LiveView.Plug",
+    "method": "GET"
+  },
+  {
+    "path": "/staff/franchise/android",
+    "action": ":index",
+    "plug": "Phoenix.LiveView.Plug",
+    "method": "GET"
+  },
+  {
+    "path": "/staff/franchise",
+    "action": ":index",
+    "plug": "Phoenix.LiveView.Plug",
+    "method": "GET"
+  },
+  {
+    "path": "/staff/franchise/documents/:kind",
+    "action": ":document",
+    "plug": "Phoenix.LiveView.Plug",
+    "method": "GET"
+  },
+  {
+    "path": "/staff/franchise/:section",
+    "action": ":section",
+    "plug": "Phoenix.LiveView.Plug",
+    "method": "GET"
+  },
+  {
+    "path": "/staff/roles",
+    "action": ":index",
+    "plug": "Phoenix.LiveView.Plug",
+    "method": "GET"
+  },
+  {
+    "path": "/staff/roles/:id/edit",
+    "action": ":edit",
+    "plug": "Phoenix.LiveView.Plug",
+    "method": "GET"
+  },
+  {
+    "path": "/staff/roles/new",
+    "action": ":new",
+    "plug": "Phoenix.LiveView.Plug",
+    "method": "GET"
+  },
+  {
+    "path": "/staff/clients",
+    "action": ":index",
+    "plug": "Phoenix.LiveView.Plug",
+    "method": "GET"
+  },
+  {
+    "path": "/staff/clients/new",
+    "action": ":new",
+    "plug": "Phoenix.LiveView.Plug",
+    "method": "GET"
+  },
+  {
+    "path": "/staff/clients/:id",
+    "action": ":show",
+    "plug": "Phoenix.LiveView.Plug",
+    "method": "GET"
+  },
+  {
+    "path": "/staff/clients/:id/edit",
+    "action": ":edit",
+    "plug": "Phoenix.LiveView.Plug",
+    "method": "GET"
+  },
+  {
+    "path": "/staff/segments",
+    "action": ":index",
+    "plug": "Phoenix.LiveView.Plug",
+    "method": "GET"
+  },
+  {
+    "path": "/staff/segments/new",
+    "action": ":new",
+    "plug": "Phoenix.LiveView.Plug",
+    "method": "GET"
+  },
+  {
+    "path": "/staff/segments/:id/edit",
+    "action": ":edit",
+    "plug": "Phoenix.LiveView.Plug",
+    "method": "GET"
+  },
+  {
+    "path": "/staff/segments/:id",
+    "action": ":show",
+    "plug": "Phoenix.LiveView.Plug",
+    "method": "GET"
+  },
+  {
+    "path": "/staff/marketing",
+    "action": ":index",
+    "plug": "Phoenix.LiveView.Plug",
+    "method": "GET"
+  },
+  {
+    "path": "/staff/marketing/policies",
+    "action": ":index",
+    "plug": "Phoenix.LiveView.Plug",
+    "method": "GET"
+  },
+  {
+    "path": "/staff/marketing/new",
+    "action": ":new",
+    "plug": "Phoenix.LiveView.Plug",
+    "method": "GET"
+  },
+  {
+    "path": "/staff/marketing/:id",
+    "action": ":show",
+    "plug": "Phoenix.LiveView.Plug",
+    "method": "GET"
+  },
+  {
+    "path": "/staff/marketing/:id/edit",
+    "action": ":edit",
+    "plug": "Phoenix.LiveView.Plug",
+    "method": "GET"
+  },
+  {
+    "path": "/staff/statistics",
+    "action": ":index",
+    "plug": "Phoenix.LiveView.Plug",
+    "method": "GET"
+  },
+  {
+    "path": "/staff/analytics/advertising",
+    "action": ":index",
+    "plug": "Phoenix.LiveView.Plug",
+    "method": "GET"
+  },
+  {
+    "path": "/staff/analytics/:section",
+    "action": ":index",
+    "plug": "Phoenix.LiveView.Plug",
+    "method": "GET"
+  },
+  {
+    "path": "/staff/diagnostics",
+    "action": ":index",
+    "plug": "Phoenix.LiveView.Plug",
+    "method": "GET"
+  },
+  {
+    "path": "/staff/integrations",
+    "action": ":index",
+    "plug": "Phoenix.LiveView.Plug",
+    "method": "GET"
+  },
+  {
+    "path": "/staff/integrations/zvonok",
+    "action": ":index",
+    "plug": "Phoenix.LiveView.Plug",
+    "method": "GET"
+  },
+  {
+    "path": "/staff/integrations/dadata",
+    "action": ":index",
+    "plug": "Phoenix.LiveView.Plug",
+    "method": "GET"
+  },
+  {
+    "path": "/staff/integrations/yookassa",
+    "action": ":index",
+    "plug": "Phoenix.LiveView.Plug",
+    "method": "GET"
+  },
+  {
+    "path": "/staff/integrations/yandex-eda",
+    "action": ":index",
+    "plug": "Phoenix.LiveView.Plug",
+    "method": "GET"
+  },
+  {
+    "path": "/staff/integrations/yandex-ads",
+    "action": ":index",
+    "plug": "Phoenix.LiveView.Plug",
+    "method": "GET"
+  },
+  {
+    "path": "/staff/logs",
+    "action": ":events",
+    "plug": "Phoenix.LiveView.Plug",
+    "method": "GET"
+  },
+  {
+    "path": "/staff/logs/raw",
+    "action": ":raw",
+    "plug": "Phoenix.LiveView.Plug",
+    "method": "GET"
+  },
+  {
+    "path": "/staff/logs/errors",
+    "action": ":errors",
+    "plug": "Phoenix.LiveView.Plug",
+    "method": "GET"
+  },
+  {
+    "path": "/staff/b/:branch_slug/kitchen",
+    "action": ":index",
+    "plug": "Phoenix.LiveView.Plug",
+    "method": "GET"
+  },
+  {
+    "path": "/staff/b/:branch_slug/pos",
+    "action": ":index",
+    "plug": "Phoenix.LiveView.Plug",
+    "method": "GET"
+  },
+  {
+    "path": "/staff/b/:branch_slug/dashboard",
+    "action": ":index",
+    "plug": "Phoenix.LiveView.Plug",
+    "method": "GET"
+  },
+  {
+    "path": "/staff/b/:branch_slug/statistics",
+    "action": ":index",
+    "plug": "Phoenix.LiveView.Plug",
+    "method": "GET"
+  },
+  {
+    "path": "/staff/b/:branch_slug/analytics/:section",
+    "action": ":index",
+    "plug": "Phoenix.LiveView.Plug",
+    "method": "GET"
+  },
+  {
+    "path": "/staff/b/:branch_slug/advertising-links",
+    "action": ":index",
+    "plug": "Phoenix.LiveView.Plug",
+    "method": "GET"
+  },
+  {
+    "path": "/staff/b/:branch_slug/delivery",
+    "action": ":index",
+    "plug": "Phoenix.LiveView.Plug",
+    "method": "GET"
+  },
+  {
+    "path": "/staff/b/:branch_slug/delivery/address",
+    "action": ":index",
+    "plug": "Phoenix.LiveView.Plug",
+    "method": "GET"
+  },
+  {
+    "path": "/staff/b/:branch_slug/delivery/zones",
+    "action": ":index",
+    "plug": "Phoenix.LiveView.Plug",
+    "method": "GET"
+  },
+  {
+    "path": "/staff/b/:branch_slug/delivery/couriers",
+    "action": ":index",
+    "plug": "Phoenix.LiveView.Plug",
+    "method": "GET"
+  },
+  {
+    "path": "/staff/b/:branch_slug/deliveries",
+    "action": ":index",
+    "plug": "Phoenix.LiveView.Plug",
+    "method": "GET"
+  },
+  {
+    "path": "/staff/b/:branch_slug/couriers",
+    "action": ":index",
+    "plug": "Phoenix.LiveView.Plug",
+    "method": "GET"
+  },
+  {
+    "path": "/staff/b/:branch_slug/finance/payments",
+    "action": ":index",
+    "plug": "Phoenix.LiveView.Plug",
+    "method": "GET"
+  },
+  {
+    "path": "/staff/b/:branch_slug/finance/transactions",
+    "action": ":index",
+    "plug": "Phoenix.LiveView.Plug",
+    "method": "GET"
+  },
+  {
+    "path": "/staff/b/:branch_slug/finance/receipts",
+    "action": ":index",
+    "plug": "Phoenix.LiveView.Plug",
+    "method": "GET"
+  },
+  {
+    "path": "/staff/b/:branch_slug/integrations",
+    "action": ":index",
+    "plug": "Phoenix.LiveView.Plug",
+    "method": "GET"
+  },
+  {
+    "path": "/staff/b/:branch_slug/integrations/recovery",
+    "action": ":index",
+    "plug": "Phoenix.LiveView.Plug",
+    "method": "GET"
+  },
+  {
+    "path": "/staff/b/:branch_slug/integrations/frontpad",
+    "action": ":index",
+    "plug": "Phoenix.LiveView.Plug",
+    "method": "GET"
+  },
+  {
+    "path": "/staff/b/:branch_slug/integrations/ycart",
+    "action": ":index",
+    "plug": "Phoenix.LiveView.Plug",
+    "method": "GET"
+  },
+  {
+    "path": "/staff/b/:branch_slug/integrations/vk-ads",
+    "action": ":index",
+    "plug": "Phoenix.LiveView.Plug",
+    "method": "GET"
+  },
+  {
+    "path": "/staff/b/:branch_slug/integrations/iiko",
+    "action": ":index",
+    "plug": "Phoenix.LiveView.Plug",
+    "method": "GET"
+  },
+  {
+    "path": "/staff/b/:branch_slug/integrations/rkeeper",
+    "action": ":index",
+    "plug": "Phoenix.LiveView.Plug",
+    "method": "GET"
+  },
+  {
+    "path": "/staff/b/:branch_slug/integrations/routes",
+    "action": ":index",
+    "plug": "Phoenix.LiveView.Plug",
+    "method": "GET"
+  },
+  {
+    "path": "/staff/b/:branch_slug/integrations/zvonok",
+    "action": ":index",
+    "plug": "Phoenix.LiveView.Plug",
+    "method": "GET"
+  },
+  {
+    "path": "/staff/b/:branch_slug/integrations/dadata",
+    "action": ":index",
+    "plug": "Phoenix.LiveView.Plug",
+    "method": "GET"
+  },
+  {
+    "path": "/staff/b/:branch_slug/integrations/yookassa",
+    "action": ":index",
+    "plug": "Phoenix.LiveView.Plug",
+    "method": "GET"
+  },
+  {
+    "path": "/staff/b/:branch_slug/integrations/yandex-eda",
+    "action": ":index",
+    "plug": "Phoenix.LiveView.Plug",
+    "method": "GET"
+  },
+  {
+    "path": "/staff/b/:branch_slug/integrations/yandex-delivery",
+    "action": ":index",
+    "plug": "Phoenix.LiveView.Plug",
+    "method": "GET"
+  },
+  {
+    "path": "/staff/b/:branch_slug/integrations/fiscal",
+    "action": ":index",
+    "plug": "Phoenix.LiveView.Plug",
+    "method": "GET"
+  },
+  {
+    "path": "/staff/b/:branch_slug/categories",
+    "action": ":index",
+    "plug": "Phoenix.LiveView.Plug",
+    "method": "GET"
+  },
+  {
+    "path": "/staff/b/:branch_slug/categories/:id/edit",
+    "action": ":edit",
+    "plug": "Phoenix.LiveView.Plug",
+    "method": "GET"
+  },
+  {
+    "path": "/staff/b/:branch_slug/categories/:id/products",
+    "action": ":products",
+    "plug": "Phoenix.LiveView.Plug",
+    "method": "GET"
+  },
+  {
+    "path": "/staff/b/:branch_slug/categories/new",
+    "action": ":new",
+    "plug": "Phoenix.LiveView.Plug",
+    "method": "GET"
+  },
+  {
+    "path": "/staff/b/:branch_slug/products",
+    "action": ":index",
+    "plug": "Phoenix.LiveView.Plug",
+    "method": "GET"
+  },
+  {
+    "path": "/staff/b/:branch_slug/products/bulk",
+    "action": ":index",
+    "plug": "Phoenix.LiveView.Plug",
+    "method": "GET"
+  },
+  {
+    "path": "/staff/b/:branch_slug/products/operations",
+    "action": ":index",
+    "plug": "Phoenix.LiveView.Plug",
+    "method": "GET"
+  },
+  {
+    "path": "/staff/b/:branch_slug/products/stops",
+    "action": ":index",
+    "plug": "Phoenix.LiveView.Plug",
+    "method": "GET"
+  },
+  {
+    "path": "/staff/b/:branch_slug/products/modifiers",
+    "action": ":index",
+    "plug": "Phoenix.LiveView.Plug",
+    "method": "GET"
+  },
+  {
+    "path": "/staff/b/:branch_slug/products/collections",
+    "action": ":index",
+    "plug": "Phoenix.LiveView.Plug",
+    "method": "GET"
+  },
+  {
+    "path": "/staff/b/:branch_slug/products/suggested",
+    "action": ":index",
+    "plug": "Phoenix.LiveView.Plug",
+    "method": "GET"
+  },
+  {
+    "path": "/staff/b/:branch_slug/products/tags",
+    "action": ":index",
+    "plug": "Phoenix.LiveView.Plug",
+    "method": "GET"
+  },
+  {
+    "path": "/staff/b/:branch_slug/products/tags/new",
+    "action": ":new",
+    "plug": "Phoenix.LiveView.Plug",
+    "method": "GET"
+  },
+  {
+    "path": "/staff/b/:branch_slug/products/tags/:id/edit",
+    "action": ":edit",
+    "plug": "Phoenix.LiveView.Plug",
+    "method": "GET"
+  },
+  {
+    "path": "/staff/b/:branch_slug/products/:id/edit",
+    "action": ":edit",
+    "plug": "Phoenix.LiveView.Plug",
+    "method": "GET"
+  },
+  {
+    "path": "/staff/b/:branch_slug/products/new",
+    "action": ":new",
+    "plug": "Phoenix.LiveView.Plug",
+    "method": "GET"
+  },
+  {
+    "path": "/staff/b/:branch_slug/products/:id",
+    "action": ":show",
+    "plug": "Phoenix.LiveView.Plug",
+    "method": "GET"
+  },
+  {
+    "path": "/staff/b/:branch_slug/menu/popular",
+    "action": ":index",
+    "plug": "Phoenix.LiveView.Plug",
+    "method": "GET"
+  },
+  {
+    "path": "/staff/b/:branch_slug/stocks",
+    "action": ":index",
+    "plug": "Phoenix.LiveView.Plug",
+    "method": "GET"
+  },
+  {
+    "path": "/staff/b/:branch_slug/stocks/:id/edit",
+    "action": ":edit",
+    "plug": "Phoenix.LiveView.Plug",
+    "method": "GET"
+  },
+  {
+    "path": "/staff/b/:branch_slug/stocks/new",
+    "action": ":new",
+    "plug": "Phoenix.LiveView.Plug",
+    "method": "GET"
+  },
+  {
+    "path": "/staff/b/:branch_slug/loyalty",
+    "action": ":index",
+    "plug": "Phoenix.LiveView.Plug",
+    "method": "GET"
+  },
+  {
+    "path": "/staff/b/:branch_slug/promotions",
+    "action": ":index",
+    "plug": "Phoenix.LiveView.Plug",
+    "method": "GET"
+  },
+  {
+    "path": "/staff/b/:branch_slug/promotions/new",
+    "action": ":new",
+    "plug": "Phoenix.LiveView.Plug",
+    "method": "GET"
+  },
+  {
+    "path": "/staff/b/:branch_slug/promotions/new/full",
+    "action": ":full",
+    "plug": "Phoenix.LiveView.Plug",
+    "method": "GET"
+  },
+  {
+    "path": "/staff/b/:branch_slug/promotions/new/first-order",
+    "action": ":first_order",
+    "plug": "Phoenix.LiveView.Plug",
+    "method": "GET"
+  },
+  {
+    "path": "/staff/b/:branch_slug/promotions/sale",
+    "action": ":sale",
+    "plug": "Phoenix.LiveView.Plug",
+    "method": "GET"
+  },
+  {
+    "path": "/staff/b/:branch_slug/promotions/:id/edit",
+    "action": ":edit",
+    "plug": "Phoenix.LiveView.Plug",
+    "method": "GET"
+  },
+  {
+    "path": "/staff/b/:branch_slug/promotions/:id/codes",
+    "action": ":codes",
+    "plug": "Phoenix.LiveView.Plug",
+    "method": "GET"
+  },
+  {
+    "path": "/staff/b/:branch_slug/orders",
+    "action": ":index",
+    "plug": "Phoenix.LiveView.Plug",
+    "method": "GET"
+  },
+  {
+    "path": "/staff/b/:branch_slug/orders/new",
+    "action": ":new",
+    "plug": "Phoenix.LiveView.Plug",
+    "method": "GET"
+  },
+  {
+    "path": "/staff/b/:branch_slug/orders/:id/edit",
+    "action": ":edit",
+    "plug": "Phoenix.LiveView.Plug",
+    "method": "GET"
+  },
+  {
+    "path": "/staff/b/:branch_slug/orders/:id",
+    "action": ":show",
+    "plug": "Phoenix.LiveView.Plug",
+    "method": "GET"
+  }
+]

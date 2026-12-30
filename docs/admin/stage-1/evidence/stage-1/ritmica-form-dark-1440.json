@@ -1,0 +1,168 @@
+{
+  "url": "http://localhost:4000/panel/companies/3/online-booking/availability?branch=1&via=settings",
+  "time": "2026-12-29T13:45:47.532Z",
+  "innerWidth": 1440,
+  "innerHeight": 1000,
+  "dpr": 1,
+  "theme": "dark",
+  "scrollWidth": 1440,
+  "h1Count": 1,
+  "elements": [
+    {
+      "selector": "body",
+      "tag": "BODY",
+      "text": "Загрузка данных\n  \n    \n      \n        \n        \n          \n        \n      \n      \n        \n        ",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 1000
+      },
+      "scrollWidth": 1440,
+      "clientWidth": 1440,
+      "color": "rgb(245, 244, 244)",
+      "background": "rgb(24, 24, 28)",
+      "border": "rgb(245, 244, 244)",
+      "fontSize": "15px",
+      "fontWeight": "400",
+      "lineHeight": "22.5px",
+      "padding": "0px",
+      "gap": "normal"
+    },
+    {
+      "selector": "main",
+      "tag": "MAIN",
+      "text": "Правила записи и отмены\n    Локация «Sorella Space · Центр». У отдельных услуг могут быть свои сроки",
+      "rect": {
+        "x": 240,
+        "y": 88.5625,
+        "width": 1200,
+        "height": 747.25
+      },
+      "scrollWidth": 1200,
+      "clientWidth": 1200,
+      "color": "rgb(245, 244, 244)",
+      "background": "rgba(0, 0, 0, 0)",
+      "border": "rgb(245, 244, 244)",
+      "fontSize": "15px",
+      "fontWeight": "400",
+      "lineHeight": "22.5px",
+      "padding": "30.24px",
+      "gap": "17.25px"
+    },
+    {
+      "selector": "aside",
+      "tag": "ASIDE",
+      "text": "Загрузка данных\n  \n    \n  \n      \n      \n        Sorella Space\n        Центр\n      \n      \n  \n\n    \n",
+      "rect": {
+        "x": 7.5,
+        "y": 7.5,
+        "width": 225,
+        "height": 985
+      },
+      "scrollWidth": 223,
+      "clientWidth": 223,
+      "color": "rgb(245, 244, 244)",
+      "background": "rgb(35, 35, 39)",
+      "border": "rgb(64, 64, 71)",
+      "fontSize": "15px",
+      "fontWeight": "400",
+      "lineHeight": "22.5px",
+      "padding": "0px",
+      "gap": "0px"
+    },
+    {
+      "selector": "header",
+      "tag": "HEADER",
+      "text": "Настройки онлайн-записи\n    \n    \n    \n  \n  \n    \n  \n\n  \n\n\n  \n  \n  \n  \n          \n  \n  \n    Страница",
+      "rect": {
+        "x": 240,
+        "y": 0,
+        "width": 1200,
+        "height": 88.5625
+      },
+      "scrollWidth": 1200,
+      "clientWidth": 1200,
+      "color": "rgb(245, 244, 244)",
+      "background": "rgb(24, 24, 28)",
+      "border": "rgb(245, 244, 244) rgb(245, 244, 244) rgb(64, 64, 71)",
+      "fontSize": "15px",
+      "fontWeight": "400",
+      "lineHeight": "22.5px",
+      "padding": "6px 12px 0px",
+      "gap": "6px 12px"
+    },
+    {
+      "selector": "h1",
+      "tag": "H1",
+      "text": "Настройки онлайн-записи",
+      "rect": {
+        "x": 343,
+        "y": 8.578125,
+        "width": 285.59375,
+        "height": 28.59375
+      },
+      "scrollWidth": 286,
+      "clientWidth": 286,
+      "color": "rgb(245, 244, 244)",
+      "background": "rgba(0, 0, 0, 0)",
+      "border": "rgb(245, 244, 244)",
+      "fontSize": "22px",
+      "fontWeight": "620",
+      "lineHeight": "28.6px",
+      "padding": "0px",
+      "gap": "normal"
+    },
+    {
+      "selector": "input:not([type=hidden])",
+      "tag": "INPUT",
+      "text": "",
+      "rect": {
+        "x": 615.0625,
+        "y": 239.34375,
+        "width": 175.78125,
+        "height": 38.25
+      },
+      "scrollWidth": 174,
+      "clientWidth": 174,
+      "color": "rgb(245, 244, 244)",
+      "background": "rgb(35, 35, 39)",
+      "border": "rgb(64, 64, 71)",
+      "fontSize": "13.125px",
+      "fontWeight": "500",
+      "lineHeight": "13.125px",
+      "padding": "6.45px 9.3px",
+      "gap": "normal"
+    },
+    {
+      "selector": "button",
+      "tag": "BUTTON",
+      "text": "Sorella Space\n        Центр",
+      "rect": {
+        "x": 16,
+        "y": 16,
+        "width": 208,
+        "height": 45
+      },
+      "scrollWidth": 208,
+      "clientWidth": 208,
+      "color": "rgb(245, 244, 244)",
+      "background": "rgba(0, 0, 0, 0)",
+      "border": "rgb(245, 244, 244)",
+      "fontSize": "15px",
+      "fontWeight": "400",
+      "lineHeight": "22.5px",
+      "padding": "5.625px 7.5px",
+      "gap": "9.75px"
+    },
+    {
+      "selector": "[role=tablist]",
+      "missing": true
+    },
+    {
+      "selector": "[role=dialog]",
+      "missing": true
+    }
+  ],
+  "overflow": []
+}

@@ -1,0 +1,18 @@
+{
+  "negative": {
+    "tag": "LABEL",
+    "width": 12,
+    "textWidth": 250.390625,
+    "scrollWidth": 250,
+    "intentional": false,
+    "fail": true
+  },
+  "positive": {
+    "tag": "H2",
+    "width": 1,
+    "textWidth": 250.390625,
+    "scrollWidth": 250,
+    "intentional": true,
+    "fail": false
+  }
+}

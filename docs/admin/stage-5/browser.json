@@ -1,0 +1,116 @@
+[
+  {
+    "theme": "light",
+    "width": 390,
+    "documentOverflow": false,
+    "localOverflow": false,
+    "orientation": "horizontal",
+    "duplicateIds": [],
+    "hiddenFocus": false
+  },
+  {
+    "theme": "light",
+    "width": 768,
+    "documentOverflow": false,
+    "localOverflow": false,
+    "orientation": "horizontal",
+    "duplicateIds": [],
+    "hiddenFocus": false
+  },
+  {
+    "theme": "light",
+    "width": 1280,
+    "documentOverflow": false,
+    "localOverflow": false,
+    "orientation": "vertical",
+    "duplicateIds": [],
+    "hiddenFocus": false
+  },
+  {
+    "theme": "light",
+    "width": 1440,
+    "documentOverflow": false,
+    "localOverflow": false,
+    "orientation": "vertical",
+    "duplicateIds": [],
+    "hiddenFocus": false
+  },
+  {
+    "theme": "light",
+    "width": 1920,
+    "documentOverflow": false,
+    "localOverflow": false,
+    "orientation": "vertical",
+    "duplicateIds": [],
+    "hiddenFocus": false
+  },
+  {
+    "theme": "light",
+    "container": 899,
+    "display": "block",
+    "orientation": "horizontal"
+  },
+  {
+    "theme": "light",
+    "container": 900,
+    "display": "grid",
+    "orientation": "vertical"
+  },
+  {
+    "theme": "dark",
+    "width": 390,
+    "documentOverflow": false,
+    "localOverflow": false,
+    "orientation": "horizontal",
+    "duplicateIds": [],
+    "hiddenFocus": false
+  },
+  {
+    "theme": "dark",
+    "width": 768,
+    "documentOverflow": false,
+    "localOverflow": false,
+    "orientation": "horizontal",
+    "duplicateIds": [],
+    "hiddenFocus": false
+  },
+  {
+    "theme": "dark",
+    "width": 1280,
+    "documentOverflow": false,
+    "localOverflow": false,
+    "orientation": "vertical",
+    "duplicateIds": [],
+    "hiddenFocus": false
+  },
+  {
+    "theme": "dark",
+    "width": 1440,
+    "documentOverflow": false,
+    "localOverflow": false,
+    "orientation": "vertical",
+    "duplicateIds": [],
+    "hiddenFocus": false
+  },
+  {
+    "theme": "dark",
+    "width": 1920,
+    "documentOverflow": false,
+    "localOverflow": false,
+    "orientation": "vertical",
+    "duplicateIds": [],
+    "hiddenFocus": false
+  },
+  {
+    "theme": "dark",
+    "container": 899,
+    "display": "block",
+    "orientation": "horizontal"
+  },
+  {
+    "theme": "dark",
+    "container": 900,
+    "display": "grid",
+    "orientation": "vertical"
+  }
+]

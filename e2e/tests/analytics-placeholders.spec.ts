@@ -8,7 +8,7 @@ const sections = [
   { key: 'sources', title: 'Источники', route: `/staff/b/${branchSlug}/analytics/sources` },
   { key: 'funnel', title: 'Воронка заказа', route: `/staff/b/${branchSlug}/analytics/funnel` },
   { key: 'customers', title: 'Покупатели', route: `/staff/b/${branchSlug}/analytics/customers` },
-  { key: 'comparison', title: 'Сравнение филиалов', route: '/staff/analytics/comparison' },
+  { key: 'comparison', title: 'Сравнение филиалов', route: '/staff/network/comparison' },
 ]
 
 async function selectE2eBranch(page: Page) {
@@ -29,7 +29,8 @@ test('analytics sidebar opens sales, acquisition and buyers with report drilldow
   await expect(settingsSection).toHaveCSS('border-top-width', '1px')
   const groups = await page.locator('#nav-section-main > ul:not(#nav-section-settings) > li > details[id]')
     .evaluateAll(elements => elements.map(element => element.id))
-  expect(groups.at(-1)).toBe('sidebar-group-analytics')
+  expect(groups).toContain('sidebar-group-analytics')
+  expect(groups.at(-1)).toBe('sidebar-group-network_reports')
   await expect(group).not.toHaveAttribute('open', '')
   await group.locator('summary').click()
   await expect(group.locator('a')).toHaveCount(3)
@@ -58,7 +59,11 @@ test('analytics sidebar opens sales, acquisition and buyers with report drilldow
     }
     await page.goto(`${adminUrl}${section.route}`)
     await page.locator('[data-phx-main].phx-connected').waitFor()
-    await expect(page.locator('main h1')).toHaveText(section.title)
+    if (section.key === 'comparison') {
+      await expect(page.getByRole('heading', { level: 1, name: section.title })).toBeVisible()
+    } else {
+      await expect(page.locator('main').getByRole('heading', { level: 2, name: section.title })).toBeVisible()
+    }
     await expect(page.locator('#statistics-report')).toBeVisible()
     await expect(page.locator('#analytics-placeholder')).toHaveCount(0)
     await branchPage(page, 'statistics')
@@ -67,18 +72,17 @@ test('analytics sidebar opens sales, acquisition and buyers with report drilldow
 
   await page.goto(`${adminUrl}/staff/statistics`)
   await page.locator('[data-phx-main].phx-connected').waitFor()
-  await expect(page.locator('#statistics-sales-detail')).toBeVisible()
-  await expect(page.locator('#header-branch summary')).toHaveAttribute('aria-label', 'Все доступные филиалы')
-  await expect(page.locator('#sidebar-section-nav-statistics')).toHaveAttribute('aria-current', 'page')
+  await expect(page).toHaveURL(url => url.pathname === '/staff/network')
+  await expect(page.getByRole('heading', { level: 1, name: 'Сводка' })).toBeVisible()
+  await expect(page.locator('#sidebar-group-network_reports').getByRole('link', { name: 'Сводка' }))
+    .toHaveAttribute('href', '/staff/network')
 
   await page.goto(`${adminUrl}/staff/dashboard`)
   await page.locator('[data-phx-main].phx-connected').waitFor()
-  const networkGroup = page.locator('#sidebar-group-analytics')
-  if (await networkGroup.getAttribute('open') === null) await networkGroup.locator('summary').click()
-  await page.locator('#sidebar-section-nav-statistics').click()
-  await expect(page.locator('main #branch-select-page')).toBeVisible()
-  await page.locator('#branch-select-all-go').click()
-  await expect(page).toHaveURL(`${adminUrl}/staff/statistics`)
+  await expect(page.getByRole('heading', { level: 1, name: 'Сводка' })).toBeVisible()
+  await page.getByRole('banner').getByRole('link', { name: 'E2E', exact: true }).click()
+  await expect(page).toHaveURL(url => url.pathname === `/staff/b/${branchSlug}/dashboard`)
+  await branchPage(page, 'statistics')
   await expect(page.locator('#statistics-sales-detail')).toBeVisible()
 })
 
