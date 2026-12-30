@@ -72,7 +72,15 @@ test('desktop shell separates global controls, page title and sidebar footer', a
     return label.x - mark.x - mark.width
   }).toBe(8)
   await branchSummary.click()
-  await page.locator('#branch-picker-home[href="/staff"]').click()
+  const branchMenu = page.locator('#header-branch-menu')
+  const branchOptions = branchMenu.locator('a[data-branch-option]')
+  await expect.poll(() => branchOptions.count()).toBeGreaterThan(1)
+  expect(await branchMenu.locator('a').count()).toBe(await branchOptions.count())
+  await expect(branchMenu.locator('#header-branch-picker, #branch-picker-home, input')).toHaveCount(0)
+  await branchOptions.filter({ hasText: 'E2E Board' }).click()
+  await expect(page).toHaveURL(/\/staff\/b\/e2e-board\/dashboard$/)
+  await expect(branchSummary.locator('.staff-branch-name')).toHaveText('E2E Board')
+  await page.goto(`${adminUrl}/staff/branches/select`)
   await expect(page).toHaveURL(`${adminUrl}/staff/branches/select`)
   await page.locator('#branch-select-table tbody').getByRole('row').filter({
     has: page.getByText('E2E', { exact: true }),
@@ -83,9 +91,15 @@ test('desktop shell separates global controls, page title and sidebar footer', a
   await expect(page.locator('#main-sidebar .staff-sidebar-footer #staff-profile')).toBeVisible()
   await expect(page.locator('#main-sidebar #command-palette-trigger')).toHaveCount(0)
 
-  await expect(branchSummary).toContainText('E2E')
-  await expect(branchSummary).not.toContainText('Delivest')
-  await expect(branchSummary.locator('img.staff-branch-mark:visible')).toHaveCount(1)
+  await expect(branchSummary.locator('.staff-franchise-name')).toBeVisible()
+  await expect(branchSummary.locator('.staff-franchise-name')).not.toBeEmpty()
+  await expect(branchSummary.locator('.staff-branch-name')).toHaveText('E2E')
+  await expect.poll(async () => {
+    const franchise = (await branchSummary.locator('.staff-franchise-name').boundingBox())!
+    const branch = (await branchSummary.locator('.staff-branch-name').boundingBox())!
+    return branch.y - franchise.y
+  }).toBeGreaterThan(0)
+  await expect(branchSummary.locator('img.staff-branch-mark')).toBeVisible()
   await expect(branchSummary.locator('svg')).toHaveCount(1)
   await expect.poll(() => branchSummary.locator('.staff-branch-label').evaluate(
     label => label.scrollWidth - label.clientWidth,
