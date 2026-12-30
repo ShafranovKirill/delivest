@@ -19,4 +19,4 @@ read_when: "Выбор инструкции"
 | Node, повтор команды и Bastion | AGENTS.md → .agents/integrations.md каждого, [доступ](security.md) | В Node `mix test test/journal_test.exs`, в Bastion `cd bastion && mix test test/bastion/managed_rollout_test.exs` |
 | Среда и сдача | [Среда](environment.md), [тесты](testing.md), [ревью](quality.md) | `git diff --check` и адресные команды выше |
 
-[Перенос правил и пробные задачи](acceptance.md)
+[Пять контрольных маршрутов](acceptance.md) · [Владельцы, графы и откат Афины](../docs/athena/12.md)

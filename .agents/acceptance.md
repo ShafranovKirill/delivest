@@ -1,6 +1,6 @@
 ---
 applies_to: "**"
-read_when: "Проверка переноса правил и начало этапа 01"
+read_when: "Проверка инструкций и повторная приёмка"
 ---
 
 # Приёмка инструкций
@@ -22,17 +22,17 @@ read_when: "Проверка переноса правил и начало эт�
 
 ## Пять проходов от AGENTS
 
-Это проверка навигации на бумаге. Команды для последующих изменений указаны от корня названного checkout. CI сборки выполняет ExUnit, Vitest и проверку release-upgrade, CI Node выполняет ExUnit. [Проверки зависимостей](../docs/athena/01.md) добавлены в 01. Проверка гонки отзыва остаётся в плане.
+В 00 проверялась навигация. [В 12](../docs/athena/12.md) повторены пять маршрутов с тестами. Команды для последующих изменений указаны от корня названного checkout. CI сборки выполняет ExUnit, Vitest и проверку release-upgrade, CI Node выполняет ExUnit. [Проверки зависимостей](../docs/athena/01.md) добавлены в 01. Гонка отзыва покрыта с 03.
 
 | Маршрут | Владелец и допустимый вход | Ошибка и способ её обнаружить | Проверка |
 |---|---|---|---|
 | server → 00-index → payments | Payments.refund/4 | Повтор при timeout без сверки. Считать записи и реальные отправки | `mix test test/delivest/payments_test.exs test/delivest/payments/online_fiscal_test.exs` |
 | Корень → 00-index → data-and-migrations | Владелец схемы в server/priv/repo/migrations и ответственный за выпуск через migration_diff и policy_for | Сравнение с develop вместо manifest. Сверить пару SHA и план восстановления | `python3 scripts/test-release-upgrade.py` |
-| client → frontend | Cart собирает вход, fulfillment/useDeliveryQuote запрашивает расчёт | Старый subtotal после правки корзины. Изменить сумму при том же адресе и поменять порядок ответов | `pnpm exec vitest run tests/delivery-quote-summary.test.ts tests/checkout-payload.test.ts` |
+| client → frontend | Cart собирает вход, fulfillment/useDeliveryQuote запрашивает расчёт | Старый subtotal после правки корзины. Изменить сумму при том же адресе и поменять порядок ответов | `pnpm exec vitest run tests/delivery-quote-race.test.ts tests/delivery-quote-summary.test.ts tests/checkout-payload.test.ts` |
 | Node → integrations | DelivestNode.Journal.claim/3, result/1 | Новый ID после неизвестного результата. Оборвать ответ и сопоставить журнал с фактическим эффектом | `mix test test/journal_test.exs test/managed_integration_test.exs` |
-| server → 00-index → liveview | Identity.ACL и NetworkOperationsLive.handle_async | Отозвать franchise.read до доставки результата, проверить очистку report и redirect. Управляемая гонка ещё требует теста | `mix test test/delivest_web/live/staff/network_operations_live_test.exs` |
+| server → 00-index → liveview | Identity.ACL и NetworkOperationsLive.handle_async | Отозвать franchise.read до доставки результата, проверить очистку report и redirect. Барьер между чтением и доставкой результата | `mix test test/delivest_web/live/staff/network_operations_live_test.exs` |
 
-## Для этапа 01
+## Повтор измерений 01
 
 Снять старый подсчёт отдельно от полного графа. Зафиксировать SHA, команды, исключения и пары модулей. Различать типы и вызовы, тесты и runtime, относительные и динамические импорты.
 
