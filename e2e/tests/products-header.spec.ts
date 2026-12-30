@@ -253,7 +253,7 @@ test('sidebar accordion and compact icon rail keep the navigation row', async ({
   await expect(page.locator('#sidebar-product-section-tab-products')).toBeHidden()
   await expect(navigation).toBeVisible()
   await expect(navigation.locator('a svg').first()).toBeVisible()
-  await expect.poll(async () => (await page.locator('#main-sidebar').boundingBox())?.width).toBe(48)
+  await expect.poll(async () => (await page.locator('#main-sidebar').boundingBox())?.width).toBeCloseTo(57.6, 1)
   await expect.poll(async () => (await navigation.boundingBox())?.x).toBeGreaterThanOrEqual((await header.boundingBox())!.x)
   await expect.poll(async () => (await navigation.boundingBox())?.width).toBeLessThanOrEqual((await header.boundingBox())!.width)
   await expect.poll(async () => {

@@ -61,9 +61,9 @@ test('desktop shell separates global controls, page title and sidebar footer', a
   const sidebarBox = (await page.locator('#main-sidebar').boundingBox())!
   const branchBox = (await branchSummary.boundingBox())!
   expect(sidebarBox.x).toBe(8)
-  expect(sidebarBox.width).toBe(208)
-  expect((await page.locator('#staff-header').boundingBox())!.x).toBe(224)
-  await expect(page.locator('.staff-shell-content')).toHaveCSS('margin-left', '224px')
+  expect(sidebarBox.width).toBe(240)
+  expect((await page.locator('#staff-header').boundingBox())!.x).toBe(256)
+  await expect(page.locator('.staff-shell-content')).toHaveCSS('margin-left', '256px')
   expect(branchBox.x - sidebarBox.x).toBe(8)
   expect(branchBox.y - sidebarBox.y).toBe(8)
   expect(sidebarBox.x + sidebarBox.width - branchBox.x - branchBox.width).toBe(8)
@@ -206,6 +206,8 @@ test('profile, theme, search, and sidebar collapse work together', async ({ staf
   await expect(submenu).toBeHidden()
   await expect(sidebarToggle).toBeFocused()
   await expect(sidebarToggle).toHaveAttribute('aria-expanded', 'false')
+  await expect.poll(async () => (await sidebar.boundingBox())?.x).toBe(0)
+  await expect.poll(async () => (await sidebar.boundingBox())?.width).toBeCloseTo(57.6, 1)
   await expect.poll(async () => (await page.locator('#staff-header').boundingBox())?.x).toBeCloseTo(57.6, 1)
   await expect.poll(() => page.locator('.staff-shell-content').evaluate(element =>
     parseFloat(getComputedStyle(element).marginLeft))).toBeCloseTo(57.6, 1)
@@ -260,8 +262,9 @@ test('floating desktop sidebar stays pinned in a half-width window', async ({ st
 
   await toggle.click()
   await expect(sidebar).toBeVisible()
-  await expect.poll(async () => (await sidebar.boundingBox())?.width).toBe(48)
+  await expect.poll(async () => (await sidebar.boundingBox())?.width).toBeCloseTo(57.6, 1)
   const rail = (await sidebar.boundingBox())!
+  expect(rail.x).toBe(0)
   expect(rail.x + rail.width / 2).toBeCloseTo(57.6 / 2, 1)
   expect((await page.locator('#staff-header').boundingBox())!.x).toBeCloseTo(57.6, 1)
   await expect.poll(() => page.locator('.staff-shell-content').evaluate(element =>
