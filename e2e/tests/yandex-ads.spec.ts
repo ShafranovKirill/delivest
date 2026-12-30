@@ -56,7 +56,10 @@ test('Yandex settings and advertising report work in the existing staff shell', 
   await expect(admin.locator('input[name="yandex_ads[direct_token]"]')).toHaveValue('')
 
   await admin.goto(`${adminUrl}/staff/analytics/advertising`)
-  await expect(admin).toHaveURL(`${adminUrl}/staff/dashboard`)
+  await expect(admin).toHaveURL(url =>
+    url.origin === new URL(adminUrl).origin &&
+    /^\/staff(?:\/b\/[a-z0-9-]+)?\/dashboard$/.test(url.pathname),
+  )
   await expect(admin.locator('#advertising-coverage')).toHaveCount(0)
 
   await admin.goto(`${adminUrl}/staff/settings/features`)
