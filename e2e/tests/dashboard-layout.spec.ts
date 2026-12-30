@@ -89,7 +89,7 @@ test('dashboard retains saved widgets after network navigation and adapts withou
   await expect(page.locator('#dashboard-edit')).toBeVisible()
   await expect(widget('hourly')).toHaveCount(0)
 
-  await page.goto(`${adminUrl}/staff/dashboard`)
+  await page.goto(`${adminUrl}/staff/network`)
   await page.locator('[data-phx-main].phx-connected').waitFor()
   await expect(page.getByRole('heading', { level: 1, name: 'Обзор сети' })).toBeVisible()
   await expect(page.locator('#network-branches-detail')).toBeVisible()
@@ -100,7 +100,8 @@ test('dashboard retains saved widgets after network navigation and adapts withou
       cell.scrollWidth > cell.clientWidth + 1).length,
   )).toBe(0)
   await expect(grid).toHaveCount(0)
-  await branchPage(page, 'dashboard')
+  await page.goto(`${adminUrl}/staff/dashboard`)
+  await expect(page).toHaveURL(`${adminUrl}/staff/b/e2e/dashboard`)
   await expect(widget('quick_actions')).toBeVisible()
   await expect(widget('hourly')).toHaveCount(0)
   await expect(widget('cumulative_revenue').locator('canvas').first()).toBeVisible()

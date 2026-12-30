@@ -1,4 +1,3 @@
-import type { Page } from '@playwright/test'
 import { expect, test } from '../support/test'
 import { adminUrl, branchSlug } from '../support/env'
 import { branchPage } from '../support/staff'
@@ -10,13 +9,6 @@ const sections = [
   { key: 'customers', title: 'Покупатели', route: `/staff/b/${branchSlug}/analytics/customers` },
   { key: 'comparison', title: 'Сравнение филиалов', route: '/staff/network/comparison' },
 ]
-
-async function selectE2eBranch(page: Page) {
-  const branch = page.locator('#branch-select-table tbody').getByRole('row').filter({
-    has: page.getByText('E2E', { exact: true }),
-  })
-  await branch.getByRole('link', { name: 'Перейти' }).click()
-}
 
 test('analytics sidebar opens sales, acquisition and buyers with report drilldowns', async ({ staff }) => {
   const page = await staff('e2e_admin')
@@ -36,21 +28,14 @@ test('analytics sidebar opens sales, acquisition and buyers with report drilldow
   await group.locator('summary').click()
   await expect(group.locator('a')).toHaveCount(3)
   const statistics = page.locator('#sidebar-section-nav-statistics')
-  for (const { id, from } of [
-    { id: 'statistics', from: `/staff/b/${branchSlug}/statistics` },
-    { id: 'analytics_acquisition', from: `/staff/b/${branchSlug}/analytics/sources` },
-    { id: 'analytics_customers', from: `/staff/b/${branchSlug}/analytics/customers` },
+  for (const { id, path } of [
+    { id: 'statistics', path: `/staff/b/${branchSlug}/statistics` },
+    { id: 'analytics_acquisition', path: `/staff/b/${branchSlug}/analytics/sources` },
+    { id: 'analytics_customers', path: `/staff/b/${branchSlug}/analytics/customers` },
   ]) {
-    const href = await page.locator(`#sidebar-section-nav-${id}`).getAttribute('href')
-    expect(href).not.toBeNull()
-    const chooser = new URL(href!, adminUrl)
-    expect(chooser.pathname).toBe('/staff/branches/select')
-    expect(chooser.searchParams.get('from')).toBe(from)
-    expect(chooser.searchParams.get('return_to')).toBe(`/staff/b/${branchSlug}/products`)
+    await expect(page.locator(`#sidebar-section-nav-${id}`)).toHaveAttribute('href', path)
   }
   await statistics.click()
-  await expect(page.locator('main #branch-select-page')).toBeVisible()
-  await selectE2eBranch(page)
   await expect(page).toHaveURL(`${adminUrl}/staff/b/${branchSlug}/statistics`)
   await expect(page.locator('#statistics-sales-detail')).toBeVisible()
 
@@ -74,14 +59,16 @@ test('analytics sidebar opens sales, acquisition and buyers with report drilldow
 
   await page.goto(`${adminUrl}/staff/statistics`)
   await page.locator('[data-phx-main].phx-connected').waitFor()
-  await expect(page).toHaveURL(url => url.pathname === '/staff/network')
+  await expect(page).toHaveURL(url => url.pathname === `/staff/b/${branchSlug}/statistics`)
+  await expect(page.locator('#statistics-sales-detail')).toBeVisible()
+
+  await page.goto(`${adminUrl}/staff/network`)
+  await page.locator('[data-phx-main].phx-connected').waitFor()
   await expect(page.getByRole('heading', { level: 1, name: 'Обзор сети' })).toBeVisible()
   await expect(page.locator('#sidebar-overview-network')).toHaveAttribute('href', '/staff/network')
 
   await page.goto(`${adminUrl}/staff/dashboard`)
   await page.locator('[data-phx-main].phx-connected').waitFor()
-  await expect(page.getByRole('heading', { level: 1, name: 'Обзор сети' })).toBeVisible()
-  await branchPage(page, 'dashboard')
   await expect(page).toHaveURL(url => url.pathname === `/staff/b/${branchSlug}/dashboard`)
   await branchPage(page, 'statistics')
   await expect(page.locator('#statistics-sales-detail')).toBeVisible()
@@ -95,8 +82,6 @@ test('mobile analytics keeps sidebar destinations and in-page report drilldowns'
   await page.locator('#sidebar-group-analytics-toggle').click()
   await page.locator('#sidebar-section-nav-statistics').click()
   await expect(page.locator('#main-sidebar')).toBeHidden()
-  await expect(page.locator('main #branch-select-page')).toBeVisible()
-  await selectE2eBranch(page)
   await expect(page).toHaveURL(`${adminUrl}/staff/b/${branchSlug}/statistics`)
   const navigation = page.locator('#staff-section-navigation')
   await expect(navigation).toBeVisible()
