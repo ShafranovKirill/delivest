@@ -1,5 +1,9 @@
 # Передача работы
 
+## 30 декабря 2026 · Афина 09
+
+[Отчёт](docs/athena/09.md) · [Карточка](https://app.notion.com/p/43a31ec95e4481a095f5c22721cafb7e) · `codex://threads/01a2c46a-8a48-7fb1-b5ce-0fd2e6ea934b`. База aaddef5, server a0adf2b6, client 8b725cc, Mobile 066eb7d. Общий контракт checkout v1, 6 → 0 взаимных пар внутри пяти модулей Vue. Mobile разделяет запросы, состояние сессии, расчёт и обновления заказа. Прошли 303 ExUnit, 294 Vitest, 13 Node для Vue, 102 Mobile, 7 Chromium, типы, сборка Vue, ESLint, графы, ratchet, UI guard и проверки выпуска. Откат до aaddef5 и отдельно fe5d9f6 для Mobile с исправлениями develop. Миграций этапа нет. Полные E2E, preflight, CI, устройство и провайдеры не проверялись. Далее [10](https://app.notion.com/p/43a31ec95e448149b727cd8f1c5272db).
+
 ## 30 декабря 2026 · Афина 08
 
 [Отчёт, SQL, проверки и откат](docs/athena/08.md) · [Карточка](https://app.notion.com/p/43a31ec95e4481eb9204e3f19fcddfd1) · `codex://threads/01a2c451-64c4-7760-8f11-c8e6ae851379`. База ceb2de5, server de757e90, client 0e242e7. Навигация staff, отчёты, формы и карточка заказа. 552 ExUnit, 16 DirtyGuard, 29 проверок Chromium, граф 1486, ratchet, UI guard и выпуск прошли. Миграций нет. Откат до ceb2de5. Полный E2E, preflight и CI не запускались. Далее 09, Vue и Mobile.
