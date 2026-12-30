@@ -70,6 +70,7 @@ test('branch analytics opens franchise comparison with the same period and no br
 
 test('network overview compares two branches without changing the working branch', async ({ staff }) => {
   const page = await staff('e2e_admin')
+  await page.setViewportSize({ width: 1440, height: 900 })
   await branchPage(page, 'dashboard')
   await page.goto(`${adminUrl}/staff/network`)
   await page.locator('[data-phx-main].phx-connected').waitFor()
@@ -77,12 +78,25 @@ test('network overview compares two branches without changing the working branch
   await expect(page.locator('#sidebar-overview-network')).toHaveAttribute('aria-current', 'page')
   await expect(page.locator('#network-overview-tabs')).toHaveCount(0)
   await expect(page.locator('#header-branch summary')).toContainText('E2E')
+  const headerAction = page.locator('#staff-header-page-actions #network-compare-button')
+  await expect(headerAction).toBeVisible()
+  await expect(page.locator('main #network-compare-button')).toHaveCount(0)
+  const titleBox = await page.locator('#staff-header-page-title').boundingBox()
+  const actionBox = await headerAction.boundingBox()
+  expect(titleBox).not.toBeNull()
+  expect(actionBox).not.toBeNull()
+  expect(actionBox!.x).toBeGreaterThan(titleBox!.x + titleBox!.width)
+  await expect(page.locator('#statistics-filter')).toBeVisible()
+  for (const label of ['Все филиалы', 'Часовой пояс', 'Обновлено']) {
+    await expect(page.locator('#staff-page-header')).not.toContainText(label)
+  }
+  await expect(page.locator('#statistics-sales-detail')).not.toContainText('Завершённые заказы учитываются по дате создания в часовом поясе сети')
   for (const id of ['network-products-detail', 'network-categories-detail', 'network-branches-detail']) {
     const detail = page.locator(`#${id}`)
     await detail.locator('summary').click()
     await expect(detail).toHaveAttribute('open', '')
   }
-  await page.locator('#network-compare-button').click()
+  await headerAction.click()
   await expect(page.locator('#network-comparison-panel')).toBeVisible()
   await expect(page.locator('#network-compare-left')).toBeVisible()
   await expect(page.locator('#network-compare-right')).toBeVisible()
