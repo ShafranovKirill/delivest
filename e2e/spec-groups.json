@@ -1,6 +1,7 @@
 {
   "storefront-account": [
     "category-names.spec.ts",
+    "checkout-address-sizing.spec.ts",
     "customer-ui.spec.ts",
     "loader-brand-color.spec.ts",
     "menu-background-images.spec.ts",
@@ -14,8 +15,6 @@
     "s2-identity.spec.ts"
   ],
   "checkout": [
-    "checkout-address-sizing.spec.ts",
-    "checkout-layout.spec.ts",
     "checkout-return.spec.ts",
     "checkout-validation.spec.ts",
     "delivery-address-mode.spec.ts",
@@ -44,13 +43,13 @@
     "product-bulk-selection.spec.ts",
     "products-header.spec.ts",
     "dashboard-layout.spec.ts",
-    "staff-header-rollout.spec.ts",
     "staff-palette.spec.ts",
     "staff-shell.spec.ts",
     "staff-shadcn-controls.spec.ts",
     "staff-working-pages.spec.ts"
   ],
   "settings-integrations": [
+    "checkout-layout.spec.ts",
     "settings.spec.ts",
     "staff-integration-availability.spec.ts",
     "staff-settings-navigation.spec.ts",
@@ -61,6 +60,7 @@
     "analytics-placeholders.spec.ts",
     "analytics-reports.spec.ts",
     "staff-system-analytics.spec.ts",
+    "staff-header-rollout.spec.ts",
     "advertising-analytics.spec.ts",
     "yandex-ads.spec.ts"
   ]
