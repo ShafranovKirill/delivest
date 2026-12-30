@@ -32,7 +32,7 @@ async function expectGlobalHeader(page: Page, controlHeight: 36 | 44 = 36) {
     if (selector !== '#command-palette-trigger') await expect(control).toHaveCSS('border-top-width', '1px')
   }
   const branchSummary = header.locator('#header-branch summary')
-  await expect.poll(() => branchSummary.evaluate(element => element.getBoundingClientRect().height)).toBe(controlHeight === 44 ? 44 : 48)
+  await expect.poll(() => branchSummary.evaluate(element => element.getBoundingClientRect().height)).toBe(controlHeight === 44 ? 44 : 40)
   await expect(branchSummary).toHaveCSS('border-top-width', controlHeight === 44 ? '1px' : '0px')
   await expect(header.locator('h1#staff-header-page-title')).toBeVisible()
   await expect(page.locator('main h1:visible')).toHaveCount(0)
@@ -64,12 +64,13 @@ test('desktop shell separates global controls, page title and sidebar footer', a
   await expect(branchSummary).not.toHaveCSS('box-shadow', 'none')
   await expect(branchSummary.locator('img.staff-branch-mark')).toHaveAttribute('src', /\/images\/admin\/logo-gray(?:-[a-f0-9]+)?\.svg(?:\?.*)?$/)
   await expect(branchSummary.locator('img.staff-branch-mark')).toHaveCSS('width', '20px')
-  await expect(branchSummary.locator('.staff-branch-label')).toHaveCSS('text-align', 'center')
+  await expect(branchSummary.locator('.staff-branch-label')).toHaveCSS('text-align', 'left')
+  await expect(branchSummary.locator('.staff-branch-label')).toHaveCSS('font-weight', '500')
   await expect.poll(async () => {
+    const mark = (await branchSummary.locator('.staff-branch-mark').boundingBox())!
     const label = (await branchSummary.locator('.staff-branch-label').boundingBox())!
-    const summary = (await branchSummary.boundingBox())!
-    return Math.abs(label.x + label.width / 2 - summary.x - summary.width / 2)
-  }).toBeLessThanOrEqual(2)
+    return label.x - mark.x - mark.width
+  }).toBe(8)
   await branchSummary.click()
   await page.locator('#branch-picker-home[href="/staff"]').click()
   await expect(page).toHaveURL(`${adminUrl}/staff/branches/select`)
