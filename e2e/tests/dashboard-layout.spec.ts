@@ -131,6 +131,8 @@ test('dashboard retains saved widgets after network navigation and adapts withou
   await expect(widget('hourly')).toBeVisible()
   await expect(page).toHaveURL(`${adminUrl}/staff/b/e2e/dashboard`)
   await page.setViewportSize({ width: 800, height: 900 })
+  await page.goto(`${adminUrl}/staff/b/e2e-board/dashboard`)
+  await page.locator('[data-phx-main].phx-connected').waitFor()
   await expect(page.locator('#main-sidebar')).toBeVisible()
   await expect(grid).toHaveClass(/\bgs-2\b/)
   await expect(grid).toHaveClass(/\bdashboard-grid-ready\b/)

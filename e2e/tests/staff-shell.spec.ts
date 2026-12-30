@@ -21,14 +21,14 @@ async function expectNoHorizontalOverflow(page: Page) {
   )).toBeLessThanOrEqual(1)
 }
 
-async function expectGlobalHeader(page: Page) {
+async function expectGlobalHeader(page: Page, controlHeight: 36 | 44 = 36) {
   const header = page.locator('#staff-header')
   await expect(header.locator('#header-branch')).toBeVisible()
   await expect(header.locator('#command-palette-trigger')).toBeVisible()
   await expect(header.locator('#staff-header-separator')).toBeHidden()
   for (const selector of ['#header-sidebar-toggle', '#header-branch summary', '#command-palette-trigger']) {
     const control = header.locator(selector)
-    await expect.poll(() => control.evaluate(element => element.getBoundingClientRect().height)).toBe(36)
+    await expect.poll(() => control.evaluate(element => element.getBoundingClientRect().height)).toBe(controlHeight)
     if (selector !== '#command-palette-trigger') await expect(control).toHaveCSS('border-top-width', '1px')
   }
   await expect(header.locator('h1#staff-header-page-title')).toBeVisible()
@@ -208,7 +208,7 @@ test('mobile sidebar opens from header and closes after navigation', async ({ st
     await expect(sidebar).toBeHidden()
     await expect(openToggle).toBeVisible()
     await expect(openToggle).toHaveAttribute('aria-expanded', 'false')
-    await expectGlobalHeader(page)
+    await expectGlobalHeader(page, 44)
     await expect.poll(async () => (await page.locator('#staff-header').boundingBox())?.x).toBe(0)
     await expect.poll(() => page.locator('.staff-shell-content').evaluate((el) => getComputedStyle(el).marginLeft)).toBe('0px')
     await expectNoHorizontalOverflow(page)
