@@ -90,7 +90,7 @@ Run all checks in GitHub Actions on every pull request to `develop` and `main`. 
 
 Merge only when all checks are green on the latest PR commit, including the aggregate `server` and `Playwright` checks. If a group fails, inspect its logs and artifacts, fix the failure, and verify the checks on the new commit. The Release workflow runs Checks and E2E again on the production commit before building and publishing the images.
 
-Run all tests in GitHub Actions only. Review the final diff before pushing. Wait for required checks on the final commit, including all nine parallel Playwright shards, before merging.
+Run all tests in GitHub Actions only. Review the final diff before pushing. Wait for required checks on the final commit, including the six Playwright groups and three server partitions, before merging.
 
 Do not install local test hooks or run preflight locally.
 
