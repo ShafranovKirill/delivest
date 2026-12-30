@@ -1,5 +1,9 @@
 # Передача работы
 
+## 30 декабря 2026 · Афина 10
+
+[Отчёт](docs/athena/10.md) · [Карточка](https://app.notion.com/p/43a31ec95e448149b727cd8f1c5272db). Принят локально 30.12.2026. Сессия `codex://threads/01a2c480-c2bb-7803-8a52-202bad91870a`. Ветка codex/athena-10. Server 08da56af, client 8b725cc без изменений, Node 17de3ec, Bastion a826cdf. Athena main 70d6d55. Архив отклонён до записи, проверены доступ и аудит восьми типов. Четыре сочетания Bastion и Node v1 прошли проверку на уровне обработчиков. Прошли 52 теста server, 58 Node, 22 Bastion с Agent, 31 Python, дополнительно 6 с историческими модулями. Граф 9805 рёбер, 1486 исключений без новых, ratchet, API, UI guard и выпуск прошли. Откат до 20f2f99, Node 0319e70 и Bastion 40be123 после сверки незавершённых операций. Миграций этапа нет. Полные E2E, preflight, CI, боевые хосты, реальный S3 и полные исторические релизы не проверялись. Далее [11 · Bastion](https://app.notion.com/p/43a31ec95e44813f8fbfd7b45d553c07).
+
 ## 30 декабря 2026 · Афина 09
 
 [Отчёт](docs/athena/09.md) · [Карточка](https://app.notion.com/p/43a31ec95e4481a095f5c22721cafb7e) · `codex://threads/01a2c46a-8a48-7fb1-b5ce-0fd2e6ea934b`. База aaddef5, server a0adf2b6, client 8b725cc, Mobile 066eb7d. Общий контракт checkout v1, 6 → 0 взаимных пар внутри пяти модулей Vue. Mobile разделяет запросы, состояние сессии, расчёт и обновления заказа. Прошли 303 ExUnit, 294 Vitest, 13 Node для Vue, 102 Mobile, 7 Chromium, типы, сборка Vue, ESLint, графы, ratchet, UI guard и проверки выпуска. Откат до aaddef5 и отдельно fe5d9f6 для Mobile с исправлениями develop. Миграций этапа нет. Полные E2E, preflight, CI, устройство и провайдеры не проверялись. Далее [10](https://app.notion.com/p/43a31ec95e448149b727cd8f1c5272db).
