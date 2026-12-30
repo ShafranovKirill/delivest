@@ -45,6 +45,7 @@
     "products-header.spec.ts",
     "dashboard-layout.spec.ts",
     "staff-header-rollout.spec.ts",
+    "staff-palette.spec.ts",
     "staff-shell.spec.ts",
     "staff-shadcn-controls.spec.ts",
     "staff-working-pages.spec.ts"
