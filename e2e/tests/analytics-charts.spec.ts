@@ -42,6 +42,6 @@ test('sales charts render and update when the reporting step changes', async ({ 
 
   await page.goto(`${adminUrl}/staff/network`)
   await page.locator('[data-phx-main].phx-connected').waitFor()
-  await expect(page.locator('#statistics-heatmap-chart canvas').first()).toBeVisible()
+  await expect(page.locator('#statistics-sales-charts canvas').first()).toBeVisible()
   expect(errors).toEqual([])
 })

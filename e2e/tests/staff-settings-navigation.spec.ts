@@ -102,15 +102,21 @@ test('settings menu and search resolve through the same destinations', async ({ 
   }
 })
 
-test('network pages display network scope after a branch was selected', async ({ staff }) => {
+test('network pages retain the selected working branch', async ({ staff }) => {
   const page = await staff('e2e_admin')
   await branchPage(page, 'dashboard')
   await expect(page.locator('#staff-header #header-branch')).toContainText('E2E')
   await page.goto(`${adminUrl}/staff/franchise/brand`)
   await page.locator('[data-phx-main].phx-connected').waitFor()
-  await expect(page.locator('#staff-header #header-branch')).toContainText('Сеть')
+  await expect(page.locator('#staff-header #header-branch')).toContainText('E2E')
   await page.reload()
-  await expect(page.locator('#staff-header #header-branch')).toContainText('Сеть')
+  await expect(page.locator('#staff-header #header-branch')).toContainText('E2E')
+  await page.goto(`${adminUrl}/staff/network`)
+  await page.locator('[data-phx-main].phx-connected').waitFor()
+  await expect(page.locator('#staff-header #header-branch')).toContainText('E2E')
+  await expect(page.locator('#sidebar-overview-network')).toHaveAttribute('data-active', 'true')
+  await expect(page.locator('#network-compare-button')).toBeVisible()
+  await expect(page.locator('#network-overview-tabs')).toHaveCount(0)
 })
 
 test('network scope selection in one tab does not change another tab', async ({ staff }) => {
@@ -414,7 +420,7 @@ test('branch settings lead to the network editor for a shared integration permis
   await expect(page.locator('#feature-toggle-integration_yookassa')).toHaveCount(0)
   await page.locator('#feature-network-integration_yookassa').click()
   await expect(page).toHaveURL(`${adminUrl}/staff/settings/features?feature=integration_yookassa`)
-  await expect(page.locator('#staff-header #header-branch')).toContainText('Сеть')
+  await expect(page.locator('#staff-header #header-branch')).toContainText('E2E')
   await expect(page.locator('#feature-toggle-integration_yookassa')).toBeVisible()
   await expect(page.locator('[id^="feature-toggle-"]')).toHaveCount(1)
 })
