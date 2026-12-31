@@ -52,6 +52,21 @@ jobs:
         working-directory: server
         env:
           MIX_ENV: test
+      - name: Check entity relation audit against corrupt and valid fixtures
+        env:
+          PGHOST: localhost
+          PGPORT: '5432'
+          PGUSER: postgres
+          PGPASSWORD: postgres
+          PGDATABASE: postgres
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y postgresql-client
+          psql -X -v ON_ERROR_STOP=1 -f docs/tasks/entity-relations/audit-fixture.sql
+          PGOPTIONS='-c search_path=entity_relation_audit_fixture' \
+            psql -X -q -v ON_ERROR_STOP=1 -A -t -F '|' -f docs/tasks/entity-relations/audit.sql \
+            > "$RUNNER_TEMP/entity-relation-audit.tsv"
+          python3 docs/tasks/entity-relations/assert-audit.py "$RUNNER_TEMP/entity-relation-audit.tsv"
       - name: Check OpenAPI snapshot
         working-directory: server
         env:
