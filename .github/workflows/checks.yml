@@ -155,9 +155,74 @@ jobs:
         working-directory: server
         env:
           MIX_ENV: test
+  ownership-profile:
+    name: Catalog ownership / ${{ matrix.version }}
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        version: [er, candidate]
+    services:
+      db:
+        image: postgres:16-alpine
+        ports: ['5432:5432']
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+        options: --health-cmd pg_isready --health-interval 10s --health-timeout 5s --health-retries 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+          fetch-depth: 0
+      - uses: erlef/setup-beam@v1
+        with:
+          elixir-version: '1.19.5-otp-28'
+          otp-version: '28.4.2'
+      - name: Select instrumented ER or the assembly gitlink
+        working-directory: server
+        run: |
+          if [[ "${{ matrix.version }}" == er ]]; then
+            git switch --detach 453104ec4a328c9453f800e03a4ba23853b4f3e5
+          fi
+          echo "RELIX_SERVER_SHA=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
+          mix deps.get
+      - name: Record ownership queries and effects
+        working-directory: server
+        env:
+          MIX_ENV: test
+          RELIX_BASELINE_PATH: ${{ runner.temp }}/ownership/queries.json
+          RELIX_EFFECTS_PATH: ${{ runner.temp }}/ownership/effects.json
+        run: |
+          mix test --seed 0 test/delivest/relations_baseline*_test.exs
+          test -s "$RELIX_BASELINE_PATH"
+          test -s "$RELIX_EFFECTS_PATH"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ownership-${{ matrix.version }}
+          overwrite: true
+          path: ${{ runner.temp }}/ownership/*.json
+          if-no-files-found: error
+  ownership-compare:
+    needs: ownership-profile
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: ownership-*
+      - name: Compare effects, row counts and SQL budgets
+        run: |
+          for version in er candidate; do
+            jq -S . "ownership-$version/effects.json" > "$version.effects"
+            jq -S '.samples | map({name, size, returned_rows, sql_counts}) | sort_by(.name, .size)' \
+              "ownership-$version/queries.json" > "$version.queries"
+          done
+          diff -u er.effects candidate.effects
+          diff -u er.queries candidate.queries
   server:
     name: server
-    needs: [server-contract, server-analysis, server-tests]
+    needs: [server-contract, server-analysis, server-tests, ownership-compare]
     if: always()
     runs-on: ubuntu-24.04
     steps:
@@ -169,10 +234,11 @@ jobs:
         env:
           CONTRACT_RESULT: ${{ needs.server-contract.result }}
           ANALYSIS_RESULT: ${{ needs.server-analysis.result }}
+          OWNERSHIP_RESULT: ${{ needs.ownership-compare.result }}
           TESTS_RESULT: ${{ needs.server-tests.result }}
         run: |
-          if [[ "$CONTRACT_RESULT" != "success" || "$ANALYSIS_RESULT" != "success" || "$TESTS_RESULT" != "success" ]]; then
-            echo "Server contract: $CONTRACT_RESULT; analysis: $ANALYSIS_RESULT; tests: $TESTS_RESULT"
+          if [[ "$OWNERSHIP_RESULT" != "success" || "$CONTRACT_RESULT" != "success" || "$ANALYSIS_RESULT" != "success" || "$TESTS_RESULT" != "success" ]]; then
+            echo "Server contract: $CONTRACT_RESULT; analysis: $ANALYSIS_RESULT; tests: $TESTS_RESULT; ownership: $OWNERSHIP_RESULT"
             exit 1
           fi
   release-tools:
