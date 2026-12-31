@@ -66,6 +66,7 @@ test('the delivery estimate uses the selected branch mode in checkout', async ({
     await admin.locator('#timing_kitchen_minutes').fill('26')
     await admin.locator('#timing-advanced summary').click()
     await field('packing_minutes').fill('3')
+    await expect(field('packing_minutes')).toHaveAttribute('value', '3')
     await save()
     await expect.poll(publicTiming).toMatchObject({ timing_mode: 'calculated', kitchen_minutes: 26, packing_minutes: 3, travel_minutes: 32 })
 

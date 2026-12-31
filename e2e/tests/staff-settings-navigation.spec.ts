@@ -217,10 +217,15 @@ test('settings use the existing desktop sidebar and a mobile navigation row', as
     if (expectedLinks) {
       expect(links.map(link => link.id)).toEqual(expectedLinks.map(link => link.id))
       if (path === '/staff/franchise/brand') {
+        const productsHref = await page.locator('#nav-section-main a[href$="/products"]').getAttribute('href')
+        const workingBranch = productsHref?.match(/^\/staff\/b\/([^/]+)\/products$/)?.[1]
+        expect(workingBranch).toBeTruthy()
         for (let index = 0; index < links.length; index++) {
           const original = expectedLinks[index]
           if (original.href.startsWith('/staff/b/') || /^\/staff\/branches\/[^/]+\/edit/.test(original.href)) {
             expect(links[index].href).toBe(original.href.split('?')[0])
+          } else if (original.href.startsWith('/staff/settings?branch=')) {
+            expect(links[index].href).toBe(`/staff/settings?branch=${workingBranch}`)
           } else expect(links[index].href).toBe(original.href)
         }
       } else expect(links).toEqual(expectedLinks)

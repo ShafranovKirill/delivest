@@ -1,6 +1,6 @@
 {
   "base_server_sha": "7cec5f4c443ad1699a368cd63946bc338cd3ea21",
-  "candidate_server_sha": "577eda8455d4b6d6385f0189dcc86dd137db07ec",
+  "candidate_server_sha": "c448e54ced54f0b11b772dbc6ffe6e0bf622a2ee",
   "compatibility": "incompatible",
   "required_backup": "Stop traffic, workers and imports. Take a consistent PostgreSQL and files snapshot, record WAL position and versions, and verify recovery on an isolated copy before migration.",
   "restore_procedure": "Keep writers stopped. Follow docs/tasks/relix/CROSS-MODULE.md. Reverse 20261231160000 with the candidate, verify restored memberships, metadata and schema compatibility. If unsuccessful, recover the verified snapshot separately and validate before switching back.",
