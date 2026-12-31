@@ -129,9 +129,9 @@ test('orders keep their authorized sections in the shared navigation on direct l
           return {
             background: getComputedStyle(element.parentElement!).backgroundColor,
             active: getComputedStyle(active).color,
-            underline: getComputedStyle(active).borderBottomColor,
-            inactiveUnderline: getComputedStyle(inactive).borderBottomColor,
-            underlineWidth: getComputedStyle(active).borderBottomWidth,
+            underline: getComputedStyle(active, '::after').backgroundColor,
+            inactiveUnderline: getComputedStyle(inactive, '::after').backgroundColor,
+            underlineWidth: getComputedStyle(active, '::after').height,
             underlineBottom: active.getBoundingClientRect().bottom,
             navigationBottom: element.getBoundingClientRect().bottom,
           }
