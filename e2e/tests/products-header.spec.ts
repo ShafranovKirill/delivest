@@ -1,7 +1,7 @@
 import { expect, type Page } from '@playwright/test'
 import { branchPage } from '../support/staff'
 import { test } from '../support/test'
-import { adminUrl } from '../support/env'
+import { adminUrl, branchSlug } from '../support/env'
 
 type Section = {
   path: string
@@ -75,6 +75,58 @@ test('product tabs and page title render before JavaScript connects', async ({ b
     )).toBeGreaterThanOrEqual(48)
   } finally {
     await context.close()
+  }
+})
+
+test('product filters keep their labels and geometry while Select connects', async ({ staff }) => {
+  const page = await staff('e2e_admin')
+  await page.setViewportSize({ width: 1440, height: 900 })
+  let releaseApp!: () => void
+  let releaseSelect!: () => void
+  const appLoaded = new Promise<void>(resolve => { releaseApp = resolve })
+  const selectLoaded = new Promise<void>(resolve => { releaseSelect = resolve })
+  await page.route('**/assets/js/app.js*', async route => {
+    await appLoaded
+    await route.continue()
+  })
+  await page.route('**/assets/js/staff_select.js*', async route => {
+    await selectLoaded
+    await route.continue()
+  })
+  try {
+    await page.goto(`${adminUrl}/staff/b/${branchSlug}/products`, { waitUntil: 'commit' })
+    const category = page.locator('#product-products-category-id')
+    const status = page.locator('#product-products-is-active')
+    await expect(category).toBeVisible()
+    await expect(status).toBeVisible()
+    await expect(category.locator('option:checked')).toHaveText('Все категории')
+    await expect(status.locator('option:checked')).toHaveText('Все статусы')
+    await expect(page.locator('#product-products-category-id-trigger')).toHaveCount(0)
+    const before = await Promise.all([category.boundingBox(), status.boundingBox()])
+    const headerBefore = (await page.locator('#staff-header').boundingBox())!
+    const contentBefore = (await page.locator('.staff-shell-content').boundingBox())!
+    expect(Math.abs(contentBefore.y - (headerBefore.y + headerBefore.height))).toBeLessThanOrEqual(1)
+    releaseApp()
+    await page.locator('[data-phx-main].phx-connected').waitFor()
+    const headerConnected = (await page.locator('#staff-header').boundingBox())!
+    const contentConnected = (await page.locator('.staff-shell-content').boundingBox())!
+    expect(Math.abs(contentConnected.y - (headerConnected.y + headerConnected.height))).toBeLessThanOrEqual(1)
+    expect(Math.abs(contentConnected.y - contentBefore.y)).toBeLessThanOrEqual(1)
+    releaseSelect()
+    const triggers = [page.locator('#product-products-category-id-trigger'), page.locator('#product-products-is-active-trigger')]
+    await expect(triggers[0]).toContainText('Все категории')
+    await expect(triggers[1]).toContainText('Все статусы')
+    for (const [index, trigger] of triggers.entries()) {
+      const after = await trigger.boundingBox()
+      expect(after).not.toBeNull()
+      expect(before[index]).not.toBeNull()
+      for (const edge of ['x', 'y', 'width', 'height'] as const) {
+        expect(Math.abs(after![edge] - before[index]![edge])).toBeLessThanOrEqual(1)
+      }
+    }
+  } finally {
+    releaseApp()
+    releaseSelect()
   }
 })
 
@@ -252,11 +304,15 @@ test('sidebar accordion and compact icon rail keep the navigation row', async ({
   await expect(page.locator('#main-sidebar')).toBeVisible()
   await expect(page.locator('#sidebar-product-section-tab-products')).toBeHidden()
   await expect(navigation).toBeVisible()
-  await expect(navigation.locator('a svg')).toHaveCount(0)
-  await expect.poll(async () => (await page.locator('#main-sidebar').boundingBox())?.width).toBe(48)
-  await expect.poll(async () => (await navigation.boundingBox())?.x).toBe(64)
-  await expect.poll(async () => (await navigation.boundingBox())?.width).toBe(1856)
-  await expect.poll(async () => (await navigation.boundingBox())?.y).toBe((await header.boundingBox())!.height)
+  await expect(navigation.locator('a svg').first()).toBeVisible()
+  await expect.poll(async () => (await page.locator('#main-sidebar').boundingBox())?.width).toBeCloseTo(57.6, 1)
+  await expect.poll(async () => (await navigation.boundingBox())?.x).toBeGreaterThanOrEqual((await header.boundingBox())!.x)
+  await expect.poll(async () => (await navigation.boundingBox())?.width).toBeLessThanOrEqual((await header.boundingBox())!.width)
+  await expect.poll(async () => {
+    const tab = (await navigation.locator('a[aria-current="page"]').boundingBox())!
+    const head = (await header.boundingBox())!
+    return Math.abs(head.y + head.height - tab.y - tab.height - 8)
+  }).toBeLessThanOrEqual(1)
   await page.screenshot({ path: test.info().outputPath('navigation-desktop-icon-sidebar.png'), animations: 'disabled' })
   await page.locator('#header-sidebar-toggle').click()
   await expect(page.locator('#main-sidebar')).toBeVisible()
@@ -318,17 +374,57 @@ test('product row actions open from the right edge without clipping', async ({ s
   await branchPage(page, 'products')
   const more = page.locator('#product-more-actions')
   await more.locator(':scope > summary').click()
-  await more.locator('details > summary').filter({ hasText: 'Видимые столбцы' }).click()
-  for (const column of await page.locator('#products-columns input:not([disabled])').all()) {
-    await column.check()
+  const disclosure = more.locator('details.product-columns-disclosure')
+  await disclosure.locator('summary').click()
+  const columns = page.locator('#products-columns input.staff-checkbox')
+  await expect(columns).toHaveCount(11)
+  for (const column of await columns.all()) {
+    if (!(await column.isChecked())) await column.check()
+    await expect(more).toHaveAttribute('open', '')
+    await expect(disclosure).toHaveAttribute('open', '')
   }
+  for (const column of await columns.all()) {
+    if (await column.getAttribute('data-column') !== 'price') await column.uncheck()
+    await expect(more).toHaveAttribute('open', '')
+  }
+  await expect(page.locator('#products-table th[data-column="name"]')).toBeHidden()
+  await expect(page.locator('#products-table th[data-column="price"]')).toBeVisible()
+  await expect(page.locator('#products-columns input[data-column="price"]')).toBeDisabled()
+  for (const column of await columns.all()) {
+    if (!(await column.isChecked())) await column.check()
+    await expect(disclosure).toHaveAttribute('open', '')
+  }
+  await expect(page.locator('#products-table th[data-column="name"]')).toBeVisible()
   if (await more.getAttribute('open') !== null) await more.locator(':scope > summary').click()
   await expect(more).not.toHaveAttribute('open', '')
   const availableRow = page.locator('tbody#products tr[id]').filter({
-    has: page.getByRole('button', { name: /^В стоп:/ })
+    has: page.getByRole('button', { name: /^Доступен/ })
   }).first()
   await expect(availableRow).toBeVisible()
   const row = page.locator(`#${await availableRow.getAttribute('id')}`)
+  const priceCenters = await page.evaluate(rowId => {
+    const header = document.querySelector('#products-table thead th[data-column="price"] a')
+    const value = document.getElementById(rowId ?? '')?.querySelector('td[data-column="price"] > div')
+    if (!header || !value) throw new Error('Price header or value is missing')
+    const textCenter = (element: Element) => {
+      const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT)
+      let node: Node | null
+      while ((node = walker.nextNode())) {
+        const content = node.textContent ?? ''
+        const text = content.trim()
+        if (!text) continue
+        const start = content.indexOf(text)
+        const range = document.createRange()
+        range.setStart(node, start)
+        range.setEnd(node, start + text.length)
+        const rect = range.getBoundingClientRect()
+        return rect.left + rect.width / 2
+      }
+      throw new Error('Price text is missing')
+    }
+    return { header: textCenter(header), value: textCenter(value) }
+  }, await row.getAttribute('id'))
+  expect(Math.abs(priceCenters.header - priceCenters.value)).toBeLessThanOrEqual(1)
   const moreActions = row.locator('[id^="product-row-more-"]')
   await expect(moreActions).toBeVisible()
   await expect(moreActions).toHaveAttribute('aria-label', /Действия для товара/)
@@ -360,11 +456,12 @@ test('product row actions open from the right edge without clipping', async ({ s
   await expect(menu).toBeHidden()
   expect(await following.evaluate(element => element === document.activeElement)).toBe(true)
   const stop = row.locator('td[data-label="Стоп-лист"]')
-  await stop.getByRole('button', { name: /^В стоп:/ }).click()
-  await page.getByRole('menuitem', { name: /До конца дня/ }).click()
-  await expect(stop).toContainText('Стоп до')
-  await stop.getByRole('button', { name: /Снять/ }).click()
-  await expect(stop).not.toContainText('Стоп до')
+  await stop.getByRole('button', { name: /^Доступен/ }).click()
+  await page.getByRole('menuitem', { name: 'В стоп-лист до конца дня' }).click()
+  await expect(stop.getByRole('button', { name: /^В стоп-листе/ })).toBeVisible()
+  await stop.getByRole('button', { name: /^В стоп-листе/ }).click()
+  await page.getByRole('menuitem', { name: 'Убрать из стоп-листа' }).click()
+  await expect(stop.getByRole('button', { name: /^Доступен/ })).toBeVisible()
   await moreActions.click()
   await menu.getByRole('menuitem', { name: /^Редактировать/ }).click()
   await expect(page).toHaveURL(/\/products\/[^/]+\/edit/)
@@ -376,6 +473,11 @@ for (const width of [1440, 390]) {
     await page.setViewportSize({ width, height: 900 })
     await branchPage(page, 'products')
     const row = page.locator('tbody#products tr[id]').first()
+    if (width === 390) {
+      await row.locator('.staff-row-details > summary').click()
+      await expect(row.locator('td[data-column="column-8"]')).toBeVisible()
+      await row.locator('.staff-row-details > summary').click()
+    }
     const boxes = page.locator('input[type="checkbox"][form="product-selection"]')
     await expect(boxes.first()).toBeVisible()
     await expect(row.locator('td').first()).toBeVisible()

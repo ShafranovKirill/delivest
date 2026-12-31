@@ -16,7 +16,7 @@ const settings = [
 ]
 
 async function searchFor(page: Page, query: string) {
-  await page.locator('#staff-header #command-palette-trigger').click()
+  await page.keyboard.press('ControlOrMeta+k')
   const palette = page.locator('#command-palette')
   await expect(palette).toBeVisible()
   await palette.getByRole('combobox').fill(query)
@@ -102,15 +102,53 @@ test('settings menu and search resolve through the same destinations', async ({ 
   }
 })
 
-test('network pages display network scope after a branch was selected', async ({ staff }) => {
+test('network pages retain the selected working branch', async ({ staff }) => {
   const page = await staff('e2e_admin')
   await branchPage(page, 'dashboard')
   await expect(page.locator('#staff-header #header-branch')).toContainText('E2E')
   await page.goto(`${adminUrl}/staff/franchise/brand`)
   await page.locator('[data-phx-main].phx-connected').waitFor()
-  await expect(page.locator('#staff-header #header-branch')).toContainText('Сеть')
+  await expect(page.locator('#staff-header #header-branch')).toContainText('E2E')
   await page.reload()
-  await expect(page.locator('#staff-header #header-branch')).toContainText('Сеть')
+  await expect(page.locator('#staff-header #header-branch')).toContainText('E2E')
+  await page.goto(`${adminUrl}/staff/network`)
+  await page.locator('[data-phx-main].phx-connected').waitFor()
+  await expect(page.locator('#staff-header #header-branch')).toContainText('E2E')
+  await expect(page.locator('#sidebar-overview-network')).toHaveAttribute('data-active', 'true')
+  await expect(page.locator('#network-compare-button')).toBeVisible()
+  await expect(page.locator('#network-overview-tabs')).toHaveCount(0)
+})
+
+test('selected nonfirst branch stays active across global pages and network overview', async ({ staff }) => {
+  const page = await staff('e2e_admin')
+  await branchPage(page, 'dashboard')
+  await page.locator('#header-branch summary').click()
+  await page.locator('#header-branch-menu [data-branch-option="E2E Board"]').click()
+  await expect(page).toHaveURL(/\/staff\/b\/e2e-board\/dashboard$/)
+
+  for (const path of ['/staff/roles', '/staff/settings', '/staff/network']) {
+    await page.goto(`${adminUrl}${path}`)
+    await page.locator('[data-phx-main].phx-connected').waitFor()
+    await expect(page.locator('#header-branch summary')).toContainText('E2E Board')
+    await expect(page.locator('#nav-section-main a[href="/staff/b/e2e-board/products"]')).toHaveCount(1)
+    await page.keyboard.press('ControlOrMeta+k')
+    await page.locator('#command-palette').getByRole('combobox').fill('Товары')
+    await expect(page.locator('[data-command-result="page-products"]'))
+      .toHaveAttribute('href', '/staff/b/e2e-board/products')
+    await page.keyboard.press('Escape')
+  }
+
+  await expect(page.locator('#network-sales-branches')).toContainText('E2E')
+  for (const [legacy, target] of [
+    ['/staff/dashboard', '/staff/b/e2e-board/dashboard'],
+    ['/staff/statistics', '/staff/b/e2e-board/statistics'],
+  ]) {
+    await page.goto(`${adminUrl}${legacy}`)
+    await expect(page).toHaveURL(`${adminUrl}${target}`)
+  }
+  await page.locator('#header-branch summary').click()
+  await page.locator('#header-branch-menu [data-branch-option="E2E"]').click()
+  await expect(page).toHaveURL(/\/staff\/b\/e2e\/statistics$/)
 })
 
 test('network scope selection in one tab does not change another tab', async ({ staff }) => {
@@ -179,13 +217,14 @@ test('settings use the existing desktop sidebar and a mobile navigation row', as
           if (original.id === 'sidebar-settings-nav-settings' || original.id === 'sidebar-settings-nav-system') {
             expect(links[index].href).toBe(original.href.split('?')[0])
           } else if (original.href.startsWith('/staff/b/') || /^\/staff\/branches\/[^/]+\/edit/.test(original.href)) {
-            expect(links[index].href).toContain('/staff/branches/select?')
-            expect(links[index].href).toContain('from=')
+            expect(links[index].href).toBe(original.href.split('?')[0])
           } else expect(links[index].href).toBe(original.href)
         }
       } else expect(links).toEqual(expectedLinks)
     } else expectedLinks = links
+    expect(sidebar!.x).toBe(8)
     expect(sidebar!.width).toBe(240)
+    expect(mainBox!.x).toBe(256)
     expect(box!.x).toBeGreaterThanOrEqual(sidebar!.x)
     expect(box!.x + box!.width).toBeLessThanOrEqual(sidebar!.x + sidebar!.width)
 
@@ -193,6 +232,9 @@ test('settings use the existing desktop sidebar and a mobile navigation row', as
     const summary = await page.locator('#staff-header #header-branch summary').boundingBox()
     expect(header).not.toBeNull()
     expect(summary).not.toBeNull()
+    expect(header!.x).toBe(256)
+    expect(summary!.x - sidebar!.x).toBe(8)
+    expect(sidebar!.x + sidebar!.width - summary!.x - summary!.width).toBe(8)
     expect(summary!.y).toBeGreaterThanOrEqual(sidebar!.y)
     expect(summary!.y + summary!.height).toBeLessThanOrEqual(sidebar!.y + sidebar!.height)
   }
@@ -201,20 +243,15 @@ test('settings use the existing desktop sidebar and a mobile navigation row', as
   for (const path of paths) {
     await page.goto(`${adminUrl}${path}`)
     await page.locator('[data-phx-main].phx-connected').waitFor()
-    await expect(page.locator('#staff-context-navigation #settings-navigation')).toBeVisible()
-    if (path.startsWith('/staff/settings?')) {
-      await expect(page.locator('#settings-navigation [aria-current="page"]')).toHaveCount(1)
-      await expect(page.locator('#settings-nav-settings')).toHaveAttribute('aria-current', 'page')
+    const upper = page.locator('#staff-context-navigation #settings-navigation')
+    const picker = page.locator('.staff-header-title-wrap .staff-header-title-picker')
+    if (await picker.count()) {
+      await expect(picker.locator('summary')).toBeVisible()
+      await expect(upper).toHaveCount(0)
+      await expect(page.locator('#staff-context-navigation .staff-header-inner-tabs')).toBeVisible()
     } else {
-      await expect.poll(async () => {
-        return page.locator('#settings-navigation').evaluate(nav => {
-          const active = nav.querySelector('[aria-current="page"]')
-          if (!active) return false
-          const navRect = nav.getBoundingClientRect()
-          const activeRect = active.getBoundingClientRect()
-          return activeRect.left >= navRect.left - 2 && activeRect.right <= navRect.right + 2
-        })
-      }).toBe(true)
+      await expect(upper).toBeVisible()
+      await expect(upper.locator('[aria-current="page"]')).toHaveCount(1)
     }
     const header = await page.locator('#staff-header').boundingBox()
     const summary = await page.locator('#staff-header #header-branch summary').boundingBox()
@@ -225,50 +262,29 @@ test('settings use the existing desktop sidebar and a mobile navigation row', as
   }
 })
 
-test('network navigation keeps scoped products unavailable and asks for a branch for new orders', async ({ staff }) => {
+test('network navigation keeps scoped commands on the working branch', async ({ staff }) => {
   const page = await staff('e2e_admin')
   await branchPage(page, 'dashboard')
   await page.goto(`${adminUrl}/staff/network`)
   await page.locator('[data-phx-main].phx-connected').waitFor()
 
-  await page.locator('#command-palette-trigger').click()
-  await page.locator('#command-palette').getByRole('combobox').fill('Продукты')
+  await page.keyboard.press('ControlOrMeta+k')
+  await page.locator('#command-palette').getByRole('combobox').fill('Товары')
   const productLink = page.locator('[data-command-result="page-products"]')
-  await expect(productLink).toHaveCount(0)
-  const productChooser = new URL('/staff/branches/select', adminUrl)
-  productChooser.searchParams.set('from', '/staff/b/e2e/products')
-  productChooser.searchParams.set('return_to', '/staff/network')
-  await page.goto(productChooser.toString())
-  await expect(page.locator('main #branch-select-page')).toBeVisible()
-  await expect(page.locator('#staff-header-page-title')).toHaveText('Выберите филиал')
-  await expect(page.locator('#staff-header h1, main h1:visible')).toHaveCount(1)
-  await expect(page.locator('#branch-select-all')).toBeHidden()
-  await expect(page.locator('#branch-select-dialog')).toHaveCount(0)
-  await page.reload()
-  await expect(page.locator('main #branch-select-page')).toBeVisible()
-  await expect(page.locator('#staff-header-page-title')).toHaveText('Выберите филиал')
-  await expect(page.locator('#staff-header h1, main h1:visible')).toHaveCount(1)
+  await expect(productLink).toHaveAttribute('href', '/staff/b/e2e/products')
+  await productLink.click()
+  await expect(page).toHaveURL(`${adminUrl}/staff/b/e2e/products`)
   await page.goto(`${adminUrl}/staff/network`)
-  await expect(page).toHaveURL(`${adminUrl}/staff/network`)
   await page.locator('[data-phx-main].phx-connected').waitFor()
 
-  await page.locator('#command-palette-trigger').click()
+  await page.keyboard.press('ControlOrMeta+k')
   await expect(page.locator('#command-palette')).toBeVisible()
   await page.locator('#command-palette').getByRole('combobox').fill('Новый заказ')
   const newOrder = page.locator('[data-command-result="page-orders_new"]')
-  await expect(newOrder).toHaveAttribute('href', /orders%2Fnew/)
+  await expect(newOrder).toHaveAttribute('href', '/staff/b/e2e/orders/new')
   await newOrder.click()
-  await expect(page).toHaveURL(/\/staff\/branches\/select\?/)
-  const newOrderChooser = new URL(page.url())
-  expect(newOrderChooser.searchParams.get('from')).toMatch(/\/orders\/new$/)
-  expect(newOrderChooser.searchParams.get('return_to')).toBe('/staff/network')
-  await expect(page.locator('main #branch-select-page')).toBeVisible()
-  await expect(page.locator('#branch-select-all')).toBeHidden()
-  const boardRow = page.locator('#branch-select-table tbody tr').filter({
-    has: page.getByText('E2E Board', { exact: true }),
-  })
-  await boardRow.getByRole('link', { name: 'Перейти' }).click()
-  await expect(page).toHaveURL(`${adminUrl}/staff/b/e2e-board/orders/new`)
+  await expect(page).toHaveURL(`${adminUrl}/staff/b/e2e/orders/new`)
+  await expect(page.locator('main #branch-select-page')).toHaveCount(0)
 
   await page.goto(`${adminUrl}/staff/franchise/brand`)
   await page.locator('[data-phx-main].phx-connected').waitFor()
@@ -317,7 +333,7 @@ for (const width of [1440, 390]) {
     for (const removed of ['brand', 'hours', 'delivery_zones', 'order_settings', 'loyalty_settings', 'team', 'roles_settings', 'delivery_settings', 'branch_settings']) {
       await expect(nav.locator(`#${prefix}settings-nav-${removed}`)).toHaveCount(0)
     }
-    const group = nav.locator(`#${prefix}settings-nav-system`)
+    const group = page.locator(`#${prefix}settings-nav-system`)
     await group.click()
     const transfer = page.locator('#settings-home-data_transfer')
     await expect(transfer).toHaveAttribute('href', '/staff/settings/data-transfer?branch=e2e')
@@ -339,7 +355,8 @@ for (const width of [1440, 390]) {
     await page.screenshot({ path: test.info().outputPath('data-transfer-page.png'), animations: 'disabled' })
     await branch.click()
     await expect(page).toHaveURL(/\/staff\/branches\/e2e\/edit\/snapshot$/)
-    await expect(nav.locator(`#${prefix}settings-nav-branches`)).toHaveAttribute('aria-current', 'page')
+    await expect(page.locator(`#${prefix}settings-nav-branches`)).toHaveAttribute('aria-current', 'page')
+    if (width === 390) await page.locator('.staff-header-title-picker summary').click()
     await group.click()
     await transfer.click()
     await expect(branch).toBeVisible()
@@ -362,22 +379,15 @@ test('data transfer updates the branch snapshot destination across scoped and un
   await page.goto(`${adminUrl}/staff/settings/data-transfer`)
   await page.locator('[data-phx-main].phx-connected').waitFor()
   await expect(page).toHaveURL(`${adminUrl}/staff/settings/data-transfer`)
-  await expect(page.locator('#data-transfer-branch')).toHaveAttribute('href', /\/staff\/branches\/select\?/)
+  await expect(page.locator('#data-transfer-branch')).toHaveAttribute('href', '/staff/branches/e2e-board/edit/snapshot')
   await page.locator('#data-transfer-branch').click()
-  await expect(page.locator('main #branch-select-page')).toBeVisible()
-  const chooser = new URL(page.url())
-  expect(chooser.pathname).toBe('/staff/branches/select')
-  expect(chooser.searchParams.get('from')).toMatch(/^\/staff\/branches\/[a-z0-9-]+\/edit\/snapshot$/)
-  expect(chooser.searchParams.get('return_to')).toBe('/staff/settings/data-transfer')
-  await expect(page.locator('#branch-select-all')).toBeHidden()
-  const boardRow = page.locator('#branch-select-table tbody tr').filter({
-    has: page.getByText('E2E Board', { exact: true }),
-  })
-  await boardRow.getByRole('link', { name: 'Перейти' }).click()
   await expect(page).toHaveURL(`${adminUrl}/staff/branches/e2e-board/edit/snapshot`)
+  await page.locator('#header-branch summary').click()
+  await page.locator('#header-branch-menu [data-branch-option="E2E"]').click()
+  await expect(page.locator('#header-branch summary')).toContainText('E2E')
 })
 
-test('data transfer search uses actual scope instead of the preferred branch', async ({ staff }) => {
+test('data transfer search keeps the working branch on global pages', async ({ staff }) => {
   const page = await staff('e2e_admin')
   await branchPage(page, 'dashboard')
   let palette = await searchFor(page, 'Перенос данных')
@@ -386,10 +396,10 @@ test('data transfer search uses actual scope instead of the preferred branch', a
   await page.goto(`${adminUrl}/staff/franchise`)
   await page.locator('[data-phx-main].phx-connected').waitFor()
   palette = await searchFor(page, 'Перенос данных')
-  await expect(palette.locator('[data-command-result="page-data_transfer"]')).toHaveAttribute('href', '/staff/settings/data-transfer')
+  await expect(palette.locator('[data-command-result="page-data_transfer"]')).toHaveAttribute('href', '/staff/settings/data-transfer?branch=e2e')
   await palette.locator('[data-command-result="page-data_transfer"]').click()
-  await expect(page).toHaveURL(`${adminUrl}/staff/settings/data-transfer`)
-  await expect(page.locator('#data-transfer-branch')).toHaveAttribute('href', /\/staff\/branches\/select\?/)
+  await expect(page).toHaveURL(`${adminUrl}/staff/settings/data-transfer?branch=e2e`)
+  await expect(page.locator('#data-transfer-branch')).toHaveAttribute('href', '/staff/branches/e2e/edit/snapshot')
 })
 
 test('franchise groups appearance and exposes full backup through data transfer', async ({ staff }) => {
@@ -418,7 +428,7 @@ test('branch settings lead to the network editor for a shared integration permis
   await expect(page.locator('#feature-toggle-integration_yookassa')).toHaveCount(0)
   await page.locator('#feature-network-integration_yookassa').click()
   await expect(page).toHaveURL(`${adminUrl}/staff/settings/features?feature=integration_yookassa`)
-  await expect(page.locator('#staff-header #header-branch')).toContainText('Сеть')
+  await expect(page.locator('#staff-header #header-branch')).toContainText('E2E')
   await expect(page.locator('#feature-toggle-integration_yookassa')).toBeVisible()
   await expect(page.locator('[id^="feature-toggle-"]')).toHaveCount(1)
 })
