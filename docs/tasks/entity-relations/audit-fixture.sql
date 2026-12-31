@@ -7,6 +7,9 @@ CREATE TABLE branches (id uuid PRIMARY KEY, deleted_at timestamp);
 CREATE TABLE categories (id uuid PRIMARY KEY);
 CREATE TABLE products (id uuid PRIMARY KEY, category_id uuid, deleted_at timestamp);
 CREATE TABLE stocks (id uuid PRIMARY KEY, product_id uuid);
+CREATE TABLE segments (id uuid PRIMARY KEY);
+CREATE TABLE marketing_policies (id uuid PRIMARY KEY);
+CREATE TABLE clients (id uuid PRIMARY KEY);
 CREATE TABLE entity_relations (
   from_entity_type text NOT NULL, from_id uuid NOT NULL,
   to_entity_type text NOT NULL, to_id uuid NOT NULL, payload jsonb
@@ -21,6 +24,9 @@ INSERT INTO products VALUES
 INSERT INTO stocks VALUES
   (uid(31), uid(11)), (uid(32), uid(15)), (uid(33), uid(13)),
   (uid(34), uid(99)), (uid(35), NULL), (uid(36), uid(16)), (uid(37), NULL);
+INSERT INTO segments VALUES (uid(41));
+INSERT INTO marketing_policies VALUES (uid(51));
+INSERT INTO clients VALUES (uid(61));
 INSERT INTO entity_relations VALUES
   ('Branch', uid(1), 'Product', uid(11), '{}'::jsonb),
   ('Branch', uid(1), 'Product', uid(11), NULL), -- historical duplicate
@@ -41,5 +47,11 @@ INSERT INTO entity_relations VALUES
   ('Branch', uid(1), 'Stock', uid(34), '{}'::jsonb),
   ('Branch', uid(3), 'Stock', uid(36), '{}'::jsonb),
   ('Branch', uid(2), 'Stock', uid(37), '{}'::jsonb),
+  ('Segment', uid(41), 'Branch', uid(1), '{}'::jsonb),
+  ('Segment', uid(41), 'Client', uid(61), '{}'::jsonb),
+  ('MarketingPolicy', uid(51), 'Branch', uid(1), '{}'::jsonb),
+  ('MarketingPolicy', uid(51), 'Client', uid(61), '{}'::jsonb),
+  ('MarketingPolicy', uid(51), 'Segment', uid(41), '{}'::jsonb),
+  ('Product', uid(11), 'Branch', uid(1), '{"position":1}'::jsonb),
   ('Product', uid(11), 'Stock', uid(31), '{}'::jsonb), -- unexpected pair
   ('Widget', uid(42), 'Product', uid(11), '{}'::jsonb); -- unknown type

@@ -3,7 +3,7 @@ import Ecto.Query
 
 alias Delivest.Identity.Branch
 alias Delivest.Net.Product
-alias Delivest.Relations.EntityRelation
+alias Delivest.Relations.Demo
 alias Delivest.Repo
 
 rewards = [
@@ -44,14 +44,7 @@ branch =
 ids = Enum.map(rewards, &elem(&1, 0))
 
 products =
-  Repo.all(
-    from p in Product,
-      join: r in EntityRelation,
-      on:
-        r.from_entity_type == "Branch" and r.from_id == ^branch.id and
-          r.to_entity_type == "Product" and r.to_id == p.id,
-      where: p.id in ^ids and p.is_active and is_nil(p.deleted_at)
-  )
+  Demo.active_products(Repo, branch.id, ids)
   |> Map.new(&{&1.id, &1})
 
 for {id, name, _stars} <- rewards do

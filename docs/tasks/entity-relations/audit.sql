@@ -11,7 +11,10 @@ SELECT 'pairs' AS section, from_entity_type, to_entity_type, count(*) AS rows_co
  count(DISTINCT from_id) AS distinct_from_ids, count(DISTINCT to_id) AS distinct_to_ids,
  count(*) FILTER (WHERE from_id IS NULL) AS null_from_ids,
  count(*) FILTER (WHERE to_id IS NULL) AS null_to_ids,
- CASE WHEN from_entity_type='Branch' AND to_entity_type IN ('Product','Category','Stock')
+ CASE WHEN (from_entity_type='Branch' AND to_entity_type IN ('Product','Category','Stock'))
+ OR (from_entity_type='Segment' AND to_entity_type IN ('Branch','Client'))
+ OR (from_entity_type='MarketingPolicy' AND to_entity_type IN ('Branch','Client','Segment'))
+ OR (from_entity_type='Product' AND to_entity_type='Branch')
  THEN 'expected' ELSE 'other_pair' END AS pair_class
 FROM entity_relations GROUP BY from_entity_type,to_entity_type ORDER BY rows_count DESC,from_entity_type,to_entity_type;
 
@@ -20,9 +23,13 @@ FROM entity_relations GROUP BY from_entity_type,to_entity_type ORDER BY rows_cou
 WITH checked AS (
  SELECT er.from_entity_type,er.to_entity_type,
  CASE er.from_entity_type WHEN 'Branch' THEN fb.id IS NOT NULL WHEN 'Product' THEN fp.id IS NOT NULL
- WHEN 'Category' THEN fc.id IS NOT NULL WHEN 'Stock' THEN fs.id IS NOT NULL ELSE NULL END AS from_exists,
+ WHEN 'Category' THEN fc.id IS NOT NULL WHEN 'Stock' THEN fs.id IS NOT NULL
+ WHEN 'Segment' THEN fseg.id IS NOT NULL WHEN 'MarketingPolicy' THEN fpol.id IS NOT NULL
+ WHEN 'Client' THEN fcli.id IS NOT NULL ELSE NULL END AS from_exists,
  CASE er.to_entity_type WHEN 'Branch' THEN tb.id IS NOT NULL WHEN 'Product' THEN tp.id IS NOT NULL
- WHEN 'Category' THEN tc.id IS NOT NULL WHEN 'Stock' THEN ts.id IS NOT NULL ELSE NULL END AS to_exists,
+ WHEN 'Category' THEN tc.id IS NOT NULL WHEN 'Stock' THEN ts.id IS NOT NULL
+ WHEN 'Segment' THEN tseg.id IS NOT NULL WHEN 'MarketingPolicy' THEN tpol.id IS NOT NULL
+ WHEN 'Client' THEN tcli.id IS NOT NULL ELSE NULL END AS to_exists,
  CASE er.from_entity_type WHEN 'Branch' THEN fb.deleted_at IS NOT NULL
  WHEN 'Product' THEN fp.deleted_at IS NOT NULL ELSE FALSE END AS from_deleted,
  CASE er.to_entity_type WHEN 'Branch' THEN tb.deleted_at IS NOT NULL
@@ -32,10 +39,16 @@ WITH checked AS (
  LEFT JOIN products fp ON er.from_entity_type='Product' AND fp.id=er.from_id
  LEFT JOIN categories fc ON er.from_entity_type='Category' AND fc.id=er.from_id
  LEFT JOIN stocks fs ON er.from_entity_type='Stock' AND fs.id=er.from_id
+ LEFT JOIN segments fseg ON er.from_entity_type='Segment' AND fseg.id=er.from_id
+ LEFT JOIN marketing_policies fpol ON er.from_entity_type='MarketingPolicy' AND fpol.id=er.from_id
+ LEFT JOIN clients fcli ON er.from_entity_type='Client' AND fcli.id=er.from_id
  LEFT JOIN branches tb ON er.to_entity_type='Branch' AND tb.id=er.to_id
  LEFT JOIN products tp ON er.to_entity_type='Product' AND tp.id=er.to_id
  LEFT JOIN categories tc ON er.to_entity_type='Category' AND tc.id=er.to_id
  LEFT JOIN stocks ts ON er.to_entity_type='Stock' AND ts.id=er.to_id
+ LEFT JOIN segments tseg ON er.to_entity_type='Segment' AND tseg.id=er.to_id
+ LEFT JOIN marketing_policies tpol ON er.to_entity_type='MarketingPolicy' AND tpol.id=er.to_id
+ LEFT JOIN clients tcli ON er.to_entity_type='Client' AND tcli.id=er.to_id
 )
 SELECT 'integrity' AS section,from_entity_type,to_entity_type,count(*) AS rows_count,
  count(*) FILTER (WHERE from_exists IS NULL) AS unknown_from_type,

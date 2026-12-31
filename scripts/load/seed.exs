@@ -34,7 +34,7 @@ branches =
           |> Category.changeset(%{name: "S5 Category #{b}-#{c}", order: c * 1.0, is_active: true})
           |> Repo.insert!()
 
-        {:ok, _} = Relations.create_relation(Repo, "Branch", branch.id, "Category", category.id)
+        {:ok, _} = Relations.attach(Repo, branch.id, :category, category.id)
         category
       end
 
@@ -54,7 +54,7 @@ branches =
           })
           |> Repo.insert!()
 
-        {:ok, _} = Relations.create_relation(Repo, "Branch", branch.id, "Product", product.id)
+        {:ok, _} = Relations.attach(Repo, branch.id, :product, product.id)
         product
       end
 

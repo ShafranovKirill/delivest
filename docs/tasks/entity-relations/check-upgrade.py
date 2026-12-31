@@ -78,7 +78,7 @@ def measure_plans():
         "target_product": f"SELECT * FROM entity_relations WHERE to_entity_type='Product' AND to_id='{PRODUCT}'",
         "bulk_source": "SELECT from_id,count(*) FROM entity_relations WHERE from_entity_type='Branch' GROUP BY from_id",
         "bulk_target": "SELECT to_id,count(*) FROM entity_relations WHERE to_entity_type='Product' GROUP BY to_id",
-        "fk_branch": f"SELECT id FROM entity_relations WHERE from_id='{BRANCH}'",
+        "fk_branch": f"SELECT id FROM entity_relations WHERE source_branch_id='{BRANCH}'",
         "fk_product": f"SELECT id FROM entity_relations WHERE product_id='{PRODUCT}'",
         "fk_category": f"SELECT id FROM entity_relations WHERE category_id='{CATEGORY}'",
         "fk_stock": f"SELECT id FROM entity_relations WHERE stock_id='{STOCK}'",

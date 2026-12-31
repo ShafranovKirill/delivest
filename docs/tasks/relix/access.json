@@ -1,0 +1,670 @@
+{
+  "examples/demo-menu/apply.exs": [
+    "\"to_entity_type\" => r.to_entity_type,"
+  ],
+  "scripts/release-upgrade-fixture.exs": [
+    "{:ok, _} = Delivest.Relations.create_relation(repo, \"Branch\", branch_id, \"Category\", category_id, relation_payload)",
+    "%{payload: ^relation_payload} = repo.get_by!(Delivest.Relations.EntityRelation,",
+    "from_entity_type: \"Branch\", from_id: branch_id, to_entity_type: \"Category\", to_id: category_id)",
+    "nil = repo.get_by(Delivest.Relations.EntityRelation,",
+    "from_entity_type: \"Branch\", from_id: branch_id, to_entity_type: \"Category\", to_id: category_id)"
+  ],
+  "server/lib/delivest/identity/branch.ex": [
+    "many_to_many :staff, Staff, join_through: StaffBranch"
+  ],
+  "server/lib/delivest/identity/staff.ex": [
+    "many_to_many :branches, Branch,",
+    "join_through: StaffBranch,"
+  ],
+  "server/lib/delivest/marketing.ex": [
+    "from b in subquery(Links.query(:marketing_policy_branches)),",
+    "SELECT 1 FROM #{Links.sql(:marketing_policy_branches)} pb",
+    "from e in subquery(Links.query(:marketing_policy_excluded_clients)),",
+    "from e in subquery(Links.query(:marketing_policy_excluded_segments)),",
+    "from b in subquery(Links.query(:marketing_policy_branches)),",
+    "SELECT client_id FROM #{Links.sql(:marketing_policy_excluded_clients)} AS excluded_clients",
+    "SELECT m.client_id FROM #{Links.sql(:marketing_policy_excluded_segments)} e",
+    "JOIN #{Links.sql(:segment_manual_members)} m ON m.segment_id=s.id",
+    "SELECT m.client_id FROM #{Links.sql(:marketing_policy_excluded_segments)} e"
+  ],
+  "server/lib/delivest/marketing/lifecycle.ex": [
+    "Links.attach!(",
+    ":marketing_policy_branches,",
+    "Links.replace!(Repo, :marketing_policy_branches, locked.id, [])",
+    "do: Links.attach!(Repo, :marketing_policy_excluded_clients, policy_id, clients)",
+    "do: Links.attach!(Repo, :marketing_policy_excluded_segments, policy_id, segments)",
+    "from link in subquery(Links.query(:marketing_policy_branches)),",
+    "if removed != [], do: Links.detach!(Repo, :marketing_policy_branches, policy_id, removed)",
+    "if added != [], do: Links.attach!(Repo, :marketing_policy_branches, policy_id, added)",
+    "Links.replace!(Repo, :marketing_policy_excluded_clients, policy_id, [])",
+    "Links.replace!(Repo, :marketing_policy_excluded_segments, policy_id, [])"
+  ],
+  "server/lib/delivest/marketing/queries.ex": [
+    "from b in subquery(Links.query(:marketing_policy_branches)),",
+    "from b in subquery(Links.query(:marketing_policy_branches)),",
+    "join: link in subquery(Links.query(:marketing_policy_branches)),",
+    "from e in subquery(Links.query(:marketing_policy_excluded_clients)),",
+    "from e in subquery(Links.query(:marketing_policy_excluded_segments)),",
+    "from b in subquery(Links.query(:segment_branches)),",
+    "from b in subquery(Links.query(:segment_branches)),"
+  ],
+  "server/lib/delivest/marketing/report.ex": [
+    "AND (p.scope='franchise' OR EXISTS (SELECT 1 FROM #{Delivest.Relations.Links.sql(:marketing_policy_branches)} b",
+    "from b in subquery(Delivest.Relations.Links.query(:marketing_policy_branches)),"
+  ],
+  "server/lib/delivest/marketing/report/snapshot.ex": [
+    "SELECT 1 FROM #{Links.sql(:marketing_policy_branches)} b"
+  ],
+  "server/lib/delivest/marketing/segment_impact.ex": [
+    "from e in subquery(Links.query(:marketing_policy_excluded_segments)),"
+  ],
+  "server/lib/delivest/net/public_offers.ex": [
+    "from(e in subquery(Delivest.Relations.Links.query(:popular_products)),"
+  ],
+  "server/lib/delivest/popular.ex": [
+    "from(e in subquery(Links.query(:popular_products)),",
+    "Links.popular_add!(Repo, product_id, branch_id, position)",
+    "Links.popular_replace!(Repo, branch_id, ids)",
+    "Links.popular_remove!(Repo, product_id, branch_id)",
+    "Links.popular_reorder!(Repo, id, branch_id, position)"
+  ],
+  "server/lib/delivest/popular/settings.ex": [
+    "* `:manual` – the ordered list from `popular_products` is used."
+  ],
+  "server/lib/delivest/relations.ex": [
+    "EntityRelation,",
+    "EntityRelations,",
+    "defdelegate uuid(id), to: EntityRelation",
+    "do: list_target_ids(repo, \"Branch\", branch_id, catalog_type!(type))",
+    "do: related?(repo, \"Branch\", branch_id, catalog_type!(type), id)",
+    "defdelegate create_relation(repo, from_type, from_id, to_type, to_id), to: EntityRelations",
+    "defdelegate create_relation(repo, from_type, from_id, to_type, to_id, payload),",
+    "to: EntityRelations",
+    "defdelegate delete_relation(from_type, from_id, to_type, to_id), to: EntityRelations",
+    "defdelegate delete_relation(repo, from_type, from_id, to_type, to_id), to: EntityRelations",
+    "def list_target_ids(from_type, from_id, target_type),",
+    "do: list_target_ids(Repo, from_type, from_id, target_type)",
+    "def list_target_ids(repo, \"Branch\", from_id, target_type) do",
+    "def list_target_ids(_, _, _, _), do: []",
+    "def list_source_ids(target_type, target_id, source_type),",
+    "do: list_source_ids(Repo, target_type, target_id, source_type)",
+    "def list_source_ids(repo, target_type, target_id, \"Branch\") do",
+    "def list_source_ids(_, _, _, _), do: []",
+    "def related?(from_type, from_id, to_type, to_id),",
+    "do: related?(Repo, from_type, from_id, to_type, to_id)",
+    "def related?(repo, \"Branch\", from_id, to_type, to_id) do",
+    "{:ok, target} <- EntityRelation.uuid(to_id) do",
+    "def related?(_, _, _, _, _), do: false",
+    "{:ok, source} <- EntityRelation.uuid(id) do"
+  ],
+  "server/lib/delivest/relations/command.ex": [
+    "alias Delivest.Relations.{Context, Directory, EntityRelation, Ownership}",
+    "@row_fields EntityRelation.__schema__(:fields) -- [:payload]",
+    "with {:ok, branch_id} <- EntityRelation.uuid(from),",
+    "{:ok, ^branch_id} <- EntityRelation.uuid(scope) do",
+    "from er in EntityRelation,",
+    "er.from_entity_type == \"Branch\" and er.to_entity_type == ^type and",
+    "EntityRelation.changeset(%EntityRelation{}, %{",
+    "from_entity_type: \"Branch\",",
+    "to_entity_type: type,",
+    "%EntityRelation{",
+    "from_entity_type: \"Branch\",",
+    "to_entity_type: ^type,",
+    ":from_entity_type,",
+    ":to_entity_type,",
+    "to: {Ownership.pair(row.to_entity_type).type, row.to_id},",
+    "from(er in EntityRelation,",
+    "where: er.from_entity_type == \"Branch\" and er.from_id == ^branch_id,",
+    "where: er.to_entity_type == ^type and er.to_id == ^target_id"
+  ],
+  "server/lib/delivest/relations/demo.ex": [
+    "alias Delivest.Relations.{Context, Directory, EntityRelation, Ownership, Query}",
+    "from r in EntityRelation,",
+    "where: r.from_entity_type == \"Branch\" and r.from_id in ^ids,",
+    "where: r.to_entity_type in ^@types,",
+    "order_by: [asc: r.from_id, asc: r.to_entity_type, asc: r.to_id],",
+    "case EntityRelation.uuid(id) do"
+  ],
+  "server/lib/delivest/relations/entity_relation.ex": [
+    "defmodule Delivest.Relations.EntityRelation do",
+    "schema \"entity_relations\" do",
+    "field :from_entity_type, :string",
+    "field :to_entity_type, :string",
+    "|> cast(attrs, [:from_entity_type, :from_id, :to_entity_type, :to_id, :payload],",
+    "|> validate_required([:from_entity_type, :from_id, :to_entity_type, :to_id, :payload])",
+    "|> unique_constraint([:from_entity_type, :from_id, :to_entity_type, :to_id],",
+    "from = get_field(changeset, :from_entity_type)",
+    "to = get_field(changeset, :to_entity_type)",
+    "case Delivest.Relations.Registry.fetch(from, to) do",
+    "if Delivest.Relations.Links.allowed_pair?(from, to),",
+    "else: add_error(changeset, :to_entity_type, \"unsupported relation\")"
+  ],
+  "server/lib/delivest/relations/entity_relations.ex": [
+    "defmodule Delivest.Relations.EntityRelations do",
+    "alias Delivest.Relations.{Context, EntityRelation, Ownership}",
+    "def create_relation(repo, from_type, from_id, to_type, to_id),",
+    "def create_relation(repo, from_type, from_id, to_type, to_id, payload),",
+    "{:ok, %EntityRelation{} = row} ->",
+    "Changeset.add_error(changeset, :to_entity_type, \"unsupported relation\"),",
+    "def delete_relation(from_type, from_id, to_type, to_id),",
+    "do: delete_relation(Repo, from_type, from_id, to_type, to_id)",
+    "def delete_relation(repo, from_type, from_id, to_type, to_id) do",
+    "EntityRelation.changeset(%EntityRelation{}, %{",
+    "from_entity_type: from_type,",
+    "to_entity_type: to_type,"
+  ],
+  "server/lib/delivest/relations/links.ex": [
+    "@moduledoc \"Typed cross-module memberships in entity_relations.\"",
+    "alias Delivest.Relations.{Directory, EntityRelation}",
+    "segment_branches: {:segment, :branch, :segment_id, :branch_id},",
+    "segment_manual_members: {:segment, :client, :segment_id, :client_id},",
+    "marketing_policy_branches: {:marketing_policy, :branch, :policy_id, :branch_id},",
+    "marketing_policy_excluded_clients: {:marketing_policy, :client, :policy_id, :client_id},",
+    "marketing_policy_excluded_segments: {:marketing_policy, :segment, :policy_id, :segment_id},",
+    "popular_products: {:product, :branch, :product_id, :branch_id}",
+    ":popular_products -> [:menu]",
+    "key when key in [:segment_branches, :segment_manual_members] -> [:segments]",
+    "cardinality: :many_to_many,",
+    "from r in EntityRelation,",
+    "where: r.from_entity_type == ^type_name(definition.from) and r.from_id == ^source_id,",
+    "where: r.to_entity_type == ^type_name(definition.to) and r.to_id == ^target_id",
+    "from r in EntityRelation,",
+    "r.from_entity_type == ^type_name(definition.from) and",
+    "r.to_entity_type == ^type_name(definition.to),",
+    "when key == :popular_products and map_size(payload) == 1 and",
+    ":detach when key == :popular_products ->",
+    "{:attach, :preserve} when key != :popular_products ->",
+    "def query(:segment_branches) do",
+    "check!(:segment_branches, :grouped)",
+    "from r in EntityRelation,",
+    "where: r.from_entity_type == \"Segment\" and r.to_entity_type == \"Branch\",",
+    "def query(:segment_manual_members) do",
+    "check!(:segment_manual_members, :grouped)",
+    "from r in EntityRelation,",
+    "where: r.from_entity_type == \"Segment\" and r.to_entity_type == \"Client\",",
+    "def query(:marketing_policy_branches) do",
+    "check!(:marketing_policy_branches, :grouped)",
+    "from r in EntityRelation,",
+    "where: r.from_entity_type == \"MarketingPolicy\" and r.to_entity_type == \"Branch\",",
+    "def query(:marketing_policy_excluded_clients) do",
+    "check!(:marketing_policy_excluded_clients, :grouped)",
+    "from r in EntityRelation,",
+    "where: r.from_entity_type == \"MarketingPolicy\" and r.to_entity_type == \"Client\",",
+    "def query(:marketing_policy_excluded_segments) do",
+    "check!(:marketing_policy_excluded_segments, :grouped)",
+    "from r in EntityRelation,",
+    "where: r.from_entity_type == \"MarketingPolicy\" and r.to_entity_type == \"Segment\",",
+    "def query(:popular_products) do",
+    "check!(:popular_products, :grouped)",
+    "from r in EntityRelation,",
+    "where: r.from_entity_type == \"Product\" and r.to_entity_type == \"Branch\",",
+    "\"FROM entity_relations WHERE from_entity_type = '#{type_name(source)}' \" <>",
+    "\"AND to_entity_type = '#{type_name(target)}')\"",
+    "definition = check!(:popular_products, :attach)",
+    "key: {:links, :popular_products},",
+    "EntityRelation,",
+    "from_entity_type: \"Product\",",
+    "to_entity_type: \"Branch\",",
+    "conflict_target: [:from_entity_type, :from_id, :to_entity_type, :to_id]",
+    "definition = check!(:popular_products, :detach)",
+    "key: {:links, :popular_products},",
+    "from r in EntityRelation,",
+    "where: r.from_entity_type == \"Product\" and r.from_id == ^product_id,",
+    "where: r.to_entity_type == \"Branch\" and r.to_id == ^branch_id",
+    "check!(:popular_products, :detach)",
+    "from r in EntityRelation,",
+    "r.from_entity_type == \"Product\" and r.to_entity_type == \"Branch\" and",
+    "definition = check!(:popular_products, :attach)",
+    "key: {:links, :popular_products},",
+    "from_entity_type: \"Product\",",
+    "to_entity_type: \"Branch\",",
+    "repo.insert_all(EntityRelation, rows)",
+    "definition = check!(:popular_products, :attach)",
+    "key: {:links, :popular_products},",
+    "from(r in EntityRelation,",
+    "where: r.from_entity_type == \"Product\" and r.from_id == ^product_id,",
+    "where: r.to_entity_type == \"Branch\" and r.to_id == ^branch_id",
+    "if key == :popular_products, do: raise(ArgumentError, \"popular requires position metadata\")",
+    "from r in EntityRelation,",
+    "r.from_entity_type == ^from_type and r.to_entity_type == ^to_type and",
+    "from_entity_type: from_type,",
+    "to_entity_type: to_type,",
+    "(repo.insert_all(EntityRelation, batch,",
+    "conflict_target: [:from_entity_type, :from_id, :to_entity_type, :to_id]"
+  ],
+  "server/lib/delivest/relations/ownership.ex": [
+    "alias Delivest.Relations.{Context, Directory, EntityRelation}",
+    "cardinality: :many_to_many,",
+    "from er in EntityRelation,",
+    "where: er.from_entity_type == ^from_type and er.to_entity_type == ^to_type",
+    "from er in EntityRelation,",
+    "where: er.from_entity_type == ^from_type and er.to_entity_type == ^to_type"
+  ],
+  "server/lib/delivest/relations/query.ex": [
+    "alias Delivest.Relations.{Context, Directory, EntityRelation, Ownership, Reads}",
+    "from er in EntityRelation,",
+    "where: er.from_entity_type == \"Branch\" and er.to_entity_type == ^type,",
+    "from er in EntityRelation,",
+    "where: er.from_entity_type == \"Branch\" and er.to_entity_type == ^type,",
+    "case EntityRelation.uuid(id) do"
+  ],
+  "server/lib/delivest/relations/registry.ex": [
+    "defmodule Delivest.Relations.Registry do"
+  ],
+  "server/lib/delivest/repo/baseline.ex": [
+    "delivery_settings delivery_zones domain_events entity_relations external_ids"
+  ],
+  "server/lib/delivest/repo/ui_migration_history.ex": [
+    "{20_261_210_000_023, 20_261_210_000_036, \"daily_runs\", [\"segments\", \"segment_branches\"]},",
+    "table_exists?(\"segments\") and not table_exists?(\"segment_branches\"))"
+  ],
+  "server/lib/delivest/segments.ex": [
+    "from m in subquery(Links.query(:segment_manual_members)),",
+    "from m in subquery(Links.query(:segment_manual_members)),",
+    "from sb in subquery(Links.query(:segment_branches)),",
+    "from sb in subquery(Links.query(:segment_branches)),",
+    "join: link in subquery(Links.query(:segment_branches)),",
+    "if ids != [], do: Links.attach!(Repo, :segment_branches, segment.id, ids)",
+    "Links.attach!(Repo, :segment_manual_members, segment.id, initial_ids)",
+    "from m in subquery(Links.query(:segment_manual_members)),",
+    "from m in subquery(Links.query(:segment_manual_members)),",
+    "from m in subquery(Links.query(:segment_manual_members)),",
+    "Links.attach!(Repo, :segment_manual_members, segment.id, [client_id])",
+    "Links.detach!(Repo, :segment_manual_members, segment.id, [client_id])"
+  ],
+  "server/lib/delivest_web/controllers/advertising/redirect_controller.ex": [
+    "with {link, slug} <- Links.resolve(token),"
+  ],
+  "server/lib/delivest_web/live/staff/advertising_live/index.ex": [
+    "case Links.list(socket.assigns.current_staff, branch_id) do",
+    "case Links.list(",
+    "case Links.create(socket.assigns.current_staff, branch_id, attrs) do",
+    "Links.set_enabled(",
+    "Links.archive(socket.assigns.current_staff, socket.assigns.current_branch.id, id)"
+  ],
+  "server/priv/repo/migrations/20261210000004_baseline_catalog.exs": [
+    "-- entity_relations; Type: TABLE",
+    "CREATE TABLE public.entity_relations (",
+    "from_entity_type character varying(255) NOT NULL,",
+    "to_entity_type character varying(255) NOT NULL,",
+    "-- entity_relations entity_relations_pkey; Type: CONSTRAINT",
+    "ALTER TABLE ONLY public.entity_relations",
+    "CREATE INDEX entity_relations_to_entity_type_to_id_index ON public.entity_relations USING btree (to_entity_type, to_id);",
+    "CREATE UNIQUE INDEX entity_relations_unique_index ON public.entity_relations USING btree (from_entity_type, from_id, to_entity_type, to_id);"
+  ],
+  "server/priv/repo/migrations/20261210000023_add_segments.exs": [
+    "create table(:segment_branches, primary_key: false) do",
+    "create unique_index(:segment_branches, [:segment_id, :branch_id])",
+    "create index(:segment_branches, [:branch_id])",
+    "create table(:segment_manual_members, primary_key: false) do",
+    "create unique_index(:segment_manual_members, [:segment_id, :client_id])"
+  ],
+  "server/priv/repo/migrations/20261210000024_marketing_policies.exs": [
+    "create table(:marketing_policy_branches, primary_key: false) do",
+    "create unique_index(:marketing_policy_branches, [:policy_id, :branch_id])",
+    "create table(:marketing_policy_excluded_clients, primary_key: false) do",
+    "create unique_index(:marketing_policy_excluded_clients, [:policy_id, :client_id])",
+    "create table(:marketing_policy_excluded_segments, primary_key: false) do",
+    "create unique_index(:marketing_policy_excluded_segments, [:policy_id, :segment_id])"
+  ],
+  "server/priv/repo/migrations/20261210000039_delivery_address_mode_and_popular_products.exs": [
+    "create table(:popular_products, primary_key: false) do",
+    "create unique_index(:popular_products, [:branch_id, :product_id])",
+    "create index(:popular_products, [:branch_id, :position])"
+  ],
+  "server/priv/repo/migrations/20261210000051_add_storefront_revisions.exs": [
+    "\"popular_products\" => [\"menu\"],",
+    "\"entity_relations\" => [\"menu\", \"stories\"],"
+  ],
+  "server/priv/repo/migrations/20261230120000_scope_catalog_menu_revisions.exs": [
+    "for table <- ~w(products categories entity_relations product_modifier_groups) do",
+    "ON entity_relations FOR EACH STATEMENT EXECUTE FUNCTION storefront_bump_revision('stories')",
+    "IF TG_TABLE_NAME = 'entity_relations' THEN",
+    "IF old_row->>'from_entity_type' = 'Branch' AND",
+    "old_row->>'to_entity_type' IN ('Product', 'Category') THEN",
+    "IF new_row->>'from_entity_type' = 'Branch' AND",
+    "new_row->>'to_entity_type' IN ('Product', 'Category') THEN",
+    "SELECT DISTINCT from_id FROM entity_relations",
+    "WHERE from_entity_type = 'Branch' AND to_entity_type = owner_type",
+    "for table <- ~w(products categories entity_relations product_modifier_groups) do",
+    "for table <- ~w(products categories entity_relations product_modifier_groups) do",
+    "execute(\"DROP TRIGGER storefront_global_revision ON entity_relations\")",
+    "{\"entity_relations\", \"menu,stories\"},"
+  ],
+  "server/priv/repo/migrations/20261231150000_guard_catalog_entity_relations.exs": [
+    "execute(\"LOCK TABLE entity_relations IN ACCESS EXCLUSIVE MODE\")",
+    "FROM entity_relations r",
+    "LEFT JOIN products p ON p.id = r.to_id AND r.to_entity_type = 'Product'",
+    "LEFT JOIN categories c ON c.id = r.to_id AND r.to_entity_type = 'Category'",
+    "LEFT JOIN stocks s ON s.id = r.to_id AND r.to_entity_type = 'Stock'",
+    "WHERE r.from_entity_type <> 'Branch'",
+    "OR r.to_entity_type NOT IN ('Product', 'Category', 'Stock')",
+    "OR (r.to_entity_type = 'Product' AND p.id IS NULL)",
+    "OR (r.to_entity_type = 'Category' AND c.id IS NULL)",
+    "OR (r.to_entity_type = 'Stock' AND s.id IS NULL)",
+    "RAISE EXCEPTION 'entity_relations: % structurally invalid historical rows; run docs/tasks/entity-relations/audit.sql and resolve explicitly', invalid_count;",
+    "ALTER TABLE entity_relations",
+    "(CASE WHEN to_entity_type = 'Product' THEN to_id END) STORED,",
+    "(CASE WHEN to_entity_type = 'Category' THEN to_id END) STORED,",
+    "(CASE WHEN to_entity_type = 'Stock' THEN to_id END) STORED",
+    "ALTER TABLE entity_relations",
+    "CHECK (from_entity_type = 'Branch' AND to_entity_type IN ('Product', 'Category', 'Stock')) NOT VALID,",
+    "execute(\"CREATE INDEX entity_relations_branch_fk_index ON entity_relations (from_id)\")",
+    "\"CREATE INDEX entity_relations_product_fk_index ON entity_relations (product_id) WHERE product_id IS NOT NULL\"",
+    "\"CREATE INDEX entity_relations_category_fk_index ON entity_relations (category_id) WHERE category_id IS NOT NULL\"",
+    "\"CREATE INDEX entity_relations_stock_fk_index ON entity_relations (stock_id) WHERE stock_id IS NOT NULL\"",
+    "IF TG_OP = 'UPDATE' AND NEW.from_entity_type = OLD.from_entity_type",
+    "AND NEW.from_id = OLD.from_id AND NEW.to_entity_type = OLD.to_entity_type",
+    "IF NEW.from_entity_type <> 'Branch'",
+    "OR NEW.to_entity_type NOT IN ('Product', 'Category', 'Stock') THEN",
+    "IF NEW.to_entity_type = 'Product' THEN",
+    "ELSIF NEW.to_entity_type = 'Category' THEN",
+    "RAISE EXCEPTION 'cannot attach absent or archived %', NEW.to_entity_type USING ERRCODE = '23503';",
+    "BEFORE INSERT OR UPDATE OF from_entity_type, from_id, to_entity_type, to_id",
+    "ON entity_relations FOR EACH ROW",
+    "execute(\"DROP TRIGGER catalog_entity_relation_live_endpoints ON entity_relations\")",
+    "execute(\"ALTER TABLE entity_relations DROP CONSTRAINT #{name}\")",
+    "\"ALTER TABLE entity_relations DROP COLUMN product_id, DROP COLUMN category_id, DROP COLUMN stock_id\""
+  ],
+  "server/priv/repo/migrations/20261231150100_validate_catalog_entity_relations.exs": [
+    "execute(\"ALTER TABLE entity_relations VALIDATE CONSTRAINT #{name}\")"
+  ],
+  "server/priv/repo/migrations/20261231160000_move_cross_module_relations.exs": [
+    "{\"segment_branches\", \"Segment\", \"segment_id\", \"Branch\", \"branch_id\", false},",
+    "{\"segment_manual_members\", \"Segment\", \"segment_id\", \"Client\", \"client_id\", true},",
+    "{\"marketing_policy_branches\", \"MarketingPolicy\", \"policy_id\", \"Branch\", \"branch_id\", false},",
+    "{\"marketing_policy_excluded_clients\", \"MarketingPolicy\", \"policy_id\", \"Client\", \"client_id\",",
+    "{\"marketing_policy_excluded_segments\", \"MarketingPolicy\", \"policy_id\", \"Segment\",",
+    "{\"popular_products\", \"Product\", \"product_id\", \"Branch\", \"branch_id\", true}",
+    "~w(segments marketing_policies products branches clients entity_relations) ++",
+    "execute(\"ALTER TABLE entity_relations DROP CONSTRAINT entity_relations_branch_fkey\")",
+    "execute(\"ALTER TABLE entity_relations DROP CONSTRAINT entity_relations_catalog_pair_check\")",
+    "ALTER TABLE entity_relations ADD CONSTRAINT entity_relations_catalog_pair_check CHECK (",
+    "(from_entity_type = 'Branch' AND to_entity_type IN ('Product','Category','Stock')) OR",
+    "(from_entity_type = 'Segment' AND to_entity_type IN ('Branch','Client')) OR",
+    "(from_entity_type = 'MarketingPolicy' AND to_entity_type IN ('Branch','Client','Segment')) OR",
+    "(from_entity_type = 'Product' AND to_entity_type = 'Branch'))",
+    "ALTER TABLE entity_relations",
+    "ADD COLUMN source_branch_id uuid GENERATED ALWAYS AS (CASE WHEN from_entity_type = 'Branch' THEN from_id END) STORED,",
+    "ADD COLUMN source_segment_id uuid GENERATED ALWAYS AS (CASE WHEN from_entity_type = 'Segment' THEN from_id END) STORED,",
+    "ADD COLUMN source_policy_id uuid GENERATED ALWAYS AS (CASE WHEN from_entity_type = 'MarketingPolicy' THEN from_id END) STORED,",
+    "ADD COLUMN source_product_id uuid GENERATED ALWAYS AS (CASE WHEN from_entity_type = 'Product' THEN from_id END) STORED,",
+    "ADD COLUMN target_branch_cascade_id uuid GENERATED ALWAYS AS (CASE WHEN to_entity_type = 'Branch' AND from_entity_type IN ('Segment','Product') THEN to_id END) STORED,",
+    "ADD COLUMN target_branch_restrict_id uuid GENERATED ALWAYS AS (CASE WHEN to_entity_type = 'Branch' AND from_entity_type = 'MarketingPolicy' THEN to_id END) STORED,",
+    "ADD COLUMN target_client_cascade_id uuid GENERATED ALWAYS AS (CASE WHEN to_entity_type = 'Client' AND from_entity_type = 'Segment' THEN to_id END) STORED,",
+    "ADD COLUMN target_client_restrict_id uuid GENERATED ALWAYS AS (CASE WHEN to_entity_type = 'Client' AND from_entity_type = 'MarketingPolicy' THEN to_id END) STORED,",
+    "ADD COLUMN target_segment_restrict_id uuid GENERATED ALWAYS AS (CASE WHEN to_entity_type = 'Segment' THEN to_id END) STORED",
+    "\"ALTER TABLE entity_relations ADD CONSTRAINT #{constraint} FOREIGN KEY (#{column}) REFERENCES #{table}(id) ON DELETE #{action}\"",
+    "\"CREATE INDEX entity_relations_#{column}_index ON entity_relations (#{column}) WHERE #{column} IS NOT NULL\"",
+    "ALTER TABLE entity_relations ADD CONSTRAINT entity_relations_cross_module_payload_check CHECK (",
+    "from_entity_type = 'Branch' OR",
+    "(from_entity_type IN ('Segment','MarketingPolicy') AND payload = '{}'::jsonb) OR",
+    "(from_entity_type = 'Product' AND to_entity_type = 'Branch'",
+    "\"CREATE INDEX entity_relations_popular_position_index ON entity_relations (to_id, ((payload->>'position')::integer)) WHERE from_entity_type = 'Product' AND to_entity_type = 'Branch'\"",
+    "execute(\"DROP TRIGGER storefront_global_revision ON entity_relations\")",
+    "SELECT EXISTS(SELECT 1 FROM new_rows WHERE from_entity_type = 'Branch'),",
+    "EXISTS(SELECT 1 FROM new_rows WHERE from_entity_type = 'Product' AND to_entity_type = 'Branch')",
+    "SELECT EXISTS(SELECT 1 FROM old_rows WHERE from_entity_type = 'Branch'),",
+    "EXISTS(SELECT 1 FROM old_rows WHERE from_entity_type = 'Product' AND to_entity_type = 'Branch')",
+    "SELECT EXISTS(SELECT 1 FROM (SELECT from_entity_type,to_entity_type FROM old_rows UNION ALL SELECT from_entity_type,to_entity_type FROM new_rows) changed WHERE from_entity_type = 'Branch'),",
+    "EXISTS(SELECT 1 FROM (SELECT from_entity_type,to_entity_type FROM old_rows UNION ALL SELECT from_entity_type,to_entity_type FROM new_rows) changed WHERE from_entity_type = 'Product' AND to_entity_type = 'Branch')",
+    "\"CREATE TRIGGER storefront_relation_revision_insert AFTER INSERT ON entity_relations REFERENCING NEW TABLE AS new_rows FOR EACH STATEMENT EXECUTE FUNCTION storefront_relation_revision()\"",
+    "\"CREATE TRIGGER storefront_relation_revision_update AFTER UPDATE ON entity_relations REFERENCING OLD TABLE AS old_rows NEW TABLE AS new_rows FOR EACH STATEMENT EXECUTE FUNCTION storefront_relation_revision()\"",
+    "\"CREATE TRIGGER storefront_relation_revision_delete AFTER DELETE ON entity_relations REFERENCING OLD TABLE AS old_rows FOR EACH STATEMENT EXECUTE FUNCTION storefront_relation_revision()\"",
+    "\"CREATE TRIGGER storefront_relation_truncate AFTER TRUNCATE ON entity_relations FOR EACH STATEMENT EXECUTE FUNCTION storefront_bump_revision('stories')\"",
+    "table == \"popular_products\" -> \"jsonb_build_object('position', position)\"",
+    "id_column = if table == \"popular_products\", do: \"id, \", else: \"\"",
+    "id_value = if table == \"popular_products\", do: \"id, \", else: \"\"",
+    "\"INSERT INTO entity_relations (#{id_column}from_entity_type, from_id, to_entity_type, to_id, payload, inserted_at, updated_at) SELECT #{id_value}'#{from_type}', #{from_key}, '#{to_type}', #{to_key}, #{payload}, #{times} FROM #{table}\"",
+    "EXCEPT SELECT from_id, to_id FROM entity_relations WHERE from_entity_type = '#{from_type}' AND to_entity_type = '#{to_type}'",
+    "SELECT from_id, to_id FROM entity_relations",
+    "WHERE from_entity_type = '#{from_type}' AND to_entity_type = '#{to_type}'",
+    "if table == \"popular_products\" do",
+    "SELECT id, product_id, branch_id, position, inserted_at, updated_at FROM popular_products",
+    "FROM entity_relations WHERE from_entity_type = 'Product' AND to_entity_type = 'Branch'",
+    ") THEN RAISE EXCEPTION 'popular_products metadata mismatch'; END IF; END; $$",
+    "if table == \"segment_manual_members\" do",
+    "SELECT segment_id, client_id, inserted_at, updated_at FROM segment_manual_members",
+    "FROM entity_relations WHERE from_entity_type = 'Segment' AND to_entity_type = 'Client'",
+    ") THEN RAISE EXCEPTION 'segment_manual_members metadata mismatch'; END IF; END; $$",
+    "for table <- ~w(segments marketing_policies products branches clients entity_relations) do",
+    "table == \"popular_products\" ->",
+    "table == \"segment_manual_members\" ->",
+    "table == \"popular_products\" ->",
+    "table == \"segment_manual_members\" ->",
+    "\"INSERT INTO #{table} (#{extra_columns} #{from_key}, #{to_key}) SELECT #{extra_select} from_id, to_id FROM entity_relations WHERE from_entity_type = '#{from_type}' AND to_entity_type = '#{to_type}'\"",
+    "if table == \"popular_products\" do",
+    "\"CREATE UNIQUE INDEX popular_products_branch_id_product_id_index ON popular_products (branch_id, product_id)\"",
+    "if table == \"segment_branches\",",
+    "execute(\"CREATE INDEX segment_branches_branch_id_index ON segment_branches (branch_id)\")",
+    "if table == \"popular_products\",",
+    "\"CREATE INDEX popular_products_branch_id_position_index ON popular_products (branch_id, position)\"",
+    "if table in [\"segment_branches\", \"segment_manual_members\", \"popular_products\"],",
+    "execute(\"DROP TRIGGER storefront_relation_revision_#{action} ON entity_relations\")",
+    "execute(\"DROP TRIGGER storefront_relation_truncate ON entity_relations\")",
+    "\"CREATE TRIGGER storefront_global_revision AFTER INSERT OR UPDATE OR DELETE OR TRUNCATE ON entity_relations FOR EACH STATEMENT EXECUTE FUNCTION storefront_bump_revision('stories')\"",
+    "\"CREATE TRIGGER storefront_global_revision AFTER INSERT OR UPDATE OR DELETE OR TRUNCATE ON popular_products FOR EACH STATEMENT EXECUTE FUNCTION storefront_bump_revision('menu')\"",
+    "SELECT from_id, to_id FROM entity_relations",
+    "WHERE from_entity_type = '#{from_type}' AND to_entity_type = '#{to_type}'",
+    "EXCEPT ALL SELECT from_id, to_id FROM entity_relations",
+    "WHERE from_entity_type = '#{from_type}' AND to_entity_type = '#{to_type}'",
+    "SELECT id, product_id, branch_id, position, inserted_at, updated_at FROM popular_products",
+    "FROM entity_relations WHERE from_entity_type = 'Product' AND to_entity_type = 'Branch'",
+    "FROM entity_relations WHERE from_entity_type = 'Product' AND to_entity_type = 'Branch'",
+    "EXCEPT ALL SELECT id, product_id, branch_id, position, inserted_at, updated_at FROM popular_products",
+    ") THEN RAISE EXCEPTION 'incomplete popular_products rollback'; END IF; END; $$",
+    "SELECT segment_id, client_id, inserted_at, updated_at FROM segment_manual_members",
+    "EXCEPT ALL SELECT from_id, to_id, inserted_at, updated_at FROM entity_relations",
+    "WHERE from_entity_type = 'Segment' AND to_entity_type = 'Client'",
+    "SELECT from_id, to_id, inserted_at, updated_at FROM entity_relations",
+    "WHERE from_entity_type = 'Segment' AND to_entity_type = 'Client'",
+    "EXCEPT ALL SELECT segment_id, client_id, inserted_at, updated_at FROM segment_manual_members",
+    ") THEN RAISE EXCEPTION 'incomplete segment_manual_members rollback'; END IF; END; $$",
+    "\"DELETE FROM entity_relations WHERE (from_entity_type, to_entity_type) IN (('Segment','Branch'),('Segment','Client'),('MarketingPolicy','Branch'),('MarketingPolicy','Client'),('MarketingPolicy','Segment'),('Product','Branch'))\"",
+    "execute(\"ALTER TABLE entity_relations DROP CONSTRAINT entity_relations_#{column}_fkey\")",
+    "execute(\"ALTER TABLE entity_relations DROP COLUMN #{column}\")",
+    "execute(\"ALTER TABLE entity_relations DROP CONSTRAINT entity_relations_branch_fkey\")",
+    "execute(\"ALTER TABLE entity_relations DROP COLUMN source_branch_id\")",
+    "\"ALTER TABLE entity_relations ADD CONSTRAINT entity_relations_branch_fkey FOREIGN KEY (from_id) REFERENCES branches(id) ON DELETE CASCADE\"",
+    "\"ALTER TABLE entity_relations DROP CONSTRAINT entity_relations_cross_module_payload_check\"",
+    "execute(\"ALTER TABLE entity_relations DROP CONSTRAINT entity_relations_catalog_pair_check\")",
+    "\"ALTER TABLE entity_relations ADD CONSTRAINT entity_relations_catalog_pair_check CHECK (from_entity_type = 'Branch' AND to_entity_type IN ('Product','Category','Stock'))\""
+  ],
+  "server/scripts/local_admin_catalog_demo.exs": [
+    "Relations.Links.popular_add!("
+  ],
+  "server/scripts/rf03_statistics_benchmark.exs": [
+    "{:ok, _} = Delivest.Relations.create_relation(Repo, \"Branch\", branch.id, \"Product\", product.id)"
+  ],
+  "server/test/delivest/advertising/attribution_test.exs": [
+    "Links.create(Repo.preload(staff, [:role, :branches]), branch.id, %{"
+  ],
+  "server/test/delivest/analytics/order_receipts_test.exs": [
+    "Links.create(Repo.preload(staff, [:role, :branches]), branch.id, %{"
+  ],
+  "server/test/delivest/analytics/order_touch_lock_test.exs": [
+    "Repo.query!(\"DELETE FROM entity_relations WHERE from_id=$1 AND to_id=$2\", ["
+  ],
+  "server/test/delivest/analytics/reports_test.exs": [
+    "Links.create(ctx.analyst, ctx.branch.id, %{\"campaign\" => \"trusted\", \"name\" => \"Trusted\"})"
+  ],
+  "server/test/delivest/events_local_recovery_test.exs": [
+    "\"SELECT to_id::text FROM entity_relations WHERE from_entity_type = 'Branch' AND from_id = $1 AND to_entity_type = 'Product'\",",
+    "\"DELETE FROM entity_relations WHERE from_entity_type = 'Branch' AND from_id = $1\","
+  ],
+  "server/test/delivest/events_remote_recovery_test.exs": [
+    "Repo.query!(\"DELETE FROM entity_relations WHERE from_id::text = $1 OR to_id::text = $2\", [",
+    "Repo.query!(\"DELETE FROM entity_relations WHERE from_id::text = $1 OR to_id::text = $2\", ["
+  ],
+  "server/test/delivest/identity/branches_test.exs": [
+    "alias Delivest.Relations.EntityRelation",
+    "assert Repo.get!(EntityRelation, edge.id).payload == %{\"source\" => \"test\"}",
+    "assert Repo.get!(EntityRelation, edge.id).payload == %{\"source\" => \"test\"}"
+  ],
+  "server/test/delivest/marketing_lifecycle_race_test.exs": [
+    "Delivest.Relations.Links.attach!(Repo, :segment_manual_members, segment.id, [",
+    "Delivest.Relations.Links.attach!(Repo, :marketing_policy_branches, policy.id, [",
+    "Delivest.Relations.Links.replace!(",
+    ":marketing_policy_branches,",
+    "Delivest.Relations.Links.replace!(",
+    ":segment_manual_members,"
+  ],
+  "server/test/delivest/marketing_race_test.exs": [
+    "Delivest.Relations.Links.attach!(Repo, :segment_manual_members, segment.id, [",
+    "Delivest.Relations.Links.attach!(Repo, :marketing_policy_branches, policy.id, [",
+    "Delivest.Relations.Links.replace!(",
+    ":marketing_policy_branches,",
+    "Delivest.Relations.Links.replace!(",
+    ":segment_manual_members,"
+  ],
+  "server/test/delivest/marketing_report_test.exs": [
+    "Delivest.Relations.Links.attach!(Repo, :marketing_policy_branches, policy.id, [branch.id])",
+    "Delivest.Relations.Links.attach!(Repo, :marketing_policy_branches, other_policy.id, [",
+    "Delivest.Relations.Links.attach!(Repo, :marketing_policy_branches, second.id, [branch.id])"
+  ],
+  "server/test/delivest/marketing_test.exs": [
+    "Delivest.Relations.Links.attach!(Repo, :marketing_policy_branches, policy.id, ["
+  ],
+  "server/test/delivest/net/product_operations_test.exs": [
+    "~s(FROM \"entity_relations\"),"
+  ],
+  "server/test/delivest/net/products_test.exs": [
+    "alias Delivest.Relations.EntityRelation",
+    "edge = Repo.get_by!(EntityRelation, to_entity_type: \"Product\", to_id: product.id)",
+    "assert Repo.get!(EntityRelation, edge.id).payload == edge.payload"
+  ],
+  "server/test/delivest/notifications_test.exs": [
+    "Delivest.Relations.Links.attach!(Repo, :marketing_policy_branches, policy.id, [branch.id])"
+  ],
+  "server/test/delivest/oms/cart_lock_order_test.exs": [
+    "from r in Delivest.Relations.EntityRelation, where: r.from_id == ^branch.id",
+    "from r in Delivest.Relations.EntityRelation, where: r.from_id == ^branch.id",
+    "from r in Delivest.Relations.EntityRelation, where: r.from_id == ^branch.id"
+  ],
+  "server/test/delivest/oms/order_timing_test.exs": [
+    "String.contains?(metadata.query, \"entity_relations\"),"
+  ],
+  "server/test/delivest/oms/orders/cart_guard_epoch_lock_test.exs": [
+    "from r in Delivest.Relations.EntityRelation, where: r.from_id == ^branch.id"
+  ],
+  "server/test/delivest/oms/orders/idempotency_concurrency_test.exs": [
+    "from r in Delivest.Relations.EntityRelation,"
+  ],
+  "server/test/delivest/promo/first_order_concurrency_test.exs": [
+    "from r in Delivest.Relations.EntityRelation,"
+  ],
+  "server/test/delivest/promo/gift_concurrency_test.exs": [
+    "from r in Delivest.Relations.EntityRelation, where: r.from_id == ^branch.id"
+  ],
+  "server/test/delivest/relations_command_test.exs": [
+    "alias Delivest.Relations.{Context, EntityRelation}",
+    "assert Repo.get!(EntityRelation, row.id) == row",
+    "assert Repo.get!(EntityRelation, row.id) == row",
+    "assert Repo.get!(EntityRelation, row.id) == row",
+    "assert Repo.get_by!(EntityRelation, from_id: first.id, to_id: product.id).payload == %{}",
+    "assert Repo.get_by!(EntityRelation, from_id: branch.id, to_id: product.id).payload == %{}"
+  ],
+  "server/test/delivest/relations_concurrency_test.exs": [
+    "alias Delivest.Relations.EntityRelation",
+    "assert Repo.get_by!(EntityRelation, from_id: a.id, to_id: product.id).payload == %{}",
+    "assert actual == Repo.get!(EntityRelation, winner.id)",
+    "Repo.insert!(%EntityRelation{",
+    "from_entity_type: \"Branch\",",
+    "to_entity_type: \"Product\","
+  ],
+  "server/test/delivest/relations_directory_constraint_test.exs": [
+    "WHERE conrelid = 'entity_relations'::regclass",
+    "SELECT f.from_entity_type, t.to_entity_type",
+    "FROM unnest($1::varchar[]) AS f(from_entity_type)",
+    "CROSS JOIN unnest($1::varchar[]) AS t(to_entity_type)",
+    "Enum.map(Links.pairs(), fn {_, {source, target, _, _}} ->"
+  ],
+  "server/test/delivest/relations_directory_test.exs": [
+    "alias Delivest.Relations.{Directory, Ownership, Registry}"
+  ],
+  "server/test/delivest/relations_links_test.exs": [
+    "for {key, {source, target, source_column, target_column}} <- Links.pairs() do",
+    "assert Links.sql(key) =~ \"from_id AS #{source_column}\"",
+    "assert Links.sql(key) =~ \"to_id AS #{target_column}\"",
+    "assert %Ecto.Query{} = Links.query(key)",
+    "key: {:links, :segment_branches},",
+    "assert {:error, :forbidden} = Links.command(Context.service(Delivest.Repo), input)",
+    "assert {:error, :forbidden} = Links.command(%{}, %{})",
+    "assert {:error, :forbidden} = Links.read(%{}, %{})",
+    "assert {:error, :forbidden} = Links.load_set(%{}, %{})",
+    "Delivest.Relations.EntityRelation.changeset(",
+    "%Delivest.Relations.EntityRelation{},",
+    "from_entity_type: \"Segment\",",
+    "to_entity_type: \"Branch\",",
+    "%{key: {:links, :segment_branches}, scope: :installation},"
+  ],
+  "server/test/delivest/relations_test.exs": [
+    "alias Delivest.Relations.EntityRelation",
+    "stored = Repo.get!(EntityRelation, row.id)",
+    "assert updated == Repo.get!(EntityRelation, stored.id)",
+    "assert Repo.get!(EntityRelation, row.id).payload == %{\"keep\" => true}"
+  ],
+  "server/test/delivest/repo/ui_migration_history_test.exs": [
+    "~w(feature_gates background_schedules segments segment_branches marketing_policies)",
+    "test \"post-move canonical history remains stable without segment_branches\" do"
+  ],
+  "server/test/delivest/segments_pagination_test.exs": [
+    "Delivest.Relations.Links.attach!(Repo, :segment_branches, segment.id, [branch_id])",
+    "Links.attach!(Repo, :segment_branches, segment.id, [branch.id])",
+    "Links.attach!(Repo, :segment_manual_members, segment.id, [client.id])",
+    "Links.attach!(Repo, :segment_manual_members, segment.id, [client.id, client.id])",
+    "{:links, :segment_manual_members},",
+    "Sets.load(Directory, Context.service(Repo), {:links, :segment_branches}, :grouped, [",
+    "Links.attach!(Repo, :segment_manual_members, empty.id, [client.id])",
+    "{:links, :segment_manual_members},",
+    "Delivest.Relations.Links.attach!(",
+    ":segment_manual_members,",
+    "Delivest.Relations.Links.detach!(Repo, :segment_manual_members, segment.id, [client.id])"
+  ],
+  "server/test/delivest/site_snapshot_franchise_test.exs": [
+    "alias Delivest.Relations.EntityRelation",
+    "Repo.delete_all(EntityRelation)",
+    "Repo.delete_all(from r in EntityRelation, where: r.from_id == ^branch.id)"
+  ],
+  "server/test/delivest/site_snapshot_storage_test.exs": [
+    "alias Delivest.Relations.EntityRelation",
+    "Repo.delete_all(from r in EntityRelation, where: r.from_id == ^source.id)"
+  ],
+  "server/test/delivest/site_snapshot_test.exs": [
+    "alias Delivest.Relations.EntityRelation",
+    "Repo.delete_all(from r in EntityRelation, where: r.from_id == ^source.id)",
+    "Repo.delete_all(from r in EntityRelation, where: r.from_id == ^source.id)"
+  ],
+  "server/test/delivest_web/controllers/advertising/redirect_controller_test.exs": [
+    "Links.create(staff(branch), branch.id, %{\"campaign\" => \"spring\", \"name\" => \"Spring\"})",
+    "Links.create(staff(branch), branch.id, %{\"campaign\" => \"spring\", \"name\" => \"Spring\"})",
+    "Links.create(actor, branch.id, %{\"campaign\" => \"spring\", \"name\" => \"Spring\"})",
+    "assert {:ok, _} = Links.archive(actor, branch.id, link.id)",
+    "Links.create(actor, other_branch.id, %{\"campaign\" => \"forged\", \"name\" => \"Forged\"})",
+    "assert {:ok, link} = Links.create(actor, branch.id, %{\"campaign\" => \"safe\", \"name\" => \"Safe\"})",
+    "Links.create(staff(branch), branch.id, %{\"campaign\" => \"safe\", \"name\" => \"Safe\"})",
+    "Links.create(staff(branch), branch.id, %{\"campaign\" => \"safe\", \"name\" => \"Safe\"})"
+  ],
+  "server/test/delivest_web/controllers/client/catalog_links_test.exs": [
+    "String.contains?(query, \"entity_relations\") and",
+    "Delivest.Relations.Links.query(:popular_products)",
+    "assert sql =~ \"entity_relations\""
+  ],
+  "server/test/delivest_web/live/staff/advertising_live/index_test.exs": [
+    "Links.list(staff, branch.id)",
+    "assert {:ok, %{links: rest, has_more: false}} = Links.list(staff, branch.id, cursor)",
+    "assert {:error, :unavailable} = Links.list(staff, branch.id)"
+  ],
+  "server/test/delivest_web/live/staff/order_live/order_form_test.exs": [
+    "{:ok, _} = Repo.transaction(fn -> Links.popular_add!(Repo, product.id, ctx.branch.id, 0) end)"
+  ],
+  "server/test/delivest_web/live/staff/pos_live/index_test.exs": [
+    "Repo.transaction(fn -> Links.popular_add!(Repo, ctx.product.id, ctx.branch.id, 0) end)"
+  ],
+  "server/test/delivest_web/live/staff/segment_live/index_test.exs": [
+    "if String.contains?(metadata.query, \"entity_relations\") and"
+  ],
+  "server/test/delivest_web/live/staff/statistics_live/reports_test.exs": [
+    "Links.create(staff, branch.id, %{\"name\" => \"Autumn offer\", \"campaign\" => \"season\"})"
+  ]
+}
