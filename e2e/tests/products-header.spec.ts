@@ -374,7 +374,7 @@ test('product row actions open from the right edge without clipping', async ({ s
   await branchPage(page, 'products')
   const more = page.locator('#product-more-actions')
   await more.locator(':scope > summary').click()
-  const disclosure = more.locator('details.product-columns-disclosure')
+  const disclosure = more.locator('details.staff-columns-disclosure')
   await disclosure.locator('summary').click()
   const columns = page.locator('#products-columns input.staff-checkbox')
   await expect(columns).toHaveCount(11)

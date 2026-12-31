@@ -43,3 +43,48 @@ test('ordinary staff lists keep independent column choices', async ({ staff }) =
   await expect(chooser.locator('input[data-column="status"]')).toBeDisabled()
   await expect(page.locator('#clients-table th[data-column="status"]')).toBeVisible()
 })
+
+test('category columns and ordering controls work from the category list', async ({ staff }) => {
+  const page = await staff('e2e_admin')
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await branchPage(page, 'categories')
+
+  const table = page.locator('#categories-list-table')
+  const chooser = page.locator('#categories-toolbar-more-actions details').filter({ has: page.locator('#categories-list-columns') })
+  const status = chooser.locator('input.staff-checkbox[data-column="status"]')
+  const nameHeader = table.locator('th[data-column="name"]')
+  const statusHeader = table.locator('th[data-column="status"]')
+
+  await expect(nameHeader).toBeVisible()
+  await expect(statusHeader).toBeVisible()
+  await page.locator('#categories-toolbar-more-actions > summary').click()
+  await chooser.locator('summary').click()
+  await expect(status).toBeChecked()
+  await status.uncheck()
+  await expect(statusHeader).toBeHidden()
+  await expect(nameHeader).toBeVisible()
+
+  await page.reload()
+  await page.locator('[data-phx-main].phx-connected').waitFor()
+  await expect(table.locator('th[data-column="status"]')).toBeHidden()
+  await expect(table.locator('th[data-column="name"]')).toBeVisible()
+
+  const rows = page.locator('#categories-list tr[id^="category-row-"]')
+  const categoryCount = await rows.count()
+  expect(categoryCount).toBeGreaterThan(0)
+  if (categoryCount > 1) {
+    await expect(page.locator('#categories-list .drag-handle[data-move-event="move_category"]')).toHaveCount(categoryCount)
+  }
+
+  const firstRow = rows.first()
+  await firstRow.locator('[popovertarget]').click()
+  const productsLink = firstRow.locator('a[href$="/products"]')
+  await expect(productsLink).toBeVisible()
+  await productsLink.click()
+  const productsTable = page.locator('table[id^="category-products-"]')
+  await expect(productsTable).toBeVisible()
+  const productCount = await productsTable.locator('tr[id^="ordered-product-"]').count()
+  if (productCount > 1) {
+    await expect(productsTable.locator('.drag-handle[data-move-event="move_product"]')).toHaveCount(productCount)
+  }
+})

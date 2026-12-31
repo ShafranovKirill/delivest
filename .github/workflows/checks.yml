@@ -192,7 +192,7 @@ jobs:
       - name: Check Yaak generator
         run: python3 -m unittest discover -s scripts -p test_yaak_collection.py -v
       - name: Check staff browser hooks
-        run: node --experimental-default-type=module --test server/assets/js/hooks/copy_link.test.mjs server/assets/js/hooks/foundation_columns.test.mjs
+        run: node --experimental-default-type=module --test server/assets/js/hooks/copy_link.test.mjs server/assets/js/hooks/foundation_columns.test.mjs server/assets/js/hooks/sortable.test.mjs
       - name: Check gitlinks
         run: |
           for name in server client; do
