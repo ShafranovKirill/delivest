@@ -1,0 +1,358 @@
+[
+  {
+    "path": "server/priv/repo/migrations/.formatter.exs",
+    "sha256": "0214526079b381af52379d2b1fff614512fe4f5bb9a04394ef3246e5b1f61c87"
+  },
+  {
+    "path": "server/priv/repo/migrations/20261210000002_baseline_identity.exs",
+    "sha256": "10d577bf492cb949a1470fd1af6df451ff94f98bb3b9c916017e0f84f9e66b1d"
+  },
+  {
+    "path": "server/priv/repo/migrations/20261210000003_baseline_franchise.exs",
+    "sha256": "32a8f3791ae58ef83661d771b20fa55724fdadcfa686de35a62270e22ea31e8a"
+  },
+  {
+    "path": "server/priv/repo/migrations/20261210000004_baseline_catalog.exs",
+    "sha256": "cc61d7e2b69f02dd3ebe019dab82cba2916afeae35d2bc142ecc1e59eaf9c822"
+  },
+  {
+    "path": "server/priv/repo/migrations/20261210000005_baseline_promotions.exs",
+    "sha256": "ebd3dd42330d710376543682c70f36324a25eb53ff3fe6c2e5863e0c4cd3eaf4"
+  },
+  {
+    "path": "server/priv/repo/migrations/20261210000006_baseline_orders.exs",
+    "sha256": "efd06f2ddc67863343e1e094276a628a7a4e01a2771f964a988e73cd3f478d6c"
+  },
+  {
+    "path": "server/priv/repo/migrations/20261210000007_baseline_loyalty.exs",
+    "sha256": "9b665ed605d9d60179030649ce99949c66fab9a03284b14ab1cd8377d619687f"
+  },
+  {
+    "path": "server/priv/repo/migrations/20261210000008_baseline_delivery.exs",
+    "sha256": "b061f5ba5e7c6824fe0e908ea7d1f547010ec1c84a13242656efdd55698280dc"
+  },
+  {
+    "path": "server/priv/repo/migrations/20261210000009_baseline_integrations.exs",
+    "sha256": "11588ff293181082b29a615ad137d21ea4d9552709d7d913717c8b6b01be4f1e"
+  },
+  {
+    "path": "server/priv/repo/migrations/20261210000010_baseline_operations.exs",
+    "sha256": "c904e50fa32cb372bbf2e9f89ea42ed3fc60ccd51512f703e0e84b39045edbd5"
+  },
+  {
+    "path": "server/priv/repo/migrations/20261210000011_add_default_theme_to_franchise_settings.exs",
+    "sha256": "a4144384930aa2244feecdca92b622e3b033f1b278084e552e58f5167333e27c"
+  },
+  {
+    "path": "server/priv/repo/migrations/20261210000012_scope_product_stops_by_branch.exs",
+    "sha256": "ab0542aceb8a8bc3fc92da62c2ae84c596a72d549322bf1e0769231f463976f5"
+  },
+  {
+    "path": "server/priv/repo/migrations/20261210000013_add_branch_catalog_version.exs",
+    "sha256": "248ea9f8da2483599158d14726e9e94f7252f644f542645dc5e7b01f658b0a90"
+  },
+  {
+    "path": "server/priv/repo/migrations/20261210000014_scope_external_ids_by_branch.exs",
+    "sha256": "1615e1576defafdf6693cb0b8daaa639187ee2102f8722815432b716ba76085f"
+  },
+  {
+    "path": "server/priv/repo/migrations/20261210000015_add_guest_session_access_to_orders.exs",
+    "sha256": "ac14f03fcfac9d84c4944335446a803768ea6e16dd82e64fb894204e43f016de"
+  },
+  {
+    "path": "server/priv/repo/migrations/20261210000016_add_order_idempotency.exs",
+    "sha256": "efd7db50969d2fcce5aa96a66bf1030adfa9a50d90576f9e58d938c197c4013e"
+  },
+  {
+    "path": "server/priv/repo/migrations/20261210000017_add_loyalty_expiry_deliveries.exs",
+    "sha256": "3c9de3dcea5f2f195105578fc26dfa027b07116246b0484da258820439642d14"
+  },
+  {
+    "path": "server/priv/repo/migrations/20261210000020_add_event_delivery_ledger.exs",
+    "sha256": "8c6fa36c5c7bb2cea0fea0119ea8246d283af36a88ce7c54c589a66363a20306"
+  },
+  {
+    "path": "server/priv/repo/migrations/20261210000021_add_crm_command_ledger.exs",
+    "sha256": "e6f328d69664542174357d9b72af70b61ba761d565d5fcb0e5e1f0a400fa56fe"
+  },
+  {
+    "path": "server/priv/repo/migrations/20261210000022_background_features.exs",
+    "sha256": "c8a29e9a3bd3a8b3008dc630ff883c614699a0945c56f0ee25ebf032fc355707"
+  },
+  {
+    "path": "server/priv/repo/migrations/20261210000023_add_segments.exs",
+    "sha256": "ed30cd05e6d1f42fd9ed0c82ff9569d904d3d4be1ae25a04c1a3aed0fc0259ca"
+  },
+  {
+    "path": "server/priv/repo/migrations/20261210000024_marketing_policies.exs",
+    "sha256": "152a6c8bdfd3833b218e977d44d42b37ce12f75a1d0a484e1c439ff0da09b6fe"
+  },
+  {
+    "path": "server/priv/repo/migrations/20261210000025_customer_notifications.exs",
+    "sha256": "7dc3e502805a72c19946d1f104af6c59bafdd76657bd4d36c082af541d343d97"
+  },
+  {
+    "path": "server/priv/repo/migrations/20261210000026_marketing_policy_lifecycle.exs",
+    "sha256": "958fe1d9b36777b7c66177d8ceb56c8d55bcc27f9a6f47ab3a0cb9e13bbff60d"
+  },
+  {
+    "path": "server/priv/repo/migrations/20261210000027_background_schedule_rerun.exs",
+    "sha256": "e8b6faabaa65636ec90bda31096f4f5a3d18c976f7a876d08841776347638156"
+  },
+  {
+    "path": "server/priv/repo/migrations/20261210000028_funnel_capture.exs",
+    "sha256": "f03249dba216f206b7269d7414859c2756c3046a357bdbc77daf516c14073530"
+  },
+  {
+    "path": "server/priv/repo/migrations/20261210000029_marketing_push_frequency.exs",
+    "sha256": "af2dbbf6365afdafa64ebf5269203ace2ae1805ea434ca9075d9ae16810d53e5"
+  },
+  {
+    "path": "server/priv/repo/migrations/20261210000030_advertising_sources.exs",
+    "sha256": "167694361580a5e1e87c35d3c64a11ec2237b634a2c32ea4f90f3500f913c07f"
+  },
+  {
+    "path": "server/priv/repo/migrations/20261210000031_order_analytics_receipts.exs",
+    "sha256": "8071c3dbca753ab34889f4ee41c34c178d9e1343bfefd05af366200bcd05dfde"
+  },
+  {
+    "path": "server/priv/repo/migrations/20261210000032_analytics_report_buckets.exs",
+    "sha256": "b5a66fad79040a9ed278133ca1f7d8d26bde9fffc764ce1fe4ecaa271f6ceccd"
+  },
+  {
+    "path": "server/priv/repo/migrations/20261210000033_funnel_receipt_asof_indexes.exs",
+    "sha256": "6f4299aabbcbc2cd8eee4804fdc4c93d2661b39ba7a51ff3618f1435ec20478e"
+  },
+  {
+    "path": "server/priv/repo/migrations/20261210000034_defer_analytics_order_insert_touch.exs",
+    "sha256": "bc6ad65b786f7add3be34c2c08df82f97b172ec542e3bf011e4f833edb89c602"
+  },
+  {
+    "path": "server/priv/repo/migrations/20261210000035_create_product_operation_mappings.exs",
+    "sha256": "b642fe47f013dedbe8abcb24c9c2519125f31bedbfdb52658465bd09bd147715"
+  },
+  {
+    "path": "server/priv/repo/migrations/20261210000036_add_daily_runs.exs",
+    "sha256": "3adb8d2afb5c094fe864f5a141bdbaaaab8123b12c4a15b4e5af1cdcf1e723db"
+  },
+  {
+    "path": "server/priv/repo/migrations/20261210000037_add_frontpad_stop_refresh_states.exs",
+    "sha256": "3f1e716cb8aa91c6b2246cebb4c7c1e5f1959356b6b9149701fc8760cf232722"
+  },
+  {
+    "path": "server/priv/repo/migrations/20261210000038_background_schedule_daily_policy.exs",
+    "sha256": "40c3efa256f4447dd3dd7aa0fdea6381143c93bb0c75cf024237dd64938ba9e8"
+  },
+  {
+    "path": "server/priv/repo/migrations/20261210000039_delivery_address_mode_and_popular_products.exs",
+    "sha256": "3d1be5e457107aea1a0dddc5e55cfbb09370818823b46d563fe7bd9848666f3d"
+  },
+  {
+    "path": "server/priv/repo/migrations/20261210000040_delivery_show_city.exs",
+    "sha256": "89881407f233da81c0a80605e3870a6b5b4b2839810327e1a6a36b0224658328"
+  },
+  {
+    "path": "server/priv/repo/migrations/20261210000041_popular_display_options.exs",
+    "sha256": "2f9b524ce8737c56e33e92770037829f910910eba2e196933bfb43bd66e4df1b"
+  },
+  {
+    "path": "server/priv/repo/migrations/20261210000042_popular_auto_snapshot.exs",
+    "sha256": "6c4ef121d7a11796725afb549bf33b6a0fb154b62c4e18799e5474962b0cf544"
+  },
+  {
+    "path": "server/priv/repo/migrations/20261210000043_integrate_recovery_ledgers.exs",
+    "sha256": "44472c56f020aa7262fe541d54a578c530faf53aa1b772bb83c022cf8e7ecf96"
+  },
+  {
+    "path": "server/priv/repo/migrations/20261210000044_add_yandex_ads_integration.exs",
+    "sha256": "81ee1d31201979128847f9381bc02f3a59ce09395c87f088647149cb73e0ba9d"
+  },
+  {
+    "path": "server/priv/repo/migrations/20261210000045_isolate_yandex_ads_account_scope.exs",
+    "sha256": "bb0ff527f5564f2a2995a15c5b1c06469dafd673f12ef99b5dec1313d78ed72b"
+  },
+  {
+    "path": "server/priv/repo/migrations/20261210000046_add_yandex_ads_campaign_bindings.exs",
+    "sha256": "a4a5ab55d4c9e0cc746c1294dc4c75f3c94f8f5d48244944fd700977fa0639c7"
+  },
+  {
+    "path": "server/priv/repo/migrations/20261210000047_add_sales_daily_rollups.exs",
+    "sha256": "1bc99c79aa4e19013a15140ce7e02afed98ed8924d0097e2dce9021c927a0e80"
+  },
+  {
+    "path": "server/priv/repo/migrations/20261210000048_move_yandex_ads_credentials_to_settings.exs",
+    "sha256": "d2c6d16cc34c6abd46323e5af4c03b7b87b2019a7c050b40b1095d0ff3f75282"
+  },
+  {
+    "path": "server/priv/repo/migrations/20261210000049_enable_existing_own_couriers.exs",
+    "sha256": "4be56c29e2f0232dc21d3232aa69e765f0a1ff7a15dfec2e75f1d29b39b97cf6"
+  },
+  {
+    "path": "server/priv/repo/migrations/20261210000050_add_promotion_crm_certificate.exs",
+    "sha256": "dd85b2245d8c66e02f7d2f80c859ce46bce5c539a86f32326515caac1ebdb0fe"
+  },
+  {
+    "path": "server/priv/repo/migrations/20261210000051_add_storefront_revisions.exs",
+    "sha256": "e0fcf2b53ca0da1a7d8ec4a2e901a4007547d6ed179723326521e78102a80e46"
+  },
+  {
+    "path": "server/priv/repo/migrations/20261210000052_complete_storefront_revisions.exs",
+    "sha256": "1829d5ac044aebea8907786f597d0a964ba858132655e35a3a85bc7a7355c215"
+  },
+  {
+    "path": "server/priv/repo/migrations/20261210000053_enforce_storefront_epoch_singleton.exs",
+    "sha256": "2a748a3656997d2bd6c59dff269dcbcf95b20232a9461c38c2e1b79a7eaee167"
+  },
+  {
+    "path": "server/priv/repo/migrations/20261210000054_queue_storefront_revisions.exs",
+    "sha256": "af9c354d098762d8ca5eb782f821185163ceef66df4acdf023763378b987376d"
+  },
+  {
+    "path": "server/priv/repo/migrations/20261210000055_add_vk_ads_settings_to_branch_info.exs",
+    "sha256": "9779bcff2fa6da9fa581d43a51dd215162ca50bdc5dbb209bd03fddfd3bdd247"
+  },
+  {
+    "path": "server/priv/repo/migrations/20261210000056_add_printing_settings_to_branch_info.exs",
+    "sha256": "39cb520e065b04d40f88c264f130457d408ad1a1cc7c0a5c719115744cb66329"
+  },
+  {
+    "path": "server/priv/repo/migrations/20261210000057_add_storefront_maintenance.exs",
+    "sha256": "76648cd5ce02967f1c0ce1aab98db04088d34adf68aeba837fb842fe5da616b0"
+  },
+  {
+    "path": "server/priv/repo/migrations/20261210000058_add_refund_sales_rollup_dirty.exs",
+    "sha256": "e653678f2a30b0694aeaecc9ded8b9ddf88334f1285bd76d8c72db1797de7a31"
+  },
+  {
+    "path": "server/priv/repo/migrations/20261210000059_global_printing_and_fiscal_gate.exs",
+    "sha256": "995345daba4c58007cb52ee2239cb6040c83e56027375a345e69201ff6427462"
+  },
+  {
+    "path": "server/priv/repo/migrations/20261210000060_add_delivery_measurement_facts.exs",
+    "sha256": "37ff78de2ebcda9a5e2d368aa69b201c6b200812fd13ab5c9aa42528d8ca5fa0"
+  },
+  {
+    "path": "server/priv/repo/migrations/20261210000061_create_staff_dashboard_layouts.exs",
+    "sha256": "42eeb351f6946833cace0bd4febf9f692bd9b7537b009ec4e32599203fcf5f0d"
+  },
+  {
+    "path": "server/priv/repo/migrations/20261210000062_add_order_timing.exs",
+    "sha256": "03c2d0d106e6f62c83169b10cd3078fc2b1ed2b154f69627ab95a8d5081f9403"
+  },
+  {
+    "path": "server/priv/repo/migrations/20261210000063_refresh_delivery_quote_on_zone_change.exs",
+    "sha256": "f897ede9694e50847fa0228d40048bc3c404682a8ae413becf9849d13e176168"
+  },
+  {
+    "path": "server/priv/repo/migrations/20261210000901_invalidate_legacy_ordered_funnel_snapshots.exs",
+    "sha256": "73ca402bbf2d04e340de8a24f4f2d9befb80e8c600fbe8434485c7b933dd5bd1"
+  },
+  {
+    "path": "server/priv/repo/migrations/20261210000902_enable_existing_optional_sections.exs",
+    "sha256": "ca5c83d01a37c9a4244c83be49850429bd56892197d2b7f7c95e6eec0b549215"
+  },
+  {
+    "path": "server/priv/repo/migrations/20261210000903_add_order_cutlery_setting.exs",
+    "sha256": "4b5403130634761949acced57271686c2695a411e618bde7b8660b64ee8840a7"
+  },
+  {
+    "path": "server/priv/repo/migrations/20261210000905_add_media_variant_keys.exs",
+    "sha256": "5684382c420d0fbade97791ebf3af4a01f343c849483ad0edc6f00bfbe4da17c"
+  },
+  {
+    "path": "server/priv/repo/migrations/20261210000906_add_menu_combos.exs",
+    "sha256": "8eec2c5a770ca7a1be6ef338fab23b1906ab16d5431e54f0c3248a5fcc8b0627"
+  },
+  {
+    "path": "server/priv/repo/migrations/20261210000907_link_fiscal_receipts_to_payment_refunds.exs",
+    "sha256": "a96f83fa84126a34588788fca1e76a0395703a4d6f7afd776ee548d7109c0dee"
+  },
+  {
+    "path": "server/priv/repo/migrations/20261210000908_add_saved_payment_methods.exs",
+    "sha256": "932bc8afb6a47718a653f1c8040607dcd46cfbcd0c1ce1638bfa7dd2504b71ff"
+  },
+  {
+    "path": "server/priv/repo/migrations/20261210000909_create_mobile_registry.exs",
+    "sha256": "460b4a060419f55e23d3652a2595e0d2a8e664f78d08d6b13dd4683aee21d38b"
+  },
+  {
+    "path": "server/priv/repo/migrations/20261210000910_index_active_orders.exs",
+    "sha256": "35921193205ae356af5eef6ccd5572358299b339d040078ac62188536b5fdc7d"
+  },
+  {
+    "path": "server/priv/repo/migrations/20261210000911_create_mobile_sessions.exs",
+    "sha256": "d50d2c2f66f5e6936446d6e638cd2c22f0bb60915a2e10ada5e6e485aa89f8ab"
+  },
+  {
+    "path": "server/priv/repo/migrations/20261210000912_add_android_checkout_context.exs",
+    "sha256": "4d49d990adf64120e5c004ddaeb892067c86f90729fe88bd9e55222bc6cfb3a9"
+  },
+  {
+    "path": "server/priv/repo/migrations/20261210000913_create_mobile_push_devices.exs",
+    "sha256": "a89605e06d6f8383cef9a2eac18085e6d68b8b80ef078efbabcd8cb420481afc"
+  },
+  {
+    "path": "server/priv/repo/migrations/20261210000914_create_native_marketing_push_deliveries.exs",
+    "sha256": "5c546e11323baea5b238501c5be6dd6256f7df4626d4d0d6104325948721be2e"
+  },
+  {
+    "path": "server/priv/repo/migrations/20261210000915_marketing_experiments.exs",
+    "sha256": "fef159780719361db2f0ab5210638d6f3230ac92ba83490b53ac999c41695a77"
+  },
+  {
+    "path": "server/priv/repo/migrations/20261210000916_marketing_report_platform.exs",
+    "sha256": "4c98de33e3ef8163204e73a9db81facbed4d2e857fc6297fc36b0e315278fa3d"
+  },
+  {
+    "path": "server/priv/repo/migrations/20261210000920_capture_mobile_campaign_opens.exs",
+    "sha256": "4bf4210b8c2ad7b35eea8f2b286b60ea13849f81813add8995e16e9ed0095768"
+  },
+  {
+    "path": "server/priv/repo/migrations/20261210000921_register_account_deletion_requests.exs",
+    "sha256": "97ba05857ef56efeab66ee6f1de9258110b1a097c8ed4692a8f7bafa15b2ef0c"
+  },
+  {
+    "path": "server/priv/repo/migrations/20261210000922_add_payment_capture_attempts.exs",
+    "sha256": "055379f35db59fd26b687376f2d649c1a6b020700e24e98bd1f5d5417cd17ed0"
+  },
+  {
+    "path": "server/priv/repo/migrations/20261214130842_track_refund_reconciliation.exs",
+    "sha256": "8e59df069210d701f12ac0cf51fe154fd31b77985e7ea49a1a3e5582a4fcc810"
+  },
+  {
+    "path": "server/priv/repo/migrations/20261214133500_lease_order_push_subscriptions.exs",
+    "sha256": "7909c5e198bba4c092ef1edd5d73b6651922d16c35d37db485c668fc08510712"
+  },
+  {
+    "path": "server/priv/repo/migrations/20261214140200_order_frontpad_stop_snapshots.exs",
+    "sha256": "062bfcc359fd691ececde9d8bbce5faa3ef4e75e3f83d9a411fa4647c32ce352"
+  },
+  {
+    "path": "server/priv/repo/migrations/20261229153731_add_staff_last_selected_branch.exs",
+    "sha256": "c2dc5f21e7c76208e832adbb8d1fc6abe66d0c0e3626789d0e769559ea4ecfc6"
+  },
+  {
+    "path": "server/priv/repo/migrations/20261229180000_network_report_calendar.exs",
+    "sha256": "93ffc4f67a9438ebd90faebedb1891e4e4d6e4e44f70ba74e78e2eab3a86ce5b"
+  },
+  {
+    "path": "server/priv/repo/migrations/20261229180001_recalculate_extended_without_identity.exs",
+    "sha256": "52080b9afd0f27fd111f565593296909c90d147cc005f4bb04de29828333ded6"
+  },
+  {
+    "path": "server/priv/repo/migrations/20261230120000_scope_catalog_menu_revisions.exs",
+    "sha256": "bb73451751f6315857501ddbcf0ef1694a7e7c1b63ef47d20d801b4732fbe89e"
+  },
+  {
+    "path": "server/priv/repo/migrations/20261231150000_guard_catalog_entity_relations.exs",
+    "sha256": "fcb26283471c67ed344b062486484204343021d568b5331ef92e080faf61112d"
+  },
+  {
+    "path": "server/priv/repo/migrations/20261231150100_validate_catalog_entity_relations.exs",
+    "sha256": "c00dc52db8c21f4fa665f6fc7913aed5c806e6cc991975f781d33c5c3e192598"
+  },
+  {
+    "path": "server/priv/repo/migrations/20261231160000_move_cross_module_relations.exs",
+    "sha256": "2726a152e69f876a206036ae9c3641625de24659db4281fc38bcbc7a19bbd6d8"
+  }
+]

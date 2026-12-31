@@ -13,6 +13,12 @@ for row in rows:
 
 expected = {
     "pairs": {
+        ("Segment", "Branch", "1", "1", "1", "0", "0", "expected"),
+        ("Segment", "Client", "1", "1", "1", "0", "0", "expected"),
+        ("MarketingPolicy", "Branch", "1", "1", "1", "0", "0", "expected"),
+        ("MarketingPolicy", "Client", "1", "1", "1", "0", "0", "expected"),
+        ("MarketingPolicy", "Segment", "1", "1", "1", "0", "0", "expected"),
+        ("Product", "Branch", "1", "1", "1", "0", "0", "expected"),
         ("Branch", "Category", "3", "3", "2", "0", "0", "expected"),
         ("Branch", "Product", "9", "3", "7", "0", "0", "expected"),
         ("Branch", "Stock", "7", "3", "6", "0", "0", "expected"),
@@ -20,6 +26,12 @@ expected = {
         ("Widget", "Product", "1", "1", "1", "0", "0", "other_pair"),
     },
     "integrity": {
+        ("Segment", "Branch", "1", "0", "0", "0", "0", "0", "0"),
+        ("Segment", "Client", "1", "0", "0", "0", "0", "0", "0"),
+        ("MarketingPolicy", "Branch", "1", "0", "0", "0", "0", "0", "0"),
+        ("MarketingPolicy", "Client", "1", "0", "0", "0", "0", "0", "0"),
+        ("MarketingPolicy", "Segment", "1", "0", "0", "0", "0", "0", "0"),
+        ("Product", "Branch", "1", "0", "0", "0", "0", "0", "0"),
         ("Branch", "Category", "3", "0", "0", "1", "0", "0", "0"),
         ("Branch", "Product", "9", "0", "0", "0", "1", "1", "1"),
         ("Branch", "Stock", "7", "0", "0", "0", "0", "1", "0"),
@@ -46,6 +58,12 @@ payload_rows = by_section.pop("payload", [])
 if by_section:
     raise AssertionError(f"unexpected sections: {list(by_section)}")
 expected_payload = {
+    ("Segment", "Branch", "object", "0", "1-64 bytes", "1"),
+    ("Segment", "Client", "object", "0", "1-64 bytes", "1"),
+    ("MarketingPolicy", "Branch", "object", "0", "1-64 bytes", "1"),
+    ("MarketingPolicy", "Client", "object", "0", "1-64 bytes", "1"),
+    ("MarketingPolicy", "Segment", "object", "0", "1-64 bytes", "1"),
+    ("Product", "Branch", "object", "1", "1-64 bytes", "1"),
     ("Branch", "Product", "object", "0", "1-64 bytes", "4"),
     ("Branch", "Product", "object", "1", "1-64 bytes", "1"),
     ("Branch", "Product", "array", "1", "1-64 bytes", "1"),

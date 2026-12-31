@@ -7,3 +7,8 @@ alias Delivest.Relations.Registry
 R.create_relation(repo, "Branch", branch, "Product", product)
 apply(R, :create_relation, args)
 R.related?(repo, "Branch", branch, "Product", product)
+many_to_many :branches, Branch, join_through: LegacyLink
+Repo.query!("SELECT * FROM segment_manual_members", [])
+Repo.insert_all("marketing_policy_branches", rows)
+Links.query(:segment_branches)
+Links.attach!(Repo, :marketing_policy_excluded_clients, policy, clients)

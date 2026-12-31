@@ -17,7 +17,7 @@ jobs:
         with:
           submodules: recursive
           fetch-depth: 0
-      - name: Check catalog ownership access and bypass fixture
+      - name: Review relation access, migration inventory and bypass fixtures
         run: python3 docs/tasks/relix/check-access.py
       - uses: erlef/setup-beam@v1
         with:
@@ -125,6 +125,18 @@ jobs:
           PGPASSWORD: postgres
           PGDATABASE: delivest_test_entity_relations_upgrade
         run: python3 ../docs/tasks/entity-relations/check-upgrade.py
+      - name: Verify cross-module backfill, rollback and re-upgrade
+        working-directory: server
+        timeout-minutes: 8
+        env:
+          MIX_ENV: test
+          MIX_TEST_PARTITION: _cross_module_upgrade
+          PGHOST: localhost
+          PGPORT: '5432'
+          PGUSER: postgres
+          PGPASSWORD: postgres
+          PGDATABASE: delivest_test_cross_module_upgrade
+        run: python3 ../docs/tasks/entity-relations/check-cross-module-upgrade.py
       - name: Check OpenAPI snapshot
         working-directory: server
         env:
