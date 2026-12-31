@@ -50,6 +50,54 @@ def relation(branch, kind, target, payload="{}", relation_id=None):
             f"'Branch','{branch}','{kind}','{target}','{payload}'::jsonb,now(),now())")
 
 
+def seed_bulk():
+    """Include 2,000 valid historical rows in the measured schema rewrite."""
+    sql("INSERT INTO branches (id,name,slug,code,inserted_at,updated_at) "
+        "SELECT md5('relation-branch-' || n)::uuid, 'CI bulk branch ' || n, "
+        "'ci-bulk-branch-' || n, 'B' || n, now(), now() "
+        "FROM generate_series(1,1000) n")
+    sql("INSERT INTO products (id,name,price,inserted_at,updated_at) "
+        "SELECT md5('relation-product-' || n)::uuid, 'CI bulk product ' || n, 100, now(), now() "
+        "FROM generate_series(1,1000) n")
+    sql(f"INSERT INTO entity_relations "
+        "(id,from_entity_type,from_id,to_entity_type,to_id,payload,inserted_at,updated_at) "
+        f"SELECT gen_random_uuid(),'Branch','{BRANCH}','Product',"
+        "md5('relation-product-' || n)::uuid,'{}'::jsonb,now(),now() "
+        "FROM generate_series(1,1000) n")
+    sql("INSERT INTO entity_relations "
+        "(id,from_entity_type,from_id,to_entity_type,to_id,payload,inserted_at,updated_at) "
+        f"SELECT gen_random_uuid(),'Branch',md5('relation-branch-' || n)::uuid,'Product','{PRODUCT}',"
+        "'{}'::jsonb,now(),now() FROM generate_series(1,1000) n")
+
+
+def measure_plans():
+    """Print actual CI plans on a disposable, two-direction 1,000-row fixture."""
+    sql("ANALYZE branches; ANALYZE products; ANALYZE entity_relations")
+    plans = {
+        "source_branch": f"SELECT * FROM entity_relations WHERE from_entity_type='Branch' AND from_id='{BRANCH}'",
+        "target_product": f"SELECT * FROM entity_relations WHERE to_entity_type='Product' AND to_id='{PRODUCT}'",
+        "bulk_source": "SELECT from_id,count(*) FROM entity_relations WHERE from_entity_type='Branch' GROUP BY from_id",
+        "bulk_target": "SELECT to_id,count(*) FROM entity_relations WHERE to_entity_type='Product' GROUP BY to_id",
+        "fk_branch": f"SELECT id FROM entity_relations WHERE from_id='{BRANCH}'",
+        "fk_product": f"SELECT id FROM entity_relations WHERE product_id='{PRODUCT}'",
+        "fk_category": f"SELECT id FROM entity_relations WHERE category_id='{CATEGORY}'",
+        "fk_stock": f"SELECT id FROM entity_relations WHERE stock_id='{STOCK}'",
+        "lock_one_product": f"SELECT id FROM products WHERE id='{PRODUCT}' FOR UPDATE",
+        "lock_bulk_products": "SELECT id FROM products WHERE name LIKE 'CI bulk product %' FOR UPDATE",
+        "cascade_branch": f"DELETE FROM branches WHERE id='{BRANCH}'",
+        "cascade_product": f"DELETE FROM products WHERE id='{PRODUCT}'",
+        "cascade_category": f"DELETE FROM categories WHERE id='{CATEGORY}'",
+        "cascade_stock": f"DELETE FROM stocks WHERE id='{STOCK}'",
+    }
+    for label, query in plans.items():
+        # Roll back EXPLAIN ANALYZE's real DELETE and all cascading effects.
+        statement = (f"BEGIN; EXPLAIN (ANALYZE, BUFFERS) {query}; ROLLBACK" if label.startswith(("cascade_", "lock_"))
+                     else f"EXPLAIN (ANALYZE, BUFFERS) {query}")
+        print(f"CI plan {label}:\n{sql(statement)}", flush=True)
+    assert count(f"from_id='{BRANCH}'") == 1004
+    assert count(f"to_id='{PRODUCT}'") == 1002
+
+
 def main():
     if os.environ.get("MIX_TEST_PARTITION") != "_entity_relations_upgrade" or os.environ.get("PGDATABASE") != DB:
         raise SystemExit("Refusing non-isolated database")
@@ -80,13 +128,25 @@ def main():
         raise AssertionError(output)
     assert count() == 6, "failed upgrade modified historical rows"
     sql(f"DELETE FROM entity_relations WHERE id='{BAD}'")
+    seed_bulk()
+    migration_started = time.monotonic()
     command("mix", "ecto.migrate", "--quiet")
-    assert count() == 5, "valid or archived historical rows lost"
+    print(f"CI clean-history migration seconds: {time.monotonic() - migration_started:.3f}", flush=True)
+    assert count() == 2005, "valid or archived historical rows lost"
     assert "true" in sql(f"SELECT payload->>'ci' FROM entity_relations WHERE to_id='{PRODUCT}' AND from_id='{BRANCH}'")
     # Existing writers still issue the original four-column conflict target.
     sql(relation(BRANCH, "Product", PRODUCT, '{"ci":false}') +
         " ON CONFLICT (from_entity_type,from_id,to_entity_type,to_id) "
         "DO UPDATE SET payload=excluded.payload,updated_at=excluded.updated_at")
+    assert count() == 2005
+
+    measure_plans()
+    # The bulk fixture served its purpose; remove it before exact-count assertions.
+    sql("DELETE FROM entity_relations WHERE "
+        "from_id IN (SELECT md5('relation-branch-' || n)::uuid FROM generate_series(1,1000) n) "
+        "OR to_id IN (SELECT md5('relation-product-' || n)::uuid FROM generate_series(1,1000) n)")
+    sql("DELETE FROM branches WHERE slug LIKE 'ci-bulk-branch-%'")
+    sql("DELETE FROM products WHERE name LIKE 'CI bulk product %'")
     assert count() == 5
     assert "false" in sql(f"SELECT payload->>'ci' FROM entity_relations WHERE to_id='{PRODUCT}' AND from_id='{BRANCH}'")
     sql(f"INSERT INTO categories (id,name,\"order\",inserted_at,updated_at) "
@@ -150,16 +210,24 @@ def main():
         pid = int(a.stdout.readline().strip())
         b = subprocess.Popen(["psql", "-X", "-A", "-t", "-v", "ON_ERROR_STOP=1", "-c", second_sql], stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
         blocked = False
+        wait_started = time.monotonic()
+        lock_snapshot = ""
         for _ in range(50):
             if sql(f"SELECT EXISTS (SELECT 1 FROM pg_stat_activity WHERE datname=current_database() "
                    f"AND {pid}=ANY(pg_blocking_pids(pid)))").strip() == "t":
                 blocked = True
+                lock_snapshot = sql("SELECT mode || ':' || count(*) FROM pg_locks "
+                                    "WHERE pid IN (SELECT pid FROM pg_stat_activity "
+                                    f"WHERE datname=current_database() AND {pid}=ANY(pg_blocking_pids(pid))) "
+                                    "GROUP BY mode ORDER BY mode").strip()
                 break
             time.sleep(0.1)
         a.stdin.write("COMMIT;\n")
         a.stdin.flush()
         out_a, err_a = a.communicate(timeout=10)
         out_b, err_b = b.communicate(timeout=10)
+        print(f"CI race first_delete={first_delete} observed_wait_seconds={time.monotonic() - wait_started:.3f} "
+              f"blocked_writer_locks={lock_snapshot}", flush=True)
         if not blocked or a.returncode != 0 or (b.returncode == 0) == first_delete:
             raise AssertionError(f"race blocked={blocked} first={first_delete}: {out_a} {err_a} / {out_b} {err_b}")
         if first_delete and "cannot attach absent or archived Category" not in err_b:
