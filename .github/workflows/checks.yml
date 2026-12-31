@@ -68,6 +68,18 @@ jobs:
             psql -X -q -v ON_ERROR_STOP=1 -A -t -F '|' -f docs/tasks/entity-relations/audit.sql \
             > "$RUNNER_TEMP/entity-relation-audit.tsv"
           python3 docs/tasks/entity-relations/assert-audit.py "$RUNNER_TEMP/entity-relation-audit.tsv"
+      - name: Check entity relation migration and SQL integrity
+        working-directory: server
+        timeout-minutes: 8
+        env:
+          MIX_ENV: test
+          MIX_TEST_PARTITION: _entity_relations_upgrade
+          PGHOST: localhost
+          PGPORT: '5432'
+          PGUSER: postgres
+          PGPASSWORD: postgres
+          PGDATABASE: delivest_test_entity_relations_upgrade
+        run: python3 ../docs/tasks/entity-relations/check-upgrade.py
       - name: Check OpenAPI snapshot
         working-directory: server
         env:
