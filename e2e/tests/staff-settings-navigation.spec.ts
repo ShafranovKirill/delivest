@@ -224,8 +224,8 @@ test('settings use the existing desktop sidebar and a mobile navigation row', as
           const original = expectedLinks[index]
           if (original.href.startsWith('/staff/b/') || /^\/staff\/branches\/[^/]+\/edit/.test(original.href)) {
             expect(links[index].href).toBe(original.href.split('?')[0])
-          } else if (original.href.startsWith('/staff/settings?branch=')) {
-            expect(links[index].href).toBe(`/staff/settings?branch=${workingBranch}`)
+          } else if (/^\/staff\/settings(?:\/[^?]+)?\?branch=/.test(original.href)) {
+            expect(links[index].href).toBe(`${original.href.split('?')[0]}?branch=${workingBranch}`)
           } else expect(links[index].href).toBe(original.href)
         }
       } else expect(links).toEqual(expectedLinks)

@@ -46,7 +46,7 @@ test('product operations copy idempotently and round-trip a downloaded workbook'
   ids.forEach(id => selection.append('ids[]', id))
   const selectedOperationsUrl = `${operationsUrl(sourceSlug)}?${selection}`
   await page.goto(selectedOperationsUrl)
-  await expect(page.locator('#copy-preview-form')).toContainText('Выбрано товаров: 20')
+  await expect(page.locator('#product-copy > p')).toContainText('Выбрано товаров: 20')
   await page.locator('#copy-preview-form select[name="target_branch_id"]').selectOption({ label: 'E2E Pagination Other' })
   await page.locator('#copy-preview-form button[type="submit"]').click()
 
