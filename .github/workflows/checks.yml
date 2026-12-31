@@ -10,6 +10,49 @@ concurrency:
   group: checks-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 jobs:
+  relations-manifest:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+          fetch-depth: 0
+      - uses: erlef/setup-beam@v1
+        with:
+          elixir-version: '1.19.5-otp-28'
+          otp-version: '28.4.2'
+      - name: Install locked dependencies from scratch
+        working-directory: server
+        run: |
+          mix deps.get
+          git diff --exit-code -- mix.lock
+          mix compile
+      - name: Check Relix directory and previous manifest
+        working-directory: server
+        env:
+          PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          PUSH_BEFORE_SHA: ${{ github.event.before }}
+        run: |
+          mix relations --check
+          base_assembly_sha="${PR_BASE_SHA:-${PUSH_BEFORE_SHA:-}}"
+          if [[ -z "$base_assembly_sha" || "$base_assembly_sha" =~ ^0+$ ]]; then
+            base_assembly_sha=$(git -C .. rev-parse HEAD^)
+          fi
+          git -C .. cat-file -e "${base_assembly_sha}^{commit}"
+          base_server_sha=$(git -C .. rev-parse "${base_assembly_sha}:server")
+          git cat-file -e "${base_server_sha}^{commit}"
+          if git cat-file -e "${base_server_sha}:docs/relations.json" 2>/dev/null; then
+            git show "${base_server_sha}:docs/relations.json" > "$RUNNER_TEMP/previous-relations.json"
+            mix relations --check --base "$RUNNER_TEMP/previous-relations.json"
+          fi
+  server-image:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - name: Build server image with only the assembly context
+        run: docker build --file Dockerfile.server --tag delivest-server:relix-check .
   server-contract:
     runs-on: ubuntu-24.04
     services:
@@ -222,7 +265,7 @@ jobs:
           diff -u er.queries candidate.queries
   server:
     name: server
-    needs: [server-contract, server-analysis, server-tests, ownership-compare]
+    needs: [relations-manifest, server-image, server-contract, server-analysis, server-tests, ownership-compare]
     if: always()
     runs-on: ubuntu-24.04
     steps:
@@ -236,9 +279,11 @@ jobs:
           ANALYSIS_RESULT: ${{ needs.server-analysis.result }}
           OWNERSHIP_RESULT: ${{ needs.ownership-compare.result }}
           TESTS_RESULT: ${{ needs.server-tests.result }}
+          MANIFEST_RESULT: ${{ needs.relations-manifest.result }}
+          IMAGE_RESULT: ${{ needs.server-image.result }}
         run: |
-          if [[ "$OWNERSHIP_RESULT" != "success" || "$CONTRACT_RESULT" != "success" || "$ANALYSIS_RESULT" != "success" || "$TESTS_RESULT" != "success" ]]; then
-            echo "Server contract: $CONTRACT_RESULT; analysis: $ANALYSIS_RESULT; tests: $TESTS_RESULT; ownership: $OWNERSHIP_RESULT"
+          if [[ "$OWNERSHIP_RESULT" != "success" || "$CONTRACT_RESULT" != "success" || "$ANALYSIS_RESULT" != "success" || "$TESTS_RESULT" != "success" || "$MANIFEST_RESULT" != "success" || "$IMAGE_RESULT" != "success" ]]; then
+            echo "Server contract: $CONTRACT_RESULT; analysis: $ANALYSIS_RESULT; tests: $TESTS_RESULT; ownership: $OWNERSHIP_RESULT; manifest: $MANIFEST_RESULT; image: $IMAGE_RESULT"
             exit 1
           fi
   release-tools:

@@ -34,7 +34,7 @@ The standalone [Delivest Node service](https://github.com/ShafranovKirill/delive
 
 ## Local development
 
-Needs Docker, Elixir with Erlang, Node with pnpm and tmux. Postgres and S3 storage run in Docker (`server/docker-compose.yml`); the server and client run in the console with code reloading. Managed installations use the standalone Delivest Node service. Keep `server/.instance-backups` on the host: it carries backup jobs and archives shared with the Phoenix process. The local Seaweed image is pinned to the same version as production, and `make infra` updates it before backups are used. Restart the local Phoenix process after updating the backup setup; `make dev` only attaches to an existing tmux session and does not restart it.
+Needs Docker, Elixir `~> 1.19.5` with Erlang/OTP 28 (the pinned environment uses 28.4.2), Node with pnpm and tmux. Upgrade older Elixir environments before compiling the server with Relix. Postgres and S3 storage run in Docker (`server/docker-compose.yml`); the server and client run in the console with code reloading. Managed installations use the standalone Delivest Node service. Keep `server/.instance-backups` on the host: it carries backup jobs and archives shared with the Phoenix process. The local Seaweed image is pinned to the same version as production, and `make infra` updates it before backups are used. Restart the local Phoenix process after updating the backup setup; `make dev` only attaches to an existing tmux session and does not restart it.
 
 First run:
 

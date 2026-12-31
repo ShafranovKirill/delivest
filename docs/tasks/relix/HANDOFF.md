@@ -1,5 +1,18 @@
 # Передача реализации Relix
 
+## 02 · Библиотека и реестр · 31.12.2026
+
+Локальная приёмка по [ТЗ](README.md#организация-работы). Server `c25f01a558ed8782a8d528ba639808e0d82e8348` поверх контрольного `453104e`. Обновлены gitlink и candidate_server_sha. Клиент, миграции и контрольный SHA в Checks прежние.
+
+- [Mix](../../../server/mix.exs) и [lock](../../../server/mix.lock) закрепляют [Relix v0.1.0](https://github.com/ShafranovKirill/relix/tree/f9bc00f6542f92cb56b8dc45799107b740d3e5e2). Для сборки нужен Elixir `~> 1.19.5`. Более ранние окружения обновить до компиляции. Изменений библиотеки нет.
+- [Ownership](../../../server/lib/delivest/relations/ownership.ex) описывает три пары. [Directory](../../../server/lib/delivest/relations/directory.ex) компилирует шесть направлений, [Registry](../../../server/lib/delivest/relations/registry.ex) сохраняет совместимость, включая порядок уведомлений. [Описание](../../../server/docs/relations.md) и [манифест](../../../server/docs/relations.json) обновлять через `mix relations --write`. Состав модулей проверяется независимо от списка провайдеров.
+- В [Checks](../../../.github/workflows/checks.yml) обязательны relations-manifest с чистой установкой и server-image со сборкой [Dockerfile.server](../../../Dockerfile.server) из контекста сборки. Образ уже устанавливает Git и копирует mix.exs и mix.lock до получения зависимостей. Проверка манифеста в Checks и [CI server](../../../server/.github/workflows/ci.yml) сравнивает с предыдущим gitlink или коммитом server при наличии файла. В исходном develop манифеста нет.
+- [ExUnit реестра](../../../server/test/delivest/relations_directory_test.exs) проверяет провайдера, ключи, действия и отказы. [Сверка с PostgreSQL](../../../server/test/delivest/relations_directory_constraint_test.exs) сравнивает набор меток в CHECK. Оба файла входят в три группы ExUnit.
+- Прошли генерация, `mix relations --check` и форматирование изменённых файлов Elixir. Осталось исходное предупреждение staff_path.ex:70. При проверке staged diff server единственное замечание Git — пустая строка в конце docs/relations.md. Сохранена для побайтной проверки Relix. Необязательное улучшение генератора — завершать Markdown одним переводом строки.
+- Локально сверены тег и SHA, diff, YAML, синтаксис Bash новых шагов, JSON, состав направлений и включение проверок в CI. Без публикации, тестов, SQL и Docker build. Фактический результат чистой установки, сборки и проверок ожидает GitHub Actions. До выпуска обязательны успешные результаты и закрытие пробелов этапа 01.
+
+Далее 03 по [контракту](CONTRACT.md). Вызовы провайдера пока отклоняются, действующие операции идут через ER. Реализовать контекст, read и load_set, перевести проверки владения и составные чтения. Для полных множеств учесть лимиты 256 источников и 4096 элементов ответа, включая единственную крупную группу. Не усекать данные. Подключить command на 04.
+
 ## 01 · Исходное поведение · 31.12.2026
 
 **Локальная приёмка завершена. Выпуск заблокирован.** Следующий этап — 02 по [ТЗ](README.md). Продолжать в обеих ветках `codex/relix-migration` с текущих коммитов. ТЗ сохранено в истории сборки (`79d0d10b`). После fetch develop сборки `c44f7189`, gitlinks server `b06aa7a4` и client `edea8f9a`. Дерево server develop `f337f4df` совпадает с gitlink (`f40a4e98`). Клиент не менялся.
