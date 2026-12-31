@@ -329,10 +329,33 @@ test('product row actions open from the right edge without clipping', async ({ s
   if (await more.getAttribute('open') !== null) await more.locator(':scope > summary').click()
   await expect(more).not.toHaveAttribute('open', '')
   const availableRow = page.locator('tbody#products tr[id]').filter({
-    has: page.getByRole('button', { name: /^В стоп:/ })
+    has: page.getByRole('button', { name: /^Доступен/ })
   }).first()
   await expect(availableRow).toBeVisible()
   const row = page.locator(`#${await availableRow.getAttribute('id')}`)
+  const priceCenters = await page.evaluate(rowId => {
+    const header = document.querySelector('#products-table thead th[data-column="price"] a')
+    const value = document.getElementById(rowId ?? '')?.querySelector('td[data-column="price"] > div')
+    if (!header || !value) throw new Error('Price header or value is missing')
+    const textCenter = (element: Element) => {
+      const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT)
+      let node: Node | null
+      while ((node = walker.nextNode())) {
+        const content = node.textContent ?? ''
+        const text = content.trim()
+        if (!text) continue
+        const start = content.indexOf(text)
+        const range = document.createRange()
+        range.setStart(node, start)
+        range.setEnd(node, start + text.length)
+        const rect = range.getBoundingClientRect()
+        return rect.left + rect.width / 2
+      }
+      throw new Error('Price text is missing')
+    }
+    return { header: textCenter(header), value: textCenter(value) }
+  }, await row.getAttribute('id'))
+  expect(Math.abs(priceCenters.header - priceCenters.value)).toBeLessThanOrEqual(1)
   const moreActions = row.locator('[id^="product-row-more-"]')
   await expect(moreActions).toBeVisible()
   await expect(moreActions).toHaveAttribute('aria-label', /Действия для товара/)
@@ -364,11 +387,12 @@ test('product row actions open from the right edge without clipping', async ({ s
   await expect(menu).toBeHidden()
   expect(await following.evaluate(element => element === document.activeElement)).toBe(true)
   const stop = row.locator('td[data-label="Стоп-лист"]')
-  await stop.getByRole('button', { name: /^В стоп:/ }).click()
-  await page.getByRole('menuitem', { name: /До конца дня/ }).click()
-  await expect(stop).toContainText('Стоп до')
-  await stop.getByRole('button', { name: /Снять/ }).click()
-  await expect(stop).not.toContainText('Стоп до')
+  await stop.getByRole('button', { name: /^Доступен/ }).click()
+  await page.getByRole('menuitem', { name: 'В стоп-лист до конца дня' }).click()
+  await expect(stop.getByRole('button', { name: /^В стоп-листе/ })).toBeVisible()
+  await stop.getByRole('button', { name: /^В стоп-листе/ }).click()
+  await page.getByRole('menuitem', { name: 'Убрать из стоп-листа' }).click()
+  await expect(stop.getByRole('button', { name: /^Доступен/ })).toBeVisible()
   await moreActions.click()
   await menu.getByRole('menuitem', { name: /^Редактировать/ }).click()
   await expect(page).toHaveURL(/\/products\/[^/]+\/edit/)
