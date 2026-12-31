@@ -12,7 +12,7 @@ psql -X -q -v ON_ERROR_STOP=1 -A -t -F '|' -f docs/tasks/entity-relations/audit.
 
 Запускать файл целиком в одном подключении. Скрипт сам задаёт изоляцию, read-only, лимиты времени и завершает транзакцию `ROLLBACK`. Перед запуском проверить схему снимка: baseline содержит `branches.deleted_at`, `products.deleted_at`, `products.category_id`, `stocks.product_id` и `entity_relations.payload` как `jsonb`. Вывод `psql` перенаправлен только в локальный ограниченный файл; не публиковать его автоматически. При таймауте или ошибке счётчики неполные, повторить только после оценки нагрузки и индексов. Не складывать результаты разных запусков в один отчёт.
 
-Строки имеют разделитель `|`, первый столбец — секция. Пустое поле означает SQL `NULL` в отчёте. Для CI минимальная фикстура `audit-fixture.sql` запускается в собственной схеме без уникального индекса и некоторых FK, чтобы проверить детектирование исторических дублей и оборванных ссылок. В штатной схеме уникальная четвёрка и FK `stocks.product_id` блокируют часть этих примеров. CI запускает `assert-audit.py` над выводом именно `audit.sql`; локально проверку не запускать. До разрешённого push фактический CI статус — не запущен.
+Строки имеют разделитель `|`, первый столбец — секция. Пустое поле означает SQL `NULL` в отчёте. В CI сначала выполняется весь отчёт в delivest_test после штатных миграций, чтобы обнаружить несовместимость со схемой. Затем минимальная фикстура `audit-fixture.sql` запускается в собственной схеме без уникального индекса и некоторых FK, чтобы проверить детектирование исторических дублей и оборванных ссылок. В штатной схеме уникальная четвёрка и FK `stocks.product_id` блокируют часть этих примеров. CI запускает `assert-audit.py` над выводом именно `audit.sql`; локально проверку не запускать. До разрешённого push фактический CI статус — не запущен.
 
 Порядок полей после названия секции:
 
@@ -27,6 +27,8 @@ psql -X -q -v ON_ERROR_STOP=1 -A -t -F '|' -f docs/tasks/entity-relations/audit.
 | `category_targets` | product branch links, no category ID, missing category, active product category without same branch link, deleted product category without same branch link |
 | `category_contents` | category branch product candidates, active product without same branch link, deleted product without same branch link |
 | `payload` | from type, to type, JSON type, top-level member count, byte size band, rows |
+
+В stock_targets и category_targets каждая строка связи учитывается независимо, включая дубли и ссылки на удалённый или отсутствующий филиал. Требуется существование самого баннера или товара соответственно. В category_contents участвуют только существующие живые филиалы. Для общей картины сверяйте эти числа с integrity и duplicates.
 
 Счётчики разных секций и внутри секции могут пересекаться. Например, мягко удалённый товар без связи со своим филиалом входит и в `stock_targets.deleted_banner_product`, и в `stock_targets.deleted_product_not_linked_to_same_branch`; `coverage.without_live_branch` включает `coverage.without_branch`. Не складывать такие колонки как независимые классы.
 

@@ -207,16 +207,21 @@ end
         end)
       end
 
-      for {type, ids} <- fixtures do
-        Repo.delete_all(
-          from r in EntityRelation,
-            where:
-              r.from_entity_type == "Branch" and r.from_id in ^branch_ids and
-                r.to_entity_type == ^type and r.to_id not in ^ids
-        )
+      for {type, ids} <- fixtures, branch_id <- branch_ids do
+        current_ids = Relations.list_target_ids(Repo, "Branch", branch_id, type)
 
-        for branch_id <- branch_ids, id <- ids do
-          {:ok, _} = Relations.create_relation(Repo, "Branch", branch_id, type, id, %{})
+        for id <- current_ids -- ids do
+          case Relations.delete_relation(Repo, "Branch", branch_id, type, id) do
+            {1, nil} -> :ok
+            {0, nil} -> Repo.rollback({:relation_not_removed, branch_id, type, id})
+          end
+        end
+
+        for id <- ids do
+          case Relations.create_relation(Repo, "Branch", branch_id, type, id) do
+            {:ok, _} -> :ok
+            {:error, reason} -> Repo.rollback(reason)
+          end
         end
       end
 

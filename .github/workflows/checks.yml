@@ -62,6 +62,7 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y postgresql-client
+          psql -X -q -v ON_ERROR_STOP=1 -d delivest_test -f docs/tasks/entity-relations/audit.sql > /dev/null
           psql -X -v ON_ERROR_STOP=1 -f docs/tasks/entity-relations/audit-fixture.sql
           PGOPTIONS='-c search_path=entity_relation_audit_fixture' \
             psql -X -q -v ON_ERROR_STOP=1 -A -t -F '|' -f docs/tasks/entity-relations/audit.sql \
