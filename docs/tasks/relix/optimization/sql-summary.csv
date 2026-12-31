@@ -1,0 +1,129 @@
+schema,stage,mask,path,index,estimate,actual,hits,heap_fetches,p50_ms,p95_ms
+453104ec,analyzed,0,Seq Scan,,1000,1000.0,19,,0.1045,0.198
+453104ec,analyzed,1,Seq Scan,,1000,1000.0,19,,0.1085,0.228
+453104ec,analyzed,2,Seq Scan,,1000,1000.0,19,,0.12,0.19
+453104ec,analyzed,3,Seq Scan,,1000,1000.0,19,,0.121,0.204
+453104ec,analyzed,4,Sort/Seq Scan,,1000,1000.0,19,,0.224,0.319
+453104ec,analyzed,5,Sort/Seq Scan,,1000,1000.0,19,,0.2135,0.327
+453104ec,analyzed,6,Sort/Seq Scan,,1000,1000.0,19,,0.38,0.634
+453104ec,analyzed,7,Sort/Seq Scan,,1000,1000.0,19,,0.3575,0.727
+453104ec,analyzed,8,Limit/Seq Scan,,1000,1000.0,19,,0.1215,0.188
+453104ec,analyzed,9,Limit/Seq Scan,,1000,1000.0,19,,0.123,0.224
+453104ec,analyzed,10,Limit/Seq Scan,,1000,1000.0,19,,0.138,0.24
+453104ec,analyzed,11,Limit/Seq Scan,,1000,1000.0,19,,0.14,0.24
+453104ec,analyzed,12,Limit/Sort/Seq Scan,,1000,1000.0,19,,0.297,0.421
+453104ec,analyzed,13,Limit/Sort/Seq Scan,,1000,1000.0,19,,0.283,0.501
+453104ec,analyzed,14,Limit/Sort/Seq Scan,,1000,1000.0,19,,0.377,0.545
+453104ec,analyzed,15,Limit/Sort/Seq Scan,,1000,1000.0,19,,0.3695,0.644
+453104ec,dirty,0,Seq Scan,,1000,1000.0,20,,0.133,0.214
+453104ec,dirty,1,Seq Scan,,1000,1000.0,20,,0.1465,0.232
+453104ec,dirty,2,Seq Scan,,1000,1000.0,20,,0.1575,0.254
+453104ec,dirty,3,Seq Scan,,1000,1000.0,20,,0.154,0.249
+453104ec,dirty,4,Sort/Seq Scan,,1000,1000.0,20,,0.309,0.415
+453104ec,dirty,5,Sort/Seq Scan,,1000,1000.0,20,,0.271,0.431
+453104ec,dirty,6,Sort/Seq Scan,,1000,1000.0,20,,0.4455,0.696
+453104ec,dirty,7,Sort/Seq Scan,,1000,1000.0,20,,0.4485,0.656
+453104ec,dirty,8,Limit/Seq Scan,,1000,1000.0,20,,0.169,0.258
+453104ec,dirty,9,Limit/Seq Scan,,1000,1000.0,20,,0.161,0.288
+453104ec,dirty,10,Limit/Seq Scan,,1000,1000.0,20,,0.16,0.24
+453104ec,dirty,11,Limit/Seq Scan,,1000,1000.0,20,,0.167,0.281
+453104ec,dirty,12,Limit/Sort/Seq Scan,,1000,1000.0,20,,0.4075,0.567
+453104ec,dirty,13,Limit/Sort/Seq Scan,,1000,1000.0,20,,0.3415,0.516
+453104ec,dirty,14,Limit/Sort/Seq Scan,,1000,1000.0,20,,0.4565,0.589
+453104ec,dirty,15,Limit/Sort/Seq Scan,,1000,1000.0,20,,0.453,0.627
+453104ec,fresh,0,Index Scan,entity_relations_branch_fk_index,1,1000.0,20,,0.137,0.219
+453104ec,fresh,1,Index Scan,entity_relations_branch_fk_index,1,1000.0,20,,0.135,0.196
+453104ec,fresh,2,Index Scan,entity_relations_to_entity_type_to_id_index,1,1000.0,957,,0.2565,0.457
+453104ec,fresh,3,Index Scan,entity_relations_to_entity_type_to_id_index,1,1000.0,957,,0.26,0.324
+453104ec,fresh,4,Index Only Scan,entity_relations_unique_index,1,1000.0,960,1000,0.202,0.291
+453104ec,fresh,5,Index Only Scan,entity_relations_unique_index,1,1000.0,960,1000,0.2025,0.304
+453104ec,fresh,6,Index Only Scan,entity_relations_unique_index,1,1000.0,960,1000,0.207,0.339
+453104ec,fresh,7,Index Only Scan,entity_relations_unique_index,1,1000.0,960,1000,0.199,0.332
+453104ec,fresh,8,Limit/Index Scan,entity_relations_branch_fk_index,1,1000.0,20,,0.1455,0.251
+453104ec,fresh,9,Limit/Index Scan,entity_relations_branch_fk_index,1,1000.0,20,,0.1535,0.194
+453104ec,fresh,10,Limit/Index Scan,entity_relations_to_entity_type_to_id_index,1,1000.0,957,,0.2705,0.407
+453104ec,fresh,11,Limit/Index Scan,entity_relations_to_entity_type_to_id_index,1,1000.0,957,,0.284,0.406
+453104ec,fresh,12,Limit/Index Only Scan,entity_relations_unique_index,1,1000.0,960,1000,0.219,0.326
+453104ec,fresh,13,Limit/Index Only Scan,entity_relations_unique_index,1,1000.0,960,1000,0.223,0.272
+453104ec,fresh,14,Limit/Index Only Scan,entity_relations_unique_index,1,1000.0,960,1000,0.2265,0.333
+453104ec,fresh,15,Limit/Index Only Scan,entity_relations_unique_index,1,1000.0,960,1000,0.228,0.37
+453104ec,vacuumed,0,Seq Scan,,1000,1000.0,19,,0.134,0.227
+453104ec,vacuumed,1,Seq Scan,,1000,1000.0,19,,0.1455,0.249
+453104ec,vacuumed,2,Seq Scan,,1000,1000.0,19,,0.1565,0.268
+453104ec,vacuumed,3,Seq Scan,,1000,1000.0,19,,0.157,0.381
+453104ec,vacuumed,4,Index Only Scan,entity_relations_unique_index,1000,1000.0,14,0,0.106,0.185
+453104ec,vacuumed,5,Index Only Scan,entity_relations_unique_index,1000,1000.0,14,0,0.105,0.166
+453104ec,vacuumed,6,Index Only Scan,entity_relations_unique_index,1000,1000.0,14,0,0.109,0.193
+453104ec,vacuumed,7,Index Only Scan,entity_relations_unique_index,1000,1000.0,14,0,0.111,0.169
+453104ec,vacuumed,8,Limit/Seq Scan,,1000,1000.0,19,,0.1555,0.238
+453104ec,vacuumed,9,Limit/Seq Scan,,1000,1000.0,19,,0.15,0.252
+453104ec,vacuumed,10,Limit/Seq Scan,,1000,1000.0,19,,0.1685,0.409
+453104ec,vacuumed,11,Limit/Seq Scan,,1000,1000.0,19,,0.185,0.306
+453104ec,vacuumed,12,Limit/Index Only Scan,entity_relations_unique_index,1000,1000.0,14,0,0.1275,0.224
+453104ec,vacuumed,13,Limit/Index Only Scan,entity_relations_unique_index,1000,1000.0,14,0,0.119,0.182
+453104ec,vacuumed,14,Limit/Index Only Scan,entity_relations_unique_index,1000,1000.0,14,0,0.132,0.214
+453104ec,vacuumed,15,Limit/Index Only Scan,entity_relations_unique_index,1000,1000.0,14,0,0.125,0.284
+692f375c,analyzed,0,Seq Scan,,1000,1000.0,22,,0.1185,0.22
+692f375c,analyzed,1,Seq Scan,,1000,1000.0,22,,0.1195,0.187
+692f375c,analyzed,2,Seq Scan,,1000,1000.0,22,,0.1375,0.206
+692f375c,analyzed,3,Seq Scan,,1000,1000.0,22,,0.1445,0.243
+692f375c,analyzed,4,Sort/Seq Scan,,1000,1000.0,22,,0.245,0.405
+692f375c,analyzed,5,Sort/Seq Scan,,1000,1000.0,22,,0.2305,0.311
+692f375c,analyzed,6,Sort/Seq Scan,,1000,1000.0,22,,0.411,0.662
+692f375c,analyzed,7,Sort/Seq Scan,,1000,1000.0,22,,0.3905,0.622
+692f375c,analyzed,8,Limit/Seq Scan,,1000,1000.0,22,,0.1405,0.226
+692f375c,analyzed,9,Limit/Seq Scan,,1000,1000.0,22,,0.1475,0.227
+692f375c,analyzed,10,Limit/Seq Scan,,1000,1000.0,22,,0.148,0.247
+692f375c,analyzed,11,Limit/Seq Scan,,1000,1000.0,22,,0.1755,0.259
+692f375c,analyzed,12,Limit/Sort/Seq Scan,,1000,1000.0,22,,0.327,0.477
+692f375c,analyzed,13,Limit/Sort/Seq Scan,,1000,1000.0,22,,0.308,0.47
+692f375c,analyzed,14,Limit/Sort/Seq Scan,,1000,1000.0,22,,0.4085,0.536
+692f375c,analyzed,15,Limit/Sort/Seq Scan,,1000,1000.0,22,,0.387,0.602
+692f375c,dirty,0,Seq Scan,,1000,1000.0,22,,0.1175,0.175
+692f375c,dirty,1,Seq Scan,,1000,1000.0,22,,0.11,0.213
+692f375c,dirty,2,Seq Scan,,1000,1000.0,22,,0.128,0.198
+692f375c,dirty,3,Seq Scan,,1000,1000.0,22,,0.135,0.204
+692f375c,dirty,4,Sort/Seq Scan,,1000,1000.0,22,,0.2255,0.365
+692f375c,dirty,5,Sort/Seq Scan,,1000,1000.0,22,,0.2335,0.364
+692f375c,dirty,6,Sort/Seq Scan,,1000,1000.0,22,,0.382,0.61
+692f375c,dirty,7,Sort/Seq Scan,,1000,1000.0,22,,0.395,0.52
+692f375c,dirty,8,Limit/Seq Scan,,1000,1000.0,22,,0.13,0.183
+692f375c,dirty,9,Limit/Seq Scan,,1000,1000.0,22,,0.1285,0.195
+692f375c,dirty,10,Limit/Seq Scan,,1000,1000.0,22,,0.139,0.198
+692f375c,dirty,11,Limit/Seq Scan,,1000,1000.0,22,,0.1415,0.254
+692f375c,dirty,12,Limit/Sort/Seq Scan,,1000,1000.0,22,,0.31,0.434
+692f375c,dirty,13,Limit/Sort/Seq Scan,,1000,1000.0,22,,0.3135,0.438
+692f375c,dirty,14,Limit/Sort/Seq Scan,,1000,1000.0,22,,0.395,0.668
+692f375c,dirty,15,Limit/Sort/Seq Scan,,1000,1000.0,22,,0.382,0.52
+692f375c,fresh,0,Index Scan,entity_relations_branch_fk_index,1,1000.0,23,,0.139,0.251
+692f375c,fresh,1,Index Scan,entity_relations_branch_fk_index,1,1000.0,23,,0.1545,0.25
+692f375c,fresh,2,Index Scan,entity_relations_to_entity_type_to_id_index,1,1000.0,959,,0.2945,0.4
+692f375c,fresh,3,Index Scan,entity_relations_to_entity_type_to_id_index,1,1000.0,959,,0.2965,0.505
+692f375c,fresh,4,Index Only Scan,entity_relations_unique_index,1,1000.0,962,1000,0.22,0.276
+692f375c,fresh,5,Index Only Scan,entity_relations_unique_index,1,1000.0,962,1000,0.232,0.362
+692f375c,fresh,6,Index Only Scan,entity_relations_unique_index,1,1000.0,962,1000,0.2295,0.362
+692f375c,fresh,7,Index Only Scan,entity_relations_unique_index,1,1000.0,962,1000,0.218,0.384
+692f375c,fresh,8,Limit/Index Scan,entity_relations_branch_fk_index,1,1000.0,23,,0.162,0.276
+692f375c,fresh,9,Limit/Index Scan,entity_relations_branch_fk_index,1,1000.0,23,,0.161,0.292
+692f375c,fresh,10,Limit/Index Scan,entity_relations_to_entity_type_to_id_index,1,1000.0,959,,0.309,0.447
+692f375c,fresh,11,Limit/Index Scan,entity_relations_to_entity_type_to_id_index,1,1000.0,959,,0.332,0.45
+692f375c,fresh,12,Limit/Index Only Scan,entity_relations_unique_index,1,1000.0,962,1000,0.2435,0.466
+692f375c,fresh,13,Limit/Index Only Scan,entity_relations_unique_index,1,1000.0,962,1000,0.245,0.342
+692f375c,fresh,14,Limit/Index Only Scan,entity_relations_unique_index,1,1000.0,962,1000,0.255,0.525
+692f375c,fresh,15,Limit/Index Only Scan,entity_relations_unique_index,1,1000.0,962,1000,0.264,0.416
+692f375c,vacuumed,0,Seq Scan,,1000,1000.0,22,,0.1,0.149
+692f375c,vacuumed,1,Seq Scan,,1000,1000.0,22,,0.104,0.169
+692f375c,vacuumed,2,Seq Scan,,1000,1000.0,22,,0.119,0.162
+692f375c,vacuumed,3,Seq Scan,,1000,1000.0,22,,0.1215,0.164
+692f375c,vacuumed,4,Index Only Scan,entity_relations_unique_index,1000,1000.0,14,0,0.082,0.127
+692f375c,vacuumed,5,Index Only Scan,entity_relations_unique_index,1000,1000.0,14,0,0.0775,0.123
+692f375c,vacuumed,6,Index Only Scan,entity_relations_unique_index,1000,1000.0,14,0,0.0835,0.105
+692f375c,vacuumed,7,Index Only Scan,entity_relations_unique_index,1000,1000.0,14,0,0.077,0.1
+692f375c,vacuumed,8,Limit/Seq Scan,,1000,1000.0,22,,0.1125,0.217
+692f375c,vacuumed,9,Limit/Seq Scan,,1000,1000.0,22,,0.1195,0.157
+692f375c,vacuumed,10,Limit/Seq Scan,,1000,1000.0,22,,0.129,0.169
+692f375c,vacuumed,11,Limit/Seq Scan,,1000,1000.0,22,,0.132,0.216
+692f375c,vacuumed,12,Limit/Index Only Scan,entity_relations_unique_index,1000,1000.0,14,0,0.099,0.166
+692f375c,vacuumed,13,Limit/Index Only Scan,entity_relations_unique_index,1000,1000.0,14,0,0.0935,0.131
+692f375c,vacuumed,14,Limit/Index Only Scan,entity_relations_unique_index,1000,1000.0,14,0,0.099,0.129
+692f375c,vacuumed,15,Limit/Index Only Scan,entity_relations_unique_index,1000,1000.0,14,0,0.0945,0.141
