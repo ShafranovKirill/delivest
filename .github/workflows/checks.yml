@@ -191,8 +191,8 @@ jobs:
         run: node --test scripts/load/*.test.mjs
       - name: Check Yaak generator
         run: python3 -m unittest discover -s scripts -p test_yaak_collection.py -v
-      - name: Check clipboard hook
-        run: node --experimental-default-type=module --test server/assets/js/hooks/copy_link.test.mjs
+      - name: Check staff browser hooks
+        run: node --experimental-default-type=module --test server/assets/js/hooks/copy_link.test.mjs server/assets/js/hooks/foundation_columns.test.mjs
       - name: Check gitlinks
         run: |
           for name in server client; do

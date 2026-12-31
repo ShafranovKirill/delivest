@@ -42,6 +42,7 @@
     "product-pagination.spec.ts",
     "product-bulk-selection.spec.ts",
     "products-header.spec.ts",
+    "staff-table-columns.spec.ts",
     "dashboard-layout.spec.ts",
     "staff-palette.spec.ts",
     "staff-shell.spec.ts",
