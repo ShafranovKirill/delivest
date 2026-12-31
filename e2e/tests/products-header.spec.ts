@@ -322,10 +322,22 @@ test('product row actions open from the right edge without clipping', async ({ s
   await branchPage(page, 'products')
   const more = page.locator('#product-more-actions')
   await more.locator(':scope > summary').click()
-  await more.locator('details > summary').filter({ hasText: 'Видимые столбцы' }).click()
-  for (const column of await page.locator('#products-columns input:not([disabled])').all()) {
+  const disclosure = more.locator('details.product-columns-disclosure')
+  await disclosure.locator('summary').click()
+  const switches = page.locator('#products-columns input.staff-switch')
+  await expect(switches).toHaveCount(4)
+  for (const column of await switches.all()) {
     await column.check()
+    await expect(more).toHaveAttribute('open', '')
+    await expect(disclosure).toHaveAttribute('open', '')
   }
+  const descriptionHeader = page.locator('#products-table th[data-column="column-8"]')
+  await expect(descriptionHeader).toBeVisible()
+  await switches.first().uncheck()
+  await expect(disclosure).toHaveAttribute('open', '')
+  await expect(descriptionHeader).toBeHidden()
+  await switches.first().check()
+  await expect(descriptionHeader).toBeVisible()
   if (await more.getAttribute('open') !== null) await more.locator(':scope > summary').click()
   await expect(more).not.toHaveAttribute('open', '')
   const availableRow = page.locator('tbody#products tr[id]').filter({
