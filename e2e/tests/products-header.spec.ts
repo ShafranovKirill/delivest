@@ -1,7 +1,7 @@
 import { expect, type Page } from '@playwright/test'
 import { branchPage } from '../support/staff'
 import { test } from '../support/test'
-import { adminUrl } from '../support/env'
+import { adminUrl, branchSlug } from '../support/env'
 
 type Section = {
   path: string
@@ -75,6 +75,58 @@ test('product tabs and page title render before JavaScript connects', async ({ b
     )).toBeGreaterThanOrEqual(48)
   } finally {
     await context.close()
+  }
+})
+
+test('product filters keep their labels and geometry while Select connects', async ({ staff }) => {
+  const page = await staff('e2e_admin')
+  await page.setViewportSize({ width: 1440, height: 900 })
+  let releaseApp!: () => void
+  let releaseSelect!: () => void
+  const appLoaded = new Promise<void>(resolve => { releaseApp = resolve })
+  const selectLoaded = new Promise<void>(resolve => { releaseSelect = resolve })
+  await page.route('**/assets/js/app.js*', async route => {
+    await appLoaded
+    await route.continue()
+  })
+  await page.route('**/assets/js/staff_select.js*', async route => {
+    await selectLoaded
+    await route.continue()
+  })
+  try {
+    await page.goto(`${adminUrl}/staff/b/${branchSlug}/products`, { waitUntil: 'commit' })
+    const category = page.locator('#product-products-category-id')
+    const status = page.locator('#product-products-is-active')
+    await expect(category).toBeVisible()
+    await expect(status).toBeVisible()
+    await expect(category.locator('option:checked')).toHaveText('Все категории')
+    await expect(status.locator('option:checked')).toHaveText('Все статусы')
+    await expect(page.locator('#product-products-category-id-trigger')).toHaveCount(0)
+    const before = await Promise.all([category.boundingBox(), status.boundingBox()])
+    const headerBefore = (await page.locator('#staff-header').boundingBox())!
+    const contentBefore = (await page.locator('.staff-shell-content').boundingBox())!
+    expect(Math.abs(contentBefore.y - (headerBefore.y + headerBefore.height))).toBeLessThanOrEqual(1)
+    releaseApp()
+    await page.locator('[data-phx-main].phx-connected').waitFor()
+    const headerConnected = (await page.locator('#staff-header').boundingBox())!
+    const contentConnected = (await page.locator('.staff-shell-content').boundingBox())!
+    expect(Math.abs(contentConnected.y - (headerConnected.y + headerConnected.height))).toBeLessThanOrEqual(1)
+    expect(Math.abs(contentConnected.y - contentBefore.y)).toBeLessThanOrEqual(1)
+    releaseSelect()
+    const triggers = [page.locator('#product-products-category-id-trigger'), page.locator('#product-products-is-active-trigger')]
+    await expect(triggers[0]).toContainText('Все категории')
+    await expect(triggers[1]).toContainText('Все статусы')
+    for (const [index, trigger] of triggers.entries()) {
+      const after = await trigger.boundingBox()
+      expect(after).not.toBeNull()
+      expect(before[index]).not.toBeNull()
+      for (const edge of ['x', 'y', 'width', 'height'] as const) {
+        expect(Math.abs(after![edge] - before[index]![edge])).toBeLessThanOrEqual(1)
+      }
+    }
+  } finally {
+    releaseApp()
+    releaseSelect()
   }
 })
 
