@@ -233,6 +233,8 @@
     "from er in EntityRelation,",
     "where: er.from_entity_type == ^from_type and er.to_entity_type == ^to_type",
     "from er in EntityRelation,",
+    "where: er.from_entity_type == ^from_type and er.to_entity_type == ^to_type,",
+    "from er in EntityRelation,",
     "where: er.from_entity_type == ^from_type and er.to_entity_type == ^to_type"
   ],
   "server/lib/delivest/relations/query.ex": [
