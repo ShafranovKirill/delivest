@@ -241,6 +241,7 @@ jobs:
         run: |
           if [[ "${{ matrix.version }}" == er ]]; then
             git switch --detach 453104ec4a328c9453f800e03a4ba23853b4f3e5
+            sed -i 's/text: "Baseline stock"}/text: "Baseline stock", order: 0.0}/' test/delivest/relations_baseline_test.exs
           fi
           echo "RELIX_SERVER_SHA=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
           mix deps.get

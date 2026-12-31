@@ -122,7 +122,7 @@ test('failed same-page brand save stays dirty, successful save clears the guard'
   await expectBrandSave(page)
   await expect(page).toHaveURL(/\/staff\/franchise\/brand$/)
   await settingsLink.click()
-  await expect(page).toHaveURL(/\/staff\/settings\/system$/)
+  await expect(page).toHaveURL(/\/staff\/settings\/system\?branch=e2e-board$/)
   await expect(dialog).toBeHidden()
 
   await page.goto(`${adminUrl}/staff/franchise/brand`)
