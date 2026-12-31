@@ -324,20 +324,25 @@ test('product row actions open from the right edge without clipping', async ({ s
   await more.locator(':scope > summary').click()
   const disclosure = more.locator('details.product-columns-disclosure')
   await disclosure.locator('summary').click()
-  const switches = page.locator('#products-columns input.staff-switch')
-  await expect(switches).toHaveCount(4)
-  for (const column of await switches.all()) {
-    await column.check()
+  const columns = page.locator('#products-columns input.staff-checkbox')
+  await expect(columns).toHaveCount(11)
+  for (const column of await columns.all()) {
+    if (!(await column.isChecked())) await column.check()
     await expect(more).toHaveAttribute('open', '')
     await expect(disclosure).toHaveAttribute('open', '')
   }
-  const descriptionHeader = page.locator('#products-table th[data-column="column-8"]')
-  await expect(descriptionHeader).toBeVisible()
-  await switches.first().uncheck()
-  await expect(disclosure).toHaveAttribute('open', '')
-  await expect(descriptionHeader).toBeHidden()
-  await switches.first().check()
-  await expect(descriptionHeader).toBeVisible()
+  for (const column of await columns.all()) {
+    if (await column.getAttribute('data-column') !== 'price') await column.uncheck()
+    await expect(more).toHaveAttribute('open', '')
+  }
+  await expect(page.locator('#products-table th[data-column="name"]')).toBeHidden()
+  await expect(page.locator('#products-table th[data-column="price"]')).toBeVisible()
+  await expect(page.locator('#products-columns input[data-column="price"]')).toBeDisabled()
+  for (const column of await columns.all()) {
+    if (!(await column.isChecked())) await column.check()
+    await expect(disclosure).toHaveAttribute('open', '')
+  }
+  await expect(page.locator('#products-table th[data-column="name"]')).toBeVisible()
   if (await more.getAttribute('open') !== null) await more.locator(':scope > summary').click()
   await expect(more).not.toHaveAttribute('open', '')
   const availableRow = page.locator('tbody#products tr[id]').filter({
@@ -416,6 +421,11 @@ for (const width of [1440, 390]) {
     await page.setViewportSize({ width, height: 900 })
     await branchPage(page, 'products')
     const row = page.locator('tbody#products tr[id]').first()
+    if (width === 390) {
+      await row.locator('.staff-row-details > summary').click()
+      await expect(row.locator('td[data-column="column-8"]')).toBeVisible()
+      await row.locator('.staff-row-details > summary').click()
+    }
     const boxes = page.locator('input[type="checkbox"][form="product-selection"]')
     await expect(boxes.first()).toBeVisible()
     await expect(row.locator('td').first()).toBeVisible()
