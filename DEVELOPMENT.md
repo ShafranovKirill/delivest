@@ -86,11 +86,11 @@ The client must run on port 3000, the server accepts requests only from `http://
 
 ### Required GitHub checks
 
-Run all checks in GitHub Actions on every pull request to `develop` and `main`. The server test partitions and Playwright spec groups run in parallel on separate runners. Each Playwright group starts its own stack and seeds its own database. Add each new E2E spec to exactly one group in `e2e/spec-groups.json`. The Spec coverage job checks that every spec belongs to a group.
+Run checks in GitHub Actions on pushes to `develop` and on release pull requests from `develop` to `main`. The server test partitions and Playwright spec groups run in parallel on separate runners. Each Playwright group starts its own stack and seeds its own database. Add each new E2E spec to exactly one group in `e2e/spec-groups.json`. The Spec coverage job checks that every spec belongs to a group.
 
-Merge only when all checks are green on the latest PR commit, including the aggregate `server` and `Playwright` checks. If a group fails, inspect its logs and artifacts, fix the failure, and verify the checks on the new commit. The Release workflow runs Checks and E2E again on the production commit before building and publishing the images.
+After an explicit instruction and review, open a PR to `develop` and merge it immediately without waiting for CI, even if a check has failed. GitHub Actions runs on the push to `develop` in the background; inspect failures and report them accurately. Merge to `main` only through a release PR from `develop` after every required check, including full E2E, passes on the final SHA. If a group fails, inspect its logs and artifacts, fix the failure, and verify the checks on the new commit. The Release workflow runs Checks and E2E again on the production commit before building and publishing the images.
 
-Run all tests in GitHub Actions only. Review the final diff before pushing. Wait for required checks on the final commit, including the six Playwright groups and three server partitions, before merging.
+Run all tests in GitHub Actions only. Review the final diff before pushing. For a release PR to `main`, wait for required checks on the final SHA, including the six Playwright groups and three server partitions, before merging.
 
 Do not install local test hooks or run preflight locally.
 
