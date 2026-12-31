@@ -1,0 +1,9 @@
+alias Delivest.Relations.EntityRelation
+alias Delivest.Relations.EntityRelations
+schema "entity_relations" do
+many_to_many :products, Product, join_through: SomeAlias
+Repo.query!("SELECT * FROM ENTITY_RELATIONS", [])
+alias Delivest.Relations.Registry
+R.create_relation(repo, "Branch", branch, "Product", product)
+apply(R, :create_relation, args)
+R.related?(repo, "Branch", branch, "Product", product)

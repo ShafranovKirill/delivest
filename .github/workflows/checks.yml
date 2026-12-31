@@ -17,6 +17,8 @@ jobs:
         with:
           submodules: recursive
           fetch-depth: 0
+      - name: Check catalog ownership access and bypass fixture
+        run: python3 docs/tasks/relix/check-access.py
       - uses: erlef/setup-beam@v1
         with:
           elixir-version: '1.19.5-otp-28'

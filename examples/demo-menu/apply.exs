@@ -3,7 +3,7 @@ import Ecto.Query
 alias Delivest.{Repo, Media, Relations}
 alias Delivest.Media.File, as: MediaFile
 alias Delivest.Net.{Category, Product, Stock, Catalogs}
-alias Delivest.Relations.EntityRelation
+alias Delivest.Relations.{Context, Demo}
 
 fixture_dir = __DIR__
 config = fixture_dir |> Path.join("catalog.json") |> File.read!() |> Jason.decode!()
@@ -52,9 +52,9 @@ owner_id =
   )
 
 fixtures = [
-  {"Category", Enum.map(categories, & &1["id"])},
-  {"Product", Enum.map(products, & &1["product_id"])},
-  {"Stock", Enum.map(banners, & &1["stock_id"])}
+  {:category, :branch_categories, Enum.map(categories, & &1["id"])},
+  {:product, :branch_products, Enum.map(products, & &1["product_id"])},
+  {:stock, :branch_stocks, Enum.map(banners, & &1["stock_id"])}
 ]
 
 category_ids = Enum.map(categories, & &1["id"])
@@ -63,13 +63,7 @@ stock_ids = Enum.map(banners, & &1["stock_id"])
 media_ids = Enum.map(products, & &1["media_id"]) ++ Enum.map(banners, & &1["media_id"])
 media_before = Repo.all(from m in MediaFile, where: m.id in ^media_ids)
 
-relations_before =
-  Repo.all(
-    from r in EntityRelation,
-      where:
-        r.from_entity_type == "Branch" and r.from_id in ^branch_ids and
-          r.to_entity_type in ["Category", "Product", "Stock"]
-  )
+relations_before = Demo.backup_rows(Repo, branch_ids)
 
 backup = %{
   "branch_slugs" => slugs,
@@ -207,18 +201,19 @@ end
         end)
       end
 
-      for {type, ids} <- fixtures, branch_id <- branch_ids do
-        current_ids = Relations.list_target_ids(Repo, "Branch", branch_id, type)
+      for {type, key, ids} <- fixtures, branch_id <- branch_ids do
+        current_ids = Relations.targets(Repo, branch_id, type)
 
         for id <- current_ids -- ids do
-          case Relations.delete_relation(Repo, "Branch", branch_id, type, id) do
-            {1, nil} -> :ok
-            {0, nil} -> Repo.rollback({:relation_not_removed, branch_id, type, id})
+          case Relations.command(Context.maintenance(Repo), %{key: key, from: branch_id, to: id, action: :detach}) do
+            {:ok, {1, nil}} -> :ok
+            {:error, reason} -> Repo.rollback(reason)
+            other -> Repo.rollback({:relation_not_removed, other})
           end
         end
 
         for id <- ids do
-          case Relations.create_relation(Repo, "Branch", branch_id, type, id) do
+          case Relations.command(Context.catalog(Repo), %{key: key, from: branch_id, to: id, action: {:attach, :preserve}}) do
             {:ok, _} -> :ok
             {:error, reason} -> Repo.rollback(reason)
           end
