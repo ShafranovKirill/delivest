@@ -61,7 +61,12 @@ test('setting aliases in search open canonical editors with the correct scope', 
     await expect(result).toHaveAttribute('href', item.path)
     await result.click()
     await expect(page).toHaveURL(`${adminUrl}${item.path}`)
-    await expect(page.locator('#staff-header #header-branch')).toContainText(item.scope)
+    if (item.scope === 'E2E') {
+      await expect(page.locator('#staff-header #header-branch summary')).toContainText(item.scope)
+    } else {
+      await expect(page.locator('#staff-header #header-branch summary')).toContainText('E2E Board')
+      await expect(page.locator('#sidebar-overview-network')).toBeVisible()
+    }
     await expect(page.locator('#staff-header h1#staff-header-page-title')).toBeVisible()
     await expect(page.locator('#staff-header h1, main h1:visible')).toHaveCount(1)
     await expect(page.locator('#settings-navigation [aria-current="page"], #staff-section-navigation [aria-current="page"]')).toHaveCount(1)
@@ -214,9 +219,7 @@ test('settings use the existing desktop sidebar and a mobile navigation row', as
       if (path === '/staff/franchise/brand') {
         for (let index = 0; index < links.length; index++) {
           const original = expectedLinks[index]
-          if (original.id === 'sidebar-settings-nav-settings' || original.id === 'sidebar-settings-nav-system') {
-            expect(links[index].href).toBe(original.href.split('?')[0])
-          } else if (original.href.startsWith('/staff/b/') || /^\/staff\/branches\/[^/]+\/edit/.test(original.href)) {
+          if (original.href.startsWith('/staff/b/') || /^\/staff\/branches\/[^/]+\/edit/.test(original.href)) {
             expect(links[index].href).toBe(original.href.split('?')[0])
           } else expect(links[index].href).toBe(original.href)
         }
@@ -271,9 +274,9 @@ test('network navigation keeps scoped commands on the working branch', async ({ 
   await page.keyboard.press('ControlOrMeta+k')
   await page.locator('#command-palette').getByRole('combobox').fill('Товары')
   const productLink = page.locator('[data-command-result="page-products"]')
-  await expect(productLink).toHaveAttribute('href', '/staff/b/e2e/products')
+  await expect(productLink).toHaveAttribute('href', '/staff/b/e2e-board/products')
   await productLink.click()
-  await expect(page).toHaveURL(`${adminUrl}/staff/b/e2e/products`)
+  await expect(page).toHaveURL(`${adminUrl}/staff/b/e2e-board/products`)
   await page.goto(`${adminUrl}/staff/network`)
   await page.locator('[data-phx-main].phx-connected').waitFor()
 
@@ -281,9 +284,9 @@ test('network navigation keeps scoped commands on the working branch', async ({ 
   await expect(page.locator('#command-palette')).toBeVisible()
   await page.locator('#command-palette').getByRole('combobox').fill('Новый заказ')
   const newOrder = page.locator('[data-command-result="page-orders_new"]')
-  await expect(newOrder).toHaveAttribute('href', '/staff/b/e2e/orders/new')
+  await expect(newOrder).toHaveAttribute('href', '/staff/b/e2e-board/orders/new')
   await newOrder.click()
-  await expect(page).toHaveURL(`${adminUrl}/staff/b/e2e/orders/new`)
+  await expect(page).toHaveURL(`${adminUrl}/staff/b/e2e-board/orders/new`)
   await expect(page.locator('main #branch-select-page')).toHaveCount(0)
 
   await page.goto(`${adminUrl}/staff/franchise/brand`)

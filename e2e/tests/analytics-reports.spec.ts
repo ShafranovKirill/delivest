@@ -215,7 +215,7 @@ test('monthly network comparison ranks the exact branch table while preserving c
   const admin = await staff('e2e_admin')
   const errors: string[] = []
   admin.on('pageerror', error => errors.push(error.message))
-  await admin.goto(`${adminUrl}/staff/analytics/comparison?period=month&channel=app`)
+  await admin.goto(`${adminUrl}/staff/network/comparison?period=month&channel=app`)
   await admin.locator('[data-phx-main].phx-connected').waitFor()
   const chart = admin.locator('#statistics-ranking-chart')
   const table = admin.locator('tbody#statistics-branch-comparison')

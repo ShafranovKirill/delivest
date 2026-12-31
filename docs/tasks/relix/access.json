@@ -17,56 +17,51 @@
     "join_through: StaffBranch,"
   ],
   "server/lib/delivest/marketing.ex": [
-    "from b in subquery(Links.query(:marketing_policy_branches)),",
-    "SELECT 1 FROM #{Links.sql(:marketing_policy_branches)} pb",
-    "from e in subquery(Links.query(:marketing_policy_excluded_clients)),",
-    "from e in subquery(Links.query(:marketing_policy_excluded_segments)),",
-    "from b in subquery(Links.query(:marketing_policy_branches)),",
-    "SELECT client_id FROM #{Links.sql(:marketing_policy_excluded_clients)} AS excluded_clients",
-    "SELECT m.client_id FROM #{Links.sql(:marketing_policy_excluded_segments)} e",
-    "JOIN #{Links.sql(:segment_manual_members)} m ON m.segment_id=s.id",
-    "SELECT m.client_id FROM #{Links.sql(:marketing_policy_excluded_segments)} e"
+    "from b in subquery(Relations.link_query(:marketing_policy_branches)),",
+    "SELECT 1 FROM #{Relations.link_sql(:marketing_policy_branches)} pb",
+    "from e in subquery(Relations.link_query(:marketing_policy_excluded_clients)),",
+    "from e in subquery(Relations.link_query(:marketing_policy_excluded_segments)),",
+    "from b in subquery(Relations.link_query(:marketing_policy_branches)),",
+    "SELECT client_id FROM #{Relations.link_sql(:marketing_policy_excluded_clients)} AS excluded_clients",
+    "SELECT m.client_id FROM #{Relations.link_sql(:marketing_policy_excluded_segments)} e",
+    "JOIN #{Relations.link_sql(:segment_manual_members)} m ON m.segment_id=s.id",
+    "SELECT m.client_id FROM #{Relations.link_sql(:marketing_policy_excluded_segments)} e"
   ],
   "server/lib/delivest/marketing/lifecycle.ex": [
-    "Links.attach!(",
     ":marketing_policy_branches,",
-    "Links.replace!(Repo, :marketing_policy_branches, locked.id, [])",
-    "do: Links.attach!(Repo, :marketing_policy_excluded_clients, policy_id, clients)",
-    "do: Links.attach!(Repo, :marketing_policy_excluded_segments, policy_id, segments)",
-    "from link in subquery(Links.query(:marketing_policy_branches)),",
-    "if removed != [], do: Links.detach!(Repo, :marketing_policy_branches, policy_id, removed)",
-    "if added != [], do: Links.attach!(Repo, :marketing_policy_branches, policy_id, added)",
-    "Links.replace!(Repo, :marketing_policy_excluded_clients, policy_id, [])",
-    "Links.replace!(Repo, :marketing_policy_excluded_segments, policy_id, [])"
+    "Relations.link_replace!(Repo, :marketing_policy_branches, locked.id, [])",
+    "do: Relations.link_attach!(Repo, :marketing_policy_excluded_clients, policy_id, clients)",
+    "do: Relations.link_attach!(Repo, :marketing_policy_excluded_segments, policy_id, segments)",
+    "from link in subquery(Relations.link_query(:marketing_policy_branches)),",
+    "do: Relations.link_detach!(Repo, :marketing_policy_branches, policy_id, removed)",
+    "if added != [], do: Relations.link_attach!(Repo, :marketing_policy_branches, policy_id, added)",
+    "Relations.link_replace!(Repo, :marketing_policy_excluded_clients, policy_id, [])",
+    "Relations.link_replace!(Repo, :marketing_policy_excluded_segments, policy_id, [])"
   ],
   "server/lib/delivest/marketing/queries.ex": [
-    "from b in subquery(Links.query(:marketing_policy_branches)),",
-    "from b in subquery(Links.query(:marketing_policy_branches)),",
-    "join: link in subquery(Links.query(:marketing_policy_branches)),",
-    "from e in subquery(Links.query(:marketing_policy_excluded_clients)),",
-    "from e in subquery(Links.query(:marketing_policy_excluded_segments)),",
-    "from b in subquery(Links.query(:segment_branches)),",
-    "from b in subquery(Links.query(:segment_branches)),"
+    "from b in subquery(Relations.link_query(:marketing_policy_branches)),",
+    "from b in subquery(Relations.link_query(:marketing_policy_branches)),",
+    "join: link in subquery(Relations.link_query(:marketing_policy_branches)),",
+    "from e in subquery(Relations.link_query(:marketing_policy_excluded_clients)),",
+    "from e in subquery(Relations.link_query(:marketing_policy_excluded_segments)),",
+    "from b in subquery(Relations.link_query(:segment_branches)),",
+    "from b in subquery(Relations.link_query(:segment_branches)),"
   ],
   "server/lib/delivest/marketing/report.ex": [
-    "AND (p.scope='franchise' OR EXISTS (SELECT 1 FROM #{Delivest.Relations.Links.sql(:marketing_policy_branches)} b",
-    "from b in subquery(Delivest.Relations.Links.query(:marketing_policy_branches)),"
+    "AND (p.scope='franchise' OR EXISTS (SELECT 1 FROM #{Delivest.Relations.link_sql(:marketing_policy_branches)} b",
+    "from b in subquery(Delivest.Relations.link_query(:marketing_policy_branches)),"
   ],
   "server/lib/delivest/marketing/report/snapshot.ex": [
-    "SELECT 1 FROM #{Links.sql(:marketing_policy_branches)} b"
+    "SELECT 1 FROM #{Relations.link_sql(:marketing_policy_branches)} b"
   ],
   "server/lib/delivest/marketing/segment_impact.ex": [
-    "from e in subquery(Links.query(:marketing_policy_excluded_segments)),"
+    "from e in subquery(Relations.link_query(:marketing_policy_excluded_segments)),"
   ],
   "server/lib/delivest/net/public_offers.ex": [
-    "from(e in subquery(Delivest.Relations.Links.query(:popular_products)),"
+    "from(e in subquery(Delivest.Relations.link_query(:popular_products)),"
   ],
   "server/lib/delivest/popular.ex": [
-    "from(e in subquery(Links.query(:popular_products)),",
-    "Links.popular_add!(Repo, product_id, branch_id, position)",
-    "Links.popular_replace!(Repo, branch_id, ids)",
-    "Links.popular_remove!(Repo, product_id, branch_id)",
-    "Links.popular_reorder!(Repo, id, branch_id, position)"
+    "from(e in subquery(Relations.link_query(:popular_products)),"
   ],
   "server/lib/delivest/popular/settings.ex": [
     "* `:manual` – the ordered list from `popular_products` is used."
@@ -98,7 +93,7 @@
     "{:ok, source} <- EntityRelation.uuid(id) do"
   ],
   "server/lib/delivest/relations/command.ex": [
-    "alias Delivest.Relations.{Context, Directory, EntityRelation, Ownership}",
+    "alias Delivest.Relations.{Context, Creator, Directory, EntityRelation, Ownership}",
     "@row_fields EntityRelation.__schema__(:fields) -- [:payload]",
     "with {:ok, branch_id} <- EntityRelation.uuid(from),",
     "{:ok, ^branch_id} <- EntityRelation.uuid(scope) do",
@@ -259,18 +254,18 @@
     "table_exists?(\"segments\") and not table_exists?(\"segment_branches\"))"
   ],
   "server/lib/delivest/segments.ex": [
-    "from m in subquery(Links.query(:segment_manual_members)),",
-    "from m in subquery(Links.query(:segment_manual_members)),",
-    "from sb in subquery(Links.query(:segment_branches)),",
-    "from sb in subquery(Links.query(:segment_branches)),",
-    "join: link in subquery(Links.query(:segment_branches)),",
-    "if ids != [], do: Links.attach!(Repo, :segment_branches, segment.id, ids)",
-    "Links.attach!(Repo, :segment_manual_members, segment.id, initial_ids)",
-    "from m in subquery(Links.query(:segment_manual_members)),",
-    "from m in subquery(Links.query(:segment_manual_members)),",
-    "from m in subquery(Links.query(:segment_manual_members)),",
-    "Links.attach!(Repo, :segment_manual_members, segment.id, [client_id])",
-    "Links.detach!(Repo, :segment_manual_members, segment.id, [client_id])"
+    "from m in subquery(Relations.link_query(:segment_manual_members)),",
+    "from m in subquery(Relations.link_query(:segment_manual_members)),",
+    "from sb in subquery(Relations.link_query(:segment_branches)),",
+    "from sb in subquery(Relations.link_query(:segment_branches)),",
+    "join: link in subquery(Relations.link_query(:segment_branches)),",
+    "do: Relations.link_attach!(Repo, :segment_branches, segment.id, ids)",
+    "Relations.link_attach!(Repo, :segment_manual_members, segment.id, initial_ids)",
+    "from m in subquery(Relations.link_query(:segment_manual_members)),",
+    "from m in subquery(Relations.link_query(:segment_manual_members)),",
+    "from m in subquery(Relations.link_query(:segment_manual_members)),",
+    "Relations.link_attach!(Repo, :segment_manual_members, segment.id, [client_id])",
+    "Relations.link_detach!(Repo, :segment_manual_members, segment.id, [client_id])"
   ],
   "server/lib/delivest_web/controllers/advertising/redirect_controller.ex": [
     "with {link, slug} <- Links.resolve(token),"

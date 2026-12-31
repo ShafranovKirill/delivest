@@ -82,8 +82,10 @@ test('category columns and ordering controls work from the category list', async
   }
 
   const firstRow = rows.first()
-  await firstRow.locator('[popovertarget]').click()
-  const productsLink = firstRow.locator('a[href$="/products"]')
+  const trigger = firstRow.locator('[popovertarget]')
+  const menuId = await trigger.getAttribute('popovertarget')
+  await trigger.click()
+  const productsLink = page.locator(`#${menuId}-popup [role="menuitem"][data-action-id^="category-products-link-"]`)
   await expect(productsLink).toBeVisible()
   await productsLink.click()
   const productsTable = page.locator('table[id^="category-products-"]')

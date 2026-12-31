@@ -99,7 +99,7 @@ test('network overview compares two branches without changing the working branch
     'statistics-chart-revenue-data',
   ]) {
     const detail = page.locator(`#${id}`)
-    const summary = detail.locator('summary')
+    const summary = detail.locator(':scope > summary')
     const chevron = summary.locator('.staff-disclosure-chevron')
     await expect(summary).toHaveCSS('list-style-type', 'none')
     await expect(chevron).toBeVisible()

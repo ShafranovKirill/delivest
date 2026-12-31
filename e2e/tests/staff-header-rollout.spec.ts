@@ -41,6 +41,8 @@ test('staff page navigation and actions are present in the initial HTML', async 
   try {
     const page = await context.newPage()
     await page.goto(`${adminUrl}/staff/branches/${branchSlug}/edit`)
+    await expect(page.locator('#settings-navigation [aria-current="page"]')).toHaveCount(1)
+    await page.locator('#staff-title-picker > summary').click()
     await expect(page.locator('#settings-navigation [aria-current="page"]')).toBeVisible()
     await expectPageFrame(page, 'Настройки филиала')
 

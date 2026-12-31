@@ -2,8 +2,8 @@
 import Ecto.Query
 
 alias Delivest.Identity.Branch
+alias Delivest.Net
 alias Delivest.Net.Product
-alias Delivest.Relations.Demo
 alias Delivest.Repo
 
 rewards = [
@@ -44,7 +44,7 @@ branch =
 ids = Enum.map(rewards, &elem(&1, 0))
 
 products =
-  Demo.active_products(Repo, branch.id, ids)
+  Net.demo_active_products(Repo, branch.id, ids)
   |> Map.new(&{&1.id, &1})
 
 for {id, name, _stars} <- rewards do

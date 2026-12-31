@@ -93,7 +93,7 @@ test('dashboard retains saved widgets after network navigation and adapts withou
   await page.locator('[data-phx-main].phx-connected').waitFor()
   await expect(page.getByRole('heading', { level: 1, name: 'Обзор сети' })).toBeVisible()
   await expect(page.locator('#network-branches-detail')).toBeVisible()
-  await page.locator('#network-branches-detail summary').click()
+  await page.locator('#network-branches-detail > summary').click()
   await expect(page.locator('#network-sales-branches').getByRole('cell', { name: 'E2E', exact: true })).toBeVisible()
   await expect.poll(() => page.locator('#network-sales-branches').evaluate(table =>
     Array.from(table.querySelectorAll('tbody td')).filter(cell =>

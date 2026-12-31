@@ -184,8 +184,8 @@ test('advertising redirect, verified phone, checkout and OMS completion preserve
   await expect(admin.locator('#network-comparison-panel')).toBeVisible()
   await admin.locator('#network-compare-left').selectOption({ label: 'E2E' })
   await expect(admin.locator('#network-compare-left option:checked')).toHaveText('E2E')
-  await expect(admin.locator('#network-comparison-results tbody tr')).toHaveCount(2)
-  await expect(admin.locator('#network-comparison-results tbody tr').filter({
+  await expect(admin.locator('#network-comparison-results tr')).toHaveCount(2)
+  await expect(admin.locator('#network-comparison-results tr').filter({
     has: admin.getByRole('cell', { name: /^(Филиал )?E2E$/ }),
   }))
     .toBeVisible()

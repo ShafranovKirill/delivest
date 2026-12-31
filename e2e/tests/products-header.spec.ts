@@ -30,7 +30,7 @@ async function expectSectionPage(page: Page, section: Section) {
   const selected = nav.locator(`#sidebar-product-section-tab-${section.key}`)
 
   if ((page.viewportSize()?.width ?? 1440) < 640) {
-    await expect(page.getByRole('banner').getByRole('heading', { name: 'Меню' })).toBeVisible()
+    await expect(page.locator('#staff-header-page-title')).toBeVisible()
     const sectionNav = page.getByRole('banner').getByRole('navigation', { name: 'Разделы страницы' })
     await expect(sectionNav.getByRole('link')).toHaveCount(sections.length + 1)
     await expect(sectionNav.getByRole('link', { name: section.title, exact: true })).toHaveAttribute('aria-current', 'page')
