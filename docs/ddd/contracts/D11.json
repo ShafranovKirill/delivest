@@ -1591,21 +1591,21 @@
       "repo": "server",
       "owner": "Segments",
       "reason": "Dispatch only for_segment/1 to registered Marketing.SegmentImpact.",
-      "review": "D11 static review against b8dee395. lib/delivest/segments/policy_impact.ex only. See docs/ddd/D11.md.",
+      "review": "D11 static review plus CI DDD graph report for manual Checks 53145272244. Registered segment impact dispatch only.",
       "denial": "Reject a second occurrence beyond the bound, another caller, changed target, moved module or altered expression.",
       "calls": [
         {
           "signature": {
-            "arity": 1,
-            "fingerprint": "087e0b6dd65c5b862b3fd8f93055ac68af3ed3a33a39549dc7152f859978486c",
-            "function": "for_segment",
-            "kind": "dynamic_call",
-            "module": "Delivest.Segments.PolicyImpact",
             "path": "lib/delivest/segments/policy_impact.ex",
-            "target": "apply/3"
+            "module": "Delivest.Segments.PolicyImpact",
+            "function": "for_segment",
+            "arity": 1,
+            "kind": "dynamic_call",
+            "target": "dynamic:module.for_segment/1",
+            "fingerprint": "4e6b036eccaf6bc71747993b99c6f8b4c314c5617d4749d135d7d300268f4617"
           },
           "max_total": 1,
-          "evidence": "apply(\n  :delivest\n  |> Application.fetch_env!(:segments_policy_impact),\n  :for_segment,\n  [segment_id]\n)"
+          "evidence": "module.for_segment(segment_id)"
         }
       ]
     }
