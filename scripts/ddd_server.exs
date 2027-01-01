@@ -54,6 +54,13 @@ defmodule DddServer do
     registrations = events |> Enum.filter(&(&1["kind"] == "registration")) |> Enum.map(& &1["target"]) |> MapSet.new()
     expected = MapSet.new(["Delivest.Payments.OrderSubscriber", "Delivest.Fiscal.OrderSubscriber", "Delivest.Oms.Orders.Notifier"])
     assert(registrations == expected, "event registration target lost or conflated")
+    ports = scan_source("""
+    import Config
+    config :delivest, http_journal: Delivest.Integrations.Journal
+    config :delivest, http_journal: Delivest.Unexpected
+    """, "config/ports.exs")
+    assert(for(%{"kind" => "registration", "target" => target} <- ports, do: target) ==
+      ["Delivest.Integrations.Journal", "Delivest.Unexpected"], "journal replacement lost")
     empty_events = scan_source("import Config\nconfig :delivest, event_subscribers: []", "config/empty_events.exs")
     assert(Enum.all?(empty_events, &(&1["kind"] != "registration")), "empty event registration invented")
     IO.puts("ddd_server selftest ok")
@@ -131,7 +138,9 @@ defmodule DddServer do
       record(ctx, meta, "config_worker", target, {key, meta, [value]})
     end
     registrations = for list <- args, is_list(list), {key, value} <- list,
-                        key in [:event_subscribers, :event_delivery_replay],
+                        key in [:event_subscribers, :event_delivery_replay, :http_journal, :http_journal_mask,
+                                :catalog_channels, :stops_channels, :integration_endpoint, :integration_seo_origin,
+                                :integration_advertising_destination, :integration_gettext_backend],
                         target <- aliases_in(value, ctx) do
       record(ctx, meta, "registration", target, {key, meta, [value]})
     end

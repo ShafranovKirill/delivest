@@ -179,11 +179,12 @@
         "frontpad_stop_refresh_states": "lib/delivest/integrations/crm/frontpad_stop_refresh/state.ex"
       },
       "evidence": [
-        "lib/delivest/integrations/crm/commands.ex:11"
+        "lib/delivest/integrations/crm/commands.ex:11",
+        "docs/ddd/D10.md"
       ],
       "status": "review",
-      "physical_writers": [],
-      "write_entries": []
+      "physical_writers": ["Integrations.Crm.Commands", "Integrations.Crm.Catalog", "Integrations.Crm.FrontpadStopRefresh"],
+      "write_entries": ["Commands.enqueue/4", "Commands.claim/1", "Commands.finish/4", "Commands.resolve/5", "Catalog.refresh/2", "Catalog.refresh/3", "FrontpadStopRefresh.put_state/2"]
     },
     {
       "owner": "Cart",
@@ -502,11 +503,12 @@
         "zvonok_settings": "lib/delivest/integrations/zvonok/settings.ex"
       },
       "evidence": [
-        "lib/delivest/integrations/inbox.ex:20"
+        "lib/delivest/integrations/inbox.ex",
+        "docs/ddd/D10.md"
       ],
       "status": "review",
-      "physical_writers": [],
-      "write_entries": []
+      "physical_writers": ["Integrations.Inbox (integration_inbox)", "Integrations.Journal (integration_requests)"],
+      "write_entries": ["Integrations.Inbox.accept/4", "Integrations.Inbox.processed/1", "Integrations.Inbox.retrying/2", "Integrations.Inbox.failed/2", "Integrations.Inbox.prune/1"]
     },
     {
       "owner": "Logs",
@@ -689,7 +691,7 @@
       "status": "review",
       "physical_writers": [
         "Delivest.Oms.Orders.Create.insert/3 (order and lines), OrderNumber.next/3 (counter)",
-        "Delivest.Integrations.Crm SQL UPDATE (orders.crm fields)",
+        "Delivest.Oms.Orders.mark_crm_route_changed/4 (orders.crm fields)",
         "Delivest.Oms.Orders.DeliveryFacts.promise/4",
         "Delivest.Oms.Orders.DeliveryFacts.actual/5",
         "Delivest.Oms.Orders.StatusChange.persist/5"
@@ -699,6 +701,7 @@
         "Delivest.Oms.Orders.Create.insert/3",
         "Delivest.Oms.Orders.Create.advance/3",
         "Orders.advance_order/4",
+        "Oms.mark_crm_route_changed/4",
         "Orders.DeliveryFacts.promise/4",
         "Orders.DeliveryFacts.actual/5"
       ]
@@ -918,9 +921,9 @@
       ],
       "owner": "Orders",
       "rule": "CRM chooses stale routes; Orders rechecks pending, branch, IDs and live SyncWorker in same transaction",
-      "current_writer": "Delivest.Integrations.Crm",
-      "evidence": "lib/delivest/integrations/crm.ex:466",
-      "status": "review"
+      "current_writer": "Delivest.Oms.Orders.mark_crm_route_changed/4 and update_order_crm/2",
+      "evidence": "lib/delivest/oms/orders.ex",
+      "status": "implemented_pending_ci"
     },
     {
       "table": "orders",
@@ -999,13 +1002,21 @@
       "implementation": "Events.DeliverWorker.perform/1 resolves the persisted key via Events.Registry and invokes Events.Subscriber callbacks."
     },
     {
-      "name": "Integrations.accept/4",
+      "name": "Integrations.Inbox.accept/4",
       "consumers": [
         "provider callbacks"
       ],
-      "dto": "provider, event id, scope, payload -> inbox id and job",
-      "trust": "verify provider signature and scope before accept",
-      "status": "proposed"
+      "dto": "provider, event id, scope, payload -> accepted with job or duplicate",
+      "trust": "verified adapter only, reject incompatible scope before acknowledging a duplicate",
+      "status": "implemented_pending_ci",
+      "implementation": "Delivest.Integrations.Inbox.accept/4"
+    },
+    {
+      "name": "Oms.mark_crm_route_changed/4",
+      "consumers": ["Integrations.Crm.cancel_stale_jobs/3"],
+      "dto": "branch UUID, stale order IDs, SyncWorker name, fixed alert -> changed order IDs",
+      "trust": "CRM settings transaction after generation check and job cancellation",
+      "status": "implemented_pending_ci"
     },
     {
       "name": "Payments.OrderSubscriber.prepare_delivery/1",
@@ -1553,7 +1564,7 @@
       "id": 4,
       "stage": "D10",
       "owner": "Orders",
-      "current": "Delivest.Integrations.Crm.cancel_stale_jobs/3 SQL UPDATE",
+      "current": "Delivest.Oms.Orders.mark_crm_route_changed/4",
       "tables": [
         "orders"
       ],
@@ -1567,8 +1578,8 @@
       ],
       "denial": "live worker or branch B leaves row and audit unchanged",
       "evidence": [
-        "server/lib/delivest/integrations/crm.ex:466",
-        "docs/ddd/D00.md:14"
+        "server/lib/delivest/oms/orders.ex",
+        "docs/ddd/D10.md"
       ]
     },
     {
