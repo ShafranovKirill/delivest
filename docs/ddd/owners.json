@@ -601,9 +601,13 @@
       ],
       "status": "review",
       "physical_writers": [
-        "Delivest.Fiscal.after_result/1 (order_payments.fiscalized_by)"
+        "Delivest.Fiscal.after_result/1 (order_payments.fiscalized_by)",
+        "Delivest.Payments.Online.Capture (order_payments.details.release_intent and released)"
       ],
-      "write_entries": []
+      "write_entries": [
+        "Delivest.Payments.Online.Capture.prepare_release/2",
+        "Delivest.Payments.Online.Capture.finish_release/3"
+      ]
     },
     {
       "owner": "Popular",
@@ -864,6 +868,33 @@
       "dto": "provider, event id, scope, payload -> inbox id and job",
       "trust": "verify provider signature and scope before accept",
       "status": "proposed"
+    },
+    {
+      "name": "Payments.OrderSubscriber.prepare_delivery/1",
+      "consumers": [
+        "Events.DeliverWorker"
+      ],
+      "dto": "event -> release claim and transient settings or delivery outcome",
+      "trust": "internal payments delivery only; verify persisted intent under lock before applying results",
+      "status": "D01"
+    },
+    {
+      "name": "Payments.OrderSubscriber.request_release/2",
+      "consumers": [
+        "Events.DeliverWorker"
+      ],
+      "dto": "claim, transient settings -> provider observation outside transaction",
+      "trust": "internal payments delivery only; verify persisted intent under lock before applying results",
+      "status": "D01"
+    },
+    {
+      "name": "Payments.OrderSubscriber.finish_release/3",
+      "consumers": [
+        "Events.DeliverWorker"
+      ],
+      "dto": "event, claim, observation -> continue, busy or retry",
+      "trust": "internal payments delivery only; verify persisted intent under lock before applying results",
+      "status": "D01"
     }
   ],
   "inventory_rules": {
@@ -1060,17 +1091,19 @@
         "payment_capture_attempts",
         "order_payments"
       ],
-      "transaction": "DeliverWorker locks delivery; capture HTTP between transactions; cancelled payment with external_id and unreleased state calls get_payment and possibly cancel under transaction; paid online uses refund_left",
+      "transaction": "Events holds aggregate/subscriber lock for local phases. Payments locks order then payment, commits release_intent before HTTP, rechecks claim and payment under fresh locks. Capture and refund retain their own paths.",
       "events": [
         "delivery retry",
         "capture/cancel/refund result"
       ],
-      "denial": "lost cancel response, two workers and release_not_confirmed need repeat-safe reconciliation",
+      "denial": "foreign ID or shop, stale token, lost cancel response and duplicate workers; delivery must not accept an unverified cancellation",
       "evidence": [
         "server/lib/delivest/events/deliver_worker.ex:20",
         "server/lib/delivest/payments/order_subscriber.ex:27",
         "server/lib/delivest/payments/online.ex:329",
-        "docs/ddd/D00.md:17"
+        "docs/ddd/D00.md:17",
+        "server/test/delivest/events_remote_recovery_test.exs",
+        "docs/ddd/D01.md"
       ]
     }
   ]

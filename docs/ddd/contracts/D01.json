@@ -1,0 +1,2424 @@
+{
+  "stage": "D01",
+  "groups": [
+    {
+      "repo": "server",
+      "owner": "Events",
+      "reason": "D01 release recovery; Events delivery orchestration. Exact additions in lib/delivest/events/deliver_worker.ex.",
+      "review": "D01 static AST review against server HEAD before commit. Scoped to release preparation, remote request and locked finalization; no capture or refund changes.",
+      "denial": "Any new path, module, function, arity, kind, target, AST fingerprint or occurrence beyond the bound; pre-existing signature growth is always denied.",
+      "calls": [
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "74323d35fe2756ffd39053df55d67c87b350d19dcefab75881256f74ce3424c9",
+            "function": "deliver",
+            "kind": "imported_call",
+            "module": "Delivest.Events.DeliverWorker",
+            "path": "lib/delivest/events/deliver_worker.ex",
+            "target": "deliver_release/5"
+          },
+          "max_total": 1,
+          "evidence": "L48: deliver_release(id, key, module, claim, settings)"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "86d053d381db87af377cd8b64bf575afc76f2a9279b0a1848d207f3d76d92924",
+            "function": "locked_delivery",
+            "kind": "imported_call",
+            "module": "Delivest.Events.DeliverWorker",
+            "path": "lib/delivest/events/deliver_worker.ex",
+            "target": "if/2"
+          },
+          "max_total": 1,
+          "evidence": "L128: if locked? do\n  delivery =\n    Repo.get_by(Delivery, event_id: event.id, subscriber: key) ||\n      bridge_legacy_delivery(event, key)\n\n  case delivery.status do\n    status when sta"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "c2333d728b0409e289de76766616c9597cafd255faf3d53336754273cf401032",
+            "function": "locked_delivery",
+            "kind": "imported_call",
+            "module": "Delivest.Events.DeliverWorker",
+            "path": "lib/delivest/events/deliver_worker.ex",
+            "target": "if/2"
+          },
+          "max_total": 1,
+          "evidence": "L141: if predecessor_pending?(event, key) do\n  :busy\nelse\n  case handler.(event) do\n    :ok -> acknowledge(event, key)\n    {:capture, _, _, _} = capture -> capture\n    {:release, _, _} ="
+        },
+        {
+          "signature": {
+            "arity": 5,
+            "fingerprint": "0f3b8b5f3b57fcb5bf8486e5122dbcdafb3bf20d3da0d1bb1af2dd8501589a9d",
+            "function": "deliver_release",
+            "kind": "imported_call",
+            "module": "Delivest.Events.DeliverWorker",
+            "path": "lib/delivest/events/deliver_worker.ex",
+            "target": "delivery_result/4"
+          },
+          "max_total": 1,
+          "evidence": "L63: delivery_result(other, id, key, module)"
+        },
+        {
+          "signature": {
+            "arity": 5,
+            "fingerprint": "3c88d9da9afa071980dea926164c6dbc0e15875f31cfe87d5f591aca5b84cc31",
+            "function": "deliver_release",
+            "kind": "command",
+            "module": "Delivest.Events.DeliverWorker",
+            "path": "lib/delivest/events/deliver_worker.ex",
+            "target": "Delivest.Payments.OrderSubscriber.request_release/2"
+          },
+          "max_total": 1,
+          "evidence": "L59: OrderSubscriber.request_release(claim, settings)"
+        },
+        {
+          "signature": {
+            "arity": 5,
+            "fingerprint": "71254ce862b5dcd8b62236ed42989b041b574f3a0316e845b273f257eded91ee",
+            "function": "deliver_release",
+            "kind": "imported_call",
+            "module": "Delivest.Events.DeliverWorker",
+            "path": "lib/delivest/events/deliver_worker.ex",
+            "target": "deliver/3"
+          },
+          "max_total": 1,
+          "evidence": "L62: deliver(id, key, module)"
+        },
+        {
+          "signature": {
+            "arity": 5,
+            "fingerprint": "8062f3e1637c0ad926e880734f1c3319d310be1f0fa969a7e6b1d46acc4b6afe",
+            "function": "deliver_release",
+            "kind": "command",
+            "module": "Delivest.Events.DeliverWorker",
+            "path": "lib/delivest/events/deliver_worker.ex",
+            "target": "Delivest.Payments.OrderSubscriber.finish_release/3"
+          },
+          "max_total": 1,
+          "evidence": "L61: OrderSubscriber.finish_release(&1, claim, remote)"
+        },
+        {
+          "signature": {
+            "arity": 5,
+            "fingerprint": "db10b0e2b5fa1ef76ebced5838818c71961e1202a54923b1470f63aa04ef7236",
+            "function": "deliver_release",
+            "kind": "imported_call",
+            "module": "Delivest.Events.DeliverWorker",
+            "path": "lib/delivest/events/deliver_worker.ex",
+            "target": "delivery_transaction/4"
+          },
+          "max_total": 1,
+          "evidence": "L61: delivery_transaction(id, key, &OrderSubscriber.finish_release(&1, claim, remote), 15000)"
+        }
+      ]
+    },
+    {
+      "repo": "server",
+      "owner": "Payments",
+      "reason": "D01 release recovery; Payments release adapter. Exact additions in lib/delivest/payments/online.ex.",
+      "review": "D01 static AST review against server HEAD before commit. Scoped to release preparation, remote request and locked finalization; no capture or refund changes.",
+      "denial": "Any new path, module, function, arity, kind, target, AST fingerprint or occurrence beyond the bound; pre-existing signature growth is always denied.",
+      "calls": [
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "19a85c862dac29a26cb5ba2231feb12700fac83693f54c3820f0247d7fd2712b",
+            "function": "lock_payment",
+            "kind": "imported_call",
+            "module": "Delivest.Payments.Online.Capture",
+            "path": "lib/delivest/payments/online.ex",
+            "target": "in/2"
+          },
+          "max_total": 1,
+          "evidence": "L571: p in Payment"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "46984ea28a09685e07e86905fd0a5e7f97ab5c7a33e73ba7e6dcc3313e6b529e",
+            "function": "release",
+            "kind": "command",
+            "module": "Delivest.Payments.Online.Capture",
+            "path": "lib/delivest/payments/online.ex",
+            "target": "Delivest.Repo.transaction/1"
+          },
+          "max_total": 1,
+          "evidence": "L504: Repo.transaction(fn ->\n  finish_release(nil, claim, result)\nend)"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "4ba8827482b3af83514bf0fb0ba28a0c6efee9e38b519df4f22ad6ca56c5cd75",
+            "function": "lock_order",
+            "kind": "imported_call",
+            "module": "Delivest.Payments.Online.Capture",
+            "path": "lib/delivest/payments/online.ex",
+            "target": "in/2"
+          },
+          "max_total": 1,
+          "evidence": "L568: o in Order"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "561e777ec46a737c6eb284a30d4978a9f61c0c8b0ac904057a240a2898d9b762",
+            "function": "lock_order",
+            "kind": "read",
+            "module": "Delivest.Payments.Online.Capture",
+            "path": "lib/delivest/payments/online.ex",
+            "target": "Delivest.Repo.one!/1"
+          },
+          "max_total": 1,
+          "evidence": "L568: Repo.one!(from(o in Order, where: o.id == ^id, lock: \"FOR UPDATE\"))"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "61ace1c5c8325f031c4be99cf9e6bcfa5753fe765b13c224c563711e0320f2a5",
+            "function": "lock_payment",
+            "kind": "dynamic_call",
+            "module": "Delivest.Payments.Online.Capture",
+            "path": "lib/delivest/payments/online.ex",
+            "target": "dynamic:p.id/0"
+          },
+          "max_total": 1,
+          "evidence": "L571: p.id"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "6a94e5db87f005d8587b3217c5eff27ccf7175d670324a4ab3ac6c4d862835d7",
+            "function": "release",
+            "kind": "imported_call",
+            "module": "Delivest.Payments.Online.Capture",
+            "path": "lib/delivest/payments/online.ex",
+            "target": "when/2"
+          },
+          "max_total": 1,
+          "evidence": "L507: {:ok, status} when status in [:continue, :ok]"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "70f50e01b4303ca24a01054b0858345b544fb796639ac96a59ca7413cdb4e48b",
+            "function": "release",
+            "kind": "imported_call",
+            "module": "Delivest.Payments.Online.Capture",
+            "path": "lib/delivest/payments/online.ex",
+            "target": "if/2"
+          },
+          "max_total": 1,
+          "evidence": "L493: if details[\"released\"] do\n  :ok\nelse\n  with {:ok, prepared} <-\n         Repo.transaction(fn ->\n           prepare_release(nil, payment)\n         end) do\n    case prepared do\n      "
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "7aa22be501620a686216a5998f382fc330b849f2e7be6cbffb68a4950a16b5fb",
+            "function": "lock_payment",
+            "kind": "imported_call",
+            "module": "Delivest.Payments.Online.Capture",
+            "path": "lib/delivest/payments/online.ex",
+            "target": "from/2"
+          },
+          "max_total": 1,
+          "evidence": "L571: from(p in Payment, where: p.id == ^id, lock: \"FOR UPDATE\")"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "a9b6829314b6b0bd714de054b024b1f96a83b14c2ce2bf38f3915c33f2f2444f",
+            "function": "lock_order",
+            "kind": "imported_call",
+            "module": "Delivest.Payments.Online.Capture",
+            "path": "lib/delivest/payments/online.ex",
+            "target": "from/2"
+          },
+          "max_total": 1,
+          "evidence": "L568: from(o in Order, where: o.id == ^id, lock: \"FOR UPDATE\")"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "ada2faf21e44c7767e8b0140e9cb5cfe731bdf20b585cdfa65043ca34200cbdd",
+            "function": "lock_order",
+            "kind": "dynamic_call",
+            "module": "Delivest.Payments.Online.Capture",
+            "path": "lib/delivest/payments/online.ex",
+            "target": "dynamic:o.id/0"
+          },
+          "max_total": 1,
+          "evidence": "L568: o.id"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "bf1cc040dac3085c2f1b57cd66f3b08847b58a3a86b058ca0bd984944bf0e16e",
+            "function": "release",
+            "kind": "imported_call",
+            "module": "Delivest.Payments.Online.Capture",
+            "path": "lib/delivest/payments/online.ex",
+            "target": "request_release/2"
+          },
+          "max_total": 1,
+          "evidence": "L502: request_release(claim, settings)"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "e95c28d77408379d4dfb818cfdd570676e99e001fe5c1f351a8a36c4db3f69bd",
+            "function": "release",
+            "kind": "command",
+            "module": "Delivest.Payments.Online.Capture",
+            "path": "lib/delivest/payments/online.ex",
+            "target": "Delivest.Repo.transaction/1"
+          },
+          "max_total": 1,
+          "evidence": "L497: Repo.transaction(fn ->\n  prepare_release(nil, payment)\nend)"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "f4d307d91406de45cb8d58cebcddd2b66a186e3b4504b52619c6d6d51052fb75",
+            "function": "release",
+            "kind": "imported_call",
+            "module": "Delivest.Payments.Online.Capture",
+            "path": "lib/delivest/payments/online.ex",
+            "target": "prepare_release/2"
+          },
+          "max_total": 1,
+          "evidence": "L498: prepare_release(nil, payment)"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "fad8bb43fc45603341ead3bdfbcdd204943e98f8cf771d201f273551d8d09e6c",
+            "function": "lock_payment",
+            "kind": "read",
+            "module": "Delivest.Payments.Online.Capture",
+            "path": "lib/delivest/payments/online.ex",
+            "target": "Delivest.Repo.one!/1"
+          },
+          "max_total": 1,
+          "evidence": "L571: Repo.one!(from(p in Payment, where: p.id == ^id, lock: \"FOR UPDATE\"))"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "fb45d4990001a1c8609cfd151f00dccf3fe60f63e8864eb1f92c08f0c2a707e4",
+            "function": "release",
+            "kind": "imported_call",
+            "module": "Delivest.Payments.Online.Capture",
+            "path": "lib/delivest/payments/online.ex",
+            "target": "finish_release/3"
+          },
+          "max_total": 1,
+          "evidence": "L505: finish_release(nil, claim, result)"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "fd3bf4b801c5b22ccf4128ed64b6c94f275d169266bedc4bb8fb0250d45d6a78",
+            "function": "release",
+            "kind": "imported_call",
+            "module": "Delivest.Payments.Online.Capture",
+            "path": "lib/delivest/payments/online.ex",
+            "target": "in/2"
+          },
+          "max_total": 1,
+          "evidence": "L507: status in [:continue, :ok]"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "0349ea93c2dd4c39b3f25f64d6c61e94c1983044320a83a6f1f322a208ac3d3b",
+            "function": "prepare_release",
+            "kind": "effect",
+            "module": "Delivest.Payments.Online.Capture",
+            "path": "lib/delivest/payments/online.ex",
+            "target": "Elixir.Access.get/2"
+          },
+          "max_total": 1,
+          "evidence": "L366: intent[\"idempotency_key\"]"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "08dad243b0f079cb2ec6fb3297ce4acb5760a27afd756e35b12ac51dc2a056f8",
+            "function": "prepare_release",
+            "kind": "imported_call",
+            "module": "Delivest.Payments.Online.Capture",
+            "path": "lib/delivest/payments/online.ex",
+            "target": "or/2"
+          },
+          "max_total": 1,
+          "evidence": "L350: event.aggregate_id != order.id or order.status != :cancelled or\n  not is_nil(order.deleted_at)"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "0aedff8bd306627792b671dfe248f8fd234a98a1f1f4dd90fe5b04ad61d3360a",
+            "function": "prepare_release",
+            "kind": "effect",
+            "module": "Delivest.Payments.Online.Capture",
+            "path": "lib/delivest/payments/online.ex",
+            "target": "Elixir.Access.get/2"
+          },
+          "max_total": 1,
+          "evidence": "L344: payment.details[\"released\"]"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "0bb04c442aa1266d098f0dd19b257e31d26e5f16adfe975eed6232907e764f97",
+            "function": "validate_release_result",
+            "kind": "imported_call",
+            "module": "Delivest.Payments.Online.Capture",
+            "path": "lib/delivest/payments/online.ex",
+            "target": "or/2"
+          },
+          "max_total": 1,
+          "evidence": "L531: remote[\"status\"] != \"pending\" or {:error, :release_not_confirmed}"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "0d1d945e5207921db8b83ffee8b634efe63e0bfa3199afece45dae3b600e2145",
+            "function": "prepare_release",
+            "kind": "imported_call",
+            "module": "Delivest.Payments.Online.Capture",
+            "path": "lib/delivest/payments/online.ex",
+            "target": "key/2"
+          },
+          "max_total": 2,
+          "evidence": "L366: key(payment, \"cancel\")"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "0ec6f4ff57dc7a18af5eaf2310c7396f2889d3eb72b543f90527f8dc08cb370f",
+            "function": "request_release",
+            "kind": "command",
+            "module": "Delivest.Payments.Online.Capture",
+            "path": "lib/delivest/payments/online.ex",
+            "target": "Delivest.Payments.Online.Response.normalize_payment/2"
+          },
+          "max_total": 1,
+          "evidence": "L400: Response.normalize_payment(remote, id)"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "1010058a3ad4bb484ddb96d12078dd49406089f1bd86be9898c921805bc47ad4",
+            "function": "prepare_release",
+            "kind": "dynamic_call",
+            "module": "Delivest.Payments.Online.Capture",
+            "path": "lib/delivest/payments/online.ex",
+            "target": "dynamic:payment.provider/0"
+          },
+          "max_total": 1,
+          "evidence": "L347: payment.provider"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "11d317a777f0b404cefbefd1e3dddb003b7f2e273ac34be2253678b0f3b9efca",
+            "function": "prepare_release",
+            "kind": "imported_call",
+            "module": "Delivest.Payments.Online.Capture",
+            "path": "lib/delivest/payments/online.ex",
+            "target": "is_nil/1"
+          },
+          "max_total": 1,
+          "evidence": "L349: is_nil(event)"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "13de445db2c6fb2db08a99cfce66b93e386bb9fe3097f4a693e6953fa46542e6",
+            "function": "prepare_release",
+            "kind": "imported_call",
+            "module": "Delivest.Payments.Online.Capture",
+            "path": "lib/delivest/payments/online.ex",
+            "target": "||/2"
+          },
+          "max_total": 2,
+          "evidence": "L365: payment.details[\"hold_amount\"] || payment.amount"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "149e726ee82cfba19a6f3b4b2c68be9054d322bfad4519b73e6486a467ebd09f",
+            "function": "prepare_release",
+            "kind": "dynamic_call",
+            "module": "Delivest.Payments.Online.Capture",
+            "path": "lib/delivest/payments/online.ex",
+            "target": "dynamic:order.status/0"
+          },
+          "max_total": 1,
+          "evidence": "L350: order.status"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "1bd1e1d04d03c079673cbd9e0492eacc536d9cc42444a4e8e2cc679f66ffb22b",
+            "function": "prepare_release",
+            "kind": "dynamic_call",
+            "module": "Delivest.Payments.Online.Capture",
+            "path": "lib/delivest/payments/online.ex",
+            "target": "dynamic:snapshot.order_id/0"
+          },
+          "max_total": 1,
+          "evidence": "L337: snapshot.order_id"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "1f96112637fadb4a5e1e50b0a468bc4c5a15c5ac1544d363297df7c7d4e3eaf8",
+            "function": "request_release",
+            "kind": "effect",
+            "module": "Delivest.Payments.Online.Capture",
+            "path": "lib/delivest/payments/online.ex",
+            "target": "Elixir.Access.get/2"
+          },
+          "max_total": 1,
+          "evidence": "L402: remote[\"status\"]"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "1f96112637fadb4a5e1e50b0a468bc4c5a15c5ac1544d363297df7c7d4e3eaf8",
+            "function": "validate_release_result",
+            "kind": "effect",
+            "module": "Delivest.Payments.Online.Capture",
+            "path": "lib/delivest/payments/online.ex",
+            "target": "Elixir.Access.get/2"
+          },
+          "max_total": 1,
+          "evidence": "L531: remote[\"status\"]"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "1f96112637fadb4a5e1e50b0a468bc4c5a15c5ac1544d363297df7c7d4e3eaf8",
+            "function": "verify_release_remote",
+            "kind": "effect",
+            "module": "Delivest.Payments.Online.Capture",
+            "path": "lib/delivest/payments/online.ex",
+            "target": "Elixir.Access.get/2"
+          },
+          "max_total": 1,
+          "evidence": "L538: remote[\"status\"]"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "27a0c8fca489b5f44e27db669ed8eb6b143cf6746316af4bf7b9c7d672923feb",
+            "function": "prepare_release",
+            "kind": "imported_call",
+            "module": "Delivest.Payments.Online.Capture",
+            "path": "lib/delivest/payments/online.ex",
+            "target": "or/2"
+          },
+          "max_total": 1,
+          "evidence": "L364: intent[\"external_id\"] != payment.external_id or\n  intent[\"amount\"] != payment.amount or intent[\"shop_id\"] != settings.shop_id or\n  intent[\"order_id\"] != order.id or\n  intent[\"hold_"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "297fdd42a5cc7087432c01b2db454c44d7e7b53fd5218f5fd0f1be12b1757998",
+            "function": "prepare_release",
+            "kind": "dynamic_call",
+            "module": "Delivest.Payments.Online.Capture",
+            "path": "lib/delivest/payments/online.ex",
+            "target": "dynamic:event.id/0"
+          },
+          "max_total": 1,
+          "evidence": "L380: event.id"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "2f262a8a9529e842ae7cc258e870c904accbd1f1e0c6eb96265a4168e3aafcc2",
+            "function": "prepare_release",
+            "kind": "dynamic_call",
+            "module": "Delivest.Payments.Online.Capture",
+            "path": "lib/delivest/payments/online.ex",
+            "target": "dynamic:order.deleted_at/0"
+          },
+          "max_total": 1,
+          "evidence": "L351: order.deleted_at"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "322c57c32cf4f93fb61de104db32eaca8fce79ce76e1d5600ee4ccf9b5b744f8",
+            "function": "prepare_release",
+            "kind": "imported_call",
+            "module": "Delivest.Payments.Online.Capture",
+            "path": "lib/delivest/payments/online.ex",
+            "target": "lease_active?/2"
+          },
+          "max_total": 1,
+          "evidence": "L358: lease_active?(intent[\"lease_until\"], now)"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "331531581fd87a5b13c3876ae2510c4f81cc206d42d66688436d37dc3b3f417e",
+            "function": "prepare_release",
+            "kind": "imported_call",
+            "module": "Delivest.Payments.Online.Capture",
+            "path": "lib/delivest/payments/online.ex",
+            "target": "or/2"
+          },
+          "max_total": 1,
+          "evidence": "L365: intent[\"external_id\"] != payment.external_id or\n  intent[\"amount\"] != payment.amount or intent[\"shop_id\"] != settings.shop_id or\n  intent[\"order_id\"] != order.id or\n  intent[\"hold_"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "408d3e50b4c949fb86695dd968bf381580575cf691a22ac3c41c3821f880e90c",
+            "function": "request_release",
+            "kind": "command",
+            "module": "Delivest.Payments.Online.Capture",
+            "path": "lib/delivest/payments/online.ex",
+            "target": "Delivest.Integrations.Yookassa.Api.cancel/3"
+          },
+          "max_total": 1,
+          "evidence": "L404: Api.cancel(settings, claim[\"idempotency_key\"], id)"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "410f2cac8f3e9301f2f621e2af4a749c389bc53037a2fc7ea3010d31bfa7e41b",
+            "function": "prepare_release",
+            "kind": "dynamic_call",
+            "module": "Delivest.Payments.Online.Capture",
+            "path": "lib/delivest/payments/online.ex",
+            "target": "dynamic:event.aggregate_id/0"
+          },
+          "max_total": 1,
+          "evidence": "L350: event.aggregate_id"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "41275025ec7347a76048f50a10f3d58e804a86bfda28557db40349465beb561e",
+            "function": "prepare_release",
+            "kind": "imported_call",
+            "module": "Delivest.Payments.Online.Capture",
+            "path": "lib/delivest/payments/online.ex",
+            "target": "or/2"
+          },
+          "max_total": 1,
+          "evidence": "L362: intent[\"external_id\"] != payment.external_id or\n  intent[\"amount\"] != payment.amount"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "4993e45dacede93d435f65196a804215033710a9b96e5d7b097fbc4a602bb294",
+            "function": "verify_release_remote",
+            "kind": "command",
+            "module": "Delivest.Payments.Online.Capture",
+            "path": "lib/delivest/payments/online.ex",
+            "target": "Delivest.Integrations.Yookassa.Api.parse_amount/1"
+          },
+          "max_total": 1,
+          "evidence": "L539: Api.parse_amount(remote[\"amount\"])"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "4d4632c6b19cd3b736e8ed03298f1290fa9a708ff6b0437255b111e49539697e",
+            "function": "prepare_release",
+            "kind": "dynamic_call",
+            "module": "Delivest.Payments.Online.Capture",
+            "path": "lib/delivest/payments/online.ex",
+            "target": "dynamic:payment.id/0"
+          },
+          "max_total": 1,
+          "evidence": "L386: payment.id"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "4eaa2a6ba6d08fb13d39d92e4cd17a20889c54deb79fa7c94f34c201be1a43a4",
+            "function": "prepare_release",
+            "kind": "command",
+            "module": "Delivest.Payments.Online.Capture",
+            "path": "lib/delivest/payments/online.ex",
+            "target": "Delivest.Payments.Online.Response.verify_shop/2"
+          },
+          "max_total": 1,
+          "evidence": "L354: Response.verify_shop(settings, payment)"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "4ead4e2778d19fe01b051fe64e95dd60a722e8df82dde34dc8b1ccd26d80aa5b",
+            "function": "prepare_release",
+            "kind": "dynamic_call",
+            "module": "Delivest.Payments.Online.Capture",
+            "path": "lib/delivest/payments/online.ex",
+            "target": "dynamic:settings.shop_id/0"
+          },
+          "max_total": 2,
+          "evidence": "L363: settings.shop_id"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "53d2f3a22c951f4a02c55cdb6350100244beb0a38f236e354b1d8643130d404e",
+            "function": "prepare_release",
+            "kind": "imported_call",
+            "module": "Delivest.Payments.Online.Capture",
+            "path": "lib/delivest/payments/online.ex",
+            "target": "is_nil/1"
+          },
+          "max_total": 1,
+          "evidence": "L351: is_nil(order.deleted_at)"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "5507ca53306fe5b09ab61881038159eb1e5dfdbf964c6a08b23e93df766c040d",
+            "function": "prepare_release",
+            "kind": "imported_call",
+            "module": "Delivest.Payments.Online.Capture",
+            "path": "lib/delivest/payments/online.ex",
+            "target": "&&/2"
+          },
+          "max_total": 1,
+          "evidence": "L380: event && event.id"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "56b1598ffec82cf3da4958ec3fd289c53324f6b5e0f78ad901b2442cd78b534c",
+            "function": "prepare_release",
+            "kind": "imported_call",
+            "module": "Delivest.Payments.Online.Capture",
+            "path": "lib/delivest/payments/online.ex",
+            "target": "or/2"
+          },
+          "max_total": 1,
+          "evidence": "L363: intent[\"external_id\"] != payment.external_id or\n  intent[\"amount\"] != payment.amount or intent[\"shop_id\"] != settings.shop_id or\n  intent[\"order_id\"] != order.id"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "58a54cfa3ad7d6a4424f1e0a46996a347d2701e2671f7299d246378d1db22267",
+            "function": "prepare_release",
+            "kind": "imported_call",
+            "module": "Delivest.Payments.Online.Capture",
+            "path": "lib/delivest/payments/online.ex",
+            "target": "@/1"
+          },
+          "max_total": 1,
+          "evidence": "L384: @release_lease_ms"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "5e9bafb44d8b056f7321e5046baf42f9cf9ffd1ff7d3cf20773a9862c35c6776",
+            "function": "prepare_release",
+            "kind": "command",
+            "module": "Delivest.Payments.Online.Capture",
+            "path": "lib/delivest/payments/online.ex",
+            "target": "Delivest.Integrations.Yookassa.get_settings/0"
+          },
+          "max_total": 1,
+          "evidence": "L339: Yookassa.get_settings()"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "5f78095a744bc74e24663db0f3e31705cfd1d58a9e2c10e054406210ed31b038",
+            "function": "validate_release_result",
+            "kind": "command",
+            "module": "Delivest.Payments.Online.Capture",
+            "path": "lib/delivest/payments/online.ex",
+            "target": "Delivest.Payments.Online.Response.normalize_payment/2"
+          },
+          "max_total": 1,
+          "evidence": "L529: Response.normalize_payment(remote, claim[\"external_id\"])"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "61df75bf51120ced9395097bce8486d8584f342f144f09def2c0f3e1cff954a8",
+            "function": "request_release",
+            "kind": "imported_call",
+            "module": "Delivest.Payments.Online.Capture",
+            "path": "lib/delivest/payments/online.ex",
+            "target": "validate_release_result/2"
+          },
+          "max_total": 1,
+          "evidence": "L411: validate_release_result(recovered, claim)"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "6c57745a5cb6999578d717372905b5bd67cf47d4f03409aca1401d07cc5f0dba",
+            "function": "prepare_release",
+            "kind": "effect",
+            "module": "Delivest.Payments.Online.Capture",
+            "path": "lib/delivest/payments/online.ex",
+            "target": "Elixir.Access.get/2"
+          },
+          "max_total": 2,
+          "evidence": "L365: payment.details[\"hold_amount\"]"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "7256ae036a2c771b00242129fd5048cae12ef3b45aa1871aa5ddd1d7e3da6430",
+            "function": "request_release",
+            "kind": "effect",
+            "module": "Delivest.Payments.Online.Capture",
+            "path": "lib/delivest/payments/online.ex",
+            "target": "Elixir.Access.get/2"
+          },
+          "max_total": 1,
+          "evidence": "L404: claim[\"idempotency_key\"]"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "7517874ae1f2b911f5eb51f60ab823f85e7d36db4eb44a858db7b160bfee3857",
+            "function": "prepare_release",
+            "kind": "imported_call",
+            "module": "Delivest.Payments.Online.Capture",
+            "path": "lib/delivest/payments/online.ex",
+            "target": "or/2"
+          },
+          "max_total": 1,
+          "evidence": "L347: payment.order_id != order.id or payment.provider != \"yookassa\""
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "758b9aee7d04d458dd5557cadffef88e9fb33ae52fdbbca58f8a7cb3392f40fb",
+            "function": "prepare_release",
+            "kind": "imported_call",
+            "module": "Delivest.Payments.Online.Capture",
+            "path": "lib/delivest/payments/online.ex",
+            "target": "or/2"
+          },
+          "max_total": 1,
+          "evidence": "L347: payment.order_id != order.id or payment.provider != \"yookassa\" or\n  payment.status not in [:authorized, :cancelled, :failed]"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "792e5202e535a67654e2372ba29a4006e4f1577aa217f2e82ad9215f23d403b3",
+            "function": "prepare_release",
+            "kind": "dynamic_call",
+            "module": "Delivest.Payments.Online.Capture",
+            "path": "lib/delivest/payments/online.ex",
+            "target": "dynamic:payment.status/0"
+          },
+          "max_total": 2,
+          "evidence": "L348: payment.status"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "7a8d794105436386e6009c10507028278a1451296fe83fcc3cea4af326293299",
+            "function": "prepare_release",
+            "kind": "command",
+            "module": "Delivest.Payments.Online.Capture",
+            "path": "lib/delivest/payments/online.ex",
+            "target": "Delivest.Payments.Payment.link_changeset/3"
+          },
+          "max_total": 1,
+          "evidence": "L389: Payment.link_changeset(payment, payment.external_id, %{\"release_intent\" => claim})"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "7c8a3a0fb94b2bfde65084e9dd94d45ed8c65c0e84d49e4fa5a052d303fbc309",
+            "function": "request_release",
+            "kind": "effect",
+            "module": "Delivest.Payments.Online.Capture",
+            "path": "lib/delivest/payments/online.ex",
+            "target": "Elixir.Access.get/2"
+          },
+          "max_total": 1,
+          "evidence": "L397: claim[\"external_id\"]"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "7c8a3a0fb94b2bfde65084e9dd94d45ed8c65c0e84d49e4fa5a052d303fbc309",
+            "function": "validate_release_result",
+            "kind": "effect",
+            "module": "Delivest.Payments.Online.Capture",
+            "path": "lib/delivest/payments/online.ex",
+            "target": "Elixir.Access.get/2"
+          },
+          "max_total": 1,
+          "evidence": "L529: claim[\"external_id\"]"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "7f78264468e1eb42bdaff33d3c79b78e56b2e871dc3a72d731e710dfc39a0e43",
+            "function": "prepare_release",
+            "kind": "dynamic_call",
+            "module": "Delivest.Payments.Online.Capture",
+            "path": "lib/delivest/payments/online.ex",
+            "target": "dynamic:payment.amount/0"
+          },
+          "max_total": 4,
+          "evidence": "L363: payment.amount"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "7fc7293ed60dd9cee83d6aeb21de3d1a93d6c80c478d464fe28a7b6dcf310158",
+            "function": "request_release",
+            "kind": "imported_call",
+            "module": "Delivest.Payments.Online.Capture",
+            "path": "lib/delivest/payments/online.ex",
+            "target": "validate_release_result/2"
+          },
+          "max_total": 1,
+          "evidence": "L406: validate_release_result(cancelled, claim)"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "868653cb7b85d744d42ab839171447caa9b7654708a24489d03cc9b701bf985f",
+            "function": "prepare_release",
+            "kind": "dynamic_call",
+            "module": "Delivest.Payments.Online.Capture",
+            "path": "lib/delivest/payments/online.ex",
+            "target": "dynamic:order.id/0"
+          },
+          "max_total": 4,
+          "evidence": "L347: order.id"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "8bf391645e555e1042aaad1f6b27e04d561e2bdb3471765fb3a645eda5efa402",
+            "function": "prepare_release",
+            "kind": "imported_call",
+            "module": "Delivest.Payments.Online.Capture",
+            "path": "lib/delivest/payments/online.ex",
+            "target": "||/2"
+          },
+          "max_total": 1,
+          "evidence": "L371: intent ||\n  %{\n    \"idempotency_key\" => key(payment, \"cancel\"),\n    \"external_id\" => payment.external_id,\n    \"amount\" => payment.amount,\n    \"hold_amount\" => payment.details[\"hold"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "8de36d457b3ea46cd773dd707d046334df84ba97543d5bad0a3535c789b2fc4c",
+            "function": "prepare_release",
+            "kind": "imported_call",
+            "module": "Delivest.Payments.Online.Capture",
+            "path": "lib/delivest/payments/online.ex",
+            "target": "&&/2"
+          },
+          "max_total": 1,
+          "evidence": "L361: intent &&\n  (intent[\"external_id\"] != payment.external_id or\n     intent[\"amount\"] != payment.amount or intent[\"shop_id\"] != settings.shop_id or\n     intent[\"order_id\"] != order.id"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "8ef62cb249f41c048452608f133b3addc3e4095fc3b4a06d1e3e62a5ac4b4637",
+            "function": "prepare_release",
+            "kind": "effect",
+            "module": "Delivest.Payments.Online.Capture",
+            "path": "lib/delivest/payments/online.ex",
+            "target": "Elixir.Access.get/2"
+          },
+          "max_total": 1,
+          "evidence": "L364: intent[\"order_id\"]"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "921a3bef9423f87c8a733a7a703ff30d8820251feedfdeaeb2a90b18c7cd445a",
+            "function": "prepare_release",
+            "kind": "effect",
+            "module": "Delivest.Payments.Online.Capture",
+            "path": "lib/delivest/payments/online.ex",
+            "target": "Elixir.Access.get/2"
+          },
+          "max_total": 1,
+          "evidence": "L365: intent[\"hold_amount\"]"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "93a0c46af842599582947c04423e924d5d85e875c31446bf8ffe4cd35070514a",
+            "function": "prepare_release",
+            "kind": "effect",
+            "module": "Delivest.Payments.Online.Capture",
+            "path": "lib/delivest/payments/online.ex",
+            "target": "Elixir.Access.get/2"
+          },
+          "max_total": 2,
+          "evidence": "L357: intent[\"lease_until\"]"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "962d1372ce5440b8d188a967489e979b75b6fb06fc2c918870150e594a139265",
+            "function": "prepare_release",
+            "kind": "dynamic_call",
+            "module": "Delivest.Payments.Online.Capture",
+            "path": "lib/delivest/payments/online.ex",
+            "target": "dynamic:payment.details/0"
+          },
+          "max_total": 4,
+          "evidence": "L340: payment.details"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "96867b0f12b07a59b025be3105a5efc0781a85f4d0ed7a41d027585b39cc7a05",
+            "function": "prepare_release",
+            "kind": "effect",
+            "module": "Delivest.Payments.Online.Capture",
+            "path": "lib/delivest/payments/online.ex",
+            "target": "Map.put/3"
+          },
+          "max_total": 1,
+          "evidence": "L380: Map.put(\n  intent ||\n    %{\n      \"idempotency_key\" => key(payment, \"cancel\"),\n      \"external_id\" => payment.external_id,\n      \"amount\" => payment.amount,\n      \"hold_amount\" => "
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "9795281720c3e25a3931e689c873f2eadc93f271a04ace9cc810f271a0f15c79",
+            "function": "prepare_release",
+            "kind": "imported_call",
+            "module": "Delivest.Payments.Online.Capture",
+            "path": "lib/delivest/payments/online.ex",
+            "target": "or/2"
+          },
+          "max_total": 1,
+          "evidence": "L351: event.aggregate_id != order.id or order.status != :cancelled or\n  not is_nil(order.deleted_at) or payment.status != :cancelled"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "98036de4d9ee5082c6a7135c04192e37d5d99e51fb4ddea4022b645fe7682989",
+            "function": "verify_release_remote",
+            "kind": "effect",
+            "module": "Delivest.Payments.Online.Capture",
+            "path": "lib/delivest/payments/online.ex",
+            "target": "Elixir.Access.get/2"
+          },
+          "max_total": 1,
+          "evidence": "L542: claim[\"shop_id\"]"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "9c31747fc72d3db58cef510e0f646cfb3fa8ae528d3c277e22431c7e424ebed2",
+            "function": "prepare_release",
+            "kind": "imported_call",
+            "module": "Delivest.Payments.Online.Capture",
+            "path": "lib/delivest/payments/online.ex",
+            "target": "lock_order/1"
+          },
+          "max_total": 1,
+          "evidence": "L337: lock_order(snapshot.order_id)"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "aa64aa6181739fbb818aec20ba1559036353b86cd40316ca9d845da28860b61b",
+            "function": "prepare_release",
+            "kind": "effect",
+            "module": "Delivest.Payments.Online.Capture",
+            "path": "lib/delivest/payments/online.ex",
+            "target": "Elixir.Access.get/2"
+          },
+          "max_total": 1,
+          "evidence": "L363: intent[\"shop_id\"]"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "afcf6b9aa1315ff73d830376af8b705e57b0b50232bf46a75a23719686c989ab",
+            "function": "prepare_release",
+            "kind": "imported_call",
+            "module": "Delivest.Payments.Online.Capture",
+            "path": "lib/delivest/payments/online.ex",
+            "target": "or/2"
+          },
+          "max_total": 1,
+          "evidence": "L344: payment.details[\"released\"] == true or not is_binary(payment.external_id)"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "b145bed1efcaf130c16cd781da381a45e1b13ec2d76452bd7aa7fcda42bffd85",
+            "function": "prepare_release",
+            "kind": "imported_call",
+            "module": "Delivest.Payments.Online.Capture",
+            "path": "lib/delivest/payments/online.ex",
+            "target": "lock_payment/1"
+          },
+          "max_total": 1,
+          "evidence": "L338: lock_payment(payment_id)"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "b419c773b696cfe8843e9f1402db45451dfa746d838ae21ab175523f8b10f502",
+            "function": "prepare_release",
+            "kind": "effect",
+            "module": "Delivest.Payments.Online.Capture",
+            "path": "lib/delivest/payments/online.ex",
+            "target": "Map.put/3"
+          },
+          "max_total": 1,
+          "evidence": "L381: Map.put(\n  (intent ||\n     %{\n       \"idempotency_key\" => key(payment, \"cancel\"),\n       \"external_id\" => payment.external_id,\n       \"amount\" => payment.amount,\n       \"hold_amoun"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "c11dfa0e3ad45a5b2339812e372766cbeb5ffbdcf85547eacd3542342cb26606",
+            "function": "prepare_release",
+            "kind": "imported_call",
+            "module": "Delivest.Payments.Online.Capture",
+            "path": "lib/delivest/payments/online.ex",
+            "target": "or/2"
+          },
+          "max_total": 1,
+          "evidence": "L350: event.aggregate_id != order.id or order.status != :cancelled"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "c1a0c94614ea1d0c745629b105f43e7954de73abf15b7b5b358bb47be0d7b415",
+            "function": "prepare_release",
+            "kind": "imported_call",
+            "module": "Delivest.Payments.Online.Capture",
+            "path": "lib/delivest/payments/online.ex",
+            "target": "or/2"
+          },
+          "max_total": 1,
+          "evidence": "L363: intent[\"external_id\"] != payment.external_id or\n  intent[\"amount\"] != payment.amount or intent[\"shop_id\"] != settings.shop_id"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "c1a8eae3e3823f6a17cccb9ebae82a5b4c0db9cf27e7e8c3ed4ff91ac5428c0c",
+            "function": "verify_release_remote",
+            "kind": "imported_call",
+            "module": "Delivest.Payments.Online.Capture",
+            "path": "lib/delivest/payments/online.ex",
+            "target": "&&/2"
+          },
+          "max_total": 1,
+          "evidence": "L538: remote[\"amount\"] && remote[\"status\"] != \"succeeded\" &&\n  Api.parse_amount(remote[\"amount\"]) != {:ok, claim[\"hold_amount\"]}"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "c2666fc32e0ee2a1cce03d114470b5e8b2b5e0576deb8cf6a70eb18e6227d512",
+            "function": "prepare_release",
+            "kind": "imported_call",
+            "module": "Delivest.Payments.Online.Capture",
+            "path": "lib/delivest/payments/online.ex",
+            "target": "&&/2"
+          },
+          "max_total": 1,
+          "evidence": "L357: intent && intent[\"lease_until\"]"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "c343b18da416ca80f97ebf143c24c069e4a827950b0f17760440c20705c252a5",
+            "function": "prepare_release",
+            "kind": "write",
+            "module": "Delivest.Payments.Online.Capture",
+            "path": "lib/delivest/payments/online.ex",
+            "target": "Delivest.Repo.update!/1"
+          },
+          "max_total": 1,
+          "evidence": "L390: Repo.update!(\n  payment\n  |> Payment.link_changeset(payment.external_id, %{\"release_intent\" => claim})\n)"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "c46a62725b386cac03f5ae350a5e38af6e14114146860f60f7724d212283675f",
+            "function": "request_release",
+            "kind": "command",
+            "module": "Delivest.Payments.Online.Capture",
+            "path": "lib/delivest/payments/online.ex",
+            "target": "Delivest.Integrations.Yookassa.Api.get_payment/2"
+          },
+          "max_total": 2,
+          "evidence": "L399: Api.get_payment(settings, id)"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "c757edeec8c3703d67c177944579dee54d5187500206149b20d5fccf6285d1d4",
+            "function": "verify_release_remote",
+            "kind": "effect",
+            "module": "Delivest.Payments.Online.Capture",
+            "path": "lib/delivest/payments/online.ex",
+            "target": "Elixir.Access.get/2"
+          },
+          "max_total": 1,
+          "evidence": "L539: claim[\"hold_amount\"]"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "d355c830e995d84a54e8d64bdb3e7112469a36b04755a1a48accfa82efa2f38b",
+            "function": "verify_release_remote",
+            "kind": "command",
+            "module": "Delivest.Payments.Online.Capture",
+            "path": "lib/delivest/payments/online.ex",
+            "target": "Delivest.Payments.Online.Response.check_recipient/2"
+          },
+          "max_total": 1,
+          "evidence": "L542: Response.check_recipient(remote, claim[\"shop_id\"])"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "d6c1db52b2e07f6a9a833252aeef1e115d740f58cb615169f66d532d230aa588",
+            "function": "prepare_release",
+            "kind": "effect",
+            "module": "Delivest.Payments.Online.Capture",
+            "path": "lib/delivest/payments/online.ex",
+            "target": "Elixir.Access.get/2"
+          },
+          "max_total": 1,
+          "evidence": "L340: payment.details[\"release_intent\"]"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "ddb0fbcee99fddc4101d2c221062902bde159aa416cec63ce3370c2a345525b5",
+            "function": "verify_release_remote",
+            "kind": "effect",
+            "module": "Delivest.Payments.Online.Capture",
+            "path": "lib/delivest/payments/online.ex",
+            "target": "Elixir.Access.get/2"
+          },
+          "max_total": 2,
+          "evidence": "L538: remote[\"amount\"]"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "e0765540b5a618264745a11b61051efed157c69d1e1c8ca7856571c203fbb11d",
+            "function": "verify_release_remote",
+            "kind": "imported_call",
+            "module": "Delivest.Payments.Online.Capture",
+            "path": "lib/delivest/payments/online.ex",
+            "target": "&&/2"
+          },
+          "max_total": 1,
+          "evidence": "L538: remote[\"amount\"] && remote[\"status\"] != \"succeeded\""
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "e0a78c50df907d33fd27ee17471ec0dc61b9330b6ee27311f20274ec73e30e8f",
+            "function": "prepare_release",
+            "kind": "imported_call",
+            "module": "Delivest.Payments.Online.Capture",
+            "path": "lib/delivest/payments/online.ex",
+            "target": "in/2"
+          },
+          "max_total": 1,
+          "evidence": "L348: payment.status in [:authorized, :cancelled, :failed]"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "e1a098607dac1de2f0cfed00cb0571d83bd7d958cf01fc6a8823a34786b33c6d",
+            "function": "request_release",
+            "kind": "imported_call",
+            "module": "Delivest.Payments.Online.Capture",
+            "path": "lib/delivest/payments/online.ex",
+            "target": "verify_release_remote/2"
+          },
+          "max_total": 1,
+          "evidence": "L401: verify_release_remote(remote, claim)"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "e1a098607dac1de2f0cfed00cb0571d83bd7d958cf01fc6a8823a34786b33c6d",
+            "function": "validate_release_result",
+            "kind": "imported_call",
+            "module": "Delivest.Payments.Online.Capture",
+            "path": "lib/delivest/payments/online.ex",
+            "target": "verify_release_remote/2"
+          },
+          "max_total": 1,
+          "evidence": "L530: verify_release_remote(remote, claim)"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "e2569c029b6b880771f44ae1dc6f747df84405b396efe9392eb98ed8c25e0b0e",
+            "function": "prepare_release",
+            "kind": "effect",
+            "module": "Delivest.Payments.Online.Capture",
+            "path": "lib/delivest/payments/online.ex",
+            "target": "Map.put/3"
+          },
+          "max_total": 1,
+          "evidence": "L386: Map.put(\n  (intent ||\n     %{\n       \"idempotency_key\" => key(payment, \"cancel\"),\n       \"external_id\" => payment.external_id,\n       \"amount\" => payment.amount,\n       \"hold_amoun"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "e33481219bc2f39ea43c128f0c4d9b452852ab4c648ebcb774028e429f9f8495",
+            "function": "prepare_release",
+            "kind": "effect",
+            "module": "Delivest.Payments.Online.Capture",
+            "path": "lib/delivest/payments/online.ex",
+            "target": "Elixir.Access.get/2"
+          },
+          "max_total": 1,
+          "evidence": "L363: intent[\"amount\"]"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "e3f445a136d7d059a9d6b67a28213ec3051b73b53f10ace29c5188fe2f40f78d",
+            "function": "prepare_release",
+            "kind": "dynamic_call",
+            "module": "Delivest.Payments.Online.Capture",
+            "path": "lib/delivest/payments/online.ex",
+            "target": "dynamic:payment.order_id/0"
+          },
+          "max_total": 1,
+          "evidence": "L347: payment.order_id"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "efa1acbee51da4e2fd684b1f6a2e4d1f5996ec432c7d68441baa6ef11ee158ef",
+            "function": "prepare_release",
+            "kind": "imported_call",
+            "module": "Delivest.Payments.Online.Capture",
+            "path": "lib/delivest/payments/online.ex",
+            "target": "&&/2"
+          },
+          "max_total": 1,
+          "evidence": "L357: intent && intent[\"lease_until\"] &&\n  lease_active?(intent[\"lease_until\"], now)"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "f1994c1078175be9632ce7913d8a8c6b4aa3c20d16e42d427fed037a31a6ee17",
+            "function": "prepare_release",
+            "kind": "effect",
+            "module": "Delivest.Payments.Online.Capture",
+            "path": "lib/delivest/payments/online.ex",
+            "target": "Map.put/3"
+          },
+          "max_total": 1,
+          "evidence": "L382: Map.put(\n  (intent ||\n     %{\n       \"idempotency_key\" => key(payment, \"cancel\"),\n       \"external_id\" => payment.external_id,\n       \"amount\" => payment.amount,\n       \"hold_amoun"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "f295538f7163e7456df9b85d23f69b67920f23b492be0cf1ce556cc525c7e376",
+            "function": "prepare_release",
+            "kind": "imported_call",
+            "module": "Delivest.Payments.Online.Capture",
+            "path": "lib/delivest/payments/online.ex",
+            "target": "or/2"
+          },
+          "max_total": 1,
+          "evidence": "L348: payment.order_id != order.id or payment.provider != \"yookassa\" or\n  payment.status not in [:authorized, :cancelled, :failed] or\n  (not is_nil(event) and\n     (event.aggregate_id !="
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "f3c1ef338286cd5d66e67b16313f4c471a90d73d29b194ab675bffc61bf3095f",
+            "function": "prepare_release",
+            "kind": "imported_call",
+            "module": "Delivest.Payments.Online.Capture",
+            "path": "lib/delivest/payments/online.ex",
+            "target": "and/2"
+          },
+          "max_total": 1,
+          "evidence": "L349: not is_nil(event) and\n  (event.aggregate_id != order.id or order.status != :cancelled or\n     not is_nil(order.deleted_at) or payment.status != :cancelled)"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "f8e35f92e1b04744deade695fdc726cbb51a7edde63df37df7b850f883b72934",
+            "function": "prepare_release",
+            "kind": "dynamic_call",
+            "module": "Delivest.Payments.Online.Capture",
+            "path": "lib/delivest/payments/online.ex",
+            "target": "dynamic:payment.external_id/0"
+          },
+          "max_total": 4,
+          "evidence": "L344: payment.external_id"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "fbaad067a7c7534375c1e248f4e2a9cda85b697dac6aca919a7a8733d2abb505",
+            "function": "prepare_release",
+            "kind": "effect",
+            "module": "Delivest.Payments.Online.Capture",
+            "path": "lib/delivest/payments/online.ex",
+            "target": "Elixir.Access.get/2"
+          },
+          "max_total": 1,
+          "evidence": "L362: intent[\"external_id\"]"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "08dad243b0f079cb2ec6fb3297ce4acb5760a27afd756e35b12ac51dc2a056f8",
+            "function": "finish_release",
+            "kind": "imported_call",
+            "module": "Delivest.Payments.Online.Capture",
+            "path": "lib/delivest/payments/online.ex",
+            "target": "or/2"
+          },
+          "max_total": 1,
+          "evidence": "L444: event.aggregate_id != order.id or order.status != :cancelled or\n  not is_nil(order.deleted_at)"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "09242aeba7a3f74666d7879250b19c264274a4d921ddd04edf56026ae9c3dce4",
+            "function": "update_release_details",
+            "kind": "imported_call",
+            "module": "Delivest.Payments.Online.Capture",
+            "path": "lib/delivest/payments/online.ex",
+            "target": "then/2"
+          },
+          "max_total": 1,
+          "evidence": "L554: then(\n  payment.details\n  |> Map.put(\"release_intent\", %{intent | \"token\" => nil, \"lease_until\" => nil}),\n  fn details ->\n    if released? do\n      Map.put(details, \"released\", tru"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "0d1d945e5207921db8b83ffee8b634efe63e0bfa3199afece45dae3b600e2145",
+            "function": "finish_release",
+            "kind": "imported_call",
+            "module": "Delivest.Payments.Online.Capture",
+            "path": "lib/delivest/payments/online.ex",
+            "target": "key/2"
+          },
+          "max_total": 1,
+          "evidence": "L440: key(payment, \"cancel\")"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "0fa9bb4645a00fad084d16e84765b402d5f66dd0dfe65e58f1908de6c6cd5a81",
+            "function": "update_release_details",
+            "kind": "imported_call",
+            "module": "Delivest.Payments.Online.Capture",
+            "path": "lib/delivest/payments/online.ex",
+            "target": "if/2"
+          },
+          "max_total": 1,
+          "evidence": "L555: if released? do\n  Map.put(details, \"released\", true)\nelse\n  details\nend"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "1010058a3ad4bb484ddb96d12078dd49406089f1bd86be9898c921805bc47ad4",
+            "function": "finish_release",
+            "kind": "dynamic_call",
+            "module": "Delivest.Payments.Online.Capture",
+            "path": "lib/delivest/payments/online.ex",
+            "target": "dynamic:payment.provider/0"
+          },
+          "max_total": 1,
+          "evidence": "L438: payment.provider"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "11d317a777f0b404cefbefd1e3dddb003b7f2e273ac34be2253678b0f3b9efca",
+            "function": "finish_release",
+            "kind": "imported_call",
+            "module": "Delivest.Payments.Online.Capture",
+            "path": "lib/delivest/payments/online.ex",
+            "target": "is_nil/1"
+          },
+          "max_total": 2,
+          "evidence": "L435: is_nil(event)"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "13de445db2c6fb2db08a99cfce66b93e386bb9fe3097f4a693e6953fa46542e6",
+            "function": "finish_release",
+            "kind": "imported_call",
+            "module": "Delivest.Payments.Online.Capture",
+            "path": "lib/delivest/payments/online.ex",
+            "target": "||/2"
+          },
+          "max_total": 1,
+          "evidence": "L448: payment.details[\"hold_amount\"] || payment.amount"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "149e726ee82cfba19a6f3b4b2c68be9054d322bfad4519b73e6486a467ebd09f",
+            "function": "finish_release",
+            "kind": "dynamic_call",
+            "module": "Delivest.Payments.Online.Capture",
+            "path": "lib/delivest/payments/online.ex",
+            "target": "dynamic:order.status/0"
+          },
+          "max_total": 1,
+          "evidence": "L444: order.status"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "1d8983a9d76ddb27711642ee19e3dac12287dac2257ea9ed8da7c54d33d7b3fc",
+            "function": "finish_release",
+            "kind": "imported_call",
+            "module": "Delivest.Payments.Online.Capture",
+            "path": "lib/delivest/payments/online.ex",
+            "target": "or/2"
+          },
+          "max_total": 1,
+          "evidence": "L438: payment.order_id != order.id or payment.provider != \"yookassa\" or\n  payment.external_id != claim[\"external_id\"]"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "2903bda00a549cd333e23d7acbe83cd46fe7e58deff9c87608e48d7928afadf6",
+            "function": "finish_release",
+            "kind": "effect",
+            "module": "Delivest.Payments.Online.Capture",
+            "path": "lib/delivest/payments/online.ex",
+            "target": "Elixir.Access.get/2"
+          },
+          "max_total": 1,
+          "evidence": "L439: claim[\"amount\"]"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "297fdd42a5cc7087432c01b2db454c44d7e7b53fd5218f5fd0f1be12b1757998",
+            "function": "finish_release",
+            "kind": "dynamic_call",
+            "module": "Delivest.Payments.Online.Capture",
+            "path": "lib/delivest/payments/online.ex",
+            "target": "dynamic:event.id/0"
+          },
+          "max_total": 1,
+          "evidence": "L435: event.id"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "2f262a8a9529e842ae7cc258e870c904accbd1f1e0c6eb96265a4168e3aafcc2",
+            "function": "finish_release",
+            "kind": "dynamic_call",
+            "module": "Delivest.Payments.Online.Capture",
+            "path": "lib/delivest/payments/online.ex",
+            "target": "dynamic:order.deleted_at/0"
+          },
+          "max_total": 1,
+          "evidence": "L445: order.deleted_at"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "2f295c78f5cbe9aefb48b284a341ef226b47e9c7ec6ca07b2ae29e43868327c8",
+            "function": "finish_release",
+            "kind": "imported_call",
+            "module": "Delivest.Payments.Online.Capture",
+            "path": "lib/delivest/payments/online.ex",
+            "target": "lock_payment/1"
+          },
+          "max_total": 1,
+          "evidence": "L465: lock_payment(payment.id)"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "3ee2a7afec7072be94baa5aa57a7384fb6602b0a05cb9424b6622110a7f30091",
+            "function": "finish_release",
+            "kind": "imported_call",
+            "module": "Delivest.Payments.Online.Capture",
+            "path": "lib/delivest/payments/online.ex",
+            "target": "lock_payment/1"
+          },
+          "max_total": 1,
+          "evidence": "L429: lock_payment(claim[\"payment_id\"])"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "410f2cac8f3e9301f2f621e2af4a749c389bc53037a2fc7ea3010d31bfa7e41b",
+            "function": "finish_release",
+            "kind": "dynamic_call",
+            "module": "Delivest.Payments.Online.Capture",
+            "path": "lib/delivest/payments/online.ex",
+            "target": "dynamic:event.aggregate_id/0"
+          },
+          "max_total": 1,
+          "evidence": "L444: event.aggregate_id"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "43c72628c54f4c65e3fab9d286d62d5e8b8c22b0d3dd7544477e5a7b960787d8",
+            "function": "finish_release",
+            "kind": "imported_call",
+            "module": "Delivest.Payments.Online.Capture",
+            "path": "lib/delivest/payments/online.ex",
+            "target": "or/2"
+          },
+          "max_total": 1,
+          "evidence": "L445: event.aggregate_id != order.id or order.status != :cancelled or\n  not is_nil(order.deleted_at) or payment.status not in [:paid, :cancelled]"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "45f4f657d5e2238cdf28e6a9310ab77727ca436093d1fdeb3e2ff2993b25cfba",
+            "function": "finish_release",
+            "kind": "imported_call",
+            "module": "Delivest.Payments.Online.Capture",
+            "path": "lib/delivest/payments/online.ex",
+            "target": "or/2"
+          },
+          "max_total": 1,
+          "evidence": "L439: payment.order_id != order.id or payment.provider != \"yookassa\" or\n  payment.external_id != claim[\"external_id\"] or payment.amount != claim[\"amount\"] or\n  key(payment, \"cancel\") != "
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "4b7410093553fe9fb12e79637fc1af92f63d42b1140dd3cdec2d95b102660db0",
+            "function": "finish_release",
+            "kind": "imported_call",
+            "module": "Delivest.Payments.Online.Capture",
+            "path": "lib/delivest/payments/online.ex",
+            "target": "and/2"
+          },
+          "max_total": 1,
+          "evidence": "L443: not is_nil(event) and\n  (event.aggregate_id != order.id or order.status != :cancelled or\n     not is_nil(order.deleted_at) or payment.status not in [:paid, :cancelled])"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "4d4632c6b19cd3b736e8ed03298f1290fa9a708ff6b0437255b111e49539697e",
+            "function": "finish_release",
+            "kind": "dynamic_call",
+            "module": "Delivest.Payments.Online.Capture",
+            "path": "lib/delivest/payments/online.ex",
+            "target": "dynamic:payment.id/0"
+          },
+          "max_total": 1,
+          "evidence": "L465: payment.id"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "4eaa2a6ba6d08fb13d39d92e4cd17a20889c54deb79fa7c94f34c201be1a43a4",
+            "function": "finish_release",
+            "kind": "command",
+            "module": "Delivest.Payments.Online.Capture",
+            "path": "lib/delivest/payments/online.ex",
+            "target": "Delivest.Payments.Online.Response.verify_shop/2"
+          },
+          "max_total": 1,
+          "evidence": "L447: Response.verify_shop(settings, payment)"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "4ead4e2778d19fe01b051fe64e95dd60a722e8df82dde34dc8b1ccd26d80aa5b",
+            "function": "finish_release",
+            "kind": "dynamic_call",
+            "module": "Delivest.Payments.Online.Capture",
+            "path": "lib/delivest/payments/online.ex",
+            "target": "dynamic:settings.shop_id/0"
+          },
+          "max_total": 1,
+          "evidence": "L446: settings.shop_id"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "5375520898f5f6e2bc9b6035adc95a45f99e1c02ac315c4e4decd41ce6e827e3",
+            "function": "update_release_details",
+            "kind": "effect",
+            "module": "Delivest.Payments.Online.Capture",
+            "path": "lib/delivest/payments/online.ex",
+            "target": "Map.put/3"
+          },
+          "max_total": 1,
+          "evidence": "L553: Map.put(payment.details, \"release_intent\", %{intent | \"token\" => nil, \"lease_until\" => nil})"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "53d2f3a22c951f4a02c55cdb6350100244beb0a38f236e354b1d8643130d404e",
+            "function": "finish_release",
+            "kind": "imported_call",
+            "module": "Delivest.Payments.Online.Capture",
+            "path": "lib/delivest/payments/online.ex",
+            "target": "is_nil/1"
+          },
+          "max_total": 1,
+          "evidence": "L445: is_nil(order.deleted_at)"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "550bc6d4d77aa2b4b7a423e954e95810d53f2976a3fe0dafe2bd46762e8542a6",
+            "function": "finish_release",
+            "kind": "effect",
+            "module": "Delivest.Payments.Online.Capture",
+            "path": "lib/delivest/payments/online.ex",
+            "target": "Elixir.Access.get/2"
+          },
+          "max_total": 1,
+          "evidence": "L434: claim[\"token\"]"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "57383e0771574c3389cecbe757c2d93ff91bbc8f8a44de1098e3ce07350a55fd",
+            "function": "finish_release",
+            "kind": "imported_call",
+            "module": "Delivest.Payments.Online.Capture",
+            "path": "lib/delivest/payments/online.ex",
+            "target": "is_nil/1"
+          },
+          "max_total": 1,
+          "evidence": "L434: is_nil(intent)"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "5e9bafb44d8b056f7321e5046baf42f9cf9ffd1ff7d3cf20773a9862c35c6776",
+            "function": "finish_release",
+            "kind": "command",
+            "module": "Delivest.Payments.Online.Capture",
+            "path": "lib/delivest/payments/online.ex",
+            "target": "Delivest.Integrations.Yookassa.get_settings/0"
+          },
+          "max_total": 1,
+          "evidence": "L431: Yookassa.get_settings()"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "5f67a217d606c7dfe421129ed0318b56e1be5a92b934ee5a7b608364be4b9cab",
+            "function": "finish_release",
+            "kind": "effect",
+            "module": "Delivest.Payments.Online.Capture",
+            "path": "lib/delivest/payments/online.ex",
+            "target": "Map.put/3"
+          },
+          "max_total": 1,
+          "evidence": "L475: Map.put(intent, \"pending_event_id\", claim[\"event_id\"])"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "6c57745a5cb6999578d717372905b5bd67cf47d4f03409aca1401d07cc5f0dba",
+            "function": "finish_release",
+            "kind": "effect",
+            "module": "Delivest.Payments.Online.Capture",
+            "path": "lib/delivest/payments/online.ex",
+            "target": "Elixir.Access.get/2"
+          },
+          "max_total": 1,
+          "evidence": "L448: payment.details[\"hold_amount\"]"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "6c6921612623e11a06dfc2abad81da32b6a492a5d5b5f66191e23cb48d684d3a",
+            "function": "finish_release",
+            "kind": "imported_call",
+            "module": "Delivest.Payments.Online.Capture",
+            "path": "lib/delivest/payments/online.ex",
+            "target": "and/2"
+          },
+          "max_total": 1,
+          "evidence": "L435: not is_nil(event) and claim[\"event_id\"] != event.id"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "6f32a632b0f3623320b556040372a9c8d09afa5a93476684aaf14f1ffd30671d",
+            "function": "finish_release",
+            "kind": "imported_call",
+            "module": "Delivest.Payments.Online.Capture",
+            "path": "lib/delivest/payments/online.ex",
+            "target": "or/2"
+          },
+          "max_total": 1,
+          "evidence": "L446: (not is_nil(event) and\n   (event.aggregate_id != order.id or order.status != :cancelled or\n      not is_nil(order.deleted_at) or payment.status not in [:paid, :cancelled])) or\n  se"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "70b37dee7251734907e864b4e97d0ad84c019ac39e658c348fabe4e8ee7b25a1",
+            "function": "finish_release",
+            "kind": "imported_call",
+            "module": "Delivest.Payments.Online.Capture",
+            "path": "lib/delivest/payments/online.ex",
+            "target": "or/2"
+          },
+          "max_total": 1,
+          "evidence": "L445: (not is_nil(event) and\n   (event.aggregate_id != order.id or order.status != :cancelled or\n      not is_nil(order.deleted_at) or payment.status not in [:paid, :cancelled])) or\n  se"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "7256ae036a2c771b00242129fd5048cae12ef3b45aa1871aa5ddd1d7e3da6430",
+            "function": "finish_release",
+            "kind": "effect",
+            "module": "Delivest.Payments.Online.Capture",
+            "path": "lib/delivest/payments/online.ex",
+            "target": "Elixir.Access.get/2"
+          },
+          "max_total": 1,
+          "evidence": "L440: claim[\"idempotency_key\"]"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "7517874ae1f2b911f5eb51f60ab823f85e7d36db4eb44a858db7b160bfee3857",
+            "function": "finish_release",
+            "kind": "imported_call",
+            "module": "Delivest.Payments.Online.Capture",
+            "path": "lib/delivest/payments/online.ex",
+            "target": "or/2"
+          },
+          "max_total": 1,
+          "evidence": "L438: payment.order_id != order.id or payment.provider != \"yookassa\""
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "7594b93a15b7ebf995df5e74062bfb65917c9771da00985500bc5f478f843b66",
+            "function": "finish_release",
+            "kind": "imported_call",
+            "module": "Delivest.Payments.Online.Capture",
+            "path": "lib/delivest/payments/online.ex",
+            "target": "or/2"
+          },
+          "max_total": 1,
+          "evidence": "L434: is_nil(intent) or intent[\"token\"] != claim[\"token\"] or\n  (not is_nil(event) and claim[\"event_id\"] != event.id)"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "792e5202e535a67654e2372ba29a4006e4f1577aa217f2e82ad9215f23d403b3",
+            "function": "finish_release",
+            "kind": "dynamic_call",
+            "module": "Delivest.Payments.Online.Capture",
+            "path": "lib/delivest/payments/online.ex",
+            "target": "dynamic:payment.status/0"
+          },
+          "max_total": 2,
+          "evidence": "L445: payment.status"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "7b45473ac58a34f64e97239b6ef90c54eb9fc16471ec174c8b1939c663d2fa09",
+            "function": "update_release_details",
+            "kind": "effect",
+            "module": "Delivest.Payments.Online.Capture",
+            "path": "lib/delivest/payments/online.ex",
+            "target": "Map.put/3"
+          },
+          "max_total": 1,
+          "evidence": "L555: Map.put(details, \"released\", true)"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "7c8a3a0fb94b2bfde65084e9dd94d45ed8c65c0e84d49e4fa5a052d303fbc309",
+            "function": "finish_release",
+            "kind": "effect",
+            "module": "Delivest.Payments.Online.Capture",
+            "path": "lib/delivest/payments/online.ex",
+            "target": "Elixir.Access.get/2"
+          },
+          "max_total": 1,
+          "evidence": "L439: claim[\"external_id\"]"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "7f78264468e1eb42bdaff33d3c79b78e56b2e871dc3a72d731e710dfc39a0e43",
+            "function": "finish_release",
+            "kind": "dynamic_call",
+            "module": "Delivest.Payments.Online.Capture",
+            "path": "lib/delivest/payments/online.ex",
+            "target": "dynamic:payment.amount/0"
+          },
+          "max_total": 2,
+          "evidence": "L439: payment.amount"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "7ffd23dbf6c7c70e5e4bcaa5f611590c339ba5ed0e24ef57e52ab33c27270ac2",
+            "function": "finish_release",
+            "kind": "imported_call",
+            "module": "Delivest.Payments.Online.Capture",
+            "path": "lib/delivest/payments/online.ex",
+            "target": "or/2"
+          },
+          "max_total": 1,
+          "evidence": "L447: (not is_nil(event) and\n   (event.aggregate_id != order.id or order.status != :cancelled or\n      not is_nil(order.deleted_at) or payment.status not in [:paid, :cancelled])) or\n  se"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "85934583e7689d22827c127c191e67b274309debdd4713b29abdb92fcf1abe04",
+            "function": "finish_release",
+            "kind": "effect",
+            "module": "Delivest.Payments.Online.Capture",
+            "path": "lib/delivest/payments/online.ex",
+            "target": "Elixir.Access.get/2"
+          },
+          "max_total": 1,
+          "evidence": "L434: intent[\"token\"]"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "868653cb7b85d744d42ab839171447caa9b7654708a24489d03cc9b701bf985f",
+            "function": "finish_release",
+            "kind": "dynamic_call",
+            "module": "Delivest.Payments.Online.Capture",
+            "path": "lib/delivest/payments/online.ex",
+            "target": "dynamic:order.id/0"
+          },
+          "max_total": 2,
+          "evidence": "L438: order.id"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "8d0a3bc51044d289f51325a8d0b39c8967f8a349208d3bf277b5c5f9b1e5e4ad",
+            "function": "finish_release",
+            "kind": "command",
+            "module": "Delivest.Payments.Online.Capture",
+            "path": "lib/delivest/payments/online.ex",
+            "target": "Delivest.Payments.Online.apply_remote/1"
+          },
+          "max_total": 1,
+          "evidence": "L463: Online.apply_remote(remote)"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "962d1372ce5440b8d188a967489e979b75b6fb06fc2c918870150e594a139265",
+            "function": "finish_release",
+            "kind": "dynamic_call",
+            "module": "Delivest.Payments.Online.Capture",
+            "path": "lib/delivest/payments/online.ex",
+            "target": "dynamic:payment.details/0"
+          },
+          "max_total": 2,
+          "evidence": "L430: payment.details"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "962d1372ce5440b8d188a967489e979b75b6fb06fc2c918870150e594a139265",
+            "function": "update_release_details",
+            "kind": "dynamic_call",
+            "module": "Delivest.Payments.Online.Capture",
+            "path": "lib/delivest/payments/online.ex",
+            "target": "dynamic:payment.details/0"
+          },
+          "max_total": 1,
+          "evidence": "L552: payment.details"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "98036de4d9ee5082c6a7135c04192e37d5d99e51fb4ddea4022b645fe7682989",
+            "function": "finish_release",
+            "kind": "effect",
+            "module": "Delivest.Payments.Online.Capture",
+            "path": "lib/delivest/payments/online.ex",
+            "target": "Elixir.Access.get/2"
+          },
+          "max_total": 1,
+          "evidence": "L446: claim[\"shop_id\"]"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "9c0076eb978c11d412905c4d508be135c7880353a093b132df60f459c82f7a28",
+            "function": "finish_release",
+            "kind": "imported_call",
+            "module": "Delivest.Payments.Online.Capture",
+            "path": "lib/delivest/payments/online.ex",
+            "target": "if/2"
+          },
+          "max_total": 1,
+          "evidence": "L454: if payment.status == :paid do\n  update_release_details(payment, intent, false)\n  :continue\nelse\n  update_release_details(payment, intent, true)\n  :continue\nend"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "a22bb9eed311d17f3641ca56553c9edbe7e008ee20c6578316c7807ab12c59e7",
+            "function": "finish_release",
+            "kind": "imported_call",
+            "module": "Delivest.Payments.Online.Capture",
+            "path": "lib/delivest/payments/online.ex",
+            "target": "update_release_details/3"
+          },
+          "max_total": 1,
+          "evidence": "L458: update_release_details(payment, intent, true)"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "a88a769c0403e93dbfc4c7f314be35671092fa79b6f017d2c97a217a479c9b12",
+            "function": "finish_release",
+            "kind": "effect",
+            "module": "Delivest.Payments.Online.Capture",
+            "path": "lib/delivest/payments/online.ex",
+            "target": "Elixir.Access.get/2"
+          },
+          "max_total": 2,
+          "evidence": "L435: claim[\"event_id\"]"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "b168a3cec9cb9702313a8b81cab96ab9705b5ad6712cda6fc3e04712f21c9144",
+            "function": "finish_release",
+            "kind": "imported_call",
+            "module": "Delivest.Payments.Online.Capture",
+            "path": "lib/delivest/payments/online.ex",
+            "target": "lock_order/1"
+          },
+          "max_total": 1,
+          "evidence": "L428: lock_order(claim[\"order_id\"])"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "bd0e08de50277a693fdfe1b1754e3cab3ab6bcaeb6636d730144259676a8ead6",
+            "function": "finish_release",
+            "kind": "imported_call",
+            "module": "Delivest.Payments.Online.Capture",
+            "path": "lib/delivest/payments/online.ex",
+            "target": "update_release_details/3"
+          },
+          "max_total": 1,
+          "evidence": "L465: update_release_details(lock_payment(payment.id), intent, false)"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "be6ebf55945c6c3e5052965499ecc478b2ddb5833cce59c196db99bddbca8130",
+            "function": "finish_release",
+            "kind": "imported_call",
+            "module": "Delivest.Payments.Online.Capture",
+            "path": "lib/delivest/payments/online.ex",
+            "target": "or/2"
+          },
+          "max_total": 1,
+          "evidence": "L439: payment.order_id != order.id or payment.provider != \"yookassa\" or\n  payment.external_id != claim[\"external_id\"] or payment.amount != claim[\"amount\"]"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "c11dfa0e3ad45a5b2339812e372766cbeb5ffbdcf85547eacd3542342cb26606",
+            "function": "finish_release",
+            "kind": "imported_call",
+            "module": "Delivest.Payments.Online.Capture",
+            "path": "lib/delivest/payments/online.ex",
+            "target": "or/2"
+          },
+          "max_total": 1,
+          "evidence": "L444: event.aggregate_id != order.id or order.status != :cancelled"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "c181fea7ff5a71d8df319c13294002c83bf2294b48a773fe9591f1ef08a3994d",
+            "function": "finish_release",
+            "kind": "effect",
+            "module": "Delivest.Payments.Online.Capture",
+            "path": "lib/delivest/payments/online.ex",
+            "target": "Elixir.Access.get/2"
+          },
+          "max_total": 1,
+          "evidence": "L428: claim[\"order_id\"]"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "c757edeec8c3703d67c177944579dee54d5187500206149b20d5fccf6285d1d4",
+            "function": "finish_release",
+            "kind": "effect",
+            "module": "Delivest.Payments.Online.Capture",
+            "path": "lib/delivest/payments/online.ex",
+            "target": "Elixir.Access.get/2"
+          },
+          "max_total": 1,
+          "evidence": "L448: claim[\"hold_amount\"]"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "d313af615c0bc129ddfbbd90aef6ab3838a403f558f8e1fd9fe8d098986f65af",
+            "function": "finish_release",
+            "kind": "imported_call",
+            "module": "Delivest.Payments.Online.Capture",
+            "path": "lib/delivest/payments/online.ex",
+            "target": "update_release_details/3"
+          },
+          "max_total": 1,
+          "evidence": "L473: update_release_details(\n  payment,\n  Map.put(intent, \"pending_event_id\", claim[\"event_id\"]),\n  false\n)"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "d4d487fffd171b3572aaec55d723e4daff2d7f26ab7ea7b45b6ce73f3c1d8bd1",
+            "function": "update_release_details",
+            "kind": "write",
+            "module": "Delivest.Payments.Online.Capture",
+            "path": "lib/delivest/payments/online.ex",
+            "target": "Delivest.Repo.update!/1"
+          },
+          "max_total": 1,
+          "evidence": "L558: Repo.update!(payment |> Ecto.Changeset.change(details: details))"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "d6c1db52b2e07f6a9a833252aeef1e115d740f58cb615169f66d532d230aa588",
+            "function": "finish_release",
+            "kind": "effect",
+            "module": "Delivest.Payments.Online.Capture",
+            "path": "lib/delivest/payments/online.ex",
+            "target": "Elixir.Access.get/2"
+          },
+          "max_total": 1,
+          "evidence": "L430: payment.details[\"release_intent\"]"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "df004bf33a256efa6ef968265776f3ebf0f98161c6ceefd1843d9fe750288d42",
+            "function": "finish_release",
+            "kind": "imported_call",
+            "module": "Delivest.Payments.Online.Capture",
+            "path": "lib/delivest/payments/online.ex",
+            "target": "in/2"
+          },
+          "max_total": 1,
+          "evidence": "L445: payment.status in [:paid, :cancelled]"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "e3f445a136d7d059a9d6b67a28213ec3051b73b53f10ace29c5188fe2f40f78d",
+            "function": "finish_release",
+            "kind": "dynamic_call",
+            "module": "Delivest.Payments.Online.Capture",
+            "path": "lib/delivest/payments/online.ex",
+            "target": "dynamic:payment.order_id/0"
+          },
+          "max_total": 1,
+          "evidence": "L438: payment.order_id"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "f2cffd3e3754a04235fe75f9b67ee4c9616def727e065eee401fb693230e38e5",
+            "function": "finish_release",
+            "kind": "imported_call",
+            "module": "Delivest.Payments.Online.Capture",
+            "path": "lib/delivest/payments/online.ex",
+            "target": "or/2"
+          },
+          "max_total": 1,
+          "evidence": "L434: is_nil(intent) or intent[\"token\"] != claim[\"token\"]"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "f7307f005a60c0c3689adb7b23e1acfc0c5144e6d9b76e3da13b7b03ded2b051",
+            "function": "finish_release",
+            "kind": "effect",
+            "module": "Delivest.Payments.Online.Capture",
+            "path": "lib/delivest/payments/online.ex",
+            "target": "Elixir.Access.get/2"
+          },
+          "max_total": 1,
+          "evidence": "L429: claim[\"payment_id\"]"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "f8e35f92e1b04744deade695fdc726cbb51a7edde63df37df7b850f883b72934",
+            "function": "finish_release",
+            "kind": "dynamic_call",
+            "module": "Delivest.Payments.Online.Capture",
+            "path": "lib/delivest/payments/online.ex",
+            "target": "dynamic:payment.external_id/0"
+          },
+          "max_total": 1,
+          "evidence": "L439: payment.external_id"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "fa6423b8d61c03281809f3ed4da77ff9aac916d0fba37705dc4c6ec5c932c7a9",
+            "function": "finish_release",
+            "kind": "imported_call",
+            "module": "Delivest.Payments.Online.Capture",
+            "path": "lib/delivest/payments/online.ex",
+            "target": "update_release_details/3"
+          },
+          "max_total": 3,
+          "evidence": "L455: update_release_details(payment, intent, false)"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "117178aad053ab40ddc3dd2ef3bf56ef6dc16a82f8581f8101d2fe5eeacebb56",
+            "function": null,
+            "kind": "delegation",
+            "module": "Delivest.Payments.Online",
+            "path": "lib/delivest/payments/online.ex",
+            "target": "Delivest.Payments.Online.Capture.prepare_release/2"
+          },
+          "max_total": 1,
+          "evidence": "L28: defdelegate prepare_release(event, payment), to: Delivest.Payments.Online.Capture"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "34f87c4671f7288aba149b5a8b865ea66bc47222d2f18cd1e716e2746aabebe3",
+            "function": null,
+            "kind": "imported_call",
+            "module": "Delivest.Payments.Online.Capture",
+            "path": "lib/delivest/payments/online.ex",
+            "target": "@/1"
+          },
+          "max_total": 1,
+          "evidence": "L298: @release_lease_ms 185_000"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "34fe1dcacab7dd14c684971db5667feb4ad216a9bed4990c726281fae638c096",
+            "function": null,
+            "kind": "delegation",
+            "module": "Delivest.Payments.Online",
+            "path": "lib/delivest/payments/online.ex",
+            "target": "Delivest.Payments.Online.Capture.finish_release/3"
+          },
+          "max_total": 1,
+          "evidence": "L30: defdelegate finish_release(event, claim, result), to: Delivest.Payments.Online.Capture"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "4ae618b2c07a9972d422a7b5da0191c392a49d9c865fc96b529a0575fcc1d6b7",
+            "function": null,
+            "kind": "imported_call",
+            "module": "Delivest.Payments.Online.Capture",
+            "path": "lib/delivest/payments/online.ex",
+            "target": "release_lease_ms/1"
+          },
+          "max_total": 1,
+          "evidence": "L298: release_lease_ms(185_000)"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "6af301376488d99fc7b1dacf940c33004115968ed33366f6024fcc2ca1e79af5",
+            "function": null,
+            "kind": "delegation",
+            "module": "Delivest.Payments.Online",
+            "path": "lib/delivest/payments/online.ex",
+            "target": "Delivest.Payments.Online.Capture.request_release/2"
+          },
+          "max_total": 1,
+          "evidence": "L29: defdelegate request_release(claim, settings), to: Delivest.Payments.Online.Capture"
+        }
+      ]
+    },
+    {
+      "repo": "server",
+      "owner": "Payments",
+      "reason": "D01 release recovery; Payments subscriber. Exact additions in lib/delivest/payments/order_subscriber.ex.",
+      "review": "D01 static AST review against server HEAD before commit. Scoped to release preparation, remote request and locked finalization; no capture or refund changes.",
+      "denial": "Any new path, module, function, arity, kind, target, AST fingerprint or occurrence beyond the bound; pre-existing signature growth is always denied.",
+      "calls": [
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "0aedff8bd306627792b671dfe248f8fd234a98a1f1f4dd90fe5b04ad61d3360a",
+            "function": "prepare_current",
+            "kind": "effect",
+            "module": "Delivest.Payments.OrderSubscriber",
+            "path": "lib/delivest/payments/order_subscriber.ex",
+            "target": "Elixir.Access.get/2"
+          },
+          "max_total": 1,
+          "evidence": "L46: payment.details[\"released\"]"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "0b81bfc6072b30e5c41a9b9b45521e7a2d73cd45adaf7836b9720182382036c0",
+            "function": "prepare_current",
+            "kind": "imported_call",
+            "module": "Delivest.Payments.OrderSubscriber",
+            "path": "lib/delivest/payments/order_subscriber.ex",
+            "target": "and/2"
+          },
+          "max_total": 1,
+          "evidence": "L46: payment.status == :cancelled and payment.details[\"released\"] != true and\n  get_in(payment.details, [\"release_intent\", \"pending_event_id\"]) != event.id"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "297fdd42a5cc7087432c01b2db454c44d7e7b53fd5218f5fd0f1be12b1757998",
+            "function": "prepare_current",
+            "kind": "dynamic_call",
+            "module": "Delivest.Payments.OrderSubscriber",
+            "path": "lib/delivest/payments/order_subscriber.ex",
+            "target": "dynamic:event.id/0"
+          },
+          "max_total": 1,
+          "evidence": "L47: event.id"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "466928d95da8670f547fb1c45674778b39d1dbb590700f1d574f9f1a5fcd50c0",
+            "function": "prepare_current",
+            "kind": "command",
+            "module": "Delivest.Payments.OrderSubscriber",
+            "path": "lib/delivest/payments/order_subscriber.ex",
+            "target": "Delivest.Payments.Online.prepare_release/2"
+          },
+          "max_total": 1,
+          "evidence": "L55: Online.prepare_release(event, payment)"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "792e5202e535a67654e2372ba29a4006e4f1577aa217f2e82ad9215f23d403b3",
+            "function": "prepare_current",
+            "kind": "dynamic_call",
+            "module": "Delivest.Payments.OrderSubscriber",
+            "path": "lib/delivest/payments/order_subscriber.ex",
+            "target": "dynamic:payment.status/0"
+          },
+          "max_total": 1,
+          "evidence": "L46: payment.status"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "962d1372ce5440b8d188a967489e979b75b6fb06fc2c918870150e594a139265",
+            "function": "prepare_current",
+            "kind": "dynamic_call",
+            "module": "Delivest.Payments.OrderSubscriber",
+            "path": "lib/delivest/payments/order_subscriber.ex",
+            "target": "dynamic:payment.details/0"
+          },
+          "max_total": 2,
+          "evidence": "L46: payment.details"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "a3533bb8f9fd7268328aca859246b0a6aad3967de03ce0b23a09db924a156eca",
+            "function": "prepare_current",
+            "kind": "dynamic_call",
+            "module": "Delivest.Payments.OrderSubscriber",
+            "path": "lib/delivest/payments/order_subscriber.ex",
+            "target": "dynamic:&1.status/0"
+          },
+          "max_total": 1,
+          "evidence": "L51: &1.status"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "a80171379aed46c09819fa2cf2735f08d29f7fcf4b7496972b70b590cbffcf24",
+            "function": "prepare_current",
+            "kind": "imported_call",
+            "module": "Delivest.Payments.OrderSubscriber",
+            "path": "lib/delivest/payments/order_subscriber.ex",
+            "target": "and/2"
+          },
+          "max_total": 1,
+          "evidence": "L46: payment.status == :cancelled and payment.details[\"released\"] != true"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "b956606c47c91c9c61172ed0e413ceb262b61f5daa9f878f5eceeb373115c18b",
+            "function": "prepare_current",
+            "kind": "imported_call",
+            "module": "Delivest.Payments.OrderSubscriber",
+            "path": "lib/delivest/payments/order_subscriber.ex",
+            "target": "run/2"
+          },
+          "max_total": 1,
+          "evidence": "L52: run(\n  payments\n  |> Enum.reject(&(&1.status == :cancelled)),\n  order\n)"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "94738fa1d500f59e777f3cdf8d0b11c745100bc63afa67659bdece68e6c45151",
+            "function": null,
+            "kind": "delegation",
+            "module": "Delivest.Payments.OrderSubscriber",
+            "path": "lib/delivest/payments/order_subscriber.ex",
+            "target": "Delivest.Payments.Online.finish_release/3"
+          },
+          "max_total": 1,
+          "evidence": "L35: defdelegate finish_release(event, claim, result), to: Online"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "a0d91bc48173afd480f8613ebf13f7594e237763dfee5e9ed2d644c4858f4418",
+            "function": null,
+            "kind": "delegation",
+            "module": "Delivest.Payments.OrderSubscriber",
+            "path": "lib/delivest/payments/order_subscriber.ex",
+            "target": "Delivest.Payments.Online.request_release/2"
+          },
+          "max_total": 1,
+          "evidence": "L34: defdelegate request_release(claim, settings), to: Online"
+        }
+      ]
+    }
+  ]
+}

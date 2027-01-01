@@ -11,6 +11,8 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
 NON_BLOCKING = {"module", "definition", "definition_public", "definition_private", "pipe"}
+SIGNATURE_FIELDS = ("path", "module", "function", "arity", "kind", "target", "fingerprint")
+CONTRACT_DIR = ROOT / "docs/ddd/contracts"
 
 
 def git(*args, cwd=ROOT):
@@ -35,17 +37,17 @@ def scan(repo, directory):
         command = ["elixir", str(ROOT / "scripts/ddd_server.exs"), str(directory)]
     else:
         command = ["node", str(ROOT / "scripts/ddd_client_graph.mjs"), str(directory / "src")]
-    output = subprocess.check_output(command, cwd=ROOT / "client" if repo == "client" else ROOT, text=True)
+    output = subprocess.check_output(command, cwd=ROOT / repo, text=True)
     rows = [json.loads(line) for line in output.split("\n") if line.strip()]
     for row in rows:
-        missing = [key for key in ("path", "module", "function", "arity", "kind", "target", "line", "evidence") if key not in row]
+        missing = [key for key in (*SIGNATURE_FIELDS, "line", "evidence") if key not in row]
         if missing:
             raise ValueError(f"{repo} scanner missing {missing}: {row}")
     return rows
 
 
 def signature(row):
-    return json.dumps({key: value for key, value in row.items() if key not in ("line", "evidence")}, sort_keys=True, ensure_ascii=False)
+    return json.dumps({key: row.get(key) for key in SIGNATURE_FIELDS}, sort_keys=True, ensure_ascii=False)
 
 
 def counts(rows):
@@ -80,11 +82,69 @@ def compare(base, current):
     return list((counts(current) - counts(base)).elements())
 
 
+def load_contracts(directory=CONTRACT_DIR):
+    contracts = {"server": {}, "client": {}}
+    for path in sorted(directory.glob("D[0-9][0-9].json")):
+        document = json.loads(path.read_text())
+        if document.get("stage") != path.stem:
+            raise ValueError(f"unexpected contract stage in {path}")
+        for group in document.get("groups", []):
+            add_contract_group(contracts, group)
+    return contracts
+
+
+def add_contract_group(contracts, group):
+    repo = group.get("repo")
+    metadata = {key: group.get(key) for key in ("owner", "reason", "review", "denial")}
+    if repo not in contracts or not all(isinstance(value, str) and value.strip() for value in metadata.values()):
+        raise ValueError(f"invalid DDD contract group: {group}")
+    for entry in group.get("calls", []):
+        sig = entry.get("signature")
+        if not isinstance(sig, dict) or set(sig) != set(SIGNATURE_FIELDS):
+            raise ValueError(f"invalid DDD contract signature: {entry}")
+        if not isinstance(entry.get("max_total"), int) or isinstance(entry["max_total"], bool) or entry["max_total"] < 1:
+            raise ValueError(f"invalid DDD contract bound: {entry}")
+        if not isinstance(entry.get("evidence"), str) or not entry["evidence"].strip():
+            raise ValueError(f"missing DDD call evidence: {entry}")
+        if sig["kind"] in NON_BLOCKING:
+            raise ValueError(f"non-blocking contract is unnecessary: {entry}")
+        key = signature(sig)
+        if key in contracts[repo]:
+            raise ValueError(f"duplicate DDD contract: {repo} {key}")
+        contracts[repo][key] = {**metadata, "max_total": entry["max_total"], "evidence": entry["evidence"]}
+
+
+def review_growth(base, current, contracts):
+    old, new = counts(base), counts(current)
+    approved, unapproved = [], []
+    for key in (new - old).elements():
+        contract = contracts.get(key)
+        # A contract is a cap on total occurrences, not an allowance per diff.
+        # Growth from a baseline that already contains this occurrence is denied.
+        permitted = contract and old[key] == 0 and new[key] <= contract["max_total"]
+        item = {**json.loads(key), "base_count": old[key], "current_count": new[key],
+                "max_total": contract["max_total"] if contract else None,
+                "owner": contract.get("owner") if contract else None,
+                "reason": contract.get("reason") if contract else None,
+                "review": contract.get("review") if contract else None,
+                "denial": contract.get("denial") if contract else None,
+                "evidence": contract.get("evidence") if contract else None}
+        (approved if permitted else unapproved).append(item)
+    return approved, unapproved
+
+
 def selftest():
-    one = {"path": "a", "module": "M", "function": "f", "arity": 1, "kind": "command", "target": "T", "line": 1, "evidence": "T.f()"}
+    one = {"path": "a", "module": "M", "function": "f", "arity": 1, "kind": "command", "target": "T", "line": 1, "evidence": "T.f()", "fingerprint": "one"}
     assert not compare([one], [{**one, "line": 2, "evidence": "changed"}])
     assert compare([one], [one, {**one, "line": 2}]) == [signature(one)]
     assert compare([one], [{**one, "path": "renamed"}])
+    permit = {signature(one): {"max_total": 1}}
+    assert len(review_growth([], [one], permit)[0]) == 1
+    for changed in ({**one, "path": "renamed"}, {**one, "module": "M.Nested"},
+                    {**one, "target": "Other"}, {**one, "fingerprint": "changed"}):
+        assert review_growth([], [changed], permit)[1]
+    assert review_growth([], [one, {**one, "line": 2}], permit)[1]
+    assert review_growth([one], [one, {**one, "line": 2}], permit)[1]
     print("ddd graph selftest OK")
 
 
@@ -100,6 +160,7 @@ def main():
     failures = []
     try:
         owners = json.loads((ROOT / "docs/ddd/owners.json").read_text())
+        contracts = load_contracts()
         with tempfile.TemporaryDirectory() as temp:
             for repo in ("server", "client"):
                 base_link = git("rev-parse", f"{base}:{repo}")
@@ -110,9 +171,10 @@ def main():
                 archive(repo, current_link, new_dir)
                 old_rows, new_rows = scan(repo, old_dir), scan(repo, new_dir)
                 growth = compare(old_rows, new_rows)
-                report["repositories"][repo] = {"base_gitlink": base_link, "current_gitlink": current_link, "base_occurrences": len(old_rows), "current_occurrences": len(new_rows), "growth": [json.loads(key) for key in growth], "registry": registry(new_rows, repo, new_dir, owners), "current": new_rows}
-                if growth:
-                    failures.append(f"{repo}: {len(growth)} added dependency occurrences")
+                approved, unapproved = review_growth(old_rows, new_rows, contracts[repo])
+                report["repositories"][repo] = {"base_gitlink": base_link, "current_gitlink": current_link, "base_occurrences": len(old_rows), "current_occurrences": len(new_rows), "growth": [json.loads(key) for key in growth], "approved_growth": approved, "unapproved_growth": unapproved, "registry": registry(new_rows, repo, new_dir, owners), "current": new_rows}
+                if unapproved:
+                    failures.append(f"{repo}: {len(unapproved)} unapproved dependency occurrences")
     except Exception as exc:
         report["error"] = str(exc)
         failures.append(str(exc))
