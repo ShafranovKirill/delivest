@@ -146,33 +146,38 @@ def selftest():
     assert review_growth([], [one, {**one, "line": 2}], permit)[1]
     assert review_growth([one], [one, {**one, "line": 2}], permit)[1]
 
-    # Exercise the reviewed D03 signatures, not just a synthetic call. Each
+    # Exercise the reviewed D03 and D04 signatures, not just a synthetic call. Each
     # group must keep its own total cap and every signature field must match.
-    document = json.loads((CONTRACT_DIR / "D03.json").read_text())
-    assert document["stage"] == "D03" and document["groups"]
-    for group in document["groups"]:
-        assert group["calls"]
-        group_contracts = {"server": {}, "client": {}}
-        add_contract_group(group_contracts, group)
-        sample = next((entry for entry in group["calls"] if entry["signature"]["kind"] == "alias"), group["calls"][0])
-        row = {**sample["signature"], "line": 1, "evidence": sample["evidence"]}
-        allowed = group_contracts[group["repo"]]
-        cap = sample["max_total"]
-        assert len(review_growth([], [row] * cap, allowed)[0]) == cap
-        assert review_growth([], [row] * (cap + 1), allowed)[1]
-        assert review_growth([row], [row, row], allowed)[1]
-        changes = {
-            "path": f'{row["path"]}.moved',
-            "module": f'{row["module"]}.Changed',
-            "function": f'{row["function"]}_changed',
-            "arity": 0 if row["arity"] is None else row["arity"] + 1,
-            "kind": "sql" if row["kind"] != "sql" else "command",
-            "target": f'{row["target"]}.Changed',
-            "fingerprint": f'{row["fingerprint"]}changed',
-        }
-        for field, value in changes.items():
-            assert review_growth([], [{**row, field: value}], allowed)[1], (group["owner"], field)
+    for stage in ("D03", "D04"):
+        document = json.loads((CONTRACT_DIR / f"{stage}.json").read_text())
+        assert document["stage"] == stage and document["groups"]
+        for group in document["groups"]:
+            probe_group(group)
     print("ddd graph selftest OK")
+
+
+def probe_group(group):
+    assert group["calls"]
+    group_contracts = {"server": {}, "client": {}}
+    add_contract_group(group_contracts, group)
+    sample = next((entry for entry in group["calls"] if entry["signature"]["kind"] == "alias"), group["calls"][0])
+    row = {**sample["signature"], "line": 1, "evidence": sample["evidence"]}
+    allowed = group_contracts[group["repo"]]
+    cap = sample["max_total"]
+    assert len(review_growth([], [row] * cap, allowed)[0]) == cap
+    assert review_growth([], [row] * (cap + 1), allowed)[1]
+    assert review_growth([row], [row, row], allowed)[1]
+    changes = {
+        "path": f'{row["path"]}.moved',
+        "module": f'{row["module"]}.Changed',
+        "function": f'{row["function"]}_changed',
+        "arity": 0 if row["arity"] is None else row["arity"] + 1,
+        "kind": "sql" if row["kind"] != "sql" else "command",
+        "target": f'{row["target"]}.Changed',
+        "fingerprint": f'{row["fingerprint"]}changed',
+    }
+    for field, value in changes.items():
+        assert review_growth([], [{**row, field: value}], allowed)[1], (group["owner"], field)
 
 
 def main():

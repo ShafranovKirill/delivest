@@ -227,14 +227,30 @@
         "stocks": "lib/delivest/net/stock.ex"
       },
       "evidence": [
-        "lib/delivest/net/shared_ownership.ex:21"
+        "lib/delivest/net/shared_ownership.ex:21",
+        "lib/delivest/net/relation_policy.ex",
+        "lib/delivest/net/product_rewards.ex",
+        "lib/delivest/net/snapshot_catalog.ex"
       ],
       "status": "review",
       "physical_writers": [
-        "Delivest.Loyalty.set_product/4 (products.stars_price/stars_reward)",
-        "Delivest.Loyalty.set_products/3 (products.stars_price/stars_reward)"
+        "Net.ProductRewards (products.stars_price/stars_reward)",
+        "Net.Products, ProductEditor, Categories, Stocks, Modifiers, Stops, MenuImport, ProductOperations and SnapshotCatalog"
       ],
-      "write_entries": []
+      "write_entries": [
+        "Net.set_product_stars/4",
+        "Net.set_products_stars/3",
+        "Net.save_product_editor/4",
+        "Net.menu_import_apply/4",
+        "Net.apply_product_operations/3",
+        "Net.copy_products/4",
+        "Net.accept_crm_price/5",
+        "Net.put_modifier_crm_id/5",
+        "Net.replace_external_stops/3",
+        "Net.snapshot_* (validated SiteSnapshot.Apply transaction only)"
+      ],
+      "target_stage": "D04",
+      "review_scope": "D04.md and contracts/D04.json. Net is the physical Catalog facade. No permission for arbitrary internal calls."
     },
     {
       "owner": "Channels",
@@ -793,9 +809,9 @@
       ],
       "owner": "Catalog",
       "rule": "Loyalty validates points; Catalog locks all shared owners, rechecks promotions.update, writes audit, versions and deferred invalidation",
-      "current_writer": "Delivest.Loyalty",
-      "evidence": "lib/delivest/loyalty.ex:86",
-      "status": "review"
+      "current_writer": "Delivest.Net.ProductRewards",
+      "evidence": "lib/delivest/net/product_rewards.ex",
+      "status": "implemented_pending_ci"
     },
     {
       "table": "branches",
@@ -886,11 +902,12 @@
       "consumers": [
         "staff",
         "imports",
-        "Loyalty"
+        "restore"
       ],
       "dto": "actor, target, expected_owners, patch -> snapshot and affected branches",
       "trust": "no caller supplied owner set without locked revalidation",
-      "status": "proposed"
+      "status": "implemented_pending_ci",
+      "implementation": "Net.save_product_editor/4, Net.apply_product_operations/3, Net.menu_import_apply/4 and Net.snapshot_* use route-specific snapshots. Net.set_products_stars/3 checks current owners after product locks."
     },
     {
       "name": "Checkout.place/5",
@@ -1143,7 +1160,7 @@
       "id": 1,
       "stage": "D04",
       "owner": "Catalog",
-      "current": "Delivest.Loyalty.set_product/4; set_products/3",
+      "current": "Net.set_product_stars/4 and Net.set_products_stars/3",
       "tables": [
         "products",
         "branches"
@@ -1153,15 +1170,16 @@
         "products.stars_reward",
         "branches.catalog_version"
       ],
-      "transaction": "lock products, read owners, lock branches, re-read staff, check promotions.update for every owner, Repo.update, audit product.updated, bump versions; nested transaction publication requires review",
+      "transaction": "Lock products, read owners, lock branches, reload grants and check promotions.update for every owner. Check branch eligibility. Write stars, audit and versions. Merge invalidations at outer commit.",
       "events": [
-        "audit product.updated",
-        "catalog invalidation after commit: review"
+        "product.updated audit publication by event ID",
+        "catalog invalidation by branch set after commit"
       ],
       "denial": "editor A on shared A+B product returns forbidden; no version, audit or cache effect",
       "evidence": [
-        "server/lib/delivest/loyalty.ex:76",
-        "docs/ddd/D00.md:11"
+        "server/lib/delivest/net/product_rewards.ex",
+        "server/test/delivest/net/product_rewards_test.exs",
+        "docs/ddd/D04.md"
       ]
     },
     {
