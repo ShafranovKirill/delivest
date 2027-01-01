@@ -38,7 +38,11 @@ jobs:
           mix relations --check
           base_assembly_sha="${PR_BASE_SHA:-${PUSH_BEFORE_SHA:-}}"
           if [[ -z "$base_assembly_sha" || "$base_assembly_sha" =~ ^0+$ ]]; then
-            base_assembly_sha=$(git -C .. rev-parse HEAD^)
+            if [[ "${{ github.event_name }}" == workflow_dispatch && "$GITHUB_REF" == refs/heads/codex/* ]]; then
+              base_assembly_sha=$(git -C .. merge-base HEAD origin/develop)
+            else
+              base_assembly_sha=$(git -C .. rev-parse HEAD^)
+            fi
           fi
           git -C .. cat-file -e "${base_assembly_sha}^{commit}"
           base_server_sha=$(git -C .. rev-parse "${base_assembly_sha}:server")
@@ -325,6 +329,18 @@ jobs:
         run: |
           mix test --seed 0 test/delivest/relations_020_profile_test.exs
           test -s "$RELIX_020_PROFILE_PATH"
+      - name: Check candidate ownership contracts
+        if: matrix.version == 'candidate'
+        working-directory: server
+        env:
+          MIX_ENV: test
+        run: >-
+          mix test --seed 0
+          test/delivest/relations_020_contract_test.exs
+          test/delivest/relations_directory_test.exs
+          test/delivest/relations_read_provider_test.exs
+          test/delivest/net/branch_scope_relix_test.exs
+          test/delivest/oms/order_timing_test.exs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
