@@ -50,7 +50,9 @@
       ],
       "schema_sources": {},
       "physical_writers": [],
-      "write_entries": [],
+      "write_entries": [
+        "Delivest.Analytics.capture_checkout_receipts/3"
+      ],
       "evidence": [],
       "status": "review"
     },
@@ -92,7 +94,9 @@
       "physical_writers": [
         "Delivest.Analytics.OrderReceipts.capture/3"
       ],
-      "write_entries": []
+      "write_entries": [
+        "Delivest.Analytics.capture_checkout_receipts/3 via Analytics.OrderReceipts.capture/3"
+      ]
     },
     {
       "owner": "Audit",
@@ -196,7 +200,9 @@
       ],
       "status": "review",
       "physical_writers": [],
-      "write_entries": []
+      "write_entries": [
+        "Delivest.Oms.Carts.detach_after_checkout/1"
+      ]
     },
     {
       "owner": "Catalog",
@@ -397,7 +403,9 @@
       "physical_writers": [
         "Delivest.Events.record/5"
       ],
-      "write_entries": []
+      "write_entries": [
+        "Delivest.Oms.Orders.Create.created/3 via OrderEvents.created/3"
+      ]
     },
     {
       "owner": "Features",
@@ -502,7 +510,9 @@
       ],
       "status": "review",
       "physical_writers": [],
-      "write_entries": []
+      "write_entries": [
+        "Delivest.Loyalty.spend/1"
+      ]
     },
     {
       "owner": "Maintenance",
@@ -641,16 +651,22 @@
         "orders": "lib/delivest/oms/order.ex"
       },
       "evidence": [
-        "lib/delivest/oms/orders/create.ex:104"
+        "lib/delivest/oms/orders/create.ex",
+        "lib/delivest/oms/order/order_number.ex",
+        "docs/ddd/D07.md"
       ],
       "status": "review",
       "physical_writers": [
-        "Delivest.Oms.Orders.Create.create_multi/5",
+        "Delivest.Oms.Orders.Create.insert/3 (order and lines), OrderNumber.next/3 (counter)",
         "Delivest.Integrations.Crm SQL UPDATE (orders.crm fields)",
         "Delivest.DeliveryMeasurement.confirm_promise/5 (order time)",
         "Delivest.DeliveryMeasurement.record_handover/4 (order time)"
       ],
-      "write_entries": []
+      "write_entries": [
+        "Delivest.Oms.Orders.Create.next_number/2",
+        "Delivest.Oms.Orders.Create.insert/3",
+        "Delivest.Oms.Orders.Create.advance/3"
+      ]
     },
     {
       "owner": "Payments",
@@ -676,7 +692,9 @@
       ],
       "write_entries": [
         "Delivest.Payments.Online.Capture.prepare_release/2",
-        "Delivest.Payments.Online.Capture.finish_release/3"
+        "Delivest.Payments.Online.Capture.finish_release/3",
+        "Delivest.Payments.open/3",
+        "Delivest.Payments.collect/3"
       ]
     },
     {
@@ -712,7 +730,9 @@
       ],
       "status": "review",
       "physical_writers": [],
-      "write_entries": []
+      "write_entries": [
+        "Delivest.Promo.redeem/2"
+      ]
     },
     {
       "owner": "Push",
@@ -1114,6 +1134,107 @@
       "dto": "loaded branch info and UTC instant -> immediate ordering window",
       "trust": "Zero lead only. Checkout retains actual lead and preorder validation.",
       "status": "D03"
+    },
+    {
+      "name": "Checkout.create/4-6",
+      "consumers": [
+        "Public checkout adapters"
+      ],
+      "dto": "allowlisted params, client, session, key, optional analytics guest and mobile session -> order and confirmation URL",
+      "trust": "Derive owner and fingerprint on server. Preserve session and authenticated client checks. Start external payment after commit.",
+      "status": "D07"
+    },
+    {
+      "name": "Checkout.Creation.create_order/1-2",
+      "consumers": [
+        "Checkout",
+        "Oms.create_order (POS, staff, channels)"
+      ],
+      "dto": "branch-scoped attrs and server options -> order or replay or error",
+      "trust": "Resolve branch and CRM before locks. Caller owns authentication, source and trusted options.",
+      "status": "D07"
+    },
+    {
+      "name": "Checkout.Transaction.run/1-2",
+      "consumers": [
+        "Checkout.Creation",
+        "Oms.Orders.create_order (prepared compatibility)"
+      ],
+      "dto": "prepared attrs and options -> order or replay or step error",
+      "trust": "Only executor. One Multi per attempt. Retry with verified certificate after rollback.",
+      "status": "D07"
+    },
+    {
+      "name": "Storefront.ensure_checkout_available/2",
+      "consumers": [
+        "Checkout.Transaction"
+      ],
+      "dto": "repository and branch -> maintenance gate",
+      "trust": "Public checkout only.",
+      "status": "D07"
+    },
+    {
+      "name": "Promo.prepare_checkout_certificate/2",
+      "consumers": [
+        "Checkout.Transaction"
+      ],
+      "dto": "locked cart and optional proof -> decision",
+      "trust": "Request missing proof via rollback.",
+      "status": "D07"
+    },
+    {
+      "name": "Promo.check_checkout_certificate/1",
+      "consumers": [
+        "Checkout.Transaction"
+      ],
+      "dto": "promotion -> verified proof or error",
+      "trust": "Outside Multi only, after rollback.",
+      "status": "D07"
+    },
+    {
+      "name": "Promo.verify_checkout_certificate/2",
+      "consumers": [
+        "Checkout.Transaction"
+      ],
+      "dto": "inserted order and proof -> export validation",
+      "trust": "Local verification before redemption.",
+      "status": "D07"
+    },
+    {
+      "name": "Analytics.checkout_receipts_cutoff/0",
+      "consumers": [
+        "Checkout.Transaction"
+      ],
+      "dto": "UTC instant for order receipts",
+      "trust": "One cutoff before insert.",
+      "status": "D07"
+    },
+    {
+      "name": "Analytics.capture_checkout_receipts/3",
+      "consumers": [
+        "Checkout.Transaction"
+      ],
+      "dto": "order, options and cutoff -> attribution result",
+      "trust": "Check feature generations in the order transaction.",
+      "status": "D07"
+    },
+    {
+      "name": "Oms.Orders.Create.insert/3",
+      "consumers": [
+        "Checkout.Transaction"
+      ],
+      "dto": "Multi, attrs and options -> Multi with order insert",
+      "trust": "Use locked cart, computed totals, timing and allocated number. No independent commit.",
+      "status": "D07"
+    },
+    {
+      "name": "Oms.Orders.Create.check_idempotency/4",
+      "consumers": [
+        "Checkout.Transaction"
+      ],
+      "dto": "repository, attrs, scoped key and options -> fresh or replay or conflict",
+      "trust": "Lock owner, branch and key before checking fingerprint.",
+      "status": "D07"
     }
   ],
   "inventory_rules": {
