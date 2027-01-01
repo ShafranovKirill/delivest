@@ -63,6 +63,25 @@ defmodule DddServer do
       ["Delivest.Integrations.Journal", "Delivest.Unexpected"], "journal replacement lost")
     empty_events = scan_source("import Config\nconfig :delivest, event_subscribers: []", "config/empty_events.exs")
     assert(Enum.all?(empty_events, &(&1["kind"] != "registration")), "empty event registration invented")
+    nested = scan_source("""
+    import Config
+    config :delivest,
+      background_tasks: %{"analytics" => %{handler: Delivest.Analytics.Refresh}},
+      maintenance_tasks: [%{worker: Delivest.Maintenance.Cleanup}],
+      notification_sources: %{push: {Delivest.Push.Source, Delivest.Push.Fallback}}
+    """, "config/nested.exs")
+    nested_targets = for %{"kind" => "registration", "target" => target} <- nested, do: target
+    assert(MapSet.new(nested_targets) == MapSet.new(["Delivest.Analytics.Refresh", "Delivest.Maintenance.Cleanup",
+      "Delivest.Push.Source", "Delivest.Push.Fallback"]), "nested registration targets lost")
+    replaced = scan_source("""
+    import Config
+    config :delivest,
+      background_tasks: %{"analytics" => %{handler: Delivest.Analytics.Other}},
+      maintenance_tasks: [%{worker: Delivest.Maintenance.Other}],
+      notification_sources: %{push: {Delivest.Push.Other, Delivest.Push.Fallback}}
+    """, "config/nested.exs")
+    replacement_targets = for %{"kind" => "registration", "target" => target} <- replaced, do: target
+    assert(MapSet.new(nested_targets) != MapSet.new(replacement_targets), "nested replacement conflated")
     IO.puts("ddd_server selftest ok")
   end
 
@@ -140,7 +159,10 @@ defmodule DddServer do
     registrations = for list <- args, is_list(list), {key, value} <- list,
                         key in [:event_subscribers, :event_delivery_replay, :http_journal, :http_journal_mask,
                                 :catalog_channels, :stops_channels, :integration_endpoint, :integration_seo_origin,
-                                :integration_advertising_destination, :integration_gettext_backend],
+                                :integration_advertising_destination, :integration_gettext_backend,
+                                :background_tasks, :maintenance_tasks, :background_feature_disabled_handlers,
+                                :maintenance_branch_eligibility, :attribution_provider,
+                                :segments_policy_impact, :notification_sources],
                         target <- aliases_in(value, ctx) do
       record(ctx, meta, "registration", target, {key, meta, [value]})
     end

@@ -146,9 +146,9 @@ def selftest():
     assert review_growth([], [one, {**one, "line": 2}], permit)[1]
     assert review_growth([one], [one, {**one, "line": 2}], permit)[1]
 
-    # Exercise the reviewed D03–D10 signatures, not just a synthetic call. Each
+    # Exercise the reviewed D03–D11 signatures, not just a synthetic call. Each
     # group must keep its own total cap and every signature field must match.
-    for stage in ("D03", "D04", "D05", "D06", "D07", "D08", "D09", "D10"):
+    for stage in ("D03", "D04", "D05", "D06", "D07", "D08", "D09", "D10", "D11"):
         document = json.loads((CONTRACT_DIR / f"{stage}.json").read_text())
         assert document["stage"] == stage and document["groups"]
         for group in document["groups"]:

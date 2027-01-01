@@ -51,7 +51,7 @@
       "schema_sources": {},
       "physical_writers": [],
       "write_entries": [
-        "Delivest.Analytics.capture_checkout_receipts/3"
+        "Analytics.Reports.Refresh.perform/2"
       ],
       "evidence": [],
       "status": "review"
@@ -92,10 +92,10 @@
       ],
       "status": "review",
       "physical_writers": [
-        "Delivest.Analytics.OrderReceipts.capture/3"
+        "Attribution.Receipts.capture/3", "Integrations.YandexAds.record_transition/3"
       ],
       "write_entries": [
-        "Delivest.Analytics.capture_checkout_receipts/3 via Analytics.OrderReceipts.capture/3"
+        "Attribution.capture/3, Attribution.record_transition/3"
       ]
     },
     {
@@ -123,8 +123,9 @@
         "lib/delivest/background/runner.ex:20"
       ],
       "status": "review",
-      "physical_writers": [],
-      "write_entries": []
+      "review_scope": "D11.md and contracts/D11.json cover selected routes only",
+      "physical_writers": ["Background", "Background.Runner"],
+      "write_entries": ["Background.schedule/2", "Background.dispatch_due/0", "Background.publish/2"]
     },
     {
       "owner": "Branches",
@@ -556,8 +557,9 @@
       },
       "evidence": [],
       "status": "review",
-      "physical_writers": [],
-      "write_entries": []
+      "review_scope": "D11.md and contracts/D11.json cover selected routes only",
+      "physical_writers": ["Maintenance.DispatchWorker", "Maintenance.DailyJob"],
+      "write_entries": ["Maintenance.DispatchWorker.schedule/4", "Maintenance.DailyJob.perform/1"]
     },
     {
       "owner": "Marketing",
@@ -589,8 +591,9 @@
         "lib/delivest/marketing.ex:412"
       ],
       "status": "review",
-      "physical_writers": [],
-      "write_entries": []
+      "review_scope": "D11.md and contracts/D11.json cover selected routes only",
+      "physical_writers": ["Marketing.Lifecycle", "Marketing.issue/4", "Marketing.Preview", "Marketing.Report"],
+      "write_entries": ["Marketing.issue/4", "Marketing.Reward.grant!/5 (inside issue only)"]
     },
     {
       "owner": "Media",
@@ -652,8 +655,9 @@
         "lib/delivest/notifications/send_eligibility.ex:6"
       ],
       "status": "review",
-      "physical_writers": [],
-      "write_entries": []
+      "review_scope": "D11.md and contracts/D11.json cover selected routes only",
+      "physical_writers": ["Notifications", "Notifications.Dispatch", "Notifications.PushDeliveryWorker", "Notifications.NativeDeliveryWorker"],
+      "write_entries": ["Notifications.publish/3", "Notifications.Dispatch.perform/2", "Notifications.update_consents/3"]
     },
     {
       "owner": "Oban",
@@ -834,8 +838,9 @@
         "lib/delivest/segments/publication.ex:21"
       ],
       "status": "review",
-      "physical_writers": [],
-      "write_entries": []
+      "review_scope": "D11.md and contracts/D11.json cover selected routes only",
+      "physical_writers": ["Segments", "Segments.Refresh", "Segments.Publication"],
+      "write_entries": ["Segments.Publication.publish/3"]
     },
     {
       "owner": "SiteSnapshot",
@@ -1259,22 +1264,22 @@
       "status": "D07"
     },
     {
-      "name": "Analytics.checkout_receipts_cutoff/0",
+      "name": "Attribution.cutoff/0",
       "consumers": [
         "Checkout.Transaction"
       ],
       "dto": "UTC instant for order receipts",
       "trust": "One cutoff before insert.",
-      "status": "D07"
+      "status": "D11"
     },
     {
-      "name": "Analytics.capture_checkout_receipts/3",
+      "name": "Attribution.capture/3",
       "consumers": [
         "Checkout.Transaction"
       ],
       "dto": "order, options and cutoff -> attribution result",
       "trust": "Check feature generations in the order transaction.",
-      "status": "D07"
+      "status": "D11"
     },
     {
       "name": "Oms.Orders.Create.insert/3",
@@ -1613,7 +1618,7 @@
       "id": 6,
       "stage": "D08/D11",
       "owner": "Orders + Attribution",
-      "current": "Delivest.Oms.OrderEvents.status_changed/6; reverted/6; Delivest.Analytics.OrderReceipts.capture/3",
+      "current": "Delivest.Oms.OrderEvents.status_changed/6; reverted/6; Delivest.Attribution.Receipts.capture/3",
       "tables": [
         "yandex_ads_order_receipts",
         "advertising_order_receipts",
@@ -1627,7 +1632,7 @@
       "denial": "rollback or reverted transition must not leave new projection",
       "evidence": [
         "server/lib/delivest/oms/order_events.ex:29",
-        "server/lib/delivest/analytics/order_receipts.ex:9",
+        "server/lib/delivest/analytics/order_receipts.ex",
         "docs/ddd/D00.md:16"
       ]
     },
