@@ -1,0 +1,2562 @@
+{
+  "stage": "D05",
+  "groups": [
+    {
+      "repo": "server",
+      "owner": "Catalog",
+      "reason": "Expose branch-scoped base queries and revision command without importing composition.",
+      "review": "D05 static review against a6f5ce1c. lib/delivest/net.ex only. See docs/ddd/D05.md.",
+      "denial": "Reject altered caller, target, arity, kind, path, AST or extra occurrence. No Net import of Popular or Storefront.",
+      "calls": [
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "ed9a158d88542a549a75b0bf86b154ad3a1bf0ca7cadd32bf9304f1b3147761a",
+            "function": null,
+            "kind": "alias",
+            "module": "Delivest.Net",
+            "path": "lib/delivest/net.ex",
+            "target": "dynamic:Delivest.Net.{\n  Catalogs,\n  Categories,\n  ProductCopier,\n  Products,\n  ProductTags,\n  PublicOffers,\n  StaffCatalog,\n  Stocks\n}"
+          },
+          "max_total": 1,
+          "evidence": "alias Delivest.Net.{\n  Catalogs,\n  Categories,\n  ProductCopier,\n  Products,\n  ProductTags,\n  PublicOffers,\n  StaffCatalog,\n  Stocks\n}"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "184bcc6af30e19b87c29a3896c1b2c717754df7cf99ee4fa43098f0e5b323dba",
+            "function": null,
+            "kind": "delegation",
+            "module": "Delivest.Net",
+            "path": "lib/delivest/net.ex",
+            "target": "Delivest.Net.PublicOffers.active_offer_branch/1"
+          },
+          "max_total": 1,
+          "evidence": "defdelegate active_offer_branch(branch_id), to: PublicOffers, as: :active_branch"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "db6238074b4bd439666c0c2183cd870eeaed78ac81d3a5fca66e4d73d7078cbf",
+            "function": null,
+            "kind": "delegation",
+            "module": "Delivest.Net",
+            "path": "lib/delivest/net.ex",
+            "target": "Delivest.Net.PublicOffers.active_public_offer_branch_fresh/1"
+          },
+          "max_total": 1,
+          "evidence": "defdelegate active_public_offer_branch_fresh(branch_id),\n  to: PublicOffers,\n  as: :active_branch_fresh"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "8e06e0e9ff4e8b98ff45c0b93c36b3afb1b9d814be4c806d43ca75977a895485",
+            "function": null,
+            "kind": "delegation",
+            "module": "Delivest.Net",
+            "path": "lib/delivest/net.ex",
+            "target": "Delivest.Net.PublicOffers.public_offer_stop_snapshot/1"
+          },
+          "max_total": 1,
+          "evidence": "defdelegate public_offer_stop_snapshot(branch_id), to: PublicOffers, as: :stop_snapshot"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "37e3accf91519c9f7c87e176341923b8671d2dc8884d2b47210e2fbe036ad528",
+            "function": null,
+            "kind": "delegation",
+            "module": "Delivest.Net",
+            "path": "lib/delivest/net.ex",
+            "target": "Delivest.Net.PublicOffers.base_public_offer_product/2"
+          },
+          "max_total": 1,
+          "evidence": "defdelegate base_public_offer_product(branch_id, key), to: PublicOffers, as: :base_product"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "b7ce3fe6ccf3a41e26116445832f2eb77604d52dccde8929dc2a7939ac2b0270",
+            "function": null,
+            "kind": "delegation",
+            "module": "Delivest.Net",
+            "path": "lib/delivest/net.ex",
+            "target": "Delivest.Net.PublicOffers.base_public_offer_category_preview/2"
+          },
+          "max_total": 1,
+          "evidence": "defdelegate base_public_offer_category_preview(branch_id, category_id),\n  to: PublicOffers,\n  as: :base_category_preview"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "3cfd79d3da2a75b85ccf5c5e65bb3e53acc448715152537a3f4c6e75e5be0708",
+            "function": null,
+            "kind": "delegation",
+            "module": "Delivest.Net",
+            "path": "lib/delivest/net.ex",
+            "target": "Delivest.Net.PublicOffers.base_public_offer_batches/1"
+          },
+          "max_total": 1,
+          "evidence": "defdelegate base_public_offer_batches(branch_id), to: PublicOffers, as: :base_batches"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "94bf9c4baf14a2360c473a1d303830b650611797c5ce8b36faafa7bf8b2d07ac",
+            "function": null,
+            "kind": "delegation",
+            "module": "Delivest.Net",
+            "path": "lib/delivest/net.ex",
+            "target": "Delivest.Net.PublicOffers.decorate_public_offers/2"
+          },
+          "max_total": 1,
+          "evidence": "defdelegate decorate_public_offers(categories, branch_id), to: PublicOffers, as: :decorate"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "81bbe3aa3553d0cfb86e353a44f29226005e8e8832f228b6bc38f55c27e92937",
+            "function": null,
+            "kind": "delegation",
+            "module": "Delivest.Net",
+            "path": "lib/delivest/net.ex",
+            "target": "Delivest.Net.PublicOffers.decorate_public_offers/4"
+          },
+          "max_total": 1,
+          "evidence": "defdelegate decorate_public_offers(categories, branch_id, fresh?, snapshot),\n  to: PublicOffers,\n  as: :decorate"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "ece3d91c53c8bd64449af9492578c89187b5b1267282f90d379239ac0d72505a",
+            "function": null,
+            "kind": "delegation",
+            "module": "Delivest.Net",
+            "path": "lib/delivest/net.ex",
+            "target": "Delivest.Net.Catalogs.base_menu/1"
+          },
+          "max_total": 1,
+          "evidence": "defdelegate base_menu(branch_id), to: Catalogs"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "f6d9cb4b57aa7adaaa9d46b3d1908cdb8fd57a64b57bc4c73787f30a7f7a4368",
+            "function": null,
+            "kind": "delegation",
+            "module": "Delivest.Net",
+            "path": "lib/delivest/net.ex",
+            "target": "Delivest.Net.Catalogs.catalog_version/1"
+          },
+          "max_total": 1,
+          "evidence": "defdelegate catalog_version(branch_id), to: Catalogs"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "84314f250404273677b5ffbb3e45d6ea8911bfec0da6ea039fc0275aa51770c5",
+            "function": null,
+            "kind": "delegation",
+            "module": "Delivest.Net",
+            "path": "lib/delivest/net.ex",
+            "target": "Delivest.Net.Catalogs.catalog_changed/1"
+          },
+          "max_total": 1,
+          "evidence": "defdelegate catalog_changed(branch_id), to: Catalogs"
+        }
+      ]
+    },
+    {
+      "repo": "server",
+      "owner": "Catalog",
+      "reason": "Read version and base menu separately. Evict affected keys after commit.",
+      "review": "D05 static review against a6f5ce1c. lib/delivest/net/catalogs.ex only. See docs/ddd/D05.md.",
+      "denial": "Reject altered caller, target, arity, kind, path, AST or extra occurrence. No Net import of Popular or Storefront.",
+      "calls": [
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "3e4c418760ae31645d29fc9341cefcc5fb23eb5762a58d437691ee530e491ebf",
+            "function": "clear_menu_cache",
+            "kind": "imported_call",
+            "module": "Delivest.Net.Catalogs",
+            "path": "lib/delivest/net/catalogs.ex",
+            "target": "catalog_changed/1"
+          },
+          "max_total": 1,
+          "evidence": "catalog_changed(branch_id)"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "5accd5982830eced732a1bc52a83fceee4209e00c5b52f5423619a10b89af2c8",
+            "function": "catalog_changed",
+            "kind": "imported_call",
+            "module": "Delivest.Net.Catalogs",
+            "path": "lib/delivest/net/catalogs.ex",
+            "target": "bump_versions/1"
+          },
+          "max_total": 1,
+          "evidence": "bump_versions([branch_id])"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "7681b5be3ef2d4fc0bfd3517ab2fa6d144e94b7994dbd5cef5f4ffb86b5933a8",
+            "function": "catalog_changed",
+            "kind": "imported_call",
+            "module": "Delivest.Net.Catalogs",
+            "path": "lib/delivest/net/catalogs.ex",
+            "target": "invalidate_menu_cache/1"
+          },
+          "max_total": 1,
+          "evidence": "invalidate_menu_cache(branch_id)"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "553d466192d278c0e002562c8cebe014e0d3c94f66e07b4c2ccbf68b9473ee39",
+            "function": "flush_menu_invalidations",
+            "kind": "command",
+            "module": "Delivest.Net.Catalogs",
+            "path": "lib/delivest/net/catalogs.ex",
+            "target": "Delivest.MenuCache.evict/1"
+          },
+          "max_total": 1,
+          "evidence": "Delivest.MenuCache.evict(scope)"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "4cc26d939eaca6830d13ec4715cc67de0a10b9f453eb0207fedcd49948f0fd57",
+            "function": "flush_menu_invalidations",
+            "kind": "effect",
+            "module": "Delivest.Net.Catalogs",
+            "path": "lib/delivest/net/catalogs.ex",
+            "target": "MapSet.delete/2"
+          },
+          "max_total": 1,
+          "evidence": "MapSet.delete(scope, :all)"
+        },
+        {
+          "signature": {
+            "arity": 0,
+            "fingerprint": "d1b63be095dca955a027c8a307f4035716a186fd5cfbcc8616a5664c60f044d1",
+            "function": "invalidate_all_menu_cache",
+            "kind": "imported_call",
+            "module": "Delivest.Net.Catalogs",
+            "path": "lib/delivest/net/catalogs.ex",
+            "target": "invalidate_menu_caches/1"
+          },
+          "max_total": 1,
+          "evidence": "invalidate_menu_caches([:all | Repo.all(from(b in Branch, select: b.id))])"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "9e4c188fc50bf999663de519c6b6d4dd2352df4e98374d696a50a78067fa8187",
+            "function": "catalog_version",
+            "kind": "read",
+            "module": "Delivest.Net.Catalogs",
+            "path": "lib/delivest/net/catalogs.ex",
+            "target": "Delivest.Repo.one/1"
+          },
+          "max_total": 1,
+          "evidence": "Repo.one(from(b in Branch, where: b.id == ^branch_id, select: b.catalog_version))"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "01494bb35b60ca75330adc4fa5f1a927d51aa7178ab8815bc04006e039a7efcc",
+            "function": "catalog_version",
+            "kind": "imported_call",
+            "module": "Delivest.Net.Catalogs",
+            "path": "lib/delivest/net/catalogs.ex",
+            "target": "from/2"
+          },
+          "max_total": 1,
+          "evidence": "from(b in Branch, where: b.id == ^branch_id, select: b.catalog_version)"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "ae2cf014e3fc50fa1cce76a4464ae553622ad074b1190be7e1fbcb9b7e19de8f",
+            "function": "catalog_version",
+            "kind": "imported_call",
+            "module": "Delivest.Net.Catalogs",
+            "path": "lib/delivest/net/catalogs.ex",
+            "target": "in/2"
+          },
+          "max_total": 1,
+          "evidence": "b in Branch"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "3243069dd98dd18382d97eb86a1b17280c24dffc1cc86d766acf62ab59025edf",
+            "function": "catalog_version",
+            "kind": "dynamic_call",
+            "module": "Delivest.Net.Catalogs",
+            "path": "lib/delivest/net/catalogs.ex",
+            "target": "dynamic:b.id/0"
+          },
+          "max_total": 1,
+          "evidence": "b.id"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "01dafdc1c8c8968c022b17dbd5babc59e150f588077723cba70823e786d1859d",
+            "function": "catalog_version",
+            "kind": "dynamic_call",
+            "module": "Delivest.Net.Catalogs",
+            "path": "lib/delivest/net/catalogs.ex",
+            "target": "dynamic:b.catalog_version/0"
+          },
+          "max_total": 1,
+          "evidence": "b.catalog_version"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "a1b901dffaa829911233b1298f74bce7674566253b223f2a55ee55f1f6ade53e",
+            "function": "base_menu",
+            "kind": "command",
+            "module": "Delivest.Net.Catalogs",
+            "path": "lib/delivest/net/catalogs.ex",
+            "target": "Delivest.Net.MenuView.build/2"
+          },
+          "max_total": 1,
+          "evidence": "MenuView.build(\n  branch_id\n  |> Net.list_category_for_branch(preload: [products: :media]),\n  Delivest.Net.ProductTags.menu_tags()\n)"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "d999c48075296cc74748239facaa29d056753c6f0d74e4db0735ed0b4c6cf3ff",
+            "function": "base_menu",
+            "kind": "command",
+            "module": "Delivest.Net.Catalogs",
+            "path": "lib/delivest/net/catalogs.ex",
+            "target": "Delivest.Net.list_category_for_branch/2"
+          },
+          "max_total": 1,
+          "evidence": "Net.list_category_for_branch(branch_id,\n  preload: [products: :media]\n)"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "8433d11cdd39d77e95a507a5f1d3121a4391d4fe93209d86acf3dbe2ceee1b40",
+            "function": "base_menu",
+            "kind": "command",
+            "module": "Delivest.Net.Catalogs",
+            "path": "lib/delivest/net/catalogs.ex",
+            "target": "Delivest.Net.ProductTags.menu_tags/0"
+          },
+          "max_total": 1,
+          "evidence": "Delivest.Net.ProductTags.menu_tags()"
+        }
+      ]
+    },
+    {
+      "repo": "server",
+      "owner": "Catalog",
+      "reason": "Join branch products with availability and promo using the caller-supplied display flags.",
+      "review": "D05 static review against a6f5ce1c. lib/delivest/net/public_offers.ex only. See docs/ddd/D05.md.",
+      "denial": "Reject altered caller, target, arity, kind, path, AST or extra occurrence. No Net import of Popular or Storefront.",
+      "calls": [
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "39fc3e4b749b5af0b7510b84b9deee3e4398f8364b82531aa086f5f05799ebce",
+            "function": null,
+            "kind": "alias",
+            "module": "Delivest.Net.PublicOffers",
+            "path": "lib/delivest/net/public_offers.ex",
+            "target": "dynamic:Delivest.Net.{\n  Category,\n  MenuView,\n  ModifierStop,\n  Product,\n  ProductStop,\n  ProductTag\n}"
+          },
+          "max_total": 1,
+          "evidence": "alias Delivest.Net.{\n  Category,\n  MenuView,\n  ModifierStop,\n  Product,\n  ProductStop,\n  ProductTag\n}"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "0ba11de5febb09722cac6313cbd006122315bfce294caa9cfb18422e3fc546b8",
+            "function": null,
+            "kind": "imported_call",
+            "module": "Delivest.Net.PublicOffers",
+            "path": "lib/delivest/net/public_offers.ex",
+            "target": "@/1"
+          },
+          "max_total": 1,
+          "evidence": "@doc \"Return the branch-scoped catalog projection before offer decoration.\""
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "8d49fcfacc1ef6e1fd325299f0de4018c3221024256500974863dd73530b8b8e",
+            "function": null,
+            "kind": "imported_call",
+            "module": "Delivest.Net.PublicOffers",
+            "path": "lib/delivest/net/public_offers.ex",
+            "target": "doc/1"
+          },
+          "max_total": 1,
+          "evidence": "doc(\"Return the branch-scoped catalog projection before offer decoration.\")"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "0b674f3e5719749da08d48ca452901ab601101379fe6e918803d76f94ca35e36",
+            "function": "base_product",
+            "kind": "imported_call",
+            "module": "Delivest.Net.PublicOffers",
+            "path": "lib/delivest/net/public_offers.ex",
+            "target": "active_branch/1"
+          },
+          "max_total": 1,
+          "evidence": "active_branch(branch_id)"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "c2161438a62f6804bad56d3eeb98c55181312d85fa4080d0d8dc8a3c584bbb46",
+            "function": "base_product",
+            "kind": "imported_call",
+            "module": "Delivest.Net.PublicOffers",
+            "path": "lib/delivest/net/public_offers.ex",
+            "target": "find_product/2"
+          },
+          "max_total": 1,
+          "evidence": "find_product(branch_id, key)"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "f2151b66150bd2413e8034236f5ecd8eed0e1f287066957b66d0cc9fa994cf49",
+            "function": "base_product",
+            "kind": "imported_call",
+            "module": "Delivest.Net.PublicOffers",
+            "path": "lib/delivest/net/public_offers.ex",
+            "target": "tags_for/1"
+          },
+          "max_total": 1,
+          "evidence": "tags_for([product])"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "4f42d1360f3a6107db507f47dd422ec0402ff4df8ddf5b833bdda164005a7829",
+            "function": "base_product",
+            "kind": "command",
+            "module": "Delivest.Net.PublicOffers",
+            "path": "lib/delivest/net/public_offers.ex",
+            "target": "Delivest.Net.MenuView.build_product/2"
+          },
+          "max_total": 1,
+          "evidence": "MenuView.build_product(product, tags)"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "41a15750e43fed493c00be761fedf30d7014854a61ab147523e71e515a0c2031",
+            "function": "base_product",
+            "kind": "dynamic_call",
+            "module": "Delivest.Net.PublicOffers",
+            "path": "lib/delivest/net/public_offers.ex",
+            "target": "dynamic:product.category_id/0"
+          },
+          "max_total": 1,
+          "evidence": "product.category_id"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "25c2e467a27854e069a51a039535f97797270fb1facf3dbc26499b29cbe49868",
+            "function": "active_branch_fresh",
+            "kind": "read",
+            "module": "Delivest.Net.PublicOffers",
+            "path": "lib/delivest/net/public_offers.ex",
+            "target": "Delivest.Repo.exists?/1"
+          },
+          "max_total": 1,
+          "evidence": "Repo.exists?(from(b in Branch, where: b.id == ^uuid and b.is_active and is_nil(b.deleted_at)))"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "18c941af7006e8e9a3ff17be74faed809e8f1ae77318740bbaca2765c71cf2ec",
+            "function": "active_branch_fresh",
+            "kind": "imported_call",
+            "module": "Delivest.Net.PublicOffers",
+            "path": "lib/delivest/net/public_offers.ex",
+            "target": "from/2"
+          },
+          "max_total": 1,
+          "evidence": "from(b in Branch, where: b.id == ^uuid and b.is_active and is_nil(b.deleted_at))"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "ae2cf014e3fc50fa1cce76a4464ae553622ad074b1190be7e1fbcb9b7e19de8f",
+            "function": "active_branch_fresh",
+            "kind": "imported_call",
+            "module": "Delivest.Net.PublicOffers",
+            "path": "lib/delivest/net/public_offers.ex",
+            "target": "in/2"
+          },
+          "max_total": 1,
+          "evidence": "b in Branch"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "465d32bb56d919fc26aeb3258726ceb70d08705e761985acffdcf56fa40ab0b0",
+            "function": "active_branch_fresh",
+            "kind": "imported_call",
+            "module": "Delivest.Net.PublicOffers",
+            "path": "lib/delivest/net/public_offers.ex",
+            "target": "and/2"
+          },
+          "max_total": 1,
+          "evidence": "b.id == ^uuid and b.is_active and is_nil(b.deleted_at)"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "8bba21ebbd4181b7bcd9e790075d05e93874ea104a4f83a380bda37a300de507",
+            "function": "active_branch_fresh",
+            "kind": "imported_call",
+            "module": "Delivest.Net.PublicOffers",
+            "path": "lib/delivest/net/public_offers.ex",
+            "target": "and/2"
+          },
+          "max_total": 1,
+          "evidence": "b.id == ^uuid and b.is_active"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "3243069dd98dd18382d97eb86a1b17280c24dffc1cc86d766acf62ab59025edf",
+            "function": "active_branch_fresh",
+            "kind": "dynamic_call",
+            "module": "Delivest.Net.PublicOffers",
+            "path": "lib/delivest/net/public_offers.ex",
+            "target": "dynamic:b.id/0"
+          },
+          "max_total": 1,
+          "evidence": "b.id"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "e502283b42477bd5060ba70799bfad7d6c84eed4a8af3d4f3821765130d2c524",
+            "function": "active_branch_fresh",
+            "kind": "dynamic_call",
+            "module": "Delivest.Net.PublicOffers",
+            "path": "lib/delivest/net/public_offers.ex",
+            "target": "dynamic:b.is_active/0"
+          },
+          "max_total": 1,
+          "evidence": "b.is_active"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "dabee59b8693640b31b27ff1adfbcd5bfd907fdcf2c6a813bf3a4d8cc5e222b7",
+            "function": "active_branch_fresh",
+            "kind": "imported_call",
+            "module": "Delivest.Net.PublicOffers",
+            "path": "lib/delivest/net/public_offers.ex",
+            "target": "is_nil/1"
+          },
+          "max_total": 1,
+          "evidence": "is_nil(b.deleted_at)"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "75b3415ad60ffa44e71bd69c9e88ea69f911c000dbc95a9a06fec4b7fa93582b",
+            "function": "active_branch_fresh",
+            "kind": "dynamic_call",
+            "module": "Delivest.Net.PublicOffers",
+            "path": "lib/delivest/net/public_offers.ex",
+            "target": "dynamic:b.deleted_at/0"
+          },
+          "max_total": 1,
+          "evidence": "b.deleted_at"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "45b7f2b2901eb1fec4e003aef3e96f1bc4281fc640d87f9806a0841b2b185640",
+            "function": "base_category_preview",
+            "kind": "read",
+            "module": "Delivest.Net.PublicOffers",
+            "path": "lib/delivest/net/public_offers.ex",
+            "target": "Delivest.Repo.all/1"
+          },
+          "max_total": 1,
+          "evidence": "Repo.all(\n  branch_id\n  |> product_query()\n  |> where([p], p.category_id == ^category_id)\n  |> order_by([p], p.id)\n  |> limit(@batch_size)\n  |> preload(:media)\n)"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "80f0b428af64e90e6551e57fb1706c2ff86b52ca901b1b44e1b4061b8b4b287e",
+            "function": "base_category_preview",
+            "kind": "imported_call",
+            "module": "Delivest.Net.PublicOffers",
+            "path": "lib/delivest/net/public_offers.ex",
+            "target": "preload/2"
+          },
+          "max_total": 1,
+          "evidence": "preload(\n  branch_id\n  |> product_query()\n  |> where([p], p.category_id == ^category_id)\n  |> order_by([p], p.id)\n  |> limit(@batch_size),\n  :media\n)"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "013d823ba9b66361f1a4a56dc57bc3270602acf0785eb9ec743843da1d0bd09f",
+            "function": "base_category_preview",
+            "kind": "imported_call",
+            "module": "Delivest.Net.PublicOffers",
+            "path": "lib/delivest/net/public_offers.ex",
+            "target": "limit/2"
+          },
+          "max_total": 1,
+          "evidence": "limit(\n  branch_id\n  |> product_query()\n  |> where([p], p.category_id == ^category_id)\n  |> order_by([p], p.id),\n  @batch_size\n)"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "00222351989e098811b6c17184b80965c0886711cd76c1a30b9a5f50e2a82c02",
+            "function": "base_category_preview",
+            "kind": "imported_call",
+            "module": "Delivest.Net.PublicOffers",
+            "path": "lib/delivest/net/public_offers.ex",
+            "target": "order_by/3"
+          },
+          "max_total": 1,
+          "evidence": "order_by(\n  branch_id\n  |> product_query()\n  |> where([p], p.category_id == ^category_id),\n  [p],\n  p.id\n)"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "c12d34f186f3253b2ab09dd8f2f1c89127f29631f322c5b86ed02e13fd89e73f",
+            "function": "base_category_preview",
+            "kind": "imported_call",
+            "module": "Delivest.Net.PublicOffers",
+            "path": "lib/delivest/net/public_offers.ex",
+            "target": "where/3"
+          },
+          "max_total": 1,
+          "evidence": "where(\n  branch_id\n  |> product_query(),\n  [p],\n  p.category_id == ^category_id\n)"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "c54511bb79d9a128339b72dc14a0f7e5b746825ef63cc782f518d13365517851",
+            "function": "base_category_preview",
+            "kind": "imported_call",
+            "module": "Delivest.Net.PublicOffers",
+            "path": "lib/delivest/net/public_offers.ex",
+            "target": "product_query/1"
+          },
+          "max_total": 1,
+          "evidence": "product_query(branch_id)"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "837e84458f4fcb265cc9a62a3769ff5efafcc7e941db0d71f3da45b298978fae",
+            "function": "base_category_preview",
+            "kind": "dynamic_call",
+            "module": "Delivest.Net.PublicOffers",
+            "path": "lib/delivest/net/public_offers.ex",
+            "target": "dynamic:p.category_id/0"
+          },
+          "max_total": 1,
+          "evidence": "p.category_id"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "61ace1c5c8325f031c4be99cf9e6bcfa5753fe765b13c224c563711e0320f2a5",
+            "function": "base_category_preview",
+            "kind": "dynamic_call",
+            "module": "Delivest.Net.PublicOffers",
+            "path": "lib/delivest/net/public_offers.ex",
+            "target": "dynamic:p.id/0"
+          },
+          "max_total": 1,
+          "evidence": "p.id"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "937e4b6a4af768878f9b2cd681db699449d911d4a0f7a7327594fd9de8a16187",
+            "function": "base_category_preview",
+            "kind": "imported_call",
+            "module": "Delivest.Net.PublicOffers",
+            "path": "lib/delivest/net/public_offers.ex",
+            "target": "@/1"
+          },
+          "max_total": 1,
+          "evidence": "@batch_size"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "72d803061c749831f1a45569750cb220e37125eb3deadedda0d289340a1dcda9",
+            "function": "base_category_preview",
+            "kind": "imported_call",
+            "module": "Delivest.Net.PublicOffers",
+            "path": "lib/delivest/net/public_offers.ex",
+            "target": "tags_for/1"
+          },
+          "max_total": 1,
+          "evidence": "tags_for(products)"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "83ec8c3e2d8a2e27fdf91ba03891375f3fa0351636b63321e7c1e7f9b021117d",
+            "function": "base_category_preview",
+            "kind": "command",
+            "module": "Delivest.Net.PublicOffers",
+            "path": "lib/delivest/net/public_offers.ex",
+            "target": "Delivest.Net.MenuView.build_product/2"
+          },
+          "max_total": 1,
+          "evidence": "MenuView.build_product(&1, tags)"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "b69a8b8026ef998a3021b4451fe0521fc0cfb33b3b3b0b42ecac7407fb2257b6",
+            "function": "base_batches",
+            "kind": "read",
+            "module": "Delivest.Net.PublicOffers",
+            "path": "lib/delivest/net/public_offers.ex",
+            "target": "Delivest.Repo.all/1"
+          },
+          "max_total": 1,
+          "evidence": "Repo.all(\n  branch_id\n  |> product_query()\n  |> after_id(cursor)\n  |> order_by([p], p.id)\n  |> limit(@batch_size)\n  |> preload(:media)\n)"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "802fd569e82c189bd9e1228042c6d026f748d8a437d3bb41c1d8553779092ae9",
+            "function": "base_batches",
+            "kind": "imported_call",
+            "module": "Delivest.Net.PublicOffers",
+            "path": "lib/delivest/net/public_offers.ex",
+            "target": "preload/2"
+          },
+          "max_total": 1,
+          "evidence": "preload(\n  branch_id\n  |> product_query()\n  |> after_id(cursor)\n  |> order_by([p], p.id)\n  |> limit(@batch_size),\n  :media\n)"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "62bb9764ac31ea11a51b81c176cd01f649bb850a6ac8f84db6a4f70ed76c0169",
+            "function": "base_batches",
+            "kind": "imported_call",
+            "module": "Delivest.Net.PublicOffers",
+            "path": "lib/delivest/net/public_offers.ex",
+            "target": "limit/2"
+          },
+          "max_total": 1,
+          "evidence": "limit(\n  branch_id\n  |> product_query()\n  |> after_id(cursor)\n  |> order_by([p], p.id),\n  @batch_size\n)"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "2671e7a1905a2d320060d49526b088ff12698c505b8170f067a8af91de4252a7",
+            "function": "base_batches",
+            "kind": "imported_call",
+            "module": "Delivest.Net.PublicOffers",
+            "path": "lib/delivest/net/public_offers.ex",
+            "target": "order_by/3"
+          },
+          "max_total": 1,
+          "evidence": "order_by(\n  branch_id\n  |> product_query()\n  |> after_id(cursor),\n  [p],\n  p.id\n)"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "4c1e29206d7c34a22180c41e981eb631058cc2ea2327f5ef0b46827c912c8d0c",
+            "function": "base_batches",
+            "kind": "imported_call",
+            "module": "Delivest.Net.PublicOffers",
+            "path": "lib/delivest/net/public_offers.ex",
+            "target": "after_id/2"
+          },
+          "max_total": 1,
+          "evidence": "after_id(\n  branch_id\n  |> product_query(),\n  cursor\n)"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "c54511bb79d9a128339b72dc14a0f7e5b746825ef63cc782f518d13365517851",
+            "function": "base_batches",
+            "kind": "imported_call",
+            "module": "Delivest.Net.PublicOffers",
+            "path": "lib/delivest/net/public_offers.ex",
+            "target": "product_query/1"
+          },
+          "max_total": 1,
+          "evidence": "product_query(branch_id)"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "61ace1c5c8325f031c4be99cf9e6bcfa5753fe765b13c224c563711e0320f2a5",
+            "function": "base_batches",
+            "kind": "dynamic_call",
+            "module": "Delivest.Net.PublicOffers",
+            "path": "lib/delivest/net/public_offers.ex",
+            "target": "dynamic:p.id/0"
+          },
+          "max_total": 1,
+          "evidence": "p.id"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "937e4b6a4af768878f9b2cd681db699449d911d4a0f7a7327594fd9de8a16187",
+            "function": "base_batches",
+            "kind": "imported_call",
+            "module": "Delivest.Net.PublicOffers",
+            "path": "lib/delivest/net/public_offers.ex",
+            "target": "@/1"
+          },
+          "max_total": 2,
+          "evidence": "@batch_size"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "f077cd2d852b02bc8bc1c1233c271b77ea54eab05f330533e91f13e44598a0f5",
+            "function": "base_batches",
+            "kind": "imported_call",
+            "module": "Delivest.Net.PublicOffers",
+            "path": "lib/delivest/net/public_offers.ex",
+            "target": "if/2"
+          },
+          "max_total": 1,
+          "evidence": "if(length(rows) < @batch_size) do\n  :done\nelse\n  List.last(rows).id\nend"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "25135d6aeeef4029a48f93aa503d8af59471f87d8adeeddb8f088ea240614b91",
+            "function": "base_batches",
+            "kind": "dynamic_call",
+            "module": "Delivest.Net.PublicOffers",
+            "path": "lib/delivest/net/public_offers.ex",
+            "target": "dynamic:List.last(rows).id/0"
+          },
+          "max_total": 1,
+          "evidence": "List.last(rows).id"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "72d803061c749831f1a45569750cb220e37125eb3deadedda0d289340a1dcda9",
+            "function": "base_batches",
+            "kind": "imported_call",
+            "module": "Delivest.Net.PublicOffers",
+            "path": "lib/delivest/net/public_offers.ex",
+            "target": "tags_for/1"
+          },
+          "max_total": 1,
+          "evidence": "tags_for(products)"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "c66f781b9ab32716381f79844cf4fedf6b9447479feb361854e8d9e63d290fa9",
+            "function": "base_batches",
+            "kind": "dynamic_call",
+            "module": "Delivest.Net.PublicOffers",
+            "path": "lib/delivest/net/public_offers.ex",
+            "target": "dynamic:&1.category_id/0"
+          },
+          "max_total": 1,
+          "evidence": "&1.category_id"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "83ec8c3e2d8a2e27fdf91ba03891375f3fa0351636b63321e7c1e7f9b021117d",
+            "function": "base_batches",
+            "kind": "command",
+            "module": "Delivest.Net.PublicOffers",
+            "path": "lib/delivest/net/public_offers.ex",
+            "target": "Delivest.Net.MenuView.build_product/2"
+          },
+          "max_total": 1,
+          "evidence": "MenuView.build_product(&1, tags)"
+        },
+        {
+          "signature": {
+            "arity": 4,
+            "fingerprint": "3a9bc289fcaac9de72577784a59b13e336ef0b57db6574c83ff34a9e9dcb86bc",
+            "function": "decorate",
+            "kind": "dynamic_call",
+            "module": "Delivest.Net.PublicOffers",
+            "path": "lib/delivest/net/public_offers.ex",
+            "target": "dynamic:&1.products/0"
+          },
+          "max_total": 1,
+          "evidence": "&1.products"
+        },
+        {
+          "signature": {
+            "arity": 4,
+            "fingerprint": "692123865eae5524b35e2aec9f8a520c50485780431b0bee14a508b52a9245ff",
+            "function": "decorate",
+            "kind": "dynamic_call",
+            "module": "Delivest.Net.PublicOffers",
+            "path": "lib/delivest/net/public_offers.ex",
+            "target": "dynamic:&1.id/0"
+          },
+          "max_total": 1,
+          "evidence": "&1.id"
+        },
+        {
+          "signature": {
+            "arity": 4,
+            "fingerprint": "871d7a10ef69e69ca82715688e3c28bbbb6fdca8e84733b79b0401959fb6915e",
+            "function": "decorate",
+            "kind": "command",
+            "module": "Delivest.Net.PublicOffers",
+            "path": "lib/delivest/net/public_offers.ex",
+            "target": "Delivest.Net.Modifiers.for_products/1"
+          },
+          "max_total": 1,
+          "evidence": "Net.Modifiers.for_products(ids)"
+        },
+        {
+          "signature": {
+            "arity": 4,
+            "fingerprint": "c3d4927e8bb26bf3701d0750095c03b150d8ee5ece89f605047542c0d54f054a",
+            "function": "decorate",
+            "kind": "command",
+            "module": "Delivest.Net.PublicOffers",
+            "path": "lib/delivest/net/public_offers.ex",
+            "target": "Delivest.Net.ComboAvailability.unavailable_component_ids/3"
+          },
+          "max_total": 1,
+          "evidence": "ComboAvailability.unavailable_component_ids(\n  branch_id,\n  groups,\n  stop_snapshot && stop_snapshot.products\n)"
+        },
+        {
+          "signature": {
+            "arity": 4,
+            "fingerprint": "f83eecf8c44fa993af254316d99b40c8773068293456eb1ee87f6e73b3212450",
+            "function": "decorate",
+            "kind": "imported_call",
+            "module": "Delivest.Net.PublicOffers",
+            "path": "lib/delivest/net/public_offers.ex",
+            "target": "&&/2"
+          },
+          "max_total": 1,
+          "evidence": "stop_snapshot && stop_snapshot.products"
+        },
+        {
+          "signature": {
+            "arity": 4,
+            "fingerprint": "dd342e7af183b71ea3f82973f32d65aac319bff02cd42dc26e3c8d198e8c9400",
+            "function": "decorate",
+            "kind": "dynamic_call",
+            "module": "Delivest.Net.PublicOffers",
+            "path": "lib/delivest/net/public_offers.ex",
+            "target": "dynamic:stop_snapshot.products/0"
+          },
+          "max_total": 1,
+          "evidence": "stop_snapshot.products"
+        },
+        {
+          "signature": {
+            "arity": 4,
+            "fingerprint": "7b7614a77f12f47b774674b611ba6625dc62bad57daf25790e863ecca47f491b",
+            "function": "decorate",
+            "kind": "imported_call",
+            "module": "Delivest.Net.PublicOffers",
+            "path": "lib/delivest/net/public_offers.ex",
+            "target": "||/2"
+          },
+          "max_total": 1,
+          "evidence": "stop_snapshot || fallback_stops(branch_id, ids, groups)"
+        },
+        {
+          "signature": {
+            "arity": 4,
+            "fingerprint": "4597ab3662282e472a04b552a2285502380991c5e6c754a9d58db0e97db6b24f",
+            "function": "decorate",
+            "kind": "imported_call",
+            "module": "Delivest.Net.PublicOffers",
+            "path": "lib/delivest/net/public_offers.ex",
+            "target": "fallback_stops/3"
+          },
+          "max_total": 1,
+          "evidence": "fallback_stops(branch_id, ids, groups)"
+        },
+        {
+          "signature": {
+            "arity": 4,
+            "fingerprint": "66d25b950732c74f3677b88e588f8ad68b53aec9d7da158e1a972bf0dea15c6f",
+            "function": "decorate",
+            "kind": "dynamic_call",
+            "module": "Delivest.Net.PublicOffers",
+            "path": "lib/delivest/net/public_offers.ex",
+            "target": "dynamic:stops.products/0"
+          },
+          "max_total": 1,
+          "evidence": "stops.products"
+        },
+        {
+          "signature": {
+            "arity": 4,
+            "fingerprint": "c185dbe430b740d9cc66522e3e511420c4a372399a6f5226dbc4689d40c55bc8",
+            "function": "decorate",
+            "kind": "dynamic_call",
+            "module": "Delivest.Net.PublicOffers",
+            "path": "lib/delivest/net/public_offers.ex",
+            "target": "dynamic:stops.modifiers/0"
+          },
+          "max_total": 1,
+          "evidence": "stops.modifiers"
+        },
+        {
+          "signature": {
+            "arity": 4,
+            "fingerprint": "22092cf2f2ab9ce00000d8ccb0016dc9f56143ef123e045662f6e6deb3d2e459",
+            "function": "decorate",
+            "kind": "imported_call",
+            "module": "Delivest.Net.PublicOffers",
+            "path": "lib/delivest/net/public_offers.ex",
+            "target": "crm_menu?/1"
+          },
+          "max_total": 1,
+          "evidence": "crm_menu?(branch_id)"
+        },
+        {
+          "signature": {
+            "arity": 4,
+            "fingerprint": "bbd12a9192572b4f56fe580a88653e0d5fa343a7cf26abad196c56c0a28375c2",
+            "function": "decorate",
+            "kind": "imported_call",
+            "module": "Delivest.Net.PublicOffers",
+            "path": "lib/delivest/net/public_offers.ex",
+            "target": "then/2"
+          },
+          "max_total": 1,
+          "evidence": "then(\n  categories,\n  fn values ->\n    if fresh? do\n      Promo.overlay_menu_fresh(values, branch_id)\n    else\n      Promo.overlay_menu(values, branch_id)\n    end\n  end\n)"
+        },
+        {
+          "signature": {
+            "arity": 4,
+            "fingerprint": "b96d2a07e313c8e946aa0426e9064f0806f7850bea68792622840b4055ce3c2b",
+            "function": "decorate",
+            "kind": "imported_call",
+            "module": "Delivest.Net.PublicOffers",
+            "path": "lib/delivest/net/public_offers.ex",
+            "target": "if/2"
+          },
+          "max_total": 1,
+          "evidence": "if fresh? do\n  Promo.overlay_menu_fresh(values, branch_id)\nelse\n  Promo.overlay_menu(values, branch_id)\nend"
+        },
+        {
+          "signature": {
+            "arity": 4,
+            "fingerprint": "70c2a0ca8fc7c7fb4a15f0af92708ac4224542a1c46c62e22479b14a9e5746c0",
+            "function": "decorate",
+            "kind": "command",
+            "module": "Delivest.Net.PublicOffers",
+            "path": "lib/delivest/net/public_offers.ex",
+            "target": "Delivest.Promo.overlay_menu_fresh/2"
+          },
+          "max_total": 1,
+          "evidence": "Promo.overlay_menu_fresh(values, branch_id)"
+        },
+        {
+          "signature": {
+            "arity": 4,
+            "fingerprint": "9b3b4c1537f910c5ee4f1a5ac971ca0a47e4d2fe67714cbbc31e60f75298e177",
+            "function": "decorate",
+            "kind": "command",
+            "module": "Delivest.Net.PublicOffers",
+            "path": "lib/delivest/net/public_offers.ex",
+            "target": "Delivest.Promo.overlay_menu/2"
+          },
+          "max_total": 1,
+          "evidence": "Promo.overlay_menu(values, branch_id)"
+        },
+        {
+          "signature": {
+            "arity": 4,
+            "fingerprint": "3a5759aa8d0b67c8df3bbc059c65ba8780943ac0de0dbf5c253ced9080b937e9",
+            "function": "decorate",
+            "kind": "imported_call",
+            "module": "Delivest.Net.PublicOffers",
+            "path": "lib/delivest/net/public_offers.ex",
+            "target": "and/2"
+          },
+          "max_total": 1,
+          "evidence": "Map.get(&1, :is_combo, false) and crm_route?"
+        },
+        {
+          "signature": {
+            "arity": 4,
+            "fingerprint": "bafe69d1c0b8afdcaeb066d27c2a3c0faf174be7cfbf5184f5b826e8dbb2808c",
+            "function": "decorate",
+            "kind": "effect",
+            "module": "Delivest.Net.PublicOffers",
+            "path": "lib/delivest/net/public_offers.ex",
+            "target": "Map.get/3"
+          },
+          "max_total": 1,
+          "evidence": "Map.get(&1, :is_combo, false)"
+        },
+        {
+          "signature": {
+            "arity": 4,
+            "fingerprint": "20807f23236a26db8eed8b6e0136fe8358a59f656e340272b7a7bcebc19633cc",
+            "function": "decorate",
+            "kind": "command",
+            "module": "Delivest.Net.PublicOffers",
+            "path": "lib/delivest/net/public_offers.ex",
+            "target": "Delivest.Net.PublicOffer.data/2"
+          },
+          "max_total": 1,
+          "evidence": "PublicOffer.data(&1, stopped)"
+        }
+      ]
+    },
+    {
+      "repo": "server",
+      "owner": "Popular",
+      "reason": "Reuse ordered reads and signal only changed catalogs through Net.",
+      "review": "D05 static review against a6f5ce1c. lib/delivest/popular.ex only. See docs/ddd/D05.md.",
+      "denial": "Reject altered caller, target, arity, kind, path, AST or extra occurrence. No Net import of Popular or Storefront.",
+      "calls": [
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "65e57cd20719bf36fa58d4038ac8c36fe6631c89914f5d190b46091274671b24",
+            "function": null,
+            "kind": "alias",
+            "module": "Delivest.Popular.Read",
+            "path": "lib/delivest/popular.ex",
+            "target": "Delivest.Popular.Read.Selection"
+          },
+          "max_total": 1,
+          "evidence": "alias Delivest.Popular.Read.Selection"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "cbb6c606d502af49a10e2e887126a459e095f2dd077203d51c0786c391fd79ab",
+            "function": null,
+            "kind": "alias",
+            "module": "Delivest.Popular.Read",
+            "path": "lib/delivest/popular.ex",
+            "target": "Delivest.Repo"
+          },
+          "max_total": 1,
+          "evidence": "alias Delivest.Repo"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "c71af865392ffeb6dc90a1dacbdcd9aefd12431ee1ecb47834eac2df127d1898",
+            "function": null,
+            "kind": "delegation",
+            "module": "Delivest.Popular.Read",
+            "path": "lib/delivest/popular.ex",
+            "target": "Delivest.Popular.Read.Selection.list_product_ids/1"
+          },
+          "max_total": 1,
+          "evidence": "defdelegate list_product_ids(branch_id), to: Selection"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "5a3dfea691ab32a0ab41544a5eb2cf64fdd55f7e6ed4107234df8c48436c9f6f",
+            "function": null,
+            "kind": "delegation",
+            "module": "Delivest.Popular.Read",
+            "path": "lib/delivest/popular.ex",
+            "target": "Delivest.Popular.Read.Selection.list_product_ids/2"
+          },
+          "max_total": 1,
+          "evidence": "defdelegate list_product_ids(branch_id, ids), to: Selection"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "b1a4754bcf300988dda8e726d2c2f9fed93d2cec3cf464bfcf5b1a25ea56148f",
+            "function": "list_entries",
+            "kind": "imported_call",
+            "module": "Delivest.Popular.Read",
+            "path": "lib/delivest/popular.ex",
+            "target": "entries/1"
+          },
+          "max_total": 1,
+          "evidence": "entries(\n  branch_id\n  |> Selection.ordered_entries()\n  |> Repo.all()\n)"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "815f0de44d2c10f783c3600458e78b1c1e9d9f29799fb85a09556c50aa0ca420",
+            "function": "list_entries",
+            "kind": "read",
+            "module": "Delivest.Popular.Read",
+            "path": "lib/delivest/popular.ex",
+            "target": "Delivest.Repo.all/1"
+          },
+          "max_total": 1,
+          "evidence": "Repo.all(\n  branch_id\n  |> Selection.ordered_entries()\n)"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "f03034fa84a1b9cd8752023804ceff862cf00d6dd95c41c6bb6ac3706b82c3d4",
+            "function": "list_entries",
+            "kind": "command",
+            "module": "Delivest.Popular.Read",
+            "path": "lib/delivest/popular.ex",
+            "target": "Delivest.Popular.Read.Selection.ordered_entries/1"
+          },
+          "max_total": 1,
+          "evidence": "Selection.ordered_entries(branch_id)"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "046d11e5974bcc97d350e059bc22a94320cf178fdb1a64b37a848a4fdde4c363",
+            "function": "update_settings",
+            "kind": "command",
+            "module": "Delivest.Popular",
+            "path": "lib/delivest/popular.ex",
+            "target": "Delivest.Net.catalog_changed/1"
+          },
+          "max_total": 1,
+          "evidence": "Net.catalog_changed(branch_id)"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "046d11e5974bcc97d350e059bc22a94320cf178fdb1a64b37a848a4fdde4c363",
+            "function": "recalculate_locked",
+            "kind": "command",
+            "module": "Delivest.Popular",
+            "path": "lib/delivest/popular.ex",
+            "target": "Delivest.Net.catalog_changed/1"
+          },
+          "max_total": 1,
+          "evidence": "Net.catalog_changed(branch_id)"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "046d11e5974bcc97d350e059bc22a94320cf178fdb1a64b37a848a4fdde4c363",
+            "function": "invalidate_changes",
+            "kind": "command",
+            "module": "Delivest.Popular",
+            "path": "lib/delivest/popular.ex",
+            "target": "Delivest.Net.catalog_changed/1"
+          },
+          "max_total": 1,
+          "evidence": "Net.catalog_changed(branch_id)"
+        }
+      ]
+    },
+    {
+      "repo": "server",
+      "owner": "Popular",
+      "reason": "Read display fields and ordered IDs without loading editor dependencies.",
+      "review": "D05 static review against a6f5ce1c. lib/delivest/popular_selection.ex only. See docs/ddd/D05.md.",
+      "denial": "Reject altered caller, target, arity, kind, path, AST or extra occurrence. No Net import of Popular or Storefront.",
+      "calls": [
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "5505309a95c1c08bdcd436303314598c5eefe0abaa1fc7424b9c65eee54dab2a",
+            "function": null,
+            "kind": "registration",
+            "module": "Delivest.Popular.Read.Selection",
+            "path": "lib/delivest/popular_selection.ex",
+            "target": "use/1"
+          },
+          "max_total": 1,
+          "evidence": "use Ecto.Schema"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "9547073841d5325f552c2e09dc9162deeb544445e8f612d10c9b9ff538c41270",
+            "function": null,
+            "kind": "import",
+            "module": "Delivest.Popular.Read.Selection",
+            "path": "lib/delivest/popular_selection.ex",
+            "target": "Ecto.Query"
+          },
+          "max_total": 1,
+          "evidence": "import Ecto.Query"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "c87c3ee55b15b1b7edf9ffe6ef20666e3fb75a2f13d84c133fda162d42b5a205",
+            "function": null,
+            "kind": "alias",
+            "module": "Delivest.Popular.Read.Selection",
+            "path": "lib/delivest/popular_selection.ex",
+            "target": "dynamic:Delivest.{Relations, Repo}"
+          },
+          "max_total": 1,
+          "evidence": "alias Delivest.{Relations, Repo}"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "a946f694860f2142f048f9946b54ffac4a4243c19348714697327ccf815e33a9",
+            "function": null,
+            "kind": "imported_call",
+            "module": "Delivest.Popular.Read.Selection",
+            "path": "lib/delivest/popular_selection.ex",
+            "target": "@/1"
+          },
+          "max_total": 1,
+          "evidence": "@primary_key false"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "bb2af94f7defd93f674907fdafca9adde4ca159b732be16d4747192879ff51c3",
+            "function": null,
+            "kind": "imported_call",
+            "module": "Delivest.Popular.Read.Selection",
+            "path": "lib/delivest/popular_selection.ex",
+            "target": "primary_key/1"
+          },
+          "max_total": 1,
+          "evidence": "primary_key(false)"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "df796864aee66cb577d5d4c23065389fd5fde8fb1678e413798a5af82a370474",
+            "function": null,
+            "kind": "schema",
+            "module": "Delivest.Popular.Read.Selection",
+            "path": "lib/delivest/popular_selection.ex",
+            "target": "popular_settings"
+          },
+          "max_total": 1,
+          "evidence": "schema \"popular_settings\" do\n  field(:branch_id, :binary_id)\n  field(:mode, Ecto.Enum, values: [:off, :auto, :manual], default: :off)\n  field(:show_in_menu, :boolean, default: false)\n  field(:show_in_cart, :boolean, default: true)\n  field(:"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "09a0401b6875da2c9e81d6fa68ec47bbf0f0434e19f80c8e11a73124c5c71f6d",
+            "function": null,
+            "kind": "field",
+            "module": "Delivest.Popular.Read.Selection",
+            "path": "lib/delivest/popular_selection.ex",
+            "target": "field:branch_id"
+          },
+          "max_total": 1,
+          "evidence": "field(:branch_id, :binary_id)"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "9048a12d1753997648156faae1210310c83657fb5e25ad177ad09dc225af83a7",
+            "function": null,
+            "kind": "field",
+            "module": "Delivest.Popular.Read.Selection",
+            "path": "lib/delivest/popular_selection.ex",
+            "target": "field:mode"
+          },
+          "max_total": 1,
+          "evidence": "field(:mode, Ecto.Enum, values: [:off, :auto, :manual], default: :off)"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "29458762796d8e9a661c6e81b7c32f1f89ba0530088b3023b173f184a4bbdf71",
+            "function": null,
+            "kind": "field",
+            "module": "Delivest.Popular.Read.Selection",
+            "path": "lib/delivest/popular_selection.ex",
+            "target": "field:show_in_menu"
+          },
+          "max_total": 1,
+          "evidence": "field(:show_in_menu, :boolean, default: false)"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "80078b970890935ea78567a372bcabef39a42cf0569bcd7bda9941a7bf25e35f",
+            "function": null,
+            "kind": "field",
+            "module": "Delivest.Popular.Read.Selection",
+            "path": "lib/delivest/popular_selection.ex",
+            "target": "field:show_in_cart"
+          },
+          "max_total": 1,
+          "evidence": "field(:show_in_cart, :boolean, default: true)"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "1d01266690fea63ee30bf72482dba64cee59b8026ee15b1217f7239f8737fa76",
+            "function": null,
+            "kind": "field",
+            "module": "Delivest.Popular.Read.Selection",
+            "path": "lib/delivest/popular_selection.ex",
+            "target": "field:auto_product_ids"
+          },
+          "max_total": 1,
+          "evidence": "field(:auto_product_ids, {:array, :binary_id}, default: [])"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "e3f027ee7a9c51fbad1a1eb31a4b9d4dfe6b6365462695b232a9e1ac54cf540c",
+            "function": "get_settings",
+            "kind": "imported_call",
+            "module": "Delivest.Popular.Read.Selection",
+            "path": "lib/delivest/popular_selection.ex",
+            "target": "||/2"
+          },
+          "max_total": 1,
+          "evidence": "Repo.get_by(__MODULE__, branch_id: branch_id) || %__MODULE__{branch_id: branch_id}"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "bd0caefc301c7d6871797db96dff4ab2569882560520ba1456c68a88d75cffad",
+            "function": "get_settings",
+            "kind": "read",
+            "module": "Delivest.Popular.Read.Selection",
+            "path": "lib/delivest/popular_selection.ex",
+            "target": "Delivest.Repo.get_by/2"
+          },
+          "max_total": 1,
+          "evidence": "Repo.get_by(__MODULE__, branch_id: branch_id)"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "2cefb555d3c663db7424126bc8b0312d777c6ab0dd06feebfa4b79fd12dbe7cb",
+            "function": "list_product_ids",
+            "kind": "read",
+            "module": "Delivest.Popular.Read.Selection",
+            "path": "lib/delivest/popular_selection.ex",
+            "target": "Delivest.Repo.all/1"
+          },
+          "max_total": 1,
+          "evidence": "Repo.all(\n  branch_id\n  |> ordered_entries()\n  |> select([e], e.product_id)\n)"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "fe5e565d0b6cda626608e3e0159f89f807b376ce7a38b16e4ccd7b0a806d968a",
+            "function": "list_product_ids",
+            "kind": "imported_call",
+            "module": "Delivest.Popular.Read.Selection",
+            "path": "lib/delivest/popular_selection.ex",
+            "target": "select/3"
+          },
+          "max_total": 1,
+          "evidence": "select(\n  branch_id\n  |> ordered_entries(),\n  [e],\n  e.product_id\n)"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "cc47c6956214afed788edaa8ad7f0a5b357542e7d12fa1bc4be7343d0f11c782",
+            "function": "list_product_ids",
+            "kind": "imported_call",
+            "module": "Delivest.Popular.Read.Selection",
+            "path": "lib/delivest/popular_selection.ex",
+            "target": "ordered_entries/1"
+          },
+          "max_total": 1,
+          "evidence": "ordered_entries(branch_id)"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "cb5bef03f56268087595a7badaa284434eb33d9c2a0fff29e270216a93cf39a0",
+            "function": "list_product_ids",
+            "kind": "dynamic_call",
+            "module": "Delivest.Popular.Read.Selection",
+            "path": "lib/delivest/popular_selection.ex",
+            "target": "dynamic:e.product_id/0"
+          },
+          "max_total": 1,
+          "evidence": "e.product_id"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "165f682496770f3079e108a8a0e855670d57a9c59fc34ee6cae4da71dc09add5",
+            "function": "list_product_ids",
+            "kind": "read",
+            "module": "Delivest.Popular.Read.Selection",
+            "path": "lib/delivest/popular_selection.ex",
+            "target": "Delivest.Repo.all/1"
+          },
+          "max_total": 1,
+          "evidence": "Repo.all(\n  branch_id\n  |> ordered_entries()\n  |> where([e], e.product_id in ^ids)\n  |> select([e], e.product_id)\n)"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "e948780c222e34af42c1b526c76adfbdd09a9085bfb4c02abd9a90e6730325cb",
+            "function": "list_product_ids",
+            "kind": "imported_call",
+            "module": "Delivest.Popular.Read.Selection",
+            "path": "lib/delivest/popular_selection.ex",
+            "target": "select/3"
+          },
+          "max_total": 1,
+          "evidence": "select(\n  branch_id\n  |> ordered_entries()\n  |> where([e], e.product_id in ^ids),\n  [e],\n  e.product_id\n)"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "8efe18729c0805ae60470619f7c7ee6dca4499a7c2b252b4658f2de046286e5b",
+            "function": "list_product_ids",
+            "kind": "imported_call",
+            "module": "Delivest.Popular.Read.Selection",
+            "path": "lib/delivest/popular_selection.ex",
+            "target": "where/3"
+          },
+          "max_total": 1,
+          "evidence": "where(\n  branch_id\n  |> ordered_entries(),\n  [e],\n  e.product_id in ^ids\n)"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "cc47c6956214afed788edaa8ad7f0a5b357542e7d12fa1bc4be7343d0f11c782",
+            "function": "list_product_ids",
+            "kind": "imported_call",
+            "module": "Delivest.Popular.Read.Selection",
+            "path": "lib/delivest/popular_selection.ex",
+            "target": "ordered_entries/1"
+          },
+          "max_total": 1,
+          "evidence": "ordered_entries(branch_id)"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "c6249df2b61ebe990e185d5e6bc3d1132c33821477608e74b9b124618e37e11c",
+            "function": "list_product_ids",
+            "kind": "imported_call",
+            "module": "Delivest.Popular.Read.Selection",
+            "path": "lib/delivest/popular_selection.ex",
+            "target": "in/2"
+          },
+          "max_total": 1,
+          "evidence": "e.product_id in ^ids"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "cb5bef03f56268087595a7badaa284434eb33d9c2a0fff29e270216a93cf39a0",
+            "function": "list_product_ids",
+            "kind": "dynamic_call",
+            "module": "Delivest.Popular.Read.Selection",
+            "path": "lib/delivest/popular_selection.ex",
+            "target": "dynamic:e.product_id/0"
+          },
+          "max_total": 2,
+          "evidence": "e.product_id"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "9f6f3396188f6f8e478ea71e07a55d0e4f0d4745c687d46b9c2caa043b1b9f25",
+            "function": "ordered_entries",
+            "kind": "imported_call",
+            "module": "Delivest.Popular.Read.Selection",
+            "path": "lib/delivest/popular_selection.ex",
+            "target": "from/2"
+          },
+          "max_total": 1,
+          "evidence": "from(e in subquery(Relations.link_query(:popular_products)),\n  where: e.branch_id == ^branch_id,\n  order_by: [asc: e.position, asc: e.inserted_at, asc: e.id]\n)"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "7acbdbaccc967699524e51062c21c6f0f265668f0dfa8af7850c854b0c1bbbd1",
+            "function": "ordered_entries",
+            "kind": "imported_call",
+            "module": "Delivest.Popular.Read.Selection",
+            "path": "lib/delivest/popular_selection.ex",
+            "target": "in/2"
+          },
+          "max_total": 1,
+          "evidence": "e in subquery(Relations.link_query(:popular_products))"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "4c025d29d6481e2d05b24beca10485e3e8b918c9f30448ee784e0f75cd13e308",
+            "function": "ordered_entries",
+            "kind": "imported_call",
+            "module": "Delivest.Popular.Read.Selection",
+            "path": "lib/delivest/popular_selection.ex",
+            "target": "subquery/1"
+          },
+          "max_total": 1,
+          "evidence": "subquery(Relations.link_query(:popular_products))"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "215fd492c261e16b8eb7f05f37911aafdfa79a114fe86d5d36a338176b0a5baa",
+            "function": "ordered_entries",
+            "kind": "command",
+            "module": "Delivest.Popular.Read.Selection",
+            "path": "lib/delivest/popular_selection.ex",
+            "target": "Delivest.Relations.link_query/1"
+          },
+          "max_total": 1,
+          "evidence": "Relations.link_query(:popular_products)"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "f321cce027377f239170897e983849340d3fccb0dd40eed396a682277a8c68ea",
+            "function": "ordered_entries",
+            "kind": "dynamic_call",
+            "module": "Delivest.Popular.Read.Selection",
+            "path": "lib/delivest/popular_selection.ex",
+            "target": "dynamic:e.branch_id/0"
+          },
+          "max_total": 1,
+          "evidence": "e.branch_id"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "50834a1010efac71e7093ce3cf9b963b0af4a465d835d7272b5d270ed34526bd",
+            "function": "ordered_entries",
+            "kind": "dynamic_call",
+            "module": "Delivest.Popular.Read.Selection",
+            "path": "lib/delivest/popular_selection.ex",
+            "target": "dynamic:e.position/0"
+          },
+          "max_total": 1,
+          "evidence": "e.position"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "90e9f5161fbe9ecd365a6f726d792ed3a350aa57b0df5eddc867e89a7502e96f",
+            "function": "ordered_entries",
+            "kind": "dynamic_call",
+            "module": "Delivest.Popular.Read.Selection",
+            "path": "lib/delivest/popular_selection.ex",
+            "target": "dynamic:e.inserted_at/0"
+          },
+          "max_total": 1,
+          "evidence": "e.inserted_at"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "e5508096c33d1ccdb530a443bb1c30d1157ec333b65aa77835bf8b873192b244",
+            "function": "ordered_entries",
+            "kind": "dynamic_call",
+            "module": "Delivest.Popular.Read.Selection",
+            "path": "lib/delivest/popular_selection.ex",
+            "target": "dynamic:e.id/0"
+          },
+          "max_total": 1,
+          "evidence": "e.id"
+        }
+      ]
+    },
+    {
+      "repo": "server",
+      "owner": "Storefront",
+      "reason": "Expose composed reads to web and load fresh menus from the shared stop snapshot.",
+      "review": "D05 static review against a6f5ce1c. lib/delivest/storefront.ex only. See docs/ddd/D05.md.",
+      "denial": "Reject altered caller, target, arity, kind, path, AST or extra occurrence. No Net import of Popular or Storefront.",
+      "calls": [
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "7d59b7aba4ed6790661f4b07f50fd99f4bc9ec719f1922dd564abb1424685fd4",
+            "function": null,
+            "kind": "alias",
+            "module": "Delivest.Storefront",
+            "path": "lib/delivest/storefront.ex",
+            "target": "Delivest.Storefront.PublicOffers"
+          },
+          "max_total": 1,
+          "evidence": "alias Delivest.Storefront.PublicOffers"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "6ff5c8424b3a7b8be3650d50b52fe322dac7dbf393a135884aff303886718644",
+            "function": null,
+            "kind": "delegation",
+            "module": "Delivest.Storefront",
+            "path": "lib/delivest/storefront.ex",
+            "target": "Delivest.Storefront.Menu.get_menu_for_branch/1"
+          },
+          "max_total": 1,
+          "evidence": "defdelegate get_menu_for_branch(branch_id), to: Delivest.Storefront.Menu"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "de71262a8be2b7f6e178a61b623621ce650da0a14b7639c76f13e82db17420a4",
+            "function": null,
+            "kind": "delegation",
+            "module": "Delivest.Storefront",
+            "path": "lib/delivest/storefront.ex",
+            "target": "Delivest.Storefront.PublicOffers.menu/1"
+          },
+          "max_total": 1,
+          "evidence": "defdelegate menu(branch_id), to: PublicOffers"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "91b771b863980a94346f137c690591e096c06e884d95641b437037d0b2a74d34",
+            "function": null,
+            "kind": "delegation",
+            "module": "Delivest.Storefront",
+            "path": "lib/delivest/storefront.ex",
+            "target": "Delivest.Storefront.PublicOffers.product/2"
+          },
+          "max_total": 1,
+          "evidence": "defdelegate product(branch_id, key), to: PublicOffers"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "720e2b1dcccadd477f977a56b159c6bbb3202b7659c9d257cb3672520bbeac2b",
+            "function": null,
+            "kind": "delegation",
+            "module": "Delivest.Storefront",
+            "path": "lib/delivest/storefront.ex",
+            "target": "Delivest.Storefront.PublicOffers.category_preview/2"
+          },
+          "max_total": 1,
+          "evidence": "defdelegate category_preview(branch_id, category_id), to: PublicOffers"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "dca9cfecb3367ebbd19b20110eb5b01a8232e89a090ae34d1da7997998b6dc07",
+            "function": null,
+            "kind": "delegation",
+            "module": "Delivest.Storefront",
+            "path": "lib/delivest/storefront.ex",
+            "target": "Delivest.Storefront.PublicOffers.batches/1"
+          },
+          "max_total": 1,
+          "evidence": "defdelegate batches(branch_id), to: PublicOffers"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "91a32c2a2c47aaf1fc59af5fcde7dfd4162636b9d2eb6ad51e473a7ce7d7a4d1",
+            "function": "maybe_menu",
+            "kind": "command",
+            "module": "Delivest.Storefront",
+            "path": "lib/delivest/storefront.ex",
+            "target": "Delivest.Storefront.PublicOffers.stop_snapshot/1"
+          },
+          "max_total": 1,
+          "evidence": "PublicOffers.stop_snapshot(branch_id)"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "b934fd3d1e079effd448e9cfaf2086f517bffdeba80f5a699dc44c6cc16d1f50",
+            "function": "load_menu",
+            "kind": "command",
+            "module": "Delivest.Storefront",
+            "path": "lib/delivest/storefront.ex",
+            "target": "Delivest.Storefront.PublicOffers.menu_fresh_known_active/2"
+          },
+          "max_total": 1,
+          "evidence": "PublicOffers.menu_fresh_known_active(branch_id, stops)"
+        }
+      ]
+    },
+    {
+      "repo": "server",
+      "owner": "Storefront",
+      "reason": "Build versioned and fresh menus above the base catalog and selection.",
+      "review": "D05 static review against a6f5ce1c. lib/delivest/storefront/menu.ex only. See docs/ddd/D05.md.",
+      "denial": "Reject altered caller, target, arity, kind, path, AST or extra occurrence. No Net import of Popular or Storefront.",
+      "calls": [
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "ecaa90f213221cebf12f1edd101e63793fe858b23d3e0f499705a73ddc0d2659",
+            "function": null,
+            "kind": "alias",
+            "module": "Delivest.Storefront.Menu",
+            "path": "lib/delivest/storefront/menu.ex",
+            "target": "Delivest.Net"
+          },
+          "max_total": 1,
+          "evidence": "alias Delivest.Net"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "385425c2c6ac1c9b807aefbeeb57d314bbe0e43a9498b479f6a724f4a5d49392",
+            "function": null,
+            "kind": "alias",
+            "module": "Delivest.Storefront.Menu",
+            "path": "lib/delivest/storefront/menu.ex",
+            "target": "Delivest.Popular.Read.Selection,dynamic:[as: PopularRead]"
+          },
+          "max_total": 1,
+          "evidence": "alias Delivest.Popular.Read.Selection, as: PopularRead"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "536e887db5d3394d40ce1e3acaba03fb62c198aab8c25b4a3c347956f1c60e52",
+            "function": "get_menu_for_branch",
+            "kind": "command",
+            "module": "Delivest.Storefront.Menu",
+            "path": "lib/delivest/storefront/menu.ex",
+            "target": "Delivest.Repo.in_transaction?/0"
+          },
+          "max_total": 1,
+          "evidence": "Delivest.Repo.in_transaction?()"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "77e7b392e77e46a235274a2b78eef184734dc4ae49d70055ac71bf6dfa5ecff8",
+            "function": "fetch",
+            "kind": "command",
+            "module": "Delivest.Storefront.Menu",
+            "path": "lib/delivest/storefront/menu.ex",
+            "target": "Delivest.Net.catalog_version/1"
+          },
+          "max_total": 1,
+          "evidence": "Net.catalog_version(branch_id)"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "81c64bd520d838ae32e35478390dae9054099dfbee7d55d5678b289a3f1f0ad7",
+            "function": "build",
+            "kind": "command",
+            "module": "Delivest.Storefront.Menu",
+            "path": "lib/delivest/storefront/menu.ex",
+            "target": "Delivest.Net.base_menu/1"
+          },
+          "max_total": 1,
+          "evidence": "Net.base_menu(branch_id)"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "36bcb13e16adda59ea584771cbccbf4abed2815097859c6a4a901e9bff4ee3b1",
+            "function": "build",
+            "kind": "command",
+            "module": "Delivest.Storefront.Menu",
+            "path": "lib/delivest/storefront/menu.ex",
+            "target": "Delivest.Popular.Read.Selection.get_settings/1"
+          },
+          "max_total": 1,
+          "evidence": "PopularRead.get_settings(branch_id)"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "f5257a420225673c8667452232ded4ba2856850c1c715970b2264f24cdf2d76d",
+            "function": "build",
+            "kind": "dynamic_call",
+            "module": "Delivest.Storefront.Menu",
+            "path": "lib/delivest/storefront/menu.ex",
+            "target": "dynamic:settings.mode/0"
+          },
+          "max_total": 1,
+          "evidence": "settings.mode"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "3795251a271fec693fc380d867e5f2896edc5c23bdf47c5bc0b93499e503210f",
+            "function": "build",
+            "kind": "effect",
+            "module": "Delivest.Storefront.Menu",
+            "path": "lib/delivest/storefront/menu.ex",
+            "target": "Map.put/3"
+          },
+          "max_total": 1,
+          "evidence": "Map.put(&1, :popular, settings.show_in_cart and MapSet.member?(selected, &1.id))"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "dc1b18ab0675f28bc9c9dd205c0c51619c1cadc1b258dd3938ddc5ae20b7fbce",
+            "function": "build",
+            "kind": "dynamic_call",
+            "module": "Delivest.Storefront.Menu",
+            "path": "lib/delivest/storefront/menu.ex",
+            "target": "dynamic:settings.show_in_cart/0"
+          },
+          "max_total": 1,
+          "evidence": "settings.show_in_cart"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "692123865eae5524b35e2aec9f8a520c50485780431b0bee14a508b52a9245ff",
+            "function": "build",
+            "kind": "dynamic_call",
+            "module": "Delivest.Storefront.Menu",
+            "path": "lib/delivest/storefront/menu.ex",
+            "target": "dynamic:&1.id/0"
+          },
+          "max_total": 2,
+          "evidence": "&1.id"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "e26003d5977667a52e8583425d1a2f598db3f7385810b1fa52a9df5c0bc4d6e7",
+            "function": "build",
+            "kind": "dynamic_call",
+            "module": "Delivest.Storefront.Menu",
+            "path": "lib/delivest/storefront/menu.ex",
+            "target": "dynamic:settings.show_in_menu/0"
+          },
+          "max_total": 1,
+          "evidence": "settings.show_in_menu"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "3a9bc289fcaac9de72577784a59b13e336ef0b57db6574c83ff34a9e9dcb86bc",
+            "function": "build",
+            "kind": "dynamic_call",
+            "module": "Delivest.Storefront.Menu",
+            "path": "lib/delivest/storefront/menu.ex",
+            "target": "dynamic:&1.products/0"
+          },
+          "max_total": 1,
+          "evidence": "&1.products"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "53beba7435c23eb5670157c76ed5e5ccfb02dd6d62b4d81c1fe4c5d580679d3d",
+            "function": "build",
+            "kind": "effect",
+            "module": "Delivest.Storefront.Menu",
+            "path": "lib/delivest/storefront/menu.ex",
+            "target": "Map.get/2"
+          },
+          "max_total": 1,
+          "evidence": "Map.get(by_id, &1)"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "e0a15c17b1b4a11021d85d11b393c1cdae90fe24c6bb9275503f30536d7ab3f4",
+            "function": "popular_ids",
+            "kind": "command",
+            "module": "Delivest.Storefront.Menu",
+            "path": "lib/delivest/storefront/menu.ex",
+            "target": "Delivest.Popular.Read.Selection.list_product_ids/1"
+          },
+          "max_total": 1,
+          "evidence": "PopularRead.list_product_ids(branch_id)"
+        }
+      ]
+    },
+    {
+      "repo": "server",
+      "owner": "Storefront",
+      "reason": "Compose card, preview and feed flags using branch-scoped selection and base catalog.",
+      "review": "D05 static review against a6f5ce1c. lib/delivest/storefront/public_offers.ex only. See docs/ddd/D05.md.",
+      "denial": "Reject altered caller, target, arity, kind, path, AST or extra occurrence. No Net import of Popular or Storefront.",
+      "calls": [
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "ecaa90f213221cebf12f1edd101e63793fe858b23d3e0f499705a73ddc0d2659",
+            "function": null,
+            "kind": "alias",
+            "module": "Delivest.Storefront.PublicOffers",
+            "path": "lib/delivest/storefront/public_offers.ex",
+            "target": "Delivest.Net"
+          },
+          "max_total": 1,
+          "evidence": "alias Delivest.Net"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "385425c2c6ac1c9b807aefbeeb57d314bbe0e43a9498b479f6a724f4a5d49392",
+            "function": null,
+            "kind": "alias",
+            "module": "Delivest.Storefront.PublicOffers",
+            "path": "lib/delivest/storefront/public_offers.ex",
+            "target": "Delivest.Popular.Read.Selection,dynamic:[as: PopularRead]"
+          },
+          "max_total": 1,
+          "evidence": "alias Delivest.Popular.Read.Selection, as: PopularRead"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "e19a379b8fda3197471ccfcf27a3deec6c60fb57e6edb58dc5ccc4bc2834ec94",
+            "function": null,
+            "kind": "alias",
+            "module": "Delivest.Storefront.PublicOffers",
+            "path": "lib/delivest/storefront/public_offers.ex",
+            "target": "Delivest.Storefront.Menu"
+          },
+          "max_total": 1,
+          "evidence": "alias Delivest.Storefront.Menu"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "cf3c30b83afc1b75bd6f107905fd5024acb1f4e5ba59a6b7026fafcf46977e2f",
+            "function": "menu",
+            "kind": "command",
+            "module": "Delivest.Storefront.PublicOffers",
+            "path": "lib/delivest/storefront/public_offers.ex",
+            "target": "Delivest.Net.active_offer_branch/1"
+          },
+          "max_total": 1,
+          "evidence": "Net.active_offer_branch(branch_id)"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "43dba62e5773bd0bbc0e2dc323f42ad171e41ae818c4367908f9ef8988191227",
+            "function": "menu",
+            "kind": "command",
+            "module": "Delivest.Storefront.PublicOffers",
+            "path": "lib/delivest/storefront/public_offers.ex",
+            "target": "Delivest.Storefront.Menu.get_menu_for_branch/1"
+          },
+          "max_total": 1,
+          "evidence": "Menu.get_menu_for_branch(branch_id)"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "92bb9cae242cb44cf23568fde1165d841600e895357d088eea86ef56476cdd79",
+            "function": "menu",
+            "kind": "command",
+            "module": "Delivest.Storefront.PublicOffers",
+            "path": "lib/delivest/storefront/public_offers.ex",
+            "target": "Delivest.Net.decorate_public_offers/2"
+          },
+          "max_total": 1,
+          "evidence": "Net.decorate_public_offers(categories, branch_id)"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "838d1da4dd22eddbeed9763e5a69e29a272c512d4cf25c7a181c971deac0607a",
+            "function": "menu_fresh",
+            "kind": "command",
+            "module": "Delivest.Storefront.PublicOffers",
+            "path": "lib/delivest/storefront/public_offers.ex",
+            "target": "Delivest.Net.active_public_offer_branch_fresh/1"
+          },
+          "max_total": 1,
+          "evidence": "Net.active_public_offer_branch_fresh(branch_id)"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "9385afe1b650055cf0b7282caa5fcf6a5c5a2ad401aaf78689cb43e3a201f07c",
+            "function": "menu_fresh",
+            "kind": "command",
+            "module": "Delivest.Storefront.PublicOffers",
+            "path": "lib/delivest/storefront/public_offers.ex",
+            "target": "Delivest.Storefront.Menu.get_menu_uncached_for_branch/1"
+          },
+          "max_total": 1,
+          "evidence": "Menu.get_menu_uncached_for_branch(uuid)"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "ae91cf022a5638d8be8137e5a6ec56b308b9559159baa084011152de98ac16e8",
+            "function": "menu_fresh",
+            "kind": "command",
+            "module": "Delivest.Storefront.PublicOffers",
+            "path": "lib/delivest/storefront/public_offers.ex",
+            "target": "Delivest.Net.decorate_public_offers/4"
+          },
+          "max_total": 1,
+          "evidence": "Net.decorate_public_offers(\n  categories,\n  uuid,\n  true,\n  Net.public_offer_stop_snapshot(uuid)\n)"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "6c6f5bdfc27468297cbd53cd0928a1425fb1f350cdebb62274452c05c10cfd91",
+            "function": "menu_fresh",
+            "kind": "command",
+            "module": "Delivest.Storefront.PublicOffers",
+            "path": "lib/delivest/storefront/public_offers.ex",
+            "target": "Delivest.Net.public_offer_stop_snapshot/1"
+          },
+          "max_total": 1,
+          "evidence": "Net.public_offer_stop_snapshot(uuid)"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "9385afe1b650055cf0b7282caa5fcf6a5c5a2ad401aaf78689cb43e3a201f07c",
+            "function": "menu_fresh_known_active",
+            "kind": "command",
+            "module": "Delivest.Storefront.PublicOffers",
+            "path": "lib/delivest/storefront/public_offers.ex",
+            "target": "Delivest.Storefront.Menu.get_menu_uncached_for_branch/1"
+          },
+          "max_total": 1,
+          "evidence": "Menu.get_menu_uncached_for_branch(uuid)"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "c98110022a4aefb5b6a67ee3d4e146464d2dcc70cd17d066ff3472e22e5a5622",
+            "function": "menu_fresh_known_active",
+            "kind": "command",
+            "module": "Delivest.Storefront.PublicOffers",
+            "path": "lib/delivest/storefront/public_offers.ex",
+            "target": "Delivest.Net.decorate_public_offers/4"
+          },
+          "max_total": 1,
+          "evidence": "Net.decorate_public_offers(categories, uuid, true, stops)"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "b506b676368d7378d4bc107d73df4c38593a4bef9e9f6ad40cbcd0e0bd1ce766",
+            "function": "product",
+            "kind": "command",
+            "module": "Delivest.Storefront.PublicOffers",
+            "path": "lib/delivest/storefront/public_offers.ex",
+            "target": "Delivest.Net.base_public_offer_product/2"
+          },
+          "max_total": 1,
+          "evidence": "Net.base_public_offer_product(branch_id, key)"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "7020bd26d13e5799b4394d491b2fb59bb6bdd859e597c36df0ac473520be7409",
+            "function": "product",
+            "kind": "command",
+            "module": "Delivest.Storefront.PublicOffers",
+            "path": "lib/delivest/storefront/public_offers.ex",
+            "target": "Delivest.Net.decorate_public_offers/2"
+          },
+          "max_total": 1,
+          "evidence": "Net.decorate_public_offers(mark_popular([category], branch_id), branch_id)"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "51a55683bd4b369cba52ddc5ef8f1bacf4bde5dc39111ce536dd1a65260d0264",
+            "function": "category_preview",
+            "kind": "command",
+            "module": "Delivest.Storefront.PublicOffers",
+            "path": "lib/delivest/storefront/public_offers.ex",
+            "target": "Delivest.Net.base_public_offer_category_preview/2"
+          },
+          "max_total": 1,
+          "evidence": "Net.base_public_offer_category_preview(branch_id, category_id)"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "7020bd26d13e5799b4394d491b2fb59bb6bdd859e597c36df0ac473520be7409",
+            "function": "category_preview",
+            "kind": "command",
+            "module": "Delivest.Storefront.PublicOffers",
+            "path": "lib/delivest/storefront/public_offers.ex",
+            "target": "Delivest.Net.decorate_public_offers/2"
+          },
+          "max_total": 1,
+          "evidence": "Net.decorate_public_offers(mark_popular([category], branch_id), branch_id)"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "3320d766854a00bc408a2867aeaaaceba1ab341462b295503a6826978c0835e2",
+            "function": "batches",
+            "kind": "command",
+            "module": "Delivest.Storefront.PublicOffers",
+            "path": "lib/delivest/storefront/public_offers.ex",
+            "target": "Delivest.Net.base_public_offer_batches/1"
+          },
+          "max_total": 1,
+          "evidence": "Net.base_public_offer_batches(branch_id)"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "cc95c01cda2116f4ff49692e5361f0aac73335cab3909957721cf74304f6edc4",
+            "function": "batches",
+            "kind": "command",
+            "module": "Delivest.Storefront.PublicOffers",
+            "path": "lib/delivest/storefront/public_offers.ex",
+            "target": "Delivest.Net.decorate_public_offers/2"
+          },
+          "max_total": 1,
+          "evidence": "Net.decorate_public_offers(mark_popular(categories, branch_id), branch_id)"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "3a9bc289fcaac9de72577784a59b13e336ef0b57db6574c83ff34a9e9dcb86bc",
+            "function": "mark_popular",
+            "kind": "dynamic_call",
+            "module": "Delivest.Storefront.PublicOffers",
+            "path": "lib/delivest/storefront/public_offers.ex",
+            "target": "dynamic:&1.products/0"
+          },
+          "max_total": 1,
+          "evidence": "&1.products"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "692123865eae5524b35e2aec9f8a520c50485780431b0bee14a508b52a9245ff",
+            "function": "mark_popular",
+            "kind": "dynamic_call",
+            "module": "Delivest.Storefront.PublicOffers",
+            "path": "lib/delivest/storefront/public_offers.ex",
+            "target": "dynamic:&1.id/0"
+          },
+          "max_total": 2,
+          "evidence": "&1.id"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "1cc16b060e2cf9b1948a7bcb4369e6e949432039eafe0418bcf03f4dc94074ac",
+            "function": "mark_popular",
+            "kind": "effect",
+            "module": "Delivest.Storefront.PublicOffers",
+            "path": "lib/delivest/storefront/public_offers.ex",
+            "target": "Map.put/3"
+          },
+          "max_total": 1,
+          "evidence": "Map.put(&1, :popular, MapSet.member?(popular, &1.id))"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "36bcb13e16adda59ea584771cbccbf4abed2815097859c6a4a901e9bff4ee3b1",
+            "function": "popular_ids",
+            "kind": "command",
+            "module": "Delivest.Storefront.PublicOffers",
+            "path": "lib/delivest/storefront/public_offers.ex",
+            "target": "Delivest.Popular.Read.Selection.get_settings/1"
+          },
+          "max_total": 1,
+          "evidence": "PopularRead.get_settings(branch_id)"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "873e412960cd31d72ed2d1477b1db760cda5271dd41b094ed7737528b2d0f232",
+            "function": "popular_ids",
+            "kind": "command",
+            "module": "Delivest.Storefront.PublicOffers",
+            "path": "lib/delivest/storefront/public_offers.ex",
+            "target": "Delivest.Popular.Read.Selection.list_product_ids/2"
+          },
+          "max_total": 1,
+          "evidence": "PopularRead.list_product_ids(branch_id, ids)"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "83838091966578df97ebb1830cfb4b65e69562f40534a21ae049dda51bc8cade",
+            "function": null,
+            "kind": "delegation",
+            "module": "Delivest.Storefront.PublicOffers",
+            "path": "lib/delivest/storefront/public_offers.ex",
+            "target": "Delivest.Net.stop_snapshot/1"
+          },
+          "max_total": 1,
+          "evidence": "defdelegate stop_snapshot(branch_id), to: Net, as: :public_offer_stop_snapshot"
+        }
+      ]
+    },
+    {
+      "repo": "server",
+      "owner": "Storefront",
+      "reason": "Use the composed Storefront read for this web entry point.",
+      "review": "D05 static review against a6f5ce1c. lib/delivest_web/controllers/client/menu/menu_controller.ex only. See docs/ddd/D05.md.",
+      "denial": "Reject altered caller, target, arity, kind, path, AST or extra occurrence. No Net import of Popular or Storefront.",
+      "calls": [
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "aef7a8189e129932abc115b34cef138915961d4ad065f33bd7f51c2b41265d50",
+            "function": null,
+            "kind": "alias",
+            "module": "DelivestWeb.Client.Menu.MenuController",
+            "path": "lib/delivest_web/controllers/client/menu/menu_controller.ex",
+            "target": "Delivest.Storefront"
+          },
+          "max_total": 1,
+          "evidence": "alias Delivest.Storefront"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "ff29c5bfbb5e08d89d17ecd50ae97543b3a20644e297537a382f819cb8c0a092",
+            "function": "index",
+            "kind": "command",
+            "module": "DelivestWeb.Client.Menu.MenuController",
+            "path": "lib/delivest_web/controllers/client/menu/menu_controller.ex",
+            "target": "Delivest.Storefront.menu/1"
+          },
+          "max_total": 1,
+          "evidence": "Storefront.menu(branch_id)"
+        }
+      ]
+    },
+    {
+      "repo": "server",
+      "owner": "Storefront",
+      "reason": "Use the composed Storefront read for this web entry point.",
+      "review": "D05 static review against a6f5ce1c. lib/delivest_web/controllers/client/menu/product_controller.ex only. See docs/ddd/D05.md.",
+      "denial": "Reject altered caller, target, arity, kind, path, AST or extra occurrence. No Net import of Popular or Storefront.",
+      "calls": [
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "aef7a8189e129932abc115b34cef138915961d4ad065f33bd7f51c2b41265d50",
+            "function": null,
+            "kind": "alias",
+            "module": "DelivestWeb.Client.Menu.ProductController",
+            "path": "lib/delivest_web/controllers/client/menu/product_controller.ex",
+            "target": "Delivest.Storefront"
+          },
+          "max_total": 1,
+          "evidence": "alias Delivest.Storefront"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "b198c625c991aa034e5188b8254e45b39aa1b55df694aed57e2dea740055a5d2",
+            "function": "show",
+            "kind": "command",
+            "module": "DelivestWeb.Client.Menu.ProductController",
+            "path": "lib/delivest_web/controllers/client/menu/product_controller.ex",
+            "target": "Delivest.Storefront.product/2"
+          },
+          "max_total": 1,
+          "evidence": "Storefront.product(branch_id, key)"
+        }
+      ]
+    },
+    {
+      "repo": "server",
+      "owner": "Storefront",
+      "reason": "Use the composed Storefront read for this web entry point.",
+      "review": "D05 static review against a6f5ce1c. lib/delivest_web/controllers/seo/catalog_controller.ex only. See docs/ddd/D05.md.",
+      "denial": "Reject altered caller, target, arity, kind, path, AST or extra occurrence. No Net import of Popular or Storefront.",
+      "calls": [
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "aef7a8189e129932abc115b34cef138915961d4ad065f33bd7f51c2b41265d50",
+            "function": null,
+            "kind": "alias",
+            "module": "DelivestWeb.Seo.CatalogController",
+            "path": "lib/delivest_web/controllers/seo/catalog_controller.ex",
+            "target": "Delivest.Storefront"
+          },
+          "max_total": 1,
+          "evidence": "alias Delivest.Storefront"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "575044092c2c91ff77e494b2c319f1f09c51d24decaefdfe563aec17c4b0a70b",
+            "function": "stream",
+            "kind": "command",
+            "module": "DelivestWeb.Seo.CatalogController",
+            "path": "lib/delivest_web/controllers/seo/catalog_controller.ex",
+            "target": "Delivest.Storefront.batches/1"
+          },
+          "max_total": 1,
+          "evidence": "Storefront.batches(branch.id)"
+        }
+      ]
+    },
+    {
+      "repo": "server",
+      "owner": "Storefront",
+      "reason": "Use the composed Storefront read for this web entry point.",
+      "review": "D05 static review against a6f5ce1c. lib/delivest_web/controllers/seo/landing.ex only. See docs/ddd/D05.md.",
+      "denial": "Reject altered caller, target, arity, kind, path, AST or extra occurrence. No Net import of Popular or Storefront.",
+      "calls": [
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "aef7a8189e129932abc115b34cef138915961d4ad065f33bd7f51c2b41265d50",
+            "function": null,
+            "kind": "alias",
+            "module": "DelivestWeb.Seo.Landing",
+            "path": "lib/delivest_web/controllers/seo/landing.ex",
+            "target": "Delivest.Storefront"
+          },
+          "max_total": 1,
+          "evidence": "alias Delivest.Storefront"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "b0c24ac54d1f55c78fa0dadccc75bfb8cc7f2bfb28f1956b59f9f5938913f2fc",
+            "function": "product",
+            "kind": "command",
+            "module": "DelivestWeb.Seo.Landing",
+            "path": "lib/delivest_web/controllers/seo/landing.ex",
+            "target": "Delivest.Storefront.product/2"
+          },
+          "max_total": 1,
+          "evidence": "Storefront.product(branch.id, key)"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "45b50ec6cad74c5370c6471b3b2e483e1a8e778fabbf0554fb6f12ec0500a601",
+            "function": "category",
+            "kind": "command",
+            "module": "DelivestWeb.Seo.Landing",
+            "path": "lib/delivest_web/controllers/seo/landing.ex",
+            "target": "Delivest.Storefront.category_preview/2"
+          },
+          "max_total": 1,
+          "evidence": "Storefront.category_preview(branch.id, category.id)"
+        }
+      ]
+    },
+    {
+      "repo": "server",
+      "owner": "Storefront",
+      "reason": "Use the composed Storefront read for this web entry point.",
+      "review": "D05 static review against a6f5ce1c. lib/delivest_web/live/staff/order_live/order_form.ex only. See docs/ddd/D05.md.",
+      "denial": "Reject altered caller, target, arity, kind, path, AST or extra occurrence. No Net import of Popular or Storefront.",
+      "calls": [
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "d8a88ebdd0725a9d2e280f13db9f7d2a407a02b57db00cf70a558d8302cd9811",
+            "function": null,
+            "kind": "alias",
+            "module": "DelivestWeb.Staff.OrderLive.OrderForm",
+            "path": "lib/delivest_web/live/staff/order_live/order_form.ex",
+            "target": "dynamic:Delivest.{Identity, Net.Modifiers, Storefront}"
+          },
+          "max_total": 1,
+          "evidence": "alias Delivest.{Identity, Net.Modifiers, Storefront}"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "f45a6dad9da7afbb6eb6d1837b08ab2390452cf3f0c7221e8e76725dbed21ff3",
+            "function": "init",
+            "kind": "command",
+            "module": "DelivestWeb.Staff.OrderLive.OrderForm",
+            "path": "lib/delivest_web/live/staff/order_live/order_form.ex",
+            "target": "Delivest.Storefront.get_menu_for_branch/1"
+          },
+          "max_total": 1,
+          "evidence": "Storefront.get_menu_for_branch(branch_id)"
+        }
+      ]
+    },
+    {
+      "repo": "server",
+      "owner": "Storefront",
+      "reason": "Use the composed Storefront read for this web entry point.",
+      "review": "D05 static review against a6f5ce1c. lib/delivest_web/live/staff/pos_live/index.ex only. See docs/ddd/D05.md.",
+      "denial": "Reject altered caller, target, arity, kind, path, AST or extra occurrence. No Net import of Popular or Storefront.",
+      "calls": [
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "da51cb5eafdee5294710aef9df341c22dd57d9bef58d7c43b6b20d9333b656d8",
+            "function": null,
+            "kind": "alias",
+            "module": "DelivestWeb.Staff.PosLive.Index",
+            "path": "lib/delivest_web/live/staff/pos_live/index.ex",
+            "target": "Delivest.Net.Modifiers"
+          },
+          "max_total": 1,
+          "evidence": "alias Delivest.Net.Modifiers"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "aef7a8189e129932abc115b34cef138915961d4ad065f33bd7f51c2b41265d50",
+            "function": null,
+            "kind": "alias",
+            "module": "DelivestWeb.Staff.PosLive.Index",
+            "path": "lib/delivest_web/live/staff/pos_live/index.ex",
+            "target": "Delivest.Storefront"
+          },
+          "max_total": 1,
+          "evidence": "alias Delivest.Storefront"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "a976816bb0c4a098bff9338dcda7b627921406d473c73a02e339858a400baf08",
+            "function": "mount",
+            "kind": "imported_call",
+            "module": "DelivestWeb.Staff.PosLive.Index",
+            "path": "lib/delivest_web/live/staff/pos_live/index.ex",
+            "target": "if/2"
+          },
+          "max_total": 1,
+          "evidence": "if Pos.available?(branch) do\n  if connected?(socket) do\n    Orders.subscribe(branch.id)\n  end\n\n  {:ok, categories} = Storefront.get_menu_for_branch(branch.id)\n  {:ok, cart} = Pos.cart(staff, branch.id)\n\n  {:ok,\n   socket\n   |> assign(\n     "
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "21e5949239d55bf3db01ae274c78933418f15e3470f054efe15960e11ac34e8c",
+            "function": "mount",
+            "kind": "command",
+            "module": "DelivestWeb.Staff.PosLive.Index",
+            "path": "lib/delivest_web/live/staff/pos_live/index.ex",
+            "target": "Delivest.Storefront.get_menu_for_branch/1"
+          },
+          "max_total": 1,
+          "evidence": "Storefront.get_menu_for_branch(branch.id)"
+        }
+      ]
+    }
+  ]
+}
