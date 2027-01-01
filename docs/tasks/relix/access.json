@@ -57,9 +57,6 @@
   "server/lib/delivest/marketing/segment_impact.ex": [
     "from e in subquery(Relations.link_query(:marketing_policy_excluded_segments)),"
   ],
-  "server/lib/delivest/net/public_offers.ex": [
-    "from(e in subquery(Delivest.Relations.link_query(:popular_products)),"
-  ],
   "server/lib/delivest/popular.ex": [
     "from(e in subquery(Relations.link_query(:popular_products)),"
   ],
@@ -150,7 +147,7 @@
   ],
   "server/lib/delivest/relations/links.ex": [
     "@moduledoc \"Typed cross-module memberships in entity_relations.\"",
-    "alias Delivest.Relations.{Directory, EntityRelation}",
+    "alias Delivest.Relations.{Directory, EntityRelation, OrderedLinks}",
     "segment_branches: {:segment, :branch, :segment_id, :branch_id},",
     "segment_manual_members: {:segment, :client, :segment_id, :client_id},",
     "marketing_policy_branches: {:marketing_policy, :branch, :policy_id, :branch_id},",
@@ -195,30 +192,6 @@
     "where: r.from_entity_type == \"Product\" and r.to_entity_type == \"Branch\",",
     "\"FROM entity_relations WHERE from_entity_type = '#{type_name(source)}' \" <>",
     "\"AND to_entity_type = '#{type_name(target)}')\"",
-    "definition = check!(:popular_products, :attach)",
-    "key: {:links, :popular_products},",
-    "EntityRelation,",
-    "from_entity_type: \"Product\",",
-    "to_entity_type: \"Branch\",",
-    "conflict_target: [:from_entity_type, :from_id, :to_entity_type, :to_id]",
-    "definition = check!(:popular_products, :detach)",
-    "key: {:links, :popular_products},",
-    "from r in EntityRelation,",
-    "where: r.from_entity_type == \"Product\" and r.from_id == ^product_id,",
-    "where: r.to_entity_type == \"Branch\" and r.to_id == ^branch_id",
-    "check!(:popular_products, :detach)",
-    "from r in EntityRelation,",
-    "r.from_entity_type == \"Product\" and r.to_entity_type == \"Branch\" and",
-    "definition = check!(:popular_products, :attach)",
-    "key: {:links, :popular_products},",
-    "from_entity_type: \"Product\",",
-    "to_entity_type: \"Branch\",",
-    "repo.insert_all(EntityRelation, rows)",
-    "definition = check!(:popular_products, :attach)",
-    "key: {:links, :popular_products},",
-    "from(r in EntityRelation,",
-    "where: r.from_entity_type == \"Product\" and r.from_id == ^product_id,",
-    "where: r.to_entity_type == \"Branch\" and r.to_id == ^branch_id",
     "if key == :popular_products, do: raise(ArgumentError, \"popular requires position metadata\")",
     "from r in EntityRelation,",
     "r.from_entity_type == ^from_type and r.to_entity_type == ^to_type and",
@@ -226,6 +199,17 @@
     "to_entity_type: to_type,",
     "(repo.insert_all(EntityRelation, batch,",
     "conflict_target: [:from_entity_type, :from_id, :to_entity_type, :to_id]"
+  ],
+  "server/lib/delivest/relations/ordered_links.ex": [
+    "alias Delivest.Relations.{Directory, EntityRelation, Query}",
+    "@key {:links, :popular_products}",
+    "from r in EntityRelation,",
+    "r.from_entity_type == \"Product\" and r.to_entity_type == \"Branch\" and",
+    "from_entity_type: \"Product\",",
+    "to_entity_type: \"Branch\",",
+    "{count, actual} = repo.insert_all(EntityRelation, rows, returning: [:from_id, :payload])",
+    "UPDATE entity_relations AS r",
+    "WHERE r.from_entity_type = 'Product' AND r.to_entity_type = 'Branch'"
   ],
   "server/lib/delivest/relations/ownership.ex": [
     "alias Delivest.Relations.{Context, Directory, EntityRelation}",
@@ -546,6 +530,18 @@
   ],
   "server/test/delivest/oms/orders/idempotency_concurrency_test.exs": [
     "from r in Delivest.Relations.EntityRelation,"
+  ],
+  "server/test/delivest/popular_batch_test.exs": [
+    "alias Delivest.Relations.EntityRelation",
+    "from(r in EntityRelation,",
+    "where: r.to_id == ^branch.id and r.from_entity_type == \"Product\"",
+    "from(r in EntityRelation,",
+    "where: r.to_id == ^branch.id and r.from_entity_type == \"Product\"",
+    "refute Repo.get(EntityRelation, removed.id)",
+    "from_entity_type: \"Branch\",",
+    "to_entity_type: \"Product\",",
+    "{^count, _} = Repo.insert_all(EntityRelation, owners)",
+    "case Regex.run(~r/\\b(UPDATE|DELETE FROM|INSERT INTO)\\s+\"?entity_relations\"?\\b/i, query) do"
   ],
   "server/test/delivest/promo/first_order_concurrency_test.exs": [
     "from r in Delivest.Relations.EntityRelation,"
