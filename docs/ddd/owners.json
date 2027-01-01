@@ -23,11 +23,21 @@
         "staff_dashboard_layouts": "lib/delivest/identity/dashboard_layout.ex"
       },
       "evidence": [
-        "lib/delivest/identity.ex:32"
+        "lib/delivest/identity/access.ex",
+        "lib/delivest/identity/acl.ex",
+        "lib/delivest/identity/staffs.ex",
+        "lib/delivest/identity/roles.ex"
       ],
       "status": "review",
-      "physical_writers": [],
-      "write_entries": []
+      "physical_writers": [
+        "Identity.Staffs and Identity.Roles",
+        "Identity.Branches.soft_delete_branch/3 (locked staff_branches cleanup)"
+      ],
+      "write_entries": [
+        "Branches.soft_delete_branch/3 (remove assignments for confirmed branch only)"
+      ],
+      "target_stage": "D02",
+      "review_scope": "D02.md and contracts/D02.json describe reviewed routes only. Other writers remain under review."
     },
     {
       "owner": "Analytics",
@@ -123,14 +133,29 @@
         "branches": "lib/delivest/identity/branch.ex"
       },
       "evidence": [
-        "lib/delivest/identity/branches.ex:303"
+        "lib/delivest/identity/branches.ex"
       ],
       "status": "review",
       "physical_writers": [
         "Delivest.Intake.update/5 (branch_info.intake only)",
-        "Delivest.Net.Catalogs (branches.catalog_version)"
+        "Delivest.Net.Catalogs (branches.catalog_version)",
+        "Identity.Branches (branches and branch_info)"
       ],
-      "write_entries": []
+      "write_entries": [
+        "Branches.update_branch/4,5",
+        "Branches.create_branch/3",
+        "Branches.soft_delete_branch/3",
+        "Branches.reset_board_token/2",
+        "Branches.set_special_day/4",
+        "Branches.set_special_day_many/5",
+        "Branches.remove_special_day/3",
+        "Branches.update_integrations/3",
+        "Branches.update_couriers/3",
+        "Branches.update_payments/3",
+        "Branches.update_loyalty/3"
+      ],
+      "target_stage": "D02",
+      "review_scope": "D02.md and contracts/D02.json describe reviewed routes only. Other writers remain under review."
     },
     {
       "owner": "CRM",
@@ -256,10 +281,34 @@
         "clients": "lib/delivest/identity/client.ex",
         "phone_confirmations": "lib/delivest/identity/phone_confirmation.ex"
       },
-      "evidence": [],
+      "evidence": [
+        "lib/delivest/identity/customers.ex",
+        "lib/delivest/identity/clients.ex",
+        "lib/delivest/identity/account_deletion.ex",
+        "lib/delivest/identity/client_auth.ex",
+        "lib/delivest/identity/client_addresses.ex"
+      ],
       "status": "review",
-      "physical_writers": [],
-      "write_entries": []
+      "physical_writers": [
+        "Identity.Clients",
+        "Identity.ClientAddresses",
+        "Identity.AccountDeletion",
+        "Identity.PhoneConfirmations"
+      ],
+      "write_entries": [
+        "Customers.create_client/1,2",
+        "Customers.update_client/3",
+        "Customers.soft_delete_client/2",
+        "Customers.create_client_address/2",
+        "Customers.update_client_address/2",
+        "Customers.delete_client_address/1",
+        "Customers.remember_client_address/2",
+        "Customers.start_account_deletion/2",
+        "Customers.confirm_account_deletion_code/3",
+        "Customers.complete_account_deletion/2"
+      ],
+      "target_stage": "D02",
+      "review_scope": "D02.md and contracts/D02.json describe reviewed routes only. Other writers remain under review."
     },
     {
       "owner": "Delivery",
@@ -823,9 +872,9 @@
         "Catalog",
         "Popular"
       ],
-      "dto": "actor, permission, scope, freshness -> authorized scope",
+      "dto": "authenticated staff, permission, nonempty branch IDs, fresh | after_lock -> unique authorized IDs or forbidden",
       "trust": "actor only from authenticated session; recheck after wait",
-      "status": "proposed"
+      "status": "D02"
     },
     {
       "name": "Catalog.edit_shared/4",
@@ -895,6 +944,67 @@
       "dto": "event, claim, observation -> continue, busy or retry",
       "trust": "internal payments delivery only; verify persisted intent under lock before applying results",
       "status": "D01"
+    },
+    {
+      "name": "Access.authorize_scopes/3",
+      "consumers": [
+        "Identity",
+        "Net.MenuImport"
+      ],
+      "dto": "staff, nonempty permission/branch sets, freshness -> current staff or forbidden",
+      "trust": "Internal only. After owner and branch locks, retain separate global catalog check. Never serialize staff.",
+      "status": "D02"
+    },
+    {
+      "name": "Branches.reload_branch_for_staff/2",
+      "consumers": [
+        "Identity",
+        "BranchLive"
+      ],
+      "dto": "staff, branch ID -> nondeleted branch and info or forbidden/not_found",
+      "trust": "Current branches.read and assignment or admin. Bypass branch cache. Only successful reload replaces draft.",
+      "status": "D02"
+    },
+    {
+      "name": "Branches.list_branch_for_staff/2",
+      "consumers": [
+        "Identity",
+        "staff navigation"
+      ],
+      "dto": "staff, preload options -> nondeleted assigned branches or all for admin",
+      "trust": "No franchise.read expansion. Navigation does not authorize changes.",
+      "status": "D02"
+    },
+    {
+      "name": "Customers.get_client/2",
+      "consumers": [
+        "Identity",
+        "ClientLive",
+        "OrderLive"
+      ],
+      "dto": "staff, customer ID -> shared active profile or forbidden/not_found",
+      "trust": "Current clients.read only. No order or financial projection.",
+      "status": "D02"
+    },
+    {
+      "name": "Customers.get_client_address/2",
+      "consumers": [
+        "Identity",
+        "client HTTP"
+      ],
+      "dto": "session customer ID, address ID -> scoped address or not_found",
+      "trust": "Only an address fetched under the authenticated customer may be passed to update/delete.",
+      "status": "D02"
+    },
+    {
+      "name": "Customers.complete_account_deletion/2",
+      "consumers": [
+        "Identity",
+        "AuthController"
+      ],
+      "dto": "mobile session, confirmation ID -> deletion result",
+      "trust": "Mobile session and existing confirmation checks remain mandatory.",
+      "status": "D02"
     }
   ],
   "inventory_rules": {
