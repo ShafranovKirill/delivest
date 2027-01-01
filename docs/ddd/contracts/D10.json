@@ -1,0 +1,3053 @@
+{
+  "stage": "D10",
+  "groups": [
+    {
+      "repo": "server",
+      "owner": "Assembly",
+      "reason": "Bind endpoint, SEO origin, advertising destination, translations, HTTP journal, masker and two channel notifications in config only.",
+      "review": "D10 static review against 32944af5. config/config.exs only. See docs/ddd/D10.md.",
+      "denial": "Reject a second occurrence beyond the bound, another caller, changed target, moved module or altered expression.",
+      "calls": [
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "05b5cadfa716f7979a3d957bb8c1cbb935f1da9f462560198836654719c3d9d2",
+            "function": null,
+            "kind": "registration",
+            "module": null,
+            "path": "config/config.exs",
+            "target": "DelivestWeb.Seo.SeoSite"
+          },
+          "max_total": 1,
+          "evidence": "integration_seo_origin(DelivestWeb.Seo.SeoSite)"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "4648c518703579decad2e74b7aa5625d526a6d2bebb0b6d47cf12d968ea99e35",
+            "function": null,
+            "kind": "registration",
+            "module": null,
+            "path": "config/config.exs",
+            "target": "DelivestWeb.Endpoint"
+          },
+          "max_total": 1,
+          "evidence": "integration_endpoint(DelivestWeb.Endpoint)"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "74fde53a3ab442ced9fbed4945f936abc403a1fb68a5867c920c3467b27045eb",
+            "function": null,
+            "kind": "registration",
+            "module": null,
+            "path": "config/config.exs",
+            "target": "DelivestWeb.Gettext"
+          },
+          "max_total": 1,
+          "evidence": "integration_gettext_backend(DelivestWeb.Gettext)"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "8390d88c0b141637a04236772a206ab880fcdae29dcc009f6e5a0f028894bbbb",
+            "function": null,
+            "kind": "registration",
+            "module": null,
+            "path": "config/config.exs",
+            "target": "Delivest.Integrations.Journal.Mask"
+          },
+          "max_total": 1,
+          "evidence": "http_journal_mask(Delivest.Integrations.Journal.Mask)"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "a0e40fa703194519b2418dfdaeeb058758a17c61583e6ada89961f1b732ad255",
+            "function": null,
+            "kind": "registration",
+            "module": null,
+            "path": "config/config.exs",
+            "target": "Delivest.Integrations.Channels"
+          },
+          "max_total": 1,
+          "evidence": "catalog_channels(Delivest.Integrations.Channels)"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "c573ee407b54d65172719b8d1fcb2225b4fff822c5766b8cda971974e0fd5cbf",
+            "function": null,
+            "kind": "config",
+            "module": null,
+            "path": "config/config.exs",
+            "target": "config/2"
+          },
+          "max_total": 1,
+          "evidence": "config :delivest,\n  http_journal: Delivest.Integrations.Journal,\n  http_journal_mask: Delivest.Integrations.Journal.Mask,\n  catalog_channels: Delivest.Integrations.Channels,\n  stops_channels: Delivest.Integrations.Channels,\n  integration_en"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "c5e56b63f980ecd1125aeecb3d5b2e35731521af27ab5a21755883a59a8a5b14",
+            "function": null,
+            "kind": "registration",
+            "module": null,
+            "path": "config/config.exs",
+            "target": "Delivest.Integrations.Channels"
+          },
+          "max_total": 1,
+          "evidence": "stops_channels(Delivest.Integrations.Channels)"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "dac511c7fbf9fd06c3d1b40ebe92dc3dd4c67103cd5260f0ea7a8a89b073600b",
+            "function": null,
+            "kind": "registration",
+            "module": null,
+            "path": "config/config.exs",
+            "target": "Delivest.Integrations.Journal"
+          },
+          "max_total": 1,
+          "evidence": "http_journal(Delivest.Integrations.Journal)"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "e17515d209657b3478a86d0cb6928c84bf61c0b8a03d1ff78adeac85ab2240d3",
+            "function": null,
+            "kind": "registration",
+            "module": null,
+            "path": "config/config.exs",
+            "target": "DelivestWeb.AdvertisingDestination"
+          },
+          "max_total": 1,
+          "evidence": "integration_advertising_destination(DelivestWeb.AdvertisingDestination)"
+        }
+      ]
+    },
+    {
+      "repo": "server",
+      "owner": "HTTP",
+      "reason": "Use configured journal.outgoing/6 and mask.url/2 and body/2, preserving the normalized transport result.",
+      "review": "D10 static review against 32944af5. lib/delivest/HTTP/client.ex only. See docs/ddd/D10.md.",
+      "denial": "Reject a second occurrence beyond the bound, another caller, changed target, moved module or altered expression.",
+      "calls": [
+        {
+          "signature": {
+            "arity": 4,
+            "fingerprint": "635b96abb867a26e2947d5c7047678e0ccdd2a061cc543b9e41f0aed93ada9ea",
+            "function": "request",
+            "kind": "dynamic_call",
+            "module": "Delivest.HTTP.Client",
+            "path": "lib/delivest/HTTP/client.ex",
+            "target": "dynamic:journal().outgoing/6"
+          },
+          "max_total": 1,
+          "evidence": "journal().outgoing(\n  provider,\n  method,\n  journal_url,\n  journal_body(method, body_or_params),\n  journal_result(result),\n  duration\n)"
+        },
+        {
+          "signature": {
+            "arity": 4,
+            "fingerprint": "ba9f14c0006366c7e20e42336c2288f52e379662b6940138217175b77ebd4b78",
+            "function": "request",
+            "kind": "dynamic_call",
+            "module": "Delivest.HTTP.Client",
+            "path": "lib/delivest/HTTP/client.ex",
+            "target": "dynamic:mask().body/2"
+          },
+          "max_total": 1,
+          "evidence": "mask().body(body, provider)"
+        },
+        {
+          "signature": {
+            "arity": 4,
+            "fingerprint": "e8ebbd14574a7d3a728068a6989d818f8c0ab9f48a15089e7c357f34dbae7cd6",
+            "function": "request",
+            "kind": "dynamic_call",
+            "module": "Delivest.HTTP.Client",
+            "path": "lib/delivest/HTTP/client.ex",
+            "target": "dynamic:mask().url/2"
+          },
+          "max_total": 1,
+          "evidence": "mask().url(journal_url, provider)"
+        }
+      ]
+    },
+    {
+      "repo": "server",
+      "owner": "Assembly",
+      "reason": "Resolve configured endpoint, origin, destination and compile-time Gettext backend for integration adapters.",
+      "review": "D10 static review against 32944af5. lib/delivest/integrations/assembly.ex only. See docs/ddd/D10.md.",
+      "denial": "Reject a second occurrence beyond the bound, another caller, changed target, moved module or altered expression.",
+      "calls": [
+        {
+          "signature": {
+            "arity": 0,
+            "fingerprint": "176a19f98402ddd93cbdde94122feaa5ae56f0a9a97e9e92db23093b9119b73d",
+            "function": "public_url",
+            "kind": "dynamic_call",
+            "module": "Delivest.Integrations.Assembly",
+            "path": "lib/delivest/integrations/assembly.ex",
+            "target": "dynamic:endpoint().url/0"
+          },
+          "max_total": 1,
+          "evidence": "endpoint().url()"
+        },
+        {
+          "signature": {
+            "arity": 0,
+            "fingerprint": "7a6454e60f76b8e4612c0665e9fd955e8dc0a3b9b0898f4338ca18b224c80ceb",
+            "function": "seo_origin",
+            "kind": "dynamic_call",
+            "module": "Delivest.Integrations.Assembly",
+            "path": "lib/delivest/integrations/assembly.ex",
+            "target": "dynamic:Application.fetch_env!(:delivest, :integration_seo_origin).origin/0"
+          },
+          "max_total": 1,
+          "evidence": "Application.fetch_env!(:delivest, :integration_seo_origin).origin()"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "63ae26440b4788a947743641c3aaa0178d31da8343f46e620d9483422396940b",
+            "function": "advertising_destination",
+            "kind": "dynamic_call",
+            "module": "Delivest.Integrations.Assembly",
+            "path": "lib/delivest/integrations/assembly.ex",
+            "target": "dynamic:Application.fetch_env!(:delivest, :integration_advertising_destination).for_branch/1"
+          },
+          "max_total": 1,
+          "evidence": "Application.fetch_env!(:delivest, :integration_advertising_destination).for_branch(slug)"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "913d140a6f4beacdbd61b999f7a488e8e24ed030adc14e39ac3b280b0bb3ff36",
+            "function": "__using__",
+            "kind": "registration",
+            "module": "Delivest.Integrations.Assembly",
+            "path": "lib/delivest/integrations/assembly.ex",
+            "target": "use/2"
+          },
+          "max_total": 1,
+          "evidence": "use Gettext, backend: unquote(backend)"
+        }
+      ]
+    },
+    {
+      "repo": "server",
+      "owner": "Integrations.atol_online",
+      "reason": "Use only assembly supplied URL, signing endpoint, advertising links or translation backend. Preserve provider payload and callback path.",
+      "review": "D10 static review against 32944af5. lib/delivest/integrations/atol_online.ex only. See docs/ddd/D10.md.",
+      "denial": "Reject a second occurrence beyond the bound, another caller, changed target, moved module or altered expression.",
+      "calls": [
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "7d0d6036b642615725b353da678810eb5580968bc4c79890fdf11e581db72e6e",
+            "function": "body",
+            "kind": "command",
+            "module": "Delivest.Integrations.AtolOnline",
+            "path": "lib/delivest/integrations/atol_online.ex",
+            "target": "Delivest.Integrations.Assembly.public_url/0"
+          },
+          "max_total": 1,
+          "evidence": "Delivest.Integrations.Assembly.public_url()"
+        }
+      ]
+    },
+    {
+      "repo": "server",
+      "owner": "CRM",
+      "reason": "Keep callback path, lock eligible stale jobs and pass their order IDs to Oms in the same transaction.",
+      "review": "D10 static review against 32944af5. lib/delivest/integrations/crm.ex only. See docs/ddd/D10.md.",
+      "denial": "Reject a second occurrence beyond the bound, another caller, changed target, moved module or altered expression.",
+      "calls": [
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "7d0d6036b642615725b353da678810eb5580968bc4c79890fdf11e581db72e6e",
+            "function": "webhook_url",
+            "kind": "command",
+            "module": "Delivest.Integrations.Crm",
+            "path": "lib/delivest/integrations/crm.ex",
+            "target": "Delivest.Integrations.Assembly.public_url/0"
+          },
+          "max_total": 1,
+          "evidence": "Delivest.Integrations.Assembly.public_url()"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "a1158a0f83a087ded29ea48eb4e39d107c3a0390b39a7a5f067969436cf01180",
+            "function": "webhook_url",
+            "kind": "imported_call",
+            "module": "Delivest.Integrations.Crm",
+            "path": "lib/delivest/integrations/crm.ex",
+            "target": "<>/2"
+          },
+          "max_total": 1,
+          "evidence": "Delivest.Integrations.Assembly.public_url() <> \"/integrations/crm/#{provider}/\" <> token"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "34433fce237702f6dc64bdd1c728988a79342eae79e00819e80d9f33cf4ce47c",
+            "function": "cancel_stale_jobs",
+            "kind": "imported_call",
+            "module": "Delivest.Integrations.Crm",
+            "path": "lib/delivest/integrations/crm.ex",
+            "target": "if/2"
+          },
+          "max_total": 1,
+          "evidence": "if order = Repo.get(Order, id) do\n  Delivest.Audit.record(:system, \"order.crm_queued_cancelled\", order)\nend"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "3d32735dc2e20b6a371071c2ecf0174f1463fd5ad926231fbfdbc1cf06182300",
+            "function": "cancel_stale_jobs",
+            "kind": "imported_call",
+            "module": "Delivest.Integrations.Crm",
+            "path": "lib/delivest/integrations/crm.ex",
+            "target": "from/2"
+          },
+          "max_total": 1,
+          "evidence": "from(j in Oban.Job, where: j.id in ^ids)"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "4a8646725c017c8a436d2e923d6199f83f4a4cba0b45676e2bc8a3027002b862",
+            "function": "cancel_stale_jobs",
+            "kind": "imported_call",
+            "module": "Delivest.Integrations.Crm",
+            "path": "lib/delivest/integrations/crm.ex",
+            "target": "from/2"
+          },
+          "max_total": 1,
+          "evidence": "from(j in Oban.Job,\n  where:\n    j.worker == ^Oban.Worker.to_string(worker) and\n      j.state in [\"available\", \"scheduled\", \"retryable\"],\n  where: fragment(\"?->>? = ?\", j.args, ^field, ^branch_id),\n  where:\n    fragment(\n      \"(?->>'genera"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "554b50becfbbd5c053dc0b85e00095dbb2c242b4b3065f2fcd692ff11dcd1ffc",
+            "function": "cancel_stale_jobs",
+            "kind": "dynamic_call",
+            "module": "Delivest.Integrations.Crm",
+            "path": "lib/delivest/integrations/crm.ex",
+            "target": "dynamic:j.id/0"
+          },
+          "max_total": 3,
+          "evidence": "j.id"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "5d0e2a07ff3e1e991ee4ed95872c44390c418848708a0be569d80873d405413e",
+            "function": "cancel_stale_jobs",
+            "kind": "dynamic_call",
+            "module": "Delivest.Integrations.Crm",
+            "path": "lib/delivest/integrations/crm.ex",
+            "target": "dynamic:&1.args/0"
+          },
+          "max_total": 1,
+          "evidence": "&1.args"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "692123865eae5524b35e2aec9f8a520c50485780431b0bee14a508b52a9245ff",
+            "function": "cancel_stale_jobs",
+            "kind": "dynamic_call",
+            "module": "Delivest.Integrations.Crm",
+            "path": "lib/delivest/integrations/crm.ex",
+            "target": "dynamic:&1.id/0"
+          },
+          "max_total": 1,
+          "evidence": "&1.id"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "7230ac5b3ae7e225b45edf8e118bf751b0ee18d8f92c918016424dc3df4464db",
+            "function": "cancel_stale_jobs",
+            "kind": "imported_call",
+            "module": "Delivest.Integrations.Crm",
+            "path": "lib/delivest/integrations/crm.ex",
+            "target": "in/2"
+          },
+          "max_total": 1,
+          "evidence": "j.id in ^ids"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "808c925322901f9fe7d8d2a730e5df7efd1bce27a59388d5612e6ffcf9b704a4",
+            "function": "cancel_stale_jobs",
+            "kind": "sql_read",
+            "module": "Delivest.Integrations.Crm",
+            "path": "lib/delivest/integrations/crm.ex",
+            "target": "fragment/4"
+          },
+          "max_total": 1,
+          "evidence": "fragment(\n  \"(?->>'generation') IS NULL OR (?->>'generation')::integer < ?\",\n  j.args,\n  j.args,\n  ^current\n)"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "86d8790b889e79ee0c095581644342725ff15dbda277fdc54d305cae5ef5456b",
+            "function": "cancel_stale_jobs",
+            "kind": "imported_call",
+            "module": "Delivest.Integrations.Crm",
+            "path": "lib/delivest/integrations/crm.ex",
+            "target": "in/2"
+          },
+          "max_total": 1,
+          "evidence": "j in &1"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "95983e3d3a311eb9ef5b9eab03cf49f93cfa3788453c7ebebcba28ebd19b5963",
+            "function": "cancel_stale_jobs",
+            "kind": "imported_call",
+            "module": "Delivest.Integrations.Crm",
+            "path": "lib/delivest/integrations/crm.ex",
+            "target": "then/2"
+          },
+          "max_total": 1,
+          "evidence": "then(\n  query,\n  &from(j in &1, order_by: [asc: j.id], lock: \"FOR UPDATE\", select: %{id: j.id, args: j.args})\n)"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "af9918ca587361b901217ee4b4560ab22a436f552016f5a7fde2e67c854d987b",
+            "function": "cancel_stale_jobs",
+            "kind": "read",
+            "module": "Delivest.Integrations.Crm",
+            "path": "lib/delivest/integrations/crm.ex",
+            "target": "Delivest.Repo.all/1"
+          },
+          "max_total": 1,
+          "evidence": "Repo.all(\n  query\n  |> then(\n    &from(j in &1, order_by: [asc: j.id], lock: \"FOR UPDATE\", select: %{id: j.id, args: j.args})\n  )\n)"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "ba81f42bf8f0fac66c2f6775de5fddfb3822e3283496bde2c493c4aa11ea3e3c",
+            "function": "cancel_stale_jobs",
+            "kind": "command",
+            "module": "Delivest.Integrations.Crm",
+            "path": "lib/delivest/integrations/crm.ex",
+            "target": "Delivest.Oms.mark_crm_route_changed/4"
+          },
+          "max_total": 1,
+          "evidence": "Oms.mark_crm_route_changed(\n  branch_id,\n  stale_order_ids,\n  Oban.Worker.to_string(SyncWorker),\n  \"CRM settings changed. This order was not sent; send it explicitly after checking the route.\"\n)"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "bddfdd56bb9cb16bbb2928d9d99fe9f7762c6c895ba45912ee28a6aad8897be7",
+            "function": "cancel_stale_jobs",
+            "kind": "effect",
+            "module": "Delivest.Integrations.Crm",
+            "path": "lib/delivest/integrations/crm.ex",
+            "target": "Elixir.Access.get/2"
+          },
+          "max_total": 1,
+          "evidence": "&1.args[\"order_id\"]"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "bf090a3da09c9903c66fee43f2b8fb1c8f4e744288c4183827f3c508f7d1d186",
+            "function": "cancel_stale_jobs",
+            "kind": "imported_call",
+            "module": "Delivest.Integrations.Crm",
+            "path": "lib/delivest/integrations/crm.ex",
+            "target": "if/2"
+          },
+          "max_total": 1,
+          "evidence": "if locked != [] do\n  ids = Enum.map(locked, & &1.id)\n  {:ok, _cancelled} = Oban.cancel_all_jobs(from(j in Oban.Job, where: j.id in ^ids))\nend"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "c9d8bfb40c66ced6984463d226b4e2db672438ce72a8daefc3fa3e43dc89b90b",
+            "function": "cancel_stale_jobs",
+            "kind": "read",
+            "module": "Delivest.Integrations.Crm",
+            "path": "lib/delivest/integrations/crm.ex",
+            "target": "Delivest.Repo.get/2"
+          },
+          "max_total": 1,
+          "evidence": "Repo.get(Order, id)"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "d16dd3e3b83c007d41fef8900ae691c1b1fca98ba854cc5f40e82c9daffaef6a",
+            "function": "cancel_stale_jobs",
+            "kind": "imported_call",
+            "module": "Delivest.Integrations.Crm",
+            "path": "lib/delivest/integrations/crm.ex",
+            "target": "from/2"
+          },
+          "max_total": 1,
+          "evidence": "from(j in &1, order_by: [asc: j.id], lock: \"FOR UPDATE\", select: %{id: j.id, args: j.args})"
+        }
+      ]
+    },
+    {
+      "repo": "server",
+      "owner": "CRM",
+      "reason": "Verify settings and fresh staff access before publishing a fetched catalog snapshot.",
+      "review": "D10 static review against 32944af5. lib/delivest/integrations/crm/catalog.ex only. See docs/ddd/D10.md.",
+      "denial": "Reject a second occurrence beyond the bound, another caller, changed target, moved module or altered expression.",
+      "calls": [
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "3759fbc0b83320ea4f39b9a4e75fb09a38e3291f0466504aea95249dda5724f3",
+            "function": "authorize_staff",
+            "kind": "command",
+            "module": "Delivest.Integrations.Crm.Catalog",
+            "path": "lib/delivest/integrations/crm/catalog.ex",
+            "target": "Delivest.Identity.authorize_fresh/3"
+          },
+          "max_total": 1,
+          "evidence": "Identity.authorize_fresh(staff, \"integrations.update\", branch_id)"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "7eb1c51066fcf971fd756603447cff66a2d9af725d3e0d94c48ab05876d62d75",
+            "function": "refresh_source",
+            "kind": "dynamic_call",
+            "module": "Delivest.Integrations.Crm.Catalog",
+            "path": "lib/delivest/integrations/crm/catalog.ex",
+            "target": "dynamic:crm.provider/0"
+          },
+          "max_total": 1,
+          "evidence": "crm.provider"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "8b4e7eeb072b2016e9b66f5fc88e44894a9de56f2b76e479c9d49842e130ff19",
+            "function": "refresh_source",
+            "kind": "command",
+            "module": "Delivest.Integrations.Crm.Catalog",
+            "path": "lib/delivest/integrations/crm/catalog.ex",
+            "target": "Delivest.Integrations.Crm.provider_module/1"
+          },
+          "max_total": 1,
+          "evidence": "Crm.provider_module(provider)"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "a046dd5c28547090f8396383edf79b6255ceade40afe1a73ec31fe5f406df152",
+            "function": "refresh_source",
+            "kind": "dynamic_call",
+            "module": "Delivest.Integrations.Crm.Catalog",
+            "path": "lib/delivest/integrations/crm/catalog.ex",
+            "target": "dynamic:crm.generation/0"
+          },
+          "max_total": 1,
+          "evidence": "crm.generation"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "e3987d589231523917018deb9030b4d7f7f6a0d3e2e80a9eeaea61e3f1e3089a",
+            "function": "refresh_source",
+            "kind": "command",
+            "module": "Delivest.Integrations.Crm.Catalog",
+            "path": "lib/delivest/integrations/crm/catalog.ex",
+            "target": "Delivest.Integrations.Crm.get_branch_settings/1"
+          },
+          "max_total": 1,
+          "evidence": "Crm.get_branch_settings(branch_id)"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "e7295c5409357eaf42fe04a3fbce5da0b653a48b7a5a357dfcfef96ac388e781",
+            "function": "refresh_source",
+            "kind": "effect",
+            "module": "Delivest.Integrations.Crm.Catalog",
+            "path": "lib/delivest/integrations/crm/catalog.ex",
+            "target": "Map.get/2"
+          },
+          "max_total": 1,
+          "evidence": "Map.get(crm, name)"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "fc5e98d6209f85404f834b9a7b7a713376975b6e87a3fcd5a8329521048413cc",
+            "function": "refresh",
+            "kind": "imported_call",
+            "module": "Delivest.Integrations.Crm.Catalog",
+            "path": "lib/delivest/integrations/crm/catalog.ex",
+            "target": "refresh_manual/3"
+          },
+          "max_total": 1,
+          "evidence": "refresh_manual(nil, branch_id, provider)"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "092b1619f37693a0dfa1a9d5ee56ca71d2f2d1247d2636a0fc01abb4a2aaf7f8",
+            "function": "refresh_manual",
+            "kind": "event",
+            "module": "Delivest.Integrations.Crm.Catalog",
+            "path": "lib/delivest/integrations/crm/catalog.ex",
+            "target": "publish/4"
+          },
+          "max_total": 1,
+          "evidence": "publish(branch_id, provider, catalog, Map.merge(context, %{staff: staff, mode: :manual}))"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "18f44feabf58f8bfbd0b6396be2770a7c43a37348736898632355996b4d3a69b",
+            "function": "refresh_manual",
+            "kind": "imported_call",
+            "module": "Delivest.Integrations.Crm.Catalog",
+            "path": "lib/delivest/integrations/crm/catalog.ex",
+            "target": "to_string/1"
+          },
+          "max_total": 1,
+          "evidence": "to_string(provider)"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "2769b2ce18e245846652bad464d76add3267edd43cb17cbdf2fbab851f8ef03d",
+            "function": "refresh",
+            "kind": "command",
+            "module": "Delivest.Integrations.Crm.Catalog",
+            "path": "lib/delivest/integrations/crm/catalog.ex",
+            "target": "Delivest.Integrations.Crm.Catalog.Provider.fetch/2"
+          },
+          "max_total": 1,
+          "evidence": "Provider.fetch(module, context.settings)"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "2769b2ce18e245846652bad464d76add3267edd43cb17cbdf2fbab851f8ef03d",
+            "function": "refresh_manual",
+            "kind": "command",
+            "module": "Delivest.Integrations.Crm.Catalog",
+            "path": "lib/delivest/integrations/crm/catalog.ex",
+            "target": "Delivest.Integrations.Crm.Catalog.Provider.fetch/2"
+          },
+          "max_total": 1,
+          "evidence": "Provider.fetch(module, context.settings)"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "3759fbc0b83320ea4f39b9a4e75fb09a38e3291f0466504aea95249dda5724f3",
+            "function": "refresh",
+            "kind": "command",
+            "module": "Delivest.Integrations.Crm.Catalog",
+            "path": "lib/delivest/integrations/crm/catalog.ex",
+            "target": "Delivest.Identity.authorize_fresh/3"
+          },
+          "max_total": 1,
+          "evidence": "Identity.authorize_fresh(staff, \"integrations.update\", branch_id)"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "47a2fa9dc3eec1e8aa44e1f6296f3557dedca3637a0b1f472da941fbf109e30c",
+            "function": "refresh_manual",
+            "kind": "imported_call",
+            "module": "Delivest.Integrations.Crm.Catalog",
+            "path": "lib/delivest/integrations/crm/catalog.ex",
+            "target": "ensure_refresh_available/2"
+          },
+          "max_total": 1,
+          "evidence": "ensure_refresh_available(snapshot, to_string(provider))"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "6c6f983feacb9c90a3417d566dae2a6a04859ad3fca09d76a9045e187106ae79",
+            "function": "refresh_manual",
+            "kind": "read",
+            "module": "Delivest.Integrations.Crm.Catalog",
+            "path": "lib/delivest/integrations/crm/catalog.ex",
+            "target": "Delivest.Repo.get_by/2"
+          },
+          "max_total": 1,
+          "evidence": "Repo.get_by(CatalogSnapshot, branch_id: branch_id)"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "706452850fc42f73981504270ffef5e9390eabfbbea088bfe482eab37533574f",
+            "function": "refresh",
+            "kind": "event",
+            "module": "Delivest.Integrations.Crm.Catalog",
+            "path": "lib/delivest/integrations/crm/catalog.ex",
+            "target": "publish/4"
+          },
+          "max_total": 1,
+          "evidence": "publish(branch_id, provider, catalog, Map.merge(context, %{staff: nil, mode: :scheduled}))"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "73fb997698caa104f8f8204a631dbca2cd5405e81c1e65aba41c9a1f8e101281",
+            "function": "refresh",
+            "kind": "imported_call",
+            "module": "Delivest.Integrations.Crm.Catalog",
+            "path": "lib/delivest/integrations/crm/catalog.ex",
+            "target": "refresh_manual/3"
+          },
+          "max_total": 1,
+          "evidence": "refresh_manual(staff, branch_id, provider)"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "7861f32268afb087707648457acbe59052b5e6c2f6d6cd84cc6e2616051f6b64",
+            "function": "refresh",
+            "kind": "dynamic_call",
+            "module": "Delivest.Integrations.Crm.Catalog",
+            "path": "lib/delivest/integrations/crm/catalog.ex",
+            "target": "dynamic:context.settings/0"
+          },
+          "max_total": 1,
+          "evidence": "context.settings"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "7861f32268afb087707648457acbe59052b5e6c2f6d6cd84cc6e2616051f6b64",
+            "function": "refresh_manual",
+            "kind": "dynamic_call",
+            "module": "Delivest.Integrations.Crm.Catalog",
+            "path": "lib/delivest/integrations/crm/catalog.ex",
+            "target": "dynamic:context.settings/0"
+          },
+          "max_total": 1,
+          "evidence": "context.settings"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "84491d38ad8a84223a1a423bc5e537bff9d23b54f5cbe23500855a78edb0f607",
+            "function": "refresh",
+            "kind": "imported_call",
+            "module": "Delivest.Integrations.Crm.Catalog",
+            "path": "lib/delivest/integrations/crm/catalog.ex",
+            "target": "refresh_source/2"
+          },
+          "max_total": 1,
+          "evidence": "refresh_source(branch_id, provider)"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "84491d38ad8a84223a1a423bc5e537bff9d23b54f5cbe23500855a78edb0f607",
+            "function": "refresh_manual",
+            "kind": "imported_call",
+            "module": "Delivest.Integrations.Crm.Catalog",
+            "path": "lib/delivest/integrations/crm/catalog.ex",
+            "target": "refresh_source/2"
+          },
+          "max_total": 1,
+          "evidence": "refresh_source(branch_id, provider)"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "84491d38ad8a84223a1a423bc5e537bff9d23b54f5cbe23500855a78edb0f607",
+            "function": "source_unchanged",
+            "kind": "imported_call",
+            "module": "Delivest.Integrations.Crm.Catalog",
+            "path": "lib/delivest/integrations/crm/catalog.ex",
+            "target": "refresh_source/2"
+          },
+          "max_total": 1,
+          "evidence": "refresh_source(branch_id, provider)"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "983b4435a98ba35ac8c885705b2dbeee66fc6391582ac5b60663539de0b2d6c3",
+            "function": "refresh",
+            "kind": "dynamic_call",
+            "module": "Delivest.Integrations.Crm.Catalog",
+            "path": "lib/delivest/integrations/crm/catalog.ex",
+            "target": "dynamic:context.generation/0"
+          },
+          "max_total": 1,
+          "evidence": "context.generation"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "ed2351c4ec31a362cf3ca834948b6dfd01e1ba2329ff5c00b80bc3344b6cdaa2",
+            "function": "source_unchanged",
+            "kind": "imported_call",
+            "module": "Delivest.Integrations.Crm.Catalog",
+            "path": "lib/delivest/integrations/crm/catalog.ex",
+            "target": "if/2"
+          },
+          "max_total": 1,
+          "evidence": "if current == Map.take(context, [:settings, :generation, :selected]) do\n  :ok\nelse\n  {:error, :settings_changed}\nend"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "f2833c6bf117bda4ea753c4b1e29acbfed3f18d374dc773ec566b77a447c1d8d",
+            "function": "refresh",
+            "kind": "command",
+            "module": "Delivest.Integrations.Crm.Catalog",
+            "path": "lib/delivest/integrations/crm/catalog.ex",
+            "target": "Delivest.Integrations.Journal.scope/2"
+          },
+          "max_total": 1,
+          "evidence": "Journal.scope([branch_id: branch_id], fn ->\n  Provider.fetch(module, context.settings)\nend)"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "f2833c6bf117bda4ea753c4b1e29acbfed3f18d374dc773ec566b77a447c1d8d",
+            "function": "refresh_manual",
+            "kind": "command",
+            "module": "Delivest.Integrations.Crm.Catalog",
+            "path": "lib/delivest/integrations/crm/catalog.ex",
+            "target": "Delivest.Integrations.Journal.scope/2"
+          },
+          "max_total": 1,
+          "evidence": "Journal.scope([branch_id: branch_id], fn ->\n  Provider.fetch(module, context.settings)\nend)"
+        },
+        {
+          "signature": {
+            "arity": 4,
+            "fingerprint": "18f44feabf58f8bfbd0b6396be2770a7c43a37348736898632355996b4d3a69b",
+            "function": "publish",
+            "kind": "imported_call",
+            "module": "Delivest.Integrations.Crm.Catalog",
+            "path": "lib/delivest/integrations/crm/catalog.ex",
+            "target": "to_string/1"
+          },
+          "max_total": 1,
+          "evidence": "to_string(provider)"
+        },
+        {
+          "signature": {
+            "arity": 4,
+            "fingerprint": "1b339f258acef1e7acf25f913251dbcd5b4298c72ac1818f004a355f9a281d1e",
+            "function": "publish",
+            "kind": "command",
+            "module": "Delivest.Integrations.Crm.Catalog",
+            "path": "lib/delivest/integrations/crm/catalog.ex",
+            "target": "Delivest.Repo.rollback/1"
+          },
+          "max_total": 1,
+          "evidence": "Repo.rollback(reason)"
+        },
+        {
+          "signature": {
+            "arity": 4,
+            "fingerprint": "3dae3d9ab50dec276c504b7c8b50769272a16dbb4217c4ea3cb32a629da10027",
+            "function": "publish",
+            "kind": "imported_call",
+            "module": "Delivest.Integrations.Crm.Catalog",
+            "path": "lib/delivest/integrations/crm/catalog.ex",
+            "target": "from/2"
+          },
+          "max_total": 1,
+          "evidence": "from(i in BranchInfo, where: i.branch_id == ^branch_id, lock: \"FOR NO KEY UPDATE\")"
+        },
+        {
+          "signature": {
+            "arity": 4,
+            "fingerprint": "416e1496b7e4684f952502f898d7634f35004d04c45ce76892754d118ff5a97e",
+            "function": "publish",
+            "kind": "dynamic_call",
+            "module": "Delivest.Integrations.Crm.Catalog",
+            "path": "lib/delivest/integrations/crm/catalog.ex",
+            "target": "dynamic:i.branch_id/0"
+          },
+          "max_total": 1,
+          "evidence": "i.branch_id"
+        },
+        {
+          "signature": {
+            "arity": 4,
+            "fingerprint": "47a2fa9dc3eec1e8aa44e1f6296f3557dedca3637a0b1f472da941fbf109e30c",
+            "function": "publish",
+            "kind": "imported_call",
+            "module": "Delivest.Integrations.Crm.Catalog",
+            "path": "lib/delivest/integrations/crm/catalog.ex",
+            "target": "ensure_refresh_available/2"
+          },
+          "max_total": 1,
+          "evidence": "ensure_refresh_available(snapshot, to_string(provider))"
+        },
+        {
+          "signature": {
+            "arity": 4,
+            "fingerprint": "504329dba9b48f10d6cfb6de74f47554e8e2d59b436d9e7e5b3a2a9c5a182b5a",
+            "function": "publish",
+            "kind": "imported_call",
+            "module": "Delivest.Integrations.Crm.Catalog",
+            "path": "lib/delivest/integrations/crm/catalog.ex",
+            "target": "in/2"
+          },
+          "max_total": 1,
+          "evidence": "i in BranchInfo"
+        },
+        {
+          "signature": {
+            "arity": 4,
+            "fingerprint": "674c08f7bace39c23175c04983f94289bae82040f2d956f779a41ca32d419dc0",
+            "function": "publish",
+            "kind": "imported_call",
+            "module": "Delivest.Integrations.Crm.Catalog",
+            "path": "lib/delivest/integrations/crm/catalog.ex",
+            "target": "authorize_staff/2"
+          },
+          "max_total": 1,
+          "evidence": "authorize_staff(context.staff, branch_id)"
+        },
+        {
+          "signature": {
+            "arity": 4,
+            "fingerprint": "6c6f983feacb9c90a3417d566dae2a6a04859ad3fca09d76a9045e187106ae79",
+            "function": "publish",
+            "kind": "read",
+            "module": "Delivest.Integrations.Crm.Catalog",
+            "path": "lib/delivest/integrations/crm/catalog.ex",
+            "target": "Delivest.Repo.get_by/2"
+          },
+          "max_total": 1,
+          "evidence": "Repo.get_by(CatalogSnapshot, branch_id: branch_id)"
+        },
+        {
+          "signature": {
+            "arity": 4,
+            "fingerprint": "6c7dd1315eee3fb4c0a000e838be30bad3dee173cd1b94733cb3d97d4187ed8a",
+            "function": "allowed_mode",
+            "kind": "command",
+            "module": "Delivest.Integrations.Crm.Catalog",
+            "path": "lib/delivest/integrations/crm/catalog.ex",
+            "target": "Delivest.Integrations.Availability.crm_allowed?/4"
+          },
+          "max_total": 1,
+          "evidence": "Availability.crm_allowed?(branch_id, provider, :catalog, generation)"
+        },
+        {
+          "signature": {
+            "arity": 4,
+            "fingerprint": "89f4824095bac82eaedbead4f5136c0aded2d3c6a87125c0f77e0619ea0c2a0b",
+            "function": "publish",
+            "kind": "imported_call",
+            "module": "Delivest.Integrations.Crm.Catalog",
+            "path": "lib/delivest/integrations/crm/catalog.ex",
+            "target": "source_unchanged/3"
+          },
+          "max_total": 1,
+          "evidence": "source_unchanged(branch_id, provider, context)"
+        },
+        {
+          "signature": {
+            "arity": 4,
+            "fingerprint": "8e47194a593102256d294f3fe85b75c384bc2dbde2f9c8b2047ab0514c9bff59",
+            "function": "publish",
+            "kind": "imported_call",
+            "module": "Delivest.Integrations.Crm.Catalog",
+            "path": "lib/delivest/integrations/crm/catalog.ex",
+            "target": "allowed_mode/4"
+          },
+          "max_total": 1,
+          "evidence": "allowed_mode(context.mode, branch_id, provider, context.generation)"
+        },
+        {
+          "signature": {
+            "arity": 4,
+            "fingerprint": "8f0f48d596c5a10c2190724dfeb93f9d0d1e959a0d8c2935f3a85978dc27b8ab",
+            "function": "publish",
+            "kind": "dynamic_call",
+            "module": "Delivest.Integrations.Crm.Catalog",
+            "path": "lib/delivest/integrations/crm/catalog.ex",
+            "target": "dynamic:context.staff/0"
+          },
+          "max_total": 1,
+          "evidence": "context.staff"
+        },
+        {
+          "signature": {
+            "arity": 4,
+            "fingerprint": "9248f033a8c57f102f397d12d6630b9e12243511c2dedd91762396990bc1b581",
+            "function": "publish",
+            "kind": "imported_call",
+            "module": "Delivest.Integrations.Crm.Catalog",
+            "path": "lib/delivest/integrations/crm/catalog.ex",
+            "target": "save/4"
+          },
+          "max_total": 1,
+          "evidence": "save(snapshot, branch_id, provider, catalog)"
+        },
+        {
+          "signature": {
+            "arity": 4,
+            "fingerprint": "983b4435a98ba35ac8c885705b2dbeee66fc6391582ac5b60663539de0b2d6c3",
+            "function": "publish",
+            "kind": "dynamic_call",
+            "module": "Delivest.Integrations.Crm.Catalog",
+            "path": "lib/delivest/integrations/crm/catalog.ex",
+            "target": "dynamic:context.generation/0"
+          },
+          "max_total": 1,
+          "evidence": "context.generation"
+        },
+        {
+          "signature": {
+            "arity": 4,
+            "fingerprint": "b30920b8fae0e187fc6ff26475f648393b356af4dd8a15bb4d7433736f75d880",
+            "function": "publish",
+            "kind": "dynamic_call",
+            "module": "Delivest.Integrations.Crm.Catalog",
+            "path": "lib/delivest/integrations/crm/catalog.ex",
+            "target": "dynamic:context.mode/0"
+          },
+          "max_total": 1,
+          "evidence": "context.mode"
+        },
+        {
+          "signature": {
+            "arity": 4,
+            "fingerprint": "b88a9b0ccb32e379e5a0f79c148e9c1945c3f71779a308c6493d8bc2e2b21aa3",
+            "function": "publish",
+            "kind": "command",
+            "module": "Delivest.Integrations.Crm.Catalog",
+            "path": "lib/delivest/integrations/crm/catalog.ex",
+            "target": "Delivest.Repo.rollback/1"
+          },
+          "max_total": 1,
+          "evidence": "Repo.rollback(:settings_changed)"
+        },
+        {
+          "signature": {
+            "arity": 4,
+            "fingerprint": "d3c44d52b4567dd6c6b44bdd57c399a76b37d8b30bcfd01d5e5433121d86f394",
+            "function": "publish",
+            "kind": "command",
+            "module": "Delivest.Integrations.Crm.Catalog",
+            "path": "lib/delivest/integrations/crm/catalog.ex",
+            "target": "Delivest.Repo.transaction/1"
+          },
+          "max_total": 1,
+          "evidence": "Repo.transaction(fn ->\n  Repo.one(from(i in BranchInfo, where: i.branch_id == ^branch_id, lock: \"FOR NO KEY UPDATE\"))\n\n  with :ok <- authorize_staff(context.staff, branch_id),\n       :ok <- source_unchanged(branch_id, provider, context),\n  "
+        },
+        {
+          "signature": {
+            "arity": 4,
+            "fingerprint": "e3c79861d46ef6a3f0ad7803dadb3dc55ab3fb4637716255bc6066a5e9289080",
+            "function": "allowed_mode",
+            "kind": "imported_call",
+            "module": "Delivest.Integrations.Crm.Catalog",
+            "path": "lib/delivest/integrations/crm/catalog.ex",
+            "target": "if/2"
+          },
+          "max_total": 1,
+          "evidence": "if Availability.crm_allowed?(branch_id, provider, :catalog, generation) do\n  :ok\nelse\n  {:error, :disabled}\nend"
+        },
+        {
+          "signature": {
+            "arity": 4,
+            "fingerprint": "fed47a40c08e54466d0f5a21c968e94bc08a78a97237fcfa8ccdab14cf92c80f",
+            "function": "publish",
+            "kind": "read",
+            "module": "Delivest.Integrations.Crm.Catalog",
+            "path": "lib/delivest/integrations/crm/catalog.ex",
+            "target": "Delivest.Repo.one/1"
+          },
+          "max_total": 1,
+          "evidence": "Repo.one(from(i in BranchInfo, where: i.branch_id == ^branch_id, lock: \"FOR NO KEY UPDATE\"))"
+        }
+      ]
+    },
+    {
+      "repo": "server",
+      "owner": "Integrations.crm",
+      "reason": "Use only assembly supplied URL, signing endpoint, advertising links or translation backend. Preserve provider payload and callback path.",
+      "review": "D10 static review against 32944af5. lib/delivest/integrations/crm/certificates.ex only. See docs/ddd/D10.md.",
+      "denial": "Reject a second occurrence beyond the bound, another caller, changed target, moved module or altered expression.",
+      "calls": [
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "79206ab2650d0a6780825ac6763e131a615e735991fe525fa7ae9e921dccd4af",
+            "function": "binding",
+            "kind": "command",
+            "module": "Delivest.Integrations.Crm.Certificates",
+            "path": "lib/delivest/integrations/crm/certificates.ex",
+            "target": "Delivest.Integrations.Assembly.endpoint/0"
+          },
+          "max_total": 1,
+          "evidence": "Delivest.Integrations.Assembly.endpoint()"
+        },
+        {
+          "signature": {
+            "arity": 5,
+            "fingerprint": "79206ab2650d0a6780825ac6763e131a615e735991fe525fa7ae9e921dccd4af",
+            "function": "verify",
+            "kind": "command",
+            "module": "Delivest.Integrations.Crm.Certificates",
+            "path": "lib/delivest/integrations/crm/certificates.ex",
+            "target": "Delivest.Integrations.Assembly.endpoint/0"
+          },
+          "max_total": 1,
+          "evidence": "Delivest.Integrations.Assembly.endpoint()"
+        }
+      ]
+    },
+    {
+      "repo": "server",
+      "owner": "Integrations.crm",
+      "reason": "Use only assembly supplied URL, signing endpoint, advertising links or translation backend. Preserve provider payload and callback path.",
+      "review": "D10 static review against 32944af5. lib/delivest/integrations/crm/order_notes.ex only. See docs/ddd/D10.md.",
+      "denial": "Reject a second occurrence beyond the bound, another caller, changed target, moved module or altered expression.",
+      "calls": [
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "df29cbe83fb4a38fb9e11624e0477f24dcefd871b469f9c0775431f66b0d7364",
+            "function": null,
+            "kind": "registration",
+            "module": "Delivest.Integrations.Crm.OrderNotes",
+            "path": "lib/delivest/integrations/crm/order_notes.ex",
+            "target": "use/1"
+          },
+          "max_total": 1,
+          "evidence": "use Delivest.Integrations.Assembly"
+        }
+      ]
+    },
+    {
+      "repo": "server",
+      "owner": "CRM",
+      "reason": "Recheck current staff access after lock, replace stops via Catalog, update branch cache after outer commit.",
+      "review": "D10 static review against 32944af5. lib/delivest/integrations/crm/stop_sync.ex only. See docs/ddd/D10.md.",
+      "denial": "Reject a second occurrence beyond the bound, another caller, changed target, moved module or altered expression.",
+      "calls": [
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "12bed23e48f15bcf7a7db0cc8570310a11fffcbc595d2733e4edb365d5d79aa1",
+            "function": "clear",
+            "kind": "imported_call",
+            "module": "Delivest.Integrations.Crm.StopSync",
+            "path": "lib/delivest/integrations/crm/stop_sync.ex",
+            "target": "defer_cache/2"
+          },
+          "max_total": 1,
+          "evidence": "defer_cache(branch_id, :clear)"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "12bed23e48f15bcf7a7db0cc8570310a11fffcbc595d2733e4edb365d5d79aa1",
+            "function": "clear_frontpad",
+            "kind": "imported_call",
+            "module": "Delivest.Integrations.Crm.StopSync",
+            "path": "lib/delivest/integrations/crm/stop_sync.ex",
+            "target": "defer_cache/2"
+          },
+          "max_total": 1,
+          "evidence": "defer_cache(branch_id, :clear)"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "7bcba677091fc28852f6297789da369f96aa3f05a5b5fa98e3870eabc29dc099",
+            "function": "sync",
+            "kind": "imported_call",
+            "module": "Delivest.Integrations.Crm.StopSync",
+            "path": "lib/delivest/integrations/crm/stop_sync.ex",
+            "target": "do_sync/3"
+          },
+          "max_total": 1,
+          "evidence": "do_sync(branch_id, Crm.get_branch_settings(branch_id).generation, nil)"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "957ed9d599b08d7fb8367dede478ae84fc4e8374b78b01fd60d837c6902767bb",
+            "function": "clear",
+            "kind": "command",
+            "module": "Delivest.Integrations.Crm.StopSync",
+            "path": "lib/delivest/integrations/crm/stop_sync.ex",
+            "target": "Delivest.Net.replace_external_stops/3"
+          },
+          "max_total": 1,
+          "evidence": "Delivest.Net.replace_external_stops(branch_id, provider, [])"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "fb15823f38f057affcf4d2be7fb4f880800924991e975aef08422e817a418da0",
+            "function": "clear",
+            "kind": "command",
+            "module": "Delivest.Integrations.Crm.StopSync",
+            "path": "lib/delivest/integrations/crm/stop_sync.ex",
+            "target": "Delivest.Repo.rollback/1"
+          },
+          "max_total": 1,
+          "evidence": "Repo.rollback(error)"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "00dded4a2e074e4bba870e9b5debd63d75d296f8ef9e4bd3025002dab91ec68f",
+            "function": "remember",
+            "kind": "imported_call",
+            "module": "Delivest.Integrations.Crm.StopSync",
+            "path": "lib/delivest/integrations/crm/stop_sync.ex",
+            "target": "defer_cache/2"
+          },
+          "max_total": 1,
+          "evidence": "defer_cache(branch_id, {:remember, result})"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "0d06fa3f70b50392362cfbbfc29ca0acde434bbdd398df8012fec13f34afb985",
+            "function": "defer_cache",
+            "kind": "command",
+            "module": "Delivest.Integrations.Crm.StopSync",
+            "path": "lib/delivest/integrations/crm/stop_sync.ex",
+            "target": "Delivest.Repo.after_commit/4"
+          },
+          "max_total": 1,
+          "evidence": "Repo.after_commit(\n  {:crm_stops_cache, branch_id},\n  action,\n  fn _previous, latest -> latest end,\n  fn\n    :clear -> forget_frontpad(branch_id)\n    {:remember, result} -> Cachex.put(@cache, {:stops, branch_id}, result)\n  end\n)"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "3759fbc0b83320ea4f39b9a4e75fb09a38e3291f0466504aea95249dda5724f3",
+            "function": "authorize_staff",
+            "kind": "command",
+            "module": "Delivest.Integrations.Crm.StopSync",
+            "path": "lib/delivest/integrations/crm/stop_sync.ex",
+            "target": "Delivest.Identity.authorize_fresh/3"
+          },
+          "max_total": 1,
+          "evidence": "Identity.authorize_fresh(staff, \"integrations.update\", branch_id)"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "3759fbc0b83320ea4f39b9a4e75fb09a38e3291f0466504aea95249dda5724f3",
+            "function": "sync",
+            "kind": "command",
+            "module": "Delivest.Integrations.Crm.StopSync",
+            "path": "lib/delivest/integrations/crm/stop_sync.ex",
+            "target": "Delivest.Identity.authorize_fresh/3"
+          },
+          "max_total": 1,
+          "evidence": "Identity.authorize_fresh(staff, \"integrations.update\", branch_id)"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "45a6dae2297ed571984245b3aa6d3fbaedce94875904b098d77b846971736f3c",
+            "function": "sync",
+            "kind": "dynamic_call",
+            "module": "Delivest.Integrations.Crm.StopSync",
+            "path": "lib/delivest/integrations/crm/stop_sync.ex",
+            "target": "dynamic:Crm.get_branch_settings(branch_id).generation/0"
+          },
+          "max_total": 1,
+          "evidence": "Crm.get_branch_settings(branch_id).generation"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "64c225d61ba10205c5038d419c86007d2db9c32ab42d9ade6d1643a79a07b031",
+            "function": "sync_generation",
+            "kind": "imported_call",
+            "module": "Delivest.Integrations.Crm.StopSync",
+            "path": "lib/delivest/integrations/crm/stop_sync.ex",
+            "target": "do_sync/3"
+          },
+          "max_total": 1,
+          "evidence": "do_sync(branch_id, generation, nil)"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "6fb86e86b68f4c3d40b8b80e91547a58027853bebd50e535c9115bd41dfc3569",
+            "function": "sync",
+            "kind": "imported_call",
+            "module": "Delivest.Integrations.Crm.StopSync",
+            "path": "lib/delivest/integrations/crm/stop_sync.ex",
+            "target": "do_sync/3"
+          },
+          "max_total": 1,
+          "evidence": "do_sync(branch_id, Crm.get_branch_settings(branch_id).generation, staff)"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "8b61552d94447ae52726052194fdaf875cdca40187e670b871ec1bb0c7150407",
+            "function": "defer_cache",
+            "kind": "effect",
+            "module": "Delivest.Integrations.Crm.StopSync",
+            "path": "lib/delivest/integrations/crm/stop_sync.ex",
+            "target": "Cachex.put/3"
+          },
+          "max_total": 1,
+          "evidence": "Cachex.put(@cache, {:stops, branch_id}, result)"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "a04f6bd4b181c5a9a430296147b21701c3b4e112c38f1ec58a516bd103885a89",
+            "function": "defer_cache",
+            "kind": "imported_call",
+            "module": "Delivest.Integrations.Crm.StopSync",
+            "path": "lib/delivest/integrations/crm/stop_sync.ex",
+            "target": "forget_frontpad/1"
+          },
+          "max_total": 1,
+          "evidence": "forget_frontpad(branch_id)"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "a650cd38e7a271bb3c07b5535825fb1ecb8414c4cff44dd0fb258bd962b1679f",
+            "function": "defer_cache",
+            "kind": "imported_call",
+            "module": "Delivest.Integrations.Crm.StopSync",
+            "path": "lib/delivest/integrations/crm/stop_sync.ex",
+            "target": "@/1"
+          },
+          "max_total": 1,
+          "evidence": "@cache"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "e3987d589231523917018deb9030b4d7f7f6a0d3e2e80a9eeaea61e3f1e3089a",
+            "function": "sync",
+            "kind": "command",
+            "module": "Delivest.Integrations.Crm.StopSync",
+            "path": "lib/delivest/integrations/crm/stop_sync.ex",
+            "target": "Delivest.Integrations.Crm.get_branch_settings/1"
+          },
+          "max_total": 1,
+          "evidence": "Crm.get_branch_settings(branch_id)"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "1aede7442027991ba49bdb0b8f2ee5e882ed2ee4d947e9117e51ab27eede3d04",
+            "function": "clear_if_disabled",
+            "kind": "imported_call",
+            "module": "Delivest.Integrations.Crm.StopSync",
+            "path": "lib/delivest/integrations/crm/stop_sync.ex",
+            "target": "if/2"
+          },
+          "max_total": 1,
+          "evidence": "if authorize_staff(staff, branch_id) != :ok do\n  Repo.rollback({:error, :forbidden})\nend"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "25aca73510b6cf99cc5bc2769bdb448110e1d9bd2a05d85b69676882fe081a83",
+            "function": "do_sync",
+            "kind": "imported_call",
+            "module": "Delivest.Integrations.Crm.StopSync",
+            "path": "lib/delivest/integrations/crm/stop_sync.ex",
+            "target": "clear_if_disabled/3"
+          },
+          "max_total": 1,
+          "evidence": "clear_if_disabled(branch_id, generation, staff)"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "345650528cbaee6e62b8a6847bccc388d0313da51072a07b5e6b22c2ad71b3cd",
+            "function": "clear_if_disabled",
+            "kind": "imported_call",
+            "module": "Delivest.Integrations.Crm.StopSync",
+            "path": "lib/delivest/integrations/crm/stop_sync.ex",
+            "target": "source/1"
+          },
+          "max_total": 1,
+          "evidence": "source(current)"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "3bf4a48d9df905ecc2675e728fda351f3af8c900aa751aa60456689c734ce63f",
+            "function": "clear_if_disabled",
+            "kind": "imported_call",
+            "module": "Delivest.Integrations.Crm.StopSync",
+            "path": "lib/delivest/integrations/crm/stop_sync.ex",
+            "target": "authorize_staff/2"
+          },
+          "max_total": 1,
+          "evidence": "authorize_staff(staff, branch_id)"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "3dc743a78a82d91e321559c310d6b9a63d8d63e7bd206dc3a674566cdd16544b",
+            "function": "clear_if_disabled",
+            "kind": "read",
+            "module": "Delivest.Integrations.Crm.StopSync",
+            "path": "lib/delivest/integrations/crm/stop_sync.ex",
+            "target": "Delivest.Repo.one/1"
+          },
+          "max_total": 1,
+          "evidence": "Repo.one(from(i in BranchInfo, where: i.branch_id == ^branch_id, lock: \"FOR SHARE\"))"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "416e1496b7e4684f952502f898d7634f35004d04c45ce76892754d118ff5a97e",
+            "function": "clear_if_disabled",
+            "kind": "dynamic_call",
+            "module": "Delivest.Integrations.Crm.StopSync",
+            "path": "lib/delivest/integrations/crm/stop_sync.ex",
+            "target": "dynamic:i.branch_id/0"
+          },
+          "max_total": 1,
+          "evidence": "i.branch_id"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "472ec2be5ca59b4354d207c728a3aeeb75012f04747171a5f18502727cdd54b0",
+            "function": "clear_if_disabled",
+            "kind": "imported_call",
+            "module": "Delivest.Integrations.Crm.StopSync",
+            "path": "lib/delivest/integrations/crm/stop_sync.ex",
+            "target": "from/2"
+          },
+          "max_total": 1,
+          "evidence": "from(i in BranchInfo, where: i.branch_id == ^branch_id, lock: \"FOR SHARE\")"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "4d9cdf695abc7f8ed64e208c596fccef8a42eea601820fc60e52b889c6be53bb",
+            "function": "do_sync",
+            "kind": "command",
+            "module": "Delivest.Integrations.Crm.StopSync",
+            "path": "lib/delivest/integrations/crm/stop_sync.ex",
+            "target": "Delivest.Integrations.Journal.scope/2"
+          },
+          "max_total": 1,
+          "evidence": "Journal.scope([branch_id: branch_id], fn ->\n  fetch(branch_id, provider, module, settings, generation, staff)\nend)"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "504329dba9b48f10d6cfb6de74f47554e8e2d59b436d9e7e5b3a2a9c5a182b5a",
+            "function": "clear_if_disabled",
+            "kind": "imported_call",
+            "module": "Delivest.Integrations.Crm.StopSync",
+            "path": "lib/delivest/integrations/crm/stop_sync.ex",
+            "target": "in/2"
+          },
+          "max_total": 1,
+          "evidence": "i in BranchInfo"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "57e20b2d2fc94b164b2d7b721ccb8a1dad67c7c8c45a11b5018240b7b694015f",
+            "function": "do_sync",
+            "kind": "imported_call",
+            "module": "Delivest.Integrations.Crm.StopSync",
+            "path": "lib/delivest/integrations/crm/stop_sync.ex",
+            "target": "source/1"
+          },
+          "max_total": 1,
+          "evidence": "source(branch_id |> Crm.get_branch_settings())"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "94709eaec15c5d3543df87bda68bb2f7e485ac98a8e47afbd0a1450778143a7b",
+            "function": "clear_if_disabled",
+            "kind": "imported_call",
+            "module": "Delivest.Integrations.Crm.StopSync",
+            "path": "lib/delivest/integrations/crm/stop_sync.ex",
+            "target": "and/2"
+          },
+          "max_total": 1,
+          "evidence": "current.generation == generation and source(current) == :none"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "a3017a9a25dcc56c464d20517f22d134cfcb0be18b63d960fb9dd8909f6297c4",
+            "function": "clear_if_disabled",
+            "kind": "command",
+            "module": "Delivest.Integrations.Crm.StopSync",
+            "path": "lib/delivest/integrations/crm/stop_sync.ex",
+            "target": "Delivest.Repo.rollback/1"
+          },
+          "max_total": 1,
+          "evidence": "Repo.rollback({:error, :forbidden})"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "a4a3d2ed8d8c2e2d3e59a52d96b1dbee44bc19ea4206de0fb26b7e745c267bd2",
+            "function": "clear_if_disabled",
+            "kind": "dynamic_call",
+            "module": "Delivest.Integrations.Crm.StopSync",
+            "path": "lib/delivest/integrations/crm/stop_sync.ex",
+            "target": "dynamic:current.generation/0"
+          },
+          "max_total": 1,
+          "evidence": "current.generation"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "cc85ec690efe61297ed871d0fecce52a7e9274f7ea45c79eaf2de7d0bfd3c344",
+            "function": "do_sync",
+            "kind": "imported_call",
+            "module": "Delivest.Integrations.Crm.StopSync",
+            "path": "lib/delivest/integrations/crm/stop_sync.ex",
+            "target": "fetch/6"
+          },
+          "max_total": 1,
+          "evidence": "fetch(branch_id, provider, module, settings, generation, staff)"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "d86db4387a81877fa225ceb51939c5b04a7f06349b9d8657490a893e86142a14",
+            "function": "clear_if_disabled",
+            "kind": "command",
+            "module": "Delivest.Integrations.Crm.StopSync",
+            "path": "lib/delivest/integrations/crm/stop_sync.ex",
+            "target": "Delivest.Repo.transaction/1"
+          },
+          "max_total": 1,
+          "evidence": "Repo.transaction(fn ->\n  Repo.one(from(i in BranchInfo, where: i.branch_id == ^branch_id, lock: \"FOR SHARE\"))\n\n  if authorize_staff(staff, branch_id) != :ok do\n    Repo.rollback({:error, :forbidden})\n  end\n\n  current = Crm.get_branch_settin"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "e0ace4fe4db902cc9c02cf5763f48ad188f915e3ddb22db310101bac4fe42c63",
+            "function": "clear_if_disabled",
+            "kind": "command",
+            "module": "Delivest.Integrations.Crm.StopSync",
+            "path": "lib/delivest/integrations/crm/stop_sync.ex",
+            "target": "Delivest.Repo.rollback/1"
+          },
+          "max_total": 1,
+          "evidence": "Repo.rollback({:error, :settings_changed})"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "e3987d589231523917018deb9030b4d7f7f6a0d3e2e80a9eeaea61e3f1e3089a",
+            "function": "clear_if_disabled",
+            "kind": "command",
+            "module": "Delivest.Integrations.Crm.StopSync",
+            "path": "lib/delivest/integrations/crm/stop_sync.ex",
+            "target": "Delivest.Integrations.Crm.get_branch_settings/1"
+          },
+          "max_total": 1,
+          "evidence": "Crm.get_branch_settings(branch_id)"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "e3987d589231523917018deb9030b4d7f7f6a0d3e2e80a9eeaea61e3f1e3089a",
+            "function": "do_sync",
+            "kind": "command",
+            "module": "Delivest.Integrations.Crm.StopSync",
+            "path": "lib/delivest/integrations/crm/stop_sync.ex",
+            "target": "Delivest.Integrations.Crm.get_branch_settings/1"
+          },
+          "max_total": 1,
+          "evidence": "Crm.get_branch_settings(branch_id)"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "e9b5239620744e09686f1bc591f6218de236c2ef05207471e19a9dd202452659",
+            "function": "clear_if_disabled",
+            "kind": "imported_call",
+            "module": "Delivest.Integrations.Crm.StopSync",
+            "path": "lib/delivest/integrations/crm/stop_sync.ex",
+            "target": "clear/1"
+          },
+          "max_total": 1,
+          "evidence": "clear(branch_id)"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "fbe9904d441996ec814d7906dbd97186f91ac9e21feb6d88843c16500420404c",
+            "function": "clear_if_disabled",
+            "kind": "imported_call",
+            "module": "Delivest.Integrations.Crm.StopSync",
+            "path": "lib/delivest/integrations/crm/stop_sync.ex",
+            "target": "if/2"
+          },
+          "max_total": 1,
+          "evidence": "if current.generation == generation and source(current) == :none do\n  clear(branch_id)\nelse\n  Repo.rollback({:error, :settings_changed})\nend"
+        },
+        {
+          "signature": {
+            "arity": 6,
+            "fingerprint": "277e945d5a34bf052d75ac84e1325341f2b8adbbdc9a53c5ba7c39cc65f4b305",
+            "function": "fetch",
+            "kind": "imported_call",
+            "module": "Delivest.Integrations.Crm.StopSync",
+            "path": "lib/delivest/integrations/crm/stop_sync.ex",
+            "target": "remember/2"
+          },
+          "max_total": 1,
+          "evidence": "remember(branch_id, result)"
+        },
+        {
+          "signature": {
+            "arity": 6,
+            "fingerprint": "3bf4a48d9df905ecc2675e728fda351f3af8c900aa751aa60456689c734ce63f",
+            "function": "fetch",
+            "kind": "imported_call",
+            "module": "Delivest.Integrations.Crm.StopSync",
+            "path": "lib/delivest/integrations/crm/stop_sync.ex",
+            "target": "authorize_staff/2"
+          },
+          "max_total": 1,
+          "evidence": "authorize_staff(staff, branch_id)"
+        },
+        {
+          "signature": {
+            "arity": 6,
+            "fingerprint": "3c987a696accbfa1e24dc1ae5c6ff7c90e0ca7fc9ea81c4cdbb269e064b7ef79",
+            "function": "fetch",
+            "kind": "imported_call",
+            "module": "Delivest.Integrations.Crm.StopSync",
+            "path": "lib/delivest/integrations/crm/stop_sync.ex",
+            "target": "apply_snapshot/3"
+          },
+          "max_total": 1,
+          "evidence": "apply_snapshot(branch_id, provider, external_ids)"
+        },
+        {
+          "signature": {
+            "arity": 6,
+            "fingerprint": "627bb15287fd103210a9c680b1dedf426a786a1e010c82c2144dd7200f7284c6",
+            "function": "fetch",
+            "kind": "imported_call",
+            "module": "Delivest.Integrations.Crm.StopSync",
+            "path": "lib/delivest/integrations/crm/stop_sync.ex",
+            "target": "lock_settings/2"
+          },
+          "max_total": 1,
+          "evidence": "lock_settings(branch_id, provider)"
+        },
+        {
+          "signature": {
+            "arity": 6,
+            "fingerprint": "7ffdc590620c2508a78e61eae6c1b710ef2e52e5a918232079731e4a048351ae",
+            "function": "fetch",
+            "kind": "imported_call",
+            "module": "Delivest.Integrations.Crm.StopSync",
+            "path": "lib/delivest/integrations/crm/stop_sync.ex",
+            "target": "record_applied_request/2"
+          },
+          "max_total": 1,
+          "evidence": "record_applied_request(info, request_id)"
+        },
+        {
+          "signature": {
+            "arity": 6,
+            "fingerprint": "a68b48eb8c3b2550748c4fe0e199cc763ee7ed984c53673c59b881aa38edbd20",
+            "function": "fetch",
+            "kind": "imported_call",
+            "module": "Delivest.Integrations.Crm.StopSync",
+            "path": "lib/delivest/integrations/crm/stop_sync.ex",
+            "target": "current_source/4"
+          },
+          "max_total": 1,
+          "evidence": "current_source(branch_id, provider, settings, generation)"
+        },
+        {
+          "signature": {
+            "arity": 6,
+            "fingerprint": "ab7113d6c23ae9cadac6c9b34e542a596c76927b24130ee12b1cd13c08906dd8",
+            "function": "fetch",
+            "kind": "imported_call",
+            "module": "Delivest.Integrations.Crm.StopSync",
+            "path": "lib/delivest/integrations/crm/stop_sync.ex",
+            "target": "in/2"
+          },
+          "max_total": 1,
+          "evidence": "status in [:disabled, :superseded]"
+        },
+        {
+          "signature": {
+            "arity": 6,
+            "fingerprint": "c6a505f4e5f979f35e715e267e3ab0b33490e62516e30f1fd7712723fa65e911",
+            "function": "fetch",
+            "kind": "imported_call",
+            "module": "Delivest.Integrations.Crm.StopSync",
+            "path": "lib/delivest/integrations/crm/stop_sync.ex",
+            "target": "next_request_id/1"
+          },
+          "max_total": 1,
+          "evidence": "next_request_id(provider)"
+        },
+        {
+          "signature": {
+            "arity": 6,
+            "fingerprint": "c78c1c6e5b0aa02fe0a4e6d40b4c87f166766a676ad29d2b6c2856228ccdefb3",
+            "function": "fetch",
+            "kind": "imported_call",
+            "module": "Delivest.Integrations.Crm.StopSync",
+            "path": "lib/delivest/integrations/crm/stop_sync.ex",
+            "target": "when/2"
+          },
+          "max_total": 1,
+          "evidence": "{:ok, status} when status in [:disabled, :superseded]"
+        },
+        {
+          "signature": {
+            "arity": 6,
+            "fingerprint": "eda59053284e672cc343a3d5c7338f8e772eaef73f0973d326f5ea226eb7da16",
+            "function": "fetch",
+            "kind": "dynamic_call",
+            "module": "Delivest.Integrations.Crm.StopSync",
+            "path": "lib/delivest/integrations/crm/stop_sync.ex",
+            "target": "dynamic:module.fetch_stops/1"
+          },
+          "max_total": 1,
+          "evidence": "module.fetch_stops(settings)"
+        },
+        {
+          "signature": {
+            "arity": 6,
+            "fingerprint": "f8115acafb41c2e393e1479bd3a4df5b67108930925deb46bfeb0bef9071add3",
+            "function": "fetch",
+            "kind": "imported_call",
+            "module": "Delivest.Integrations.Crm.StopSync",
+            "path": "lib/delivest/integrations/crm/stop_sync.ex",
+            "target": "check_freshness/2"
+          },
+          "max_total": 1,
+          "evidence": "check_freshness(info, request_id)"
+        },
+        {
+          "signature": {
+            "arity": 6,
+            "fingerprint": "fb15823f38f057affcf4d2be7fb4f880800924991e975aef08422e817a418da0",
+            "function": "fetch",
+            "kind": "command",
+            "module": "Delivest.Integrations.Crm.StopSync",
+            "path": "lib/delivest/integrations/crm/stop_sync.ex",
+            "target": "Delivest.Repo.rollback/1"
+          },
+          "max_total": 1,
+          "evidence": "Repo.rollback(error)"
+        },
+        {
+          "signature": {
+            "arity": 6,
+            "fingerprint": "fc3637f5a803f99129fb6eb76cf30dcbcbf71c0cdcc3dffac2ffd561bd253022",
+            "function": "fetch",
+            "kind": "command",
+            "module": "Delivest.Integrations.Crm.StopSync",
+            "path": "lib/delivest/integrations/crm/stop_sync.ex",
+            "target": "Delivest.Repo.transaction/1"
+          },
+          "max_total": 1,
+          "evidence": "Repo.transaction(fn ->\n  info = lock_settings(branch_id, provider)\n\n  with :ok <- authorize_staff(staff, branch_id),\n       :ok <- current_source(branch_id, provider, settings, generation),\n       :ok <- check_freshness(info, request_id),\n "
+        }
+      ]
+    },
+    {
+      "repo": "server",
+      "owner": "Integrations.crm",
+      "reason": "Use only assembly supplied URL, signing endpoint, advertising links or translation backend. Preserve provider payload and callback path.",
+      "review": "D10 static review against 32944af5. lib/delivest/integrations/crm/sync_state.ex only. See docs/ddd/D10.md.",
+      "denial": "Reject a second occurrence beyond the bound, another caller, changed target, moved module or altered expression.",
+      "calls": [
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "df29cbe83fb4a38fb9e11624e0477f24dcefd871b469f9c0775431f66b0d7364",
+            "function": null,
+            "kind": "registration",
+            "module": "Delivest.Integrations.Crm.SyncState",
+            "path": "lib/delivest/integrations/crm/sync_state.ex",
+            "target": "use/1"
+          },
+          "max_total": 1,
+          "evidence": "use Delivest.Integrations.Assembly"
+        }
+      ]
+    },
+    {
+      "repo": "server",
+      "owner": "Integrations.frontpad",
+      "reason": "Use only assembly supplied URL, signing endpoint, advertising links or translation backend. Preserve provider payload and callback path.",
+      "review": "D10 static review against 32944af5. lib/delivest/integrations/frontpad/order_payload.ex only. See docs/ddd/D10.md.",
+      "denial": "Reject a second occurrence beyond the bound, another caller, changed target, moved module or altered expression.",
+      "calls": [
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "acdf10f9b413e6680c39cbe15a1c4e152a71b407fa8cf75c505f36eee62b2abd",
+            "function": "descr",
+            "kind": "command",
+            "module": "Delivest.Integrations.Frontpad.OrderPayload",
+            "path": "lib/delivest/integrations/frontpad/order_payload.ex",
+            "target": "Delivest.Integrations.Assembly.gettext_backend/0"
+          },
+          "max_total": 1,
+          "evidence": "Delivest.Integrations.Assembly.gettext_backend()"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "df29cbe83fb4a38fb9e11624e0477f24dcefd871b469f9c0775431f66b0d7364",
+            "function": null,
+            "kind": "registration",
+            "module": "Delivest.Integrations.Frontpad.OrderPayload",
+            "path": "lib/delivest/integrations/frontpad/order_payload.ex",
+            "target": "use/1"
+          },
+          "max_total": 1,
+          "evidence": "use Delivest.Integrations.Assembly"
+        }
+      ]
+    },
+    {
+      "repo": "server",
+      "owner": "Integrations.frontpad",
+      "reason": "Use only assembly supplied URL, signing endpoint, advertising links or translation backend. Preserve provider payload and callback path.",
+      "review": "D10 static review against 32944af5. lib/delivest/integrations/frontpad/reconciliation_worker.ex only. See docs/ddd/D10.md.",
+      "denial": "Reject a second occurrence beyond the bound, another caller, changed target, moved module or altered expression.",
+      "calls": [
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "df29cbe83fb4a38fb9e11624e0477f24dcefd871b469f9c0775431f66b0d7364",
+            "function": null,
+            "kind": "registration",
+            "module": "Delivest.Integrations.Frontpad.ReconciliationWorker",
+            "path": "lib/delivest/integrations/frontpad/reconciliation_worker.ex",
+            "target": "use/1"
+          },
+          "max_total": 1,
+          "evidence": "use Delivest.Integrations.Assembly"
+        }
+      ]
+    },
+    {
+      "repo": "server",
+      "owner": "Integrations.frontpad",
+      "reason": "Use only assembly supplied URL, signing endpoint, advertising links or translation backend. Preserve provider payload and callback path.",
+      "review": "D10 static review against 32944af5. lib/delivest/integrations/frontpad/warnings.ex only. See docs/ddd/D10.md.",
+      "denial": "Reject a second occurrence beyond the bound, another caller, changed target, moved module or altered expression.",
+      "calls": [
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "df29cbe83fb4a38fb9e11624e0477f24dcefd871b469f9c0775431f66b0d7364",
+            "function": null,
+            "kind": "registration",
+            "module": "Delivest.Integrations.Frontpad.Warnings",
+            "path": "lib/delivest/integrations/frontpad/warnings.ex",
+            "target": "use/1"
+          },
+          "max_total": 1,
+          "evidence": "use Delivest.Integrations.Assembly"
+        }
+      ]
+    },
+    {
+      "repo": "server",
+      "owner": "Inbox",
+      "reason": "Accept and enqueue together, compare branch scope, use Frontpad collision fallback, redact failure details.",
+      "review": "D10 static review against 32944af5. lib/delivest/integrations/inbox.ex only. See docs/ddd/D10.md.",
+      "denial": "Reject a second occurrence beyond the bound, another caller, changed target, moved module or altered expression.",
+      "calls": [
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "0236ed125f393e471d849c572f7554d6f5efd5afc4985ea70d434a7ff9f9ab91",
+            "function": "insert",
+            "kind": "imported_call",
+            "module": "Delivest.Integrations.Inbox",
+            "path": "lib/delivest/integrations/inbox.ex",
+            "target": "if/2"
+          },
+          "max_total": 1,
+          "evidence": "if row.provider == \"frontpad\" and scoped_duplicate?(row) do\n  :duplicate\nelse\n  insert_original(row)\nend"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "089f44baf637d4b2d2f142ad29f3871341e8065693f82c803c5470c5fb45e0eb",
+            "function": "insert_scoped",
+            "kind": "imported_call",
+            "module": "Delivest.Integrations.Inbox",
+            "path": "lib/delivest/integrations/inbox.ex",
+            "target": "scoped_id/1"
+          },
+          "max_total": 1,
+          "evidence": "scoped_id(row)"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "089f44baf637d4b2d2f142ad29f3871341e8065693f82c803c5470c5fb45e0eb",
+            "function": "scoped_duplicate?",
+            "kind": "imported_call",
+            "module": "Delivest.Integrations.Inbox",
+            "path": "lib/delivest/integrations/inbox.ex",
+            "target": "scoped_id/1"
+          },
+          "max_total": 1,
+          "evidence": "scoped_id(row)"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "0e806a58d91f0162521be3256c9af857e8d9cd4214cf42e39154e7b28b0761c0",
+            "function": "scoped_duplicate?",
+            "kind": "imported_call",
+            "module": "Delivest.Integrations.Inbox",
+            "path": "lib/delivest/integrations/inbox.ex",
+            "target": "branch_for/2"
+          },
+          "max_total": 1,
+          "evidence": "branch_for(row.provider, scoped_id(row))"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "11ca734cb27b511b9a5ca8ed42009dc72adec573f24463fe79cc5e045730e37e",
+            "function": "insert_scoped",
+            "kind": "imported_call",
+            "module": "Delivest.Integrations.Inbox",
+            "path": "lib/delivest/integrations/inbox.ex",
+            "target": "branch_for/2"
+          },
+          "max_total": 1,
+          "evidence": "branch_for(scoped.provider, scoped.event_id)"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "1dbceaf110d6d39d7511bc805f9e264bcc0da417a4f7fd218bca4f404490b92a",
+            "function": "insert_scoped",
+            "kind": "dynamic_call",
+            "module": "Delivest.Integrations.Inbox",
+            "path": "lib/delivest/integrations/inbox.ex",
+            "target": "dynamic:scoped.provider/0"
+          },
+          "max_total": 1,
+          "evidence": "scoped.provider"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "215dbe63cafdcb26754ca2783fd155fa0ebd1edfff3be9b9767277fe64928d8e",
+            "function": "insert_scoped",
+            "kind": "dynamic_call",
+            "module": "Delivest.Integrations.Inbox",
+            "path": "lib/delivest/integrations/inbox.ex",
+            "target": "dynamic:scoped.event_id/0"
+          },
+          "max_total": 1,
+          "evidence": "scoped.event_id"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "2ed79e8aa8be613b602f54f68af6f7d5ddb98aef7bb10b525e31e3aef26627e1",
+            "function": "insert_original",
+            "kind": "dynamic_call",
+            "module": "Delivest.Integrations.Inbox",
+            "path": "lib/delivest/integrations/inbox.ex",
+            "target": "dynamic:row.event_id/0"
+          },
+          "max_total": 1,
+          "evidence": "row.event_id"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "2ed79e8aa8be613b602f54f68af6f7d5ddb98aef7bb10b525e31e3aef26627e1",
+            "function": "scoped_id",
+            "kind": "dynamic_call",
+            "module": "Delivest.Integrations.Inbox",
+            "path": "lib/delivest/integrations/inbox.ex",
+            "target": "dynamic:row.event_id/0"
+          },
+          "max_total": 1,
+          "evidence": "row.event_id"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "47e974281eb97fc5dbd74332a90ad3c21cd52420d3bf5a4428b66eae0556e9ff",
+            "function": "insert",
+            "kind": "imported_call",
+            "module": "Delivest.Integrations.Inbox",
+            "path": "lib/delivest/integrations/inbox.ex",
+            "target": "scoped_duplicate?/1"
+          },
+          "max_total": 1,
+          "evidence": "scoped_duplicate?(row)"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "686f0a067780adbf0b8564195dcbafb792db38ef44e8e20ba0c1ceb794db6db7",
+            "function": "insert",
+            "kind": "imported_call",
+            "module": "Delivest.Integrations.Inbox",
+            "path": "lib/delivest/integrations/inbox.ex",
+            "target": "insert_original/1"
+          },
+          "max_total": 1,
+          "evidence": "insert_original(row)"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "720380964e7768d9022a1678497ef24661a6455047049e9c30c9926e76353ef8",
+            "function": "insert",
+            "kind": "dynamic_call",
+            "module": "Delivest.Integrations.Inbox",
+            "path": "lib/delivest/integrations/inbox.ex",
+            "target": "dynamic:row.provider/0"
+          },
+          "max_total": 1,
+          "evidence": "row.provider"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "720380964e7768d9022a1678497ef24661a6455047049e9c30c9926e76353ef8",
+            "function": "insert_original",
+            "kind": "dynamic_call",
+            "module": "Delivest.Integrations.Inbox",
+            "path": "lib/delivest/integrations/inbox.ex",
+            "target": "dynamic:row.provider/0"
+          },
+          "max_total": 2,
+          "evidence": "row.provider"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "720380964e7768d9022a1678497ef24661a6455047049e9c30c9926e76353ef8",
+            "function": "scoped_duplicate?",
+            "kind": "dynamic_call",
+            "module": "Delivest.Integrations.Inbox",
+            "path": "lib/delivest/integrations/inbox.ex",
+            "target": "dynamic:row.provider/0"
+          },
+          "max_total": 1,
+          "evidence": "row.provider"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "90ddd6944f66e63d0b8482f699b13b6ecad99c50bef3579ea65ebfefa23eeb82",
+            "function": "insert_original",
+            "kind": "write",
+            "module": "Delivest.Integrations.Inbox",
+            "path": "lib/delivest/integrations/inbox.ex",
+            "target": "Delivest.Repo.insert_all/3"
+          },
+          "max_total": 1,
+          "evidence": "Repo.insert_all(Message, [row], on_conflict: :nothing, conflict_target: [:provider, :event_id])"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "a158528dce077a6bbcb65d12b4d6cf9fa7749b0ae6738c45ae3920f7593dfbb3",
+            "function": "insert",
+            "kind": "imported_call",
+            "module": "Delivest.Integrations.Inbox",
+            "path": "lib/delivest/integrations/inbox.ex",
+            "target": "and/2"
+          },
+          "max_total": 1,
+          "evidence": "row.provider == \"frontpad\" and scoped_duplicate?(row)"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "bc5d0773a08b328916ca0dd45cd08a91e704ce4bea3d62bd57be23f4d91ec163",
+            "function": "insert_scoped",
+            "kind": "write",
+            "module": "Delivest.Integrations.Inbox",
+            "path": "lib/delivest/integrations/inbox.ex",
+            "target": "Delivest.Repo.insert_all/3"
+          },
+          "max_total": 1,
+          "evidence": "Repo.insert_all(Message, [scoped], on_conflict: :nothing, conflict_target: [:provider, :event_id])"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "d6a1de84b43d9c3236bc9111b9bd46892adee4f98b23358feea3a0db62805c74",
+            "function": "insert_original",
+            "kind": "imported_call",
+            "module": "Delivest.Integrations.Inbox",
+            "path": "lib/delivest/integrations/inbox.ex",
+            "target": "insert_scoped/1"
+          },
+          "max_total": 1,
+          "evidence": "insert_scoped(row)"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "d84bc51ad53e66d9d254913d53be2dc1dbd8940d6dc960cccd047c4a08209579",
+            "function": "insert_original",
+            "kind": "imported_call",
+            "module": "Delivest.Integrations.Inbox",
+            "path": "lib/delivest/integrations/inbox.ex",
+            "target": "branch_for/2"
+          },
+          "max_total": 1,
+          "evidence": "branch_for(row.provider, row.event_id)"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "f056c4268efbfd4e7874d8e7725673c9474a18843f06431925214772f17525b3",
+            "function": "insert_original",
+            "kind": "command",
+            "module": "Delivest.Integrations.Inbox",
+            "path": "lib/delivest/integrations/inbox.ex",
+            "target": "Delivest.Repo.rollback/1"
+          },
+          "max_total": 1,
+          "evidence": "Repo.rollback(:inbox_branch_conflict)"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "f056c4268efbfd4e7874d8e7725673c9474a18843f06431925214772f17525b3",
+            "function": "insert_scoped",
+            "kind": "command",
+            "module": "Delivest.Integrations.Inbox",
+            "path": "lib/delivest/integrations/inbox.ex",
+            "target": "Delivest.Repo.rollback/1"
+          },
+          "max_total": 1,
+          "evidence": "Repo.rollback(:inbox_branch_conflict)"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "f056c4268efbfd4e7874d8e7725673c9474a18843f06431925214772f17525b3",
+            "function": "scoped_duplicate?",
+            "kind": "command",
+            "module": "Delivest.Integrations.Inbox",
+            "path": "lib/delivest/integrations/inbox.ex",
+            "target": "Delivest.Repo.rollback/1"
+          },
+          "max_total": 1,
+          "evidence": "Repo.rollback(:inbox_branch_conflict)"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "f9f8c4cee1d117d92cfbb7976fb5106c4aebf63ff5dad2991efa3a79b714b8bb",
+            "function": "insert_original",
+            "kind": "dynamic_call",
+            "module": "Delivest.Integrations.Inbox",
+            "path": "lib/delivest/integrations/inbox.ex",
+            "target": "dynamic:row.branch_id/0"
+          },
+          "max_total": 1,
+          "evidence": "row.branch_id"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "f9f8c4cee1d117d92cfbb7976fb5106c4aebf63ff5dad2991efa3a79b714b8bb",
+            "function": "insert_scoped",
+            "kind": "dynamic_call",
+            "module": "Delivest.Integrations.Inbox",
+            "path": "lib/delivest/integrations/inbox.ex",
+            "target": "dynamic:row.branch_id/0"
+          },
+          "max_total": 1,
+          "evidence": "row.branch_id"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "f9f8c4cee1d117d92cfbb7976fb5106c4aebf63ff5dad2991efa3a79b714b8bb",
+            "function": "scoped_duplicate?",
+            "kind": "dynamic_call",
+            "module": "Delivest.Integrations.Inbox",
+            "path": "lib/delivest/integrations/inbox.ex",
+            "target": "dynamic:row.branch_id/0"
+          },
+          "max_total": 1,
+          "evidence": "row.branch_id"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "f9f8c4cee1d117d92cfbb7976fb5106c4aebf63ff5dad2991efa3a79b714b8bb",
+            "function": "scoped_id",
+            "kind": "dynamic_call",
+            "module": "Delivest.Integrations.Inbox",
+            "path": "lib/delivest/integrations/inbox.ex",
+            "target": "dynamic:row.branch_id/0"
+          },
+          "max_total": 1,
+          "evidence": "row.branch_id"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "fbb12803819afbab2e64898877dcceeba8e0ed5cdb7025675df9f8b7a1403281",
+            "function": "insert_scoped",
+            "kind": "imported_call",
+            "module": "Delivest.Integrations.Inbox",
+            "path": "lib/delivest/integrations/inbox.ex",
+            "target": "when/2"
+          },
+          "max_total": 1,
+          "evidence": "branch_id when branch_id == row.branch_id"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "fbb12803819afbab2e64898877dcceeba8e0ed5cdb7025675df9f8b7a1403281",
+            "function": "scoped_duplicate?",
+            "kind": "imported_call",
+            "module": "Delivest.Integrations.Inbox",
+            "path": "lib/delivest/integrations/inbox.ex",
+            "target": "when/2"
+          },
+          "max_total": 1,
+          "evidence": "branch_id when branch_id == row.branch_id"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "0b50a087f1982e5c2c083fa198c17e23aa21531a3cf3eb91dd2e6807ec34d921",
+            "function": "branch_for",
+            "kind": "read",
+            "module": "Delivest.Integrations.Inbox",
+            "path": "lib/delivest/integrations/inbox.ex",
+            "target": "Delivest.Repo.one/1"
+          },
+          "max_total": 1,
+          "evidence": "Repo.one(\n  Message\n  |> where([m], m.provider == ^provider and m.event_id == ^event_id)\n  |> select([m], m.branch_id)\n)"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "162f2f8598d495811f7a5506b5f8585012e02f6dc6d296adddccf2b06e8a87eb",
+            "function": "failed",
+            "kind": "command",
+            "module": "Delivest.Integrations.Inbox",
+            "path": "lib/delivest/integrations/inbox.ex",
+            "target": "Delivest.Integrations.Journal.Mask.reason/1"
+          },
+          "max_total": 1,
+          "evidence": "Mask.reason(reason)"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "162f2f8598d495811f7a5506b5f8585012e02f6dc6d296adddccf2b06e8a87eb",
+            "function": "retrying",
+            "kind": "command",
+            "module": "Delivest.Integrations.Inbox",
+            "path": "lib/delivest/integrations/inbox.ex",
+            "target": "Delivest.Integrations.Journal.Mask.reason/1"
+          },
+          "max_total": 1,
+          "evidence": "Mask.reason(reason)"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "50c4b57b8745e0f3fad50f03dc2d2343fea5b5a04dcd6df85b134562291b5580",
+            "function": "branch_for",
+            "kind": "imported_call",
+            "module": "Delivest.Integrations.Inbox",
+            "path": "lib/delivest/integrations/inbox.ex",
+            "target": "select/3"
+          },
+          "max_total": 1,
+          "evidence": "select(\n  Message\n  |> where([m], m.provider == ^provider and m.event_id == ^event_id),\n  [m],\n  m.branch_id\n)"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "742279c3bc1b52d82cbd46431cbedd8b63ab3f37ea3170a658980471ab91c380",
+            "function": "branch_for",
+            "kind": "imported_call",
+            "module": "Delivest.Integrations.Inbox",
+            "path": "lib/delivest/integrations/inbox.ex",
+            "target": "and/2"
+          },
+          "max_total": 1,
+          "evidence": "m.provider == ^provider and m.event_id == ^event_id"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "86944acb489d4e734e66e381eb92465b8da204e242c32a63d2221e11f2cb4671",
+            "function": "branch_for",
+            "kind": "dynamic_call",
+            "module": "Delivest.Integrations.Inbox",
+            "path": "lib/delivest/integrations/inbox.ex",
+            "target": "dynamic:m.event_id/0"
+          },
+          "max_total": 1,
+          "evidence": "m.event_id"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "994b4ed4ca346e8e7a2ab0f2808a4f99a603b1c127cf85407bf544254bad318f",
+            "function": "branch_for",
+            "kind": "dynamic_call",
+            "module": "Delivest.Integrations.Inbox",
+            "path": "lib/delivest/integrations/inbox.ex",
+            "target": "dynamic:m.branch_id/0"
+          },
+          "max_total": 1,
+          "evidence": "m.branch_id"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "bed4a95e0d3f1f2f92083f24cda861eca06355f6ffb4e1e57e4c09cfb64f55f6",
+            "function": "failed",
+            "kind": "imported_call",
+            "module": "Delivest.Integrations.Inbox",
+            "path": "lib/delivest/integrations/inbox.ex",
+            "target": "change/2"
+          },
+          "max_total": 1,
+          "evidence": "change(message, status: :failed, error: inspect(Mask.reason(reason)))"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "c3b71dc22c18d4ea751540c8de00a48e4035e0d40bee1d9becbe07a5644a3676",
+            "function": "branch_for",
+            "kind": "imported_call",
+            "module": "Delivest.Integrations.Inbox",
+            "path": "lib/delivest/integrations/inbox.ex",
+            "target": "where/3"
+          },
+          "max_total": 1,
+          "evidence": "where(Message, [m], m.provider == ^provider and m.event_id == ^event_id)"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "e2248a69925180758e355f8856af0fcdb9b6b3d8feadbcd5137e78bfac2f588a",
+            "function": "retrying",
+            "kind": "imported_call",
+            "module": "Delivest.Integrations.Inbox",
+            "path": "lib/delivest/integrations/inbox.ex",
+            "target": "change/2"
+          },
+          "max_total": 1,
+          "evidence": "change(message, error: inspect(Mask.reason(reason)))"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "f94fbb015d4fc5cf2e32c49819eb552f06c1dafbf1b3606a6793e13020ce9bf8",
+            "function": "branch_for",
+            "kind": "dynamic_call",
+            "module": "Delivest.Integrations.Inbox",
+            "path": "lib/delivest/integrations/inbox.ex",
+            "target": "dynamic:m.provider/0"
+          },
+          "max_total": 1,
+          "evidence": "m.provider"
+        },
+        {
+          "signature": {
+            "arity": 4,
+            "fingerprint": "92bb323555978ec23771c672a69fa56058e1867bf3ae0fb3795c4bda449a4569",
+            "function": "accept",
+            "kind": "write",
+            "module": "Delivest.Integrations.Inbox",
+            "path": "lib/delivest/integrations/inbox.ex",
+            "target": "insert/1"
+          },
+          "max_total": 1,
+          "evidence": "insert(row)"
+        },
+        {
+          "signature": {
+            "arity": 4,
+            "fingerprint": "d40fe214f8e62fa30969fdb432e9726d443d2c9950c0a950843c2279bdf78ee0",
+            "function": "accept",
+            "kind": "command",
+            "module": "Delivest.Integrations.Inbox",
+            "path": "lib/delivest/integrations/inbox.ex",
+            "target": "Delivest.Repo.transaction/1"
+          },
+          "max_total": 1,
+          "evidence": "Repo.transaction(fn ->\n  case insert(row) do\n    :inserted -> enqueue(row.id)\n    :duplicate -> :duplicate\n  end\nend)"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "e636a91ff04063f51697b24fb6e3900ba6a9488d82c3643312c2735983e0d154",
+            "function": null,
+            "kind": "alias",
+            "module": "Delivest.Integrations.Inbox",
+            "path": "lib/delivest/integrations/inbox.ex",
+            "target": "Delivest.Integrations.Journal.Mask"
+          },
+          "max_total": 1,
+          "evidence": "alias Delivest.Integrations.Journal.Mask"
+        }
+      ]
+    },
+    {
+      "repo": "server",
+      "owner": "Inbox",
+      "reason": "Use internal UUID in logs and redact persisted job results.",
+      "review": "D10 static review against 32944af5. lib/delivest/integrations/inbox/worker.ex only. See docs/ddd/D10.md.",
+      "denial": "Reject a second occurrence beyond the bound, another caller, changed target, moved module or altered expression.",
+      "calls": [
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "162f2f8598d495811f7a5506b5f8585012e02f6dc6d296adddccf2b06e8a87eb",
+            "function": "result",
+            "kind": "command",
+            "module": "Delivest.Integrations.Inbox.Worker",
+            "path": "lib/delivest/integrations/inbox/worker.ex",
+            "target": "Delivest.Integrations.Journal.Mask.reason/1"
+          },
+          "max_total": 4,
+          "evidence": "Mask.reason(reason)"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "39cb5cb706875eccb3bfc3a386e4b552ca9ea23aed7691cad1c2fd4dc08f6d04",
+            "function": "result",
+            "kind": "dynamic_call",
+            "module": "Delivest.Integrations.Inbox.Worker",
+            "path": "lib/delivest/integrations/inbox/worker.ex",
+            "target": "dynamic:message.id/0"
+          },
+          "max_total": 1,
+          "evidence": "message.id"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "e636a91ff04063f51697b24fb6e3900ba6a9488d82c3643312c2735983e0d154",
+            "function": null,
+            "kind": "alias",
+            "module": "Delivest.Integrations.Inbox.Worker",
+            "path": "lib/delivest/integrations/inbox/worker.ex",
+            "target": "Delivest.Integrations.Journal.Mask"
+          },
+          "max_total": 1,
+          "evidence": "alias Delivest.Integrations.Journal.Mask"
+        }
+      ]
+    },
+    {
+      "repo": "server",
+      "owner": "Integrations.yandex_ads",
+      "reason": "Use only assembly supplied URL, signing endpoint, advertising links or translation backend. Preserve provider payload and callback path.",
+      "review": "D10 static review against 32944af5. lib/delivest/integrations/yandex_ads.ex only. See docs/ddd/D10.md.",
+      "denial": "Reject a second occurrence beyond the bound, another caller, changed target, moved module or altered expression.",
+      "calls": [
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "07af0ae44f64677cdb0ef92c97fa7ad200b5afd6ad39a806c3f2acbe9b3cc6dd",
+            "function": "register_branch_feed",
+            "kind": "command",
+            "module": "Delivest.Integrations.YandexAds",
+            "path": "lib/delivest/integrations/yandex_ads.ex",
+            "target": "Delivest.Integrations.Assembly.seo_origin/0"
+          },
+          "max_total": 1,
+          "evidence": "Delivest.Integrations.Assembly.seo_origin()"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "0a364dc1bb23dbf07e8024cd04a92b8ce261e0322d9ff13f8c4c3a034e5f7ce0",
+            "function": "register_branch_feed",
+            "kind": "imported_call",
+            "module": "Delivest.Integrations.YandexAds",
+            "path": "lib/delivest/integrations/yandex_ads.ex",
+            "target": "if/2"
+          },
+          "max_total": 1,
+          "evidence": "if Accounts.can?(staff, \"admin\") and enabled?(:feed, branch_id) do\n  branch = Repo.get!(Delivest.Identity.Branch, branch_id)\n\n  case Delivest.Integrations.Assembly.seo_origin() do\n    origin when is_binary(origin) ->\n      Api.register_feed"
+        }
+      ]
+    },
+    {
+      "repo": "server",
+      "owner": "Integrations.yandex_ads",
+      "reason": "Use only assembly supplied URL, signing endpoint, advertising links or translation backend. Preserve provider payload and callback path.",
+      "review": "D10 static review against 32944af5. lib/delivest/integrations/yandex_ads/conversion_worker.ex only. See docs/ddd/D10.md.",
+      "denial": "Reject a second occurrence beyond the bound, another caller, changed target, moved module or altered expression.",
+      "calls": [
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "bbd6dd25fbc1457e326a736778297f2368ce690bc0ef56599f70856e2b079cf4",
+            "function": "prepare",
+            "kind": "imported_call",
+            "module": "Delivest.Integrations.YandexAds.ConversionWorker",
+            "path": "lib/delivest/integrations/yandex_ads/conversion_worker.ex",
+            "target": "if/2"
+          },
+          "max_total": 1,
+          "evidence": "if branch do\n  Delivest.Integrations.Assembly.advertising_destination(branch.slug)\nelse\n  {:error, :unknown_branch}\nend"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "fb05039867c99266cbcb1470af5ca75dbf20b2e1db5f4d80fcb4d07edd028ee1",
+            "function": "prepare",
+            "kind": "command",
+            "module": "Delivest.Integrations.YandexAds.ConversionWorker",
+            "path": "lib/delivest/integrations/yandex_ads/conversion_worker.ex",
+            "target": "Delivest.Integrations.Assembly.advertising_destination/1"
+          },
+          "max_total": 1,
+          "evidence": "Delivest.Integrations.Assembly.advertising_destination(branch.slug)"
+        }
+      ]
+    },
+    {
+      "repo": "server",
+      "owner": "Integrations.yandex_ads",
+      "reason": "Use only assembly supplied URL, signing endpoint, advertising links or translation backend. Preserve provider payload and callback path.",
+      "review": "D10 static review against 32944af5. lib/delivest/integrations/yandex_ads/oauth.ex only. See docs/ddd/D10.md.",
+      "denial": "Reject a second occurrence beyond the bound, another caller, changed target, moved module or altered expression.",
+      "calls": [
+        {
+          "signature": {
+            "arity": 0,
+            "fingerprint": "7d0d6036b642615725b353da678810eb5580968bc4c79890fdf11e581db72e6e",
+            "function": "redirect_uri",
+            "kind": "command",
+            "module": "Delivest.Integrations.YandexAds.OAuth",
+            "path": "lib/delivest/integrations/yandex_ads/oauth.ex",
+            "target": "Delivest.Integrations.Assembly.public_url/0"
+          },
+          "max_total": 1,
+          "evidence": "Delivest.Integrations.Assembly.public_url()"
+        }
+      ]
+    },
+    {
+      "repo": "server",
+      "owner": "Integrations.yandex_eda",
+      "reason": "Use only assembly supplied URL, signing endpoint, advertising links or translation backend. Preserve provider payload and callback path.",
+      "review": "D10 static review against 32944af5. lib/delivest/integrations/yandex_eda.ex only. See docs/ddd/D10.md.",
+      "denial": "Reject a second occurrence beyond the bound, another caller, changed target, moved module or altered expression.",
+      "calls": [
+        {
+          "signature": {
+            "arity": 0,
+            "fingerprint": "7d0d6036b642615725b353da678810eb5580968bc4c79890fdf11e581db72e6e",
+            "function": "base_url",
+            "kind": "command",
+            "module": "Delivest.Integrations.YandexEda",
+            "path": "lib/delivest/integrations/yandex_eda.ex",
+            "target": "Delivest.Integrations.Assembly.public_url/0"
+          },
+          "max_total": 1,
+          "evidence": "Delivest.Integrations.Assembly.public_url()"
+        }
+      ]
+    },
+    {
+      "repo": "server",
+      "owner": "Integrations.yandex_eda",
+      "reason": "Use only assembly supplied URL, signing endpoint, advertising links or translation backend. Preserve provider payload and callback path.",
+      "review": "D10 static review against 32944af5. lib/delivest/integrations/yandex_eda/order_comment.ex only. See docs/ddd/D10.md.",
+      "denial": "Reject a second occurrence beyond the bound, another caller, changed target, moved module or altered expression.",
+      "calls": [
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "df29cbe83fb4a38fb9e11624e0477f24dcefd871b469f9c0775431f66b0d7364",
+            "function": null,
+            "kind": "registration",
+            "module": "Delivest.Integrations.YandexEda.OrderComment",
+            "path": "lib/delivest/integrations/yandex_eda/order_comment.ex",
+            "target": "use/1"
+          },
+          "max_total": 1,
+          "evidence": "use Delivest.Integrations.Assembly"
+        }
+      ]
+    },
+    {
+      "repo": "server",
+      "owner": "Integrations.yandex_eda",
+      "reason": "Use only assembly supplied URL, signing endpoint, advertising links or translation backend. Preserve provider payload and callback path.",
+      "review": "D10 static review against 32944af5. lib/delivest/integrations/yandex_eda/order_events.ex only. See docs/ddd/D10.md.",
+      "denial": "Reject a second occurrence beyond the bound, another caller, changed target, moved module or altered expression.",
+      "calls": [
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "df29cbe83fb4a38fb9e11624e0477f24dcefd871b469f9c0775431f66b0d7364",
+            "function": null,
+            "kind": "registration",
+            "module": "Delivest.Integrations.YandexEda.OrderEvents",
+            "path": "lib/delivest/integrations/yandex_eda/order_events.ex",
+            "target": "use/1"
+          },
+          "max_total": 1,
+          "evidence": "use Delivest.Integrations.Assembly"
+        }
+      ]
+    },
+    {
+      "repo": "server",
+      "owner": "Channels",
+      "reason": "Verify restaurant UUID for all successful order and replay paths.",
+      "review": "D10 static review against 32944af5. lib/delivest/integrations/yandex_eda/order_intake.ex only. See docs/ddd/D10.md.",
+      "denial": "Reject a second occurrence beyond the bound, another caller, changed target, moved module or altered expression.",
+      "calls": [
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "2a7d3a9b313bae86b0b99cce5c596f41261a459f4cdce6b1610bc1506eccc137",
+            "function": "replay",
+            "kind": "dynamic_call",
+            "module": "Delivest.Integrations.YandexEda.OrderIntake",
+            "path": "lib/delivest/integrations/yandex_eda/order_intake.ex",
+            "target": "dynamic:order.branch_id/0"
+          },
+          "max_total": 1,
+          "evidence": "order.branch_id"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "a4355ca96217bd2f5c652dd6195fe18fb47686b8bbd20efd8c8837a9e2175581",
+            "function": "replay",
+            "kind": "dynamic_call",
+            "module": "Delivest.Integrations.YandexEda.OrderIntake",
+            "path": "lib/delivest/integrations/yandex_eda/order_intake.ex",
+            "target": "dynamic:request.restaurant_id/0"
+          },
+          "max_total": 1,
+          "evidence": "request.restaurant_id"
+        }
+      ]
+    },
+    {
+      "repo": "server",
+      "owner": "Integrations.yandex_eda",
+      "reason": "Use only assembly supplied URL, signing endpoint, advertising links or translation backend. Preserve provider payload and callback path.",
+      "review": "D10 static review against 32944af5. lib/delivest/integrations/yandex_eda/token.ex only. See docs/ddd/D10.md.",
+      "denial": "Reject a second occurrence beyond the bound, another caller, changed target, moved module or altered expression.",
+      "calls": [
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "79206ab2650d0a6780825ac6763e131a615e735991fe525fa7ae9e921dccd4af",
+            "function": "issue",
+            "kind": "command",
+            "module": "Delivest.Integrations.YandexEda.Token",
+            "path": "lib/delivest/integrations/yandex_eda/token.ex",
+            "target": "Delivest.Integrations.Assembly.endpoint/0"
+          },
+          "max_total": 1,
+          "evidence": "Delivest.Integrations.Assembly.endpoint()"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "79206ab2650d0a6780825ac6763e131a615e735991fe525fa7ae9e921dccd4af",
+            "function": "valid?",
+            "kind": "command",
+            "module": "Delivest.Integrations.YandexEda.Token",
+            "path": "lib/delivest/integrations/yandex_eda/token.ex",
+            "target": "Delivest.Integrations.Assembly.endpoint/0"
+          },
+          "max_total": 1,
+          "evidence": "Delivest.Integrations.Assembly.endpoint()"
+        }
+      ]
+    },
+    {
+      "repo": "server",
+      "owner": "Integrations.yookassa",
+      "reason": "Use only assembly supplied URL, signing endpoint, advertising links or translation backend. Preserve provider payload and callback path.",
+      "review": "D10 static review against 32944af5. lib/delivest/integrations/yookassa.ex only. See docs/ddd/D10.md.",
+      "denial": "Reject a second occurrence beyond the bound, another caller, changed target, moved module or altered expression.",
+      "calls": [
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "7d0d6036b642615725b353da678810eb5580968bc4c79890fdf11e581db72e6e",
+            "function": "webhook_url",
+            "kind": "command",
+            "module": "Delivest.Integrations.Yookassa",
+            "path": "lib/delivest/integrations/yookassa.ex",
+            "target": "Delivest.Integrations.Assembly.public_url/0"
+          },
+          "max_total": 1,
+          "evidence": "Delivest.Integrations.Assembly.public_url()"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "cac6fdc9bbf16f67e5b82f7961c637c072679ae293c975a9a934237b2dfb0414",
+            "function": "webhook_url",
+            "kind": "imported_call",
+            "module": "Delivest.Integrations.Yookassa",
+            "path": "lib/delivest/integrations/yookassa.ex",
+            "target": "<>/2"
+          },
+          "max_total": 1,
+          "evidence": "Delivest.Integrations.Assembly.public_url() <> \"/integrations/yookassa/\" <> token"
+        }
+      ]
+    },
+    {
+      "repo": "server",
+      "owner": "Integrations.zvonok",
+      "reason": "Use only assembly supplied URL, signing endpoint, advertising links or translation backend. Preserve provider payload and callback path.",
+      "review": "D10 static review against 32944af5. lib/delivest/integrations/zvonok.ex only. See docs/ddd/D10.md.",
+      "denial": "Reject a second occurrence beyond the bound, another caller, changed target, moved module or altered expression.",
+      "calls": [
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "7d0d6036b642615725b353da678810eb5580968bc4c79890fdf11e581db72e6e",
+            "function": "webhook_url",
+            "kind": "command",
+            "module": "Delivest.Integrations.Zvonok",
+            "path": "lib/delivest/integrations/zvonok.ex",
+            "target": "Delivest.Integrations.Assembly.public_url/0"
+          },
+          "max_total": 1,
+          "evidence": "Delivest.Integrations.Assembly.public_url()"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "df29cbe83fb4a38fb9e11624e0477f24dcefd871b469f9c0775431f66b0d7364",
+            "function": null,
+            "kind": "registration",
+            "module": "Delivest.Integrations.Zvonok",
+            "path": "lib/delivest/integrations/zvonok.ex",
+            "target": "use/1"
+          },
+          "max_total": 1,
+          "evidence": "use Delivest.Integrations.Assembly"
+        }
+      ]
+    },
+    {
+      "repo": "server",
+      "owner": "Integrations.zvonok",
+      "reason": "Use only assembly supplied URL, signing endpoint, advertising links or translation backend. Preserve provider payload and callback path.",
+      "review": "D10 static review against 32944af5. lib/delivest/integrations/zvonok/settings.ex only. See docs/ddd/D10.md.",
+      "denial": "Reject a second occurrence beyond the bound, another caller, changed target, moved module or altered expression.",
+      "calls": [
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "df29cbe83fb4a38fb9e11624e0477f24dcefd871b469f9c0775431f66b0d7364",
+            "function": null,
+            "kind": "registration",
+            "module": "Delivest.Integrations.Zvonok.Settings",
+            "path": "lib/delivest/integrations/zvonok/settings.ex",
+            "target": "use/1"
+          },
+          "max_total": 1,
+          "evidence": "use Delivest.Integrations.Assembly"
+        }
+      ]
+    },
+    {
+      "repo": "server",
+      "owner": "Net",
+      "reason": "Route committed menu invalidation to registered Channels.menu_changed with original branch.",
+      "review": "D10 static review against 32944af5. lib/delivest/net/catalogs.ex only. See docs/ddd/D10.md.",
+      "denial": "Reject a second occurrence beyond the bound, another caller, changed target, moved module or altered expression.",
+      "calls": [
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "5c36db41518678849cb20a09046a0fa1d34881a6d3b9c096f9762e826bccffaf",
+            "function": "broadcast_changed",
+            "kind": "dynamic_call",
+            "module": "Delivest.Net.Catalogs",
+            "path": "lib/delivest/net/catalogs.ex",
+            "target": "dynamic:Application.fetch_env!(:delivest, :catalog_channels).menu_changed/1"
+          },
+          "max_total": 1,
+          "evidence": "Application.fetch_env!(:delivest, :catalog_channels).menu_changed(branch_id)"
+        }
+      ]
+    },
+    {
+      "repo": "server",
+      "owner": "Catalog",
+      "reason": "Route committed stop list change to registered Channels.stops_changed with original branch.",
+      "review": "D10 static review against 32944af5. lib/delivest/net/stops.ex only. See docs/ddd/D10.md.",
+      "denial": "Reject a second occurrence beyond the bound, another caller, changed target, moved module or altered expression.",
+      "calls": [
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "54fce7ed6642d9b821d42bc8f2240ba5c86e38996aa017b2449693e0619ea99f",
+            "function": "publish_change",
+            "kind": "dynamic_call",
+            "module": "Delivest.Net.Stops",
+            "path": "lib/delivest/net/stops.ex",
+            "target": "dynamic:Application.fetch_env!(:delivest, :stops_channels).stops_changed/1"
+          },
+          "max_total": 1,
+          "evidence": "Application.fetch_env!(:delivest, :stops_channels).stops_changed(branch_id)"
+        }
+      ]
+    },
+    {
+      "repo": "server",
+      "owner": "Oms",
+      "reason": "Expose only the route change command to CRM.",
+      "review": "D10 static review against 32944af5. lib/delivest/oms.ex only. See docs/ddd/D10.md.",
+      "denial": "Reject a second occurrence beyond the bound, another caller, changed target, moved module or altered expression.",
+      "calls": [
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "89357ba2cf940b3be2885666a91069211b1fa6645891544c119286a6d916d660",
+            "function": null,
+            "kind": "delegation",
+            "module": "Delivest.Oms",
+            "path": "lib/delivest/oms.ex",
+            "target": "Delivest.Oms.Orders.mark_crm_route_changed/4"
+          },
+          "max_total": 1,
+          "evidence": "defdelegate mark_crm_route_changed(branch_id, order_ids, sync_worker, alert), to: Orders"
+        }
+      ]
+    },
+    {
+      "repo": "server",
+      "owner": "Orders",
+      "reason": "Load effective CRM provider capabilities once per edit decision and normalize policy input.",
+      "review": "D10 static review against 32944af5. lib/delivest/oms/order_lock.ex only. See docs/ddd/D10.md.",
+      "denial": "Reject a second occurrence beyond the bound, another caller, changed target, moved module or altered expression.",
+      "calls": [
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "4b498c87d868778e7f35e60704579ec1730f798605f0d35c6bd97b0220a6491e",
+            "function": "facts",
+            "kind": "command",
+            "module": "Delivest.Oms.OrderLock",
+            "path": "lib/delivest/oms/order_lock.ex",
+            "target": "Delivest.Integrations.Crm.capabilities/1"
+          },
+          "max_total": 1,
+          "evidence": "Crm.capabilities(provider)"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "4b6c9460f6e0ca852593e6b4b97759d53e1351e0baa884962cf252044113bd5e",
+            "function": "facts",
+            "kind": "dynamic_call",
+            "module": "Delivest.Oms.OrderLock",
+            "path": "lib/delivest/oms/order_lock.ex",
+            "target": "dynamic:order.crm/0"
+          },
+          "max_total": 2,
+          "evidence": "order.crm"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "8a9c77b6eb06df93cbb6a7981c0b71919943543c5772568b8cce7afdfd859d24",
+            "function": "facts",
+            "kind": "command",
+            "module": "Delivest.Oms.OrderLock",
+            "path": "lib/delivest/oms/order_lock.ex",
+            "target": "Delivest.Integrations.Crm.effective_managed?/1"
+          },
+          "max_total": 1,
+          "evidence": "Crm.effective_managed?(order)"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "ca55e36c978d09543b2cfa60cb1c7e71e48ad024eca11a5996c0ee88b653657b",
+            "function": "by_payments",
+            "kind": "dynamic_call",
+            "module": "Delivest.Oms.OrderLock",
+            "path": "lib/delivest/oms/order_lock.ex",
+            "target": "dynamic:facts.paid/0"
+          },
+          "max_total": 1,
+          "evidence": "facts.paid"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "6fcdf03a29590d10d5a87caf57098319cb7d0f0a3fe035e6e04098ebbfea615a",
+            "function": "policy",
+            "kind": "dynamic_call",
+            "module": "Delivest.Oms.OrderLock",
+            "path": "lib/delivest/oms/order_lock.ex",
+            "target": "dynamic:facts.capabilities/0"
+          },
+          "max_total": 1,
+          "evidence": "facts.capabilities"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "ea8df1b4db05856ab356c2b8ba5acaa4f1d7b9769f4d6dbc25f0a4577816c11c",
+            "function": "policy",
+            "kind": "dynamic_call",
+            "module": "Delivest.Oms.OrderLock",
+            "path": "lib/delivest/oms/order_lock.ex",
+            "target": "dynamic:facts.crm_managed/0"
+          },
+          "max_total": 1,
+          "evidence": "facts.crm_managed"
+        }
+      ]
+    },
+    {
+      "repo": "server",
+      "owner": "Orders",
+      "reason": "In settings transaction conditionally mark pending selected orders in this branch with no live SyncWorker.",
+      "review": "D10 static review against 32944af5. lib/delivest/oms/orders.ex only. See docs/ddd/D10.md.",
+      "denial": "Reject a second occurrence beyond the bound, another caller, changed target, moved module or altered expression.",
+      "calls": [
+        {
+          "signature": {
+            "arity": 4,
+            "fingerprint": "05a5f663f57a48d860141bd0ad5866cf60e234376223d358ec653a5c3642cb31",
+            "function": "mark_crm_route_changed",
+            "kind": "imported_call",
+            "module": "Delivest.Oms.Orders",
+            "path": "lib/delivest/oms/orders.ex",
+            "target": "raise/2"
+          },
+          "max_total": 2,
+          "evidence": "raise(ArgumentError, \"CRM route change requires a transaction\")"
+        },
+        {
+          "signature": {
+            "arity": 4,
+            "fingerprint": "163e9479438a0849c0a72681e7c453de93b3e6de946b87a37460dda99a975e32",
+            "function": "mark_crm_route_changed",
+            "kind": "sql_write",
+            "module": "Delivest.Oms.Orders",
+            "path": "lib/delivest/oms/orders.ex",
+            "target": "Delivest.Repo.query!/2"
+          },
+          "max_total": 1,
+          "evidence": "Repo.query!(\n  \"UPDATE orders\\nSET crm = jsonb_set(jsonb_set(crm, '{alert}', to_jsonb($4::text), true),\\n                      '{last_error}', to_jsonb($4::text), true)\\nWHERE branch_id = $1 AND crm->>'status' = 'pending'\\n  AND id::text = "
+        },
+        {
+          "signature": {
+            "arity": 4,
+            "fingerprint": "5f9bda89e542dd9155aeda275cec4fe7f98a9c4085e105bad94f94729215a66e",
+            "function": "mark_crm_route_changed",
+            "kind": "command",
+            "module": "Delivest.Oms.Orders",
+            "path": "lib/delivest/oms/orders.ex",
+            "target": "Delivest.Repo.in_transaction?/0"
+          },
+          "max_total": 2,
+          "evidence": "Repo.in_transaction?()"
+        },
+        {
+          "signature": {
+            "arity": 4,
+            "fingerprint": "e78a12e04d35bec3bb1a7c399dd98d0ff28308bfd94dd2e67a9a4068e42f092e",
+            "function": "mark_crm_route_changed",
+            "kind": "imported_call",
+            "module": "Delivest.Oms.Orders",
+            "path": "lib/delivest/oms/orders.ex",
+            "target": "unless/2"
+          },
+          "max_total": 2,
+          "evidence": "unless Repo.in_transaction?() do\n  raise(ArgumentError, \"CRM route change requires a transaction\")\nend"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "2c45b17909503eb27343703be260d833882f13f2fef04c7adb1069ced995d588",
+            "function": null,
+            "kind": "imported_call",
+            "module": "Delivest.Oms.Orders",
+            "path": "lib/delivest/oms/orders.ex",
+            "target": "@/1"
+          },
+          "max_total": 1,
+          "evidence": "@doc \"Marks only unsent CRM orders whose former delivery jobs have stopped.\\n\\nThe caller cancels stale jobs in the same transaction before invoking this command.\\nThe job predicate prevents a concurrent or already executing delivery from b"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "9bcf81bc9c8e58ec26bd09aa8a17f8a7966c0822fc503b44b7b7548c37dbbb9f",
+            "function": null,
+            "kind": "imported_call",
+            "module": "Delivest.Oms.Orders",
+            "path": "lib/delivest/oms/orders.ex",
+            "target": "doc/1"
+          },
+          "max_total": 1,
+          "evidence": "doc(\n  \"Marks only unsent CRM orders whose former delivery jobs have stopped.\\n\\nThe caller cancels stale jobs in the same transaction before invoking this command.\\nThe job predicate prevents a concurrent or already executing delivery from"
+        }
+      ]
+    }
+  ]
+}

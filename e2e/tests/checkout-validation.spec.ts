@@ -57,3 +57,32 @@ test('checkout associates server validation with editable fields', async ({ page
   await expect(page).toHaveURL(/\/checkout\/order\/[^/]+$/)
   expect(attempts).toBe(3)
 })
+
+test('checkout blocks on a failed preview and confirms the amount after retry', async ({ page }) => {
+  let offline = true
+  let quoted: { total: number; cart_revision: string } | undefined
+  await page.route('**/client/cart/*/preview', async (route) => {
+    if (offline) return route.abort('failed')
+    const response = await route.fetch()
+    quoted = (await response.json()).data
+    await route.fulfill({ response })
+  })
+  await openCheckout(page, 'pickup')
+  const submit = page.getByRole('button', { name: 'Оформить заказ' })
+  const retry = page.getByRole('alert').getByRole('button', { name: 'Попробовать снова' })
+  await expect(retry).toBeVisible()
+  await expect(submit).toBeDisabled()
+  offline = false
+  await retry.click()
+  await expect(submit).toBeEnabled()
+  await page.locator('#checkout-phone').fill('+79990001122')
+  const request = page.waitForRequest((req) =>
+    req.method() === 'POST' && new URL(req.url()).pathname.endsWith('/client/orders'),
+  )
+  await submit.click()
+  const payload = (await request).postDataJSON()
+  expect(quoted?.total).toBe(59000)
+  expect(payload.confirmed_payment_total).toBe(quoted?.total)
+  expect(payload.cart_revision).toBe(quoted?.cart_revision)
+  await expect(page).toHaveURL(/\/checkout\/order\/[^/]+$/)
+})

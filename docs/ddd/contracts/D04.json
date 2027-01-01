@@ -1,0 +1,1861 @@
+{
+  "stage": "D04",
+  "groups": [
+    {
+      "repo": "server",
+      "owner": "Catalog",
+      "reason": "Bind the trusted branch eligibility policy in application configuration.",
+      "review": "D04 static review against 9b9b815b. config/config.exs only. See docs/ddd/D04.md for denial cases and deferred CI.",
+      "denial": "Reject any change of caller, module, arity, kind, path, target or AST fingerprint and any extra occurrence above the exact bound. Existing signatures cannot grow.",
+      "calls": [
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "af580b0cad3f80b510a6f644c562c5368c0a2a913812cb6e9ca0ffdfa26b6e85",
+            "function": null,
+            "kind": "config",
+            "module": null,
+            "path": "config/config.exs",
+            "target": "config/3"
+          },
+          "max_total": 1,
+          "evidence": "config :delivest, :catalog_product_rewards_policy, Delivest.Loyalty.ProductPolicy"
+        }
+      ]
+    },
+    {
+      "repo": "server",
+      "owner": "Access",
+      "reason": "Reload active staff and grants using the transaction repository supplied by Relations.",
+      "review": "D04 static review against 9b9b815b. lib/delivest/identity.ex only. See docs/ddd/D04.md for denial cases and deferred CI.",
+      "denial": "Reject any change of caller, module, arity, kind, path, target or AST fingerprint and any extra occurrence above the exact bound. Existing signatures cannot grow.",
+      "calls": [
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "0fe99a46dd05b0b264f61a4d3d53b82eaf773271d4d67e619288f9694c12ac1c",
+            "function": "ownership_staff",
+            "kind": "dynamic_call",
+            "module": "Delivest.Identity",
+            "path": "lib/delivest/identity.ex",
+            "target": "dynamic:s.id/0"
+          },
+          "max_total": 1,
+          "evidence": "s.id"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "429ad2275796cdb87b6955bd58b58f4f5495791ac6d0041ddf6c98043c35475c",
+            "function": "ownership_staff",
+            "kind": "dynamic_call",
+            "module": "Delivest.Identity",
+            "path": "lib/delivest/identity.ex",
+            "target": "dynamic:repo.one/1"
+          },
+          "max_total": 1,
+          "evidence": "repo.one(from(s in Staff, where: s.id == ^id and is_nil(s.deleted_at)))"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "695ae5e8b6058b6ba5128e0ff4a86ea9e5ff0b319b2577816c906a2eb3a2e716",
+            "function": "ownership_staff",
+            "kind": "dynamic_call",
+            "module": "Delivest.Identity",
+            "path": "lib/delivest/identity.ex",
+            "target": "dynamic:s.deleted_at/0"
+          },
+          "max_total": 1,
+          "evidence": "s.deleted_at"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "799f672a1096d8062795febc162303c308a4089686cb6ba9e4b217c7b09e7c8f",
+            "function": "ownership_staff",
+            "kind": "dynamic_call",
+            "module": "Delivest.Identity",
+            "path": "lib/delivest/identity.ex",
+            "target": "dynamic:repo.preload/2"
+          },
+          "max_total": 1,
+          "evidence": "repo.preload(row, [:role, :branches])"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "aed400a05d3decb5a4d183f9108db273f80099bd4ceff9af9a7d92b1bf5a6037",
+            "function": "ownership_staff",
+            "kind": "imported_call",
+            "module": "Delivest.Identity",
+            "path": "lib/delivest/identity.ex",
+            "target": "and/2"
+          },
+          "max_total": 1,
+          "evidence": "s.id == ^id and is_nil(s.deleted_at)"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "d550697301a5ab826d0050afcb89e79f1301e7f3fb70f0dc0e4a3bc96f96361f",
+            "function": "ownership_staff",
+            "kind": "imported_call",
+            "module": "Delivest.Identity",
+            "path": "lib/delivest/identity.ex",
+            "target": "is_nil/1"
+          },
+          "max_total": 1,
+          "evidence": "is_nil(s.deleted_at)"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "e1814f03bc2f7df0a08ddeb19aa60144392cb54813b6513628f8225681d9791e",
+            "function": "ownership_staff",
+            "kind": "imported_call",
+            "module": "Delivest.Identity",
+            "path": "lib/delivest/identity.ex",
+            "target": "in/2"
+          },
+          "max_total": 1,
+          "evidence": "s in Staff"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "e5b09ca4075198b5fa2d71bf2936d01de329cd1a9ffff199ab1501b5a9c75e0f",
+            "function": "ownership_staff",
+            "kind": "imported_call",
+            "module": "Delivest.Identity",
+            "path": "lib/delivest/identity.ex",
+            "target": "from/2"
+          },
+          "max_total": 1,
+          "evidence": "from(s in Staff, where: s.id == ^id and is_nil(s.deleted_at))"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "f6f0616b6ace2f157d0b924614694011ec7255fed0663fb95740cbfd760bc997",
+            "function": "ownership_staff",
+            "kind": "imported_call",
+            "module": "Delivest.Identity",
+            "path": "lib/delivest/identity.ex",
+            "target": "ownership_staff/2"
+          },
+          "max_total": 1,
+          "evidence": "ownership_staff(repo, id)"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "c8da81c7a631a9fc6241ed07e218fec947f1b2d44f3ec68ecff2b31af021c029",
+            "function": null,
+            "kind": "imported_call",
+            "module": "Delivest.Identity",
+            "path": "lib/delivest/identity.ex",
+            "target": "doc/1"
+          },
+          "max_total": 1,
+          "evidence": "doc(\"Reload current staff grants through the caller's repository transaction.\")"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "db96dd20b7083bc4f89e2a5748d55d75883b2436608bba72cb209c47bce9994c",
+            "function": null,
+            "kind": "imported_call",
+            "module": "Delivest.Identity",
+            "path": "lib/delivest/identity.ex",
+            "target": "@/1"
+          },
+          "max_total": 1,
+          "evidence": "@doc \"Reload current staff grants through the caller's repository transaction.\""
+        }
+      ]
+    },
+    {
+      "repo": "server",
+      "owner": "CRM",
+      "reason": "Use the Catalog branch binding query and remove disabled provider stops only in that branch.",
+      "review": "D04 static review against 9b9b815b. lib/delivest/integrations/crm.ex only. See docs/ddd/D04.md for denial cases and deferred CI.",
+      "denial": "Reject any change of caller, module, arity, kind, path, target or AST fingerprint and any extra occurrence above the exact bound. Existing signatures cannot grow.",
+      "calls": [
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "0ccb9c8dae6c25dd0a57532fdbcaed5b235a72acbb5164dbb01e9f9a3427a3f2",
+            "function": "menu_owner",
+            "kind": "command",
+            "module": "Delivest.Integrations.Crm",
+            "path": "lib/delivest/integrations/crm.ex",
+            "target": "Delivest.Net.product_external_id?/3"
+          },
+          "max_total": 1,
+          "evidence": "Delivest.Net.product_external_id?(branch_id, product_id, provider)"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "950b841477f515d0a9e3a1478a27cbe1529f57f7fb3d1d8864d31dce54b7094b",
+            "function": "clear_disabled_stops",
+            "kind": "imported_call",
+            "module": "Delivest.Integrations.Crm",
+            "path": "lib/delivest/integrations/crm.ex",
+            "target": "if/2"
+          },
+          "max_total": 1,
+          "evidence": "if provider == :frontpad do\n  StopSync.clear_frontpad(branch_id)\nelse\n  Delivest.Net.replace_external_stops(branch_id, provider, [])\nend"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "957ed9d599b08d7fb8367dede478ae84fc4e8374b78b01fd60d837c6902767bb",
+            "function": "clear_disabled_stops",
+            "kind": "command",
+            "module": "Delivest.Integrations.Crm",
+            "path": "lib/delivest/integrations/crm.ex",
+            "target": "Delivest.Net.replace_external_stops/3"
+          },
+          "max_total": 1,
+          "evidence": "Delivest.Net.replace_external_stops(branch_id, provider, [])"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "9dffac92cdd5e66ea3cbbed856f30cc7548bf26482136b4dec3d56f3687f3b02",
+            "function": "clear_disabled_stops",
+            "kind": "imported_call",
+            "module": "Delivest.Integrations.Crm",
+            "path": "lib/delivest/integrations/crm.ex",
+            "target": "if/2"
+          },
+          "max_total": 1,
+          "evidence": "if provider && not Availability.crm(settings, provider).capabilities.stops do\n  if provider == :frontpad do\n    StopSync.clear_frontpad(branch_id)\n  else\n    Delivest.Net.replace_external_stops(branch_id, provider, [])\n  end\nend"
+        }
+      ]
+    },
+    {
+      "repo": "server",
+      "owner": "CRM",
+      "reason": "Pass the checked Frontpad price to the Catalog command which locks and rechecks ownership.",
+      "review": "D04 static review against 9b9b815b. lib/delivest/integrations/crm/accept_price.ex only. See docs/ddd/D04.md for denial cases and deferred CI.",
+      "denial": "Reject any change of caller, module, arity, kind, path, target or AST fingerprint and any extra occurrence above the exact bound. Existing signatures cannot grow.",
+      "calls": [
+        {
+          "signature": {
+            "arity": 4,
+            "fingerprint": "55b1512e89335581f0062dd20a33696757d5a2a5564e8c2182a405be27c06872",
+            "function": "run",
+            "kind": "command",
+            "module": "Delivest.Integrations.Crm.AcceptPrice",
+            "path": "lib/delivest/integrations/crm/accept_price.ex",
+            "target": "Delivest.Net.accept_crm_price/5"
+          },
+          "max_total": 1,
+          "evidence": "Net.accept_crm_price(staff, branch_id, product_id, external_id, crm_price)"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "e1f28fffe9f2de0ef8deba4b0a4b72ba0b8faa7b61aed20c7ab2e72e776ac653",
+            "function": null,
+            "kind": "alias",
+            "module": "Delivest.Integrations.Crm.AcceptPrice",
+            "path": "lib/delivest/integrations/crm/accept_price.ex",
+            "target": "dynamic:Delivest.Net.{ProductCrmIds, SharedOwnership}"
+          },
+          "max_total": 1,
+          "evidence": "alias Delivest.Net.{ProductCrmIds, SharedOwnership}"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "ecaa90f213221cebf12f1edd101e63793fe858b23d3e0f499705a73ddc0d2659",
+            "function": null,
+            "kind": "alias",
+            "module": "Delivest.Integrations.Crm.AcceptPrice",
+            "path": "lib/delivest/integrations/crm/accept_price.ex",
+            "target": "Delivest.Net"
+          },
+          "max_total": 1,
+          "evidence": "alias Delivest.Net"
+        }
+      ]
+    },
+    {
+      "repo": "server",
+      "owner": "CRM",
+      "reason": "Route provider-scoped stop replacement and clearing through Net.",
+      "review": "D04 static review against 9b9b815b. lib/delivest/integrations/crm/stop_sync.ex only. See docs/ddd/D04.md for denial cases and deferred CI.",
+      "denial": "Reject any change of caller, module, arity, kind, path, target or AST fingerprint and any extra occurrence above the exact bound. Existing signatures cannot grow.",
+      "calls": [
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "731cb2b3a8447e73509dae7f9bd2d5035f4e022a9eee82058d941e1a4aad2b97",
+            "function": "clear_frontpad",
+            "kind": "command",
+            "module": "Delivest.Integrations.Crm.StopSync",
+            "path": "lib/delivest/integrations/crm/stop_sync.ex",
+            "target": "Delivest.Repo.after_commit/4"
+          },
+          "max_total": 1,
+          "evidence": "Repo.after_commit(\n  :crm_frontpad_stops_cache,\n  MapSet.new([branch_id]),\n  &MapSet.union/2,\n  fn branch_ids -> Enum.each(branch_ids, &forget_frontpad/1) end\n)"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "7db825de7f6af8eb90a643efa5b912db0fdba7308939295e98382410146979f8",
+            "function": "clear_frontpad",
+            "kind": "command",
+            "module": "Delivest.Integrations.Crm.StopSync",
+            "path": "lib/delivest/integrations/crm/stop_sync.ex",
+            "target": "Delivest.Net.replace_external_stops/3"
+          },
+          "max_total": 1,
+          "evidence": "Delivest.Net.replace_external_stops(branch_id, :frontpad, [])"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "8eff5336214bdf50708a7ae70ac1a3887ff31aee69c75798e71ff6d1a6cf3139",
+            "function": "clear",
+            "kind": "command",
+            "module": "Delivest.Integrations.Crm.StopSync",
+            "path": "lib/delivest/integrations/crm/stop_sync.ex",
+            "target": "Delivest.Net.replace_external_stops/3"
+          },
+          "max_total": 1,
+          "evidence": "Delivest.Net.replace_external_stops(branch_id, &1, [])"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "d429564e6ccb5b72cd060f35de8796a149e580febe023a86a0001660d5624397",
+            "function": "clear_frontpad",
+            "kind": "capture",
+            "module": "Delivest.Integrations.Crm.StopSync",
+            "path": "lib/delivest/integrations/crm/stop_sync.ex",
+            "target": "MapSet.union/2"
+          },
+          "max_total": 1,
+          "evidence": "&MapSet.union/2"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "8e8ce15877452ffb7f0e738f9c216271b1cea9875a77fb33f1fa9ba1e28d69a8",
+            "function": "apply_snapshot",
+            "kind": "command",
+            "module": "Delivest.Integrations.Crm.StopSync",
+            "path": "lib/delivest/integrations/crm/stop_sync.ex",
+            "target": "Delivest.Net.replace_external_stops/3"
+          },
+          "max_total": 1,
+          "evidence": "Delivest.Net.replace_external_stops(\n  branch_id,\n  provider,\n  Enum.map(linked, &Map.fetch!(index, &1))\n)"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "872f3ffb2fcb4b53f5ff503a1064f81abac938888bba3f0d48ee9ad7e5170721",
+            "function": null,
+            "kind": "alias",
+            "module": "Delivest.Integrations.Crm.StopSync",
+            "path": "lib/delivest/integrations/crm/stop_sync.ex",
+            "target": "Delivest.Net.ProductCrmIds"
+          },
+          "max_total": 1,
+          "evidence": "alias Delivest.Net.ProductCrmIds"
+        }
+      ]
+    },
+    {
+      "repo": "server",
+      "owner": "Loyalty",
+      "reason": "Expose branch eligibility without access to the product write.",
+      "review": "D04 static review against 9b9b815b. lib/delivest/loyalty/product_policy.ex only. See docs/ddd/D04.md for denial cases and deferred CI.",
+      "denial": "Reject any change of caller, module, arity, kind, path, target or AST fingerprint and any extra occurrence above the exact bound. Existing signatures cannot grow.",
+      "calls": [
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "49be6815468de73fb71664541937afe9f7aada4c727573ae1944076a71dda3c3",
+            "function": "available?",
+            "kind": "command",
+            "module": "Delivest.Loyalty.ProductPolicy",
+            "path": "lib/delivest/loyalty/product_policy.ex",
+            "target": "Delivest.Loyalty.enabled?/1"
+          },
+          "max_total": 1,
+          "evidence": "Delivest.Loyalty.enabled?(branch_id)"
+        }
+      ]
+    },
+    {
+      "repo": "server",
+      "owner": "Catalog",
+      "reason": "Forward the reviewed Catalog commands to their existing Net storage modules and restrict snapshot use to SiteSnapshot.Apply.",
+      "review": "D04 static review against 9b9b815b. lib/delivest/net.ex only. See docs/ddd/D04.md for denial cases and deferred CI.",
+      "denial": "Reject any change of caller, module, arity, kind, path, target or AST fingerprint and any extra occurrence above the exact bound. Existing signatures cannot grow.",
+      "calls": [
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "5afbff201672a595abac753a240df2c08e43fea00bc68d72e4cbe0569c53ec9f",
+            "function": "product_external_id?",
+            "kind": "command",
+            "module": "Delivest.Net",
+            "path": "lib/delivest/net.ex",
+            "target": "Delivest.Net.ProductCrmIds.product_external_id?/3"
+          },
+          "max_total": 1,
+          "evidence": "Delivest.Net.ProductCrmIds.product_external_id?(branch_id, product_id, provider)"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "034174dc5ade60947273dc1a844be2b4abcb709f810375cb6f6ef1a57ae74a9d",
+            "function": null,
+            "kind": "delegation",
+            "module": "Delivest.Net",
+            "path": "lib/delivest/net.ex",
+            "target": "Delivest.Net.ProductOperations.apply_product_operations/3"
+          },
+          "max_total": 1,
+          "evidence": "defdelegate apply_product_operations(staff, preview, choices),\n  to: Delivest.Net.ProductOperations,\n  as: :apply_changes"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "19fe0547ba34e419932c40244b13ee9f70368ee41df6c7e3ebe86aafce96bd0e",
+            "function": null,
+            "kind": "delegation",
+            "module": "Delivest.Net",
+            "path": "lib/delivest/net.ex",
+            "target": "Delivest.Net.SnapshotCatalog.snapshot_put_link/1"
+          },
+          "max_total": 1,
+          "evidence": "defdelegate snapshot_put_link(item), to: Delivest.Net.SnapshotCatalog, as: :put_link"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "1c64d6452f77b3b092c90bf5c02544bf1ae4579a85514c8c3be880805be51f14",
+            "function": null,
+            "kind": "delegation",
+            "module": "Delivest.Net",
+            "path": "lib/delivest/net.ex",
+            "target": "Delivest.Net.SnapshotCatalog.snapshot_put_tag/2"
+          },
+          "max_total": 1,
+          "evidence": "defdelegate snapshot_put_tag(item, fields), to: Delivest.Net.SnapshotCatalog, as: :put_tag"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "2183288553ccd6e08e709f4840e608b0166b8eaf5ab1e35ee53832aed35b827e",
+            "function": null,
+            "kind": "delegation",
+            "module": "Delivest.Net",
+            "path": "lib/delivest/net.ex",
+            "target": "Delivest.Net.Stops.replace_external_stops/3"
+          },
+          "max_total": 1,
+          "evidence": "defdelegate replace_external_stops(branch_id, provider, product_ids),\n  to: Delivest.Net.Stops,\n  as: :replace_external"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "26f2349db819ac5aa4a1ba621b488d2f0666b0ffd4f3714d54498564b2fedb22",
+            "function": null,
+            "kind": "delegation",
+            "module": "Delivest.Net",
+            "path": "lib/delivest/net.ex",
+            "target": "Delivest.Net.Modifiers.put_modifier_crm_id/5"
+          },
+          "max_total": 1,
+          "evidence": "defdelegate put_modifier_crm_id(staff, modifier, branch_id, provider, value),\n  to: Delivest.Net.Modifiers,\n  as: :put_crm_id"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "271c3a771068108535984c108c27c0487bcadfbb2aa938f184d5e4f753b46637",
+            "function": null,
+            "kind": "delegation",
+            "module": "Delivest.Net",
+            "path": "lib/delivest/net.ex",
+            "target": "Delivest.Net.SnapshotCatalog.snapshot_attach/3"
+          },
+          "max_total": 1,
+          "evidence": "defdelegate snapshot_attach(branch_id, type, id), to: Delivest.Net.SnapshotCatalog, as: :attach"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "4d974a84a2992befc77c3877d6c5c070432bec81f06c226331602d1e37ec0b20",
+            "function": null,
+            "kind": "delegation",
+            "module": "Delivest.Net",
+            "path": "lib/delivest/net.ex",
+            "target": "Delivest.Net.ProductRewards.set_product_stars/4"
+          },
+          "max_total": 1,
+          "evidence": "defdelegate set_product_stars(staff, branch_id, product_id, attrs),\n  to: Delivest.Net.ProductRewards,\n  as: :set_product"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "5d70c6b521ef814c46ea04406e30e3987450ebbbce900bf7658c5c3b1b5d7dd4",
+            "function": null,
+            "kind": "delegation",
+            "module": "Delivest.Net",
+            "path": "lib/delivest/net.ex",
+            "target": "Delivest.Net.SnapshotCatalog.snapshot_put_group/2"
+          },
+          "max_total": 1,
+          "evidence": "defdelegate snapshot_put_group(item, fields), to: Delivest.Net.SnapshotCatalog, as: :put_group"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "79aade5f6137790e57bab7d961a1430f92a2662a628d9ce24f061eb687bb7b8c",
+            "function": null,
+            "kind": "delegation",
+            "module": "Delivest.Net",
+            "path": "lib/delivest/net.ex",
+            "target": "Delivest.Net.SnapshotCatalog.snapshot_put_frontpad_id/2"
+          },
+          "max_total": 1,
+          "evidence": "defdelegate snapshot_put_frontpad_id(branch_id, binding),\n  to: Delivest.Net.SnapshotCatalog,\n  as: :put_frontpad_id"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "aa65f22427cc17c4a8b0f9cc9908df01d981c2c483320f77b4093a00e311e324",
+            "function": null,
+            "kind": "delegation",
+            "module": "Delivest.Net",
+            "path": "lib/delivest/net.ex",
+            "target": "Delivest.Net.SnapshotCatalog.snapshot_put_modifier/2"
+          },
+          "max_total": 1,
+          "evidence": "defdelegate snapshot_put_modifier(item, fields),\n  to: Delivest.Net.SnapshotCatalog,\n  as: :put_modifier"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "e0f0257e1f4ed3d16834be653bb6c4adc206c09e7470202a7860219fdc86e8e7",
+            "function": null,
+            "kind": "delegation",
+            "module": "Delivest.Net",
+            "path": "lib/delivest/net.ex",
+            "target": "Delivest.Net.ProductRewards.set_products_stars/3"
+          },
+          "max_total": 1,
+          "evidence": "defdelegate set_products_stars(staff, branch_id, products),\n  to: Delivest.Net.ProductRewards,\n  as: :set_products"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "eed80092b731fbc9e5d67558176244b7a1e2f1102ea97bef42a358b3b6be91e0",
+            "function": null,
+            "kind": "delegation",
+            "module": "Delivest.Net",
+            "path": "lib/delivest/net.ex",
+            "target": "Delivest.Net.Products.accept_crm_price/5"
+          },
+          "max_total": 1,
+          "evidence": "defdelegate accept_crm_price(staff, branch_id, product_id, external_id, price),\n  to: Delivest.Net.Products"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "f7831f9d6614959317a8acffbc74f4cc9fcc0c4b17a898322ac7a2ce13f78511",
+            "function": null,
+            "kind": "delegation",
+            "module": "Delivest.Net",
+            "path": "lib/delivest/net.ex",
+            "target": "Delivest.Net.ProductEditor.save_product_editor/4"
+          },
+          "max_total": 1,
+          "evidence": "defdelegate save_product_editor(staff, branch_id, snapshot, attrs),\n  to: Delivest.Net.ProductEditor,\n  as: :save"
+        }
+      ]
+    },
+    {
+      "repo": "server",
+      "owner": "Catalog",
+      "reason": "Check a product mapping for the exact provider and branch.",
+      "review": "D04 static review against 9b9b815b. lib/delivest/net/product_crm_ids.ex only. See docs/ddd/D04.md for denial cases and deferred CI.",
+      "denial": "Reject any change of caller, module, arity, kind, path, target or AST fingerprint and any extra occurrence above the exact bound. Existing signatures cannot grow.",
+      "calls": [
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "18f44feabf58f8bfbd0b6396be2770a7c43a37348736898632355996b4d3a69b",
+            "function": "product_external_id?",
+            "kind": "imported_call",
+            "module": "Delivest.Net.ProductCrmIds",
+            "path": "lib/delivest/net/product_crm_ids.ex",
+            "target": "to_string/1"
+          },
+          "max_total": 1,
+          "evidence": "to_string(provider)"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "49f972ed12e794ec829e0d964920efc1ad424a74d9a868d019cf63c776729798",
+            "function": "product_external_id?",
+            "kind": "dynamic_call",
+            "module": "Delivest.Net.ProductCrmIds",
+            "path": "lib/delivest/net/product_crm_ids.ex",
+            "target": "dynamic:e.entity_type/0"
+          },
+          "max_total": 1,
+          "evidence": "e.entity_type"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "568d7bdf24e76c86708685d376c03b99b6593133411211d127c239c2663dc24b",
+            "function": "product_external_id?",
+            "kind": "read",
+            "module": "Delivest.Net.ProductCrmIds",
+            "path": "lib/delivest/net/product_crm_ids.ex",
+            "target": "Delivest.Repo.exists?/1"
+          },
+          "max_total": 1,
+          "evidence": "Repo.exists?(\n  from(e in ProductExternalId,\n    where: e.entity_type == \"product\" and e.entity_id == ^product_id,\n    where: e.branch_id == ^branch_id and e.provider == ^to_string(provider)\n  )\n)"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "7bedb6e46c62a7be9ef39db0781f59503652d998fec0ba0bd5140731fa461820",
+            "function": "product_external_id?",
+            "kind": "imported_call",
+            "module": "Delivest.Net.ProductCrmIds",
+            "path": "lib/delivest/net/product_crm_ids.ex",
+            "target": "and/2"
+          },
+          "max_total": 1,
+          "evidence": "e.branch_id == ^branch_id and e.provider == ^to_string(provider)"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "a9edd429d2dfb126e12774fb3177a7b66b68ec35a3ee5b4788a9309607bf86a5",
+            "function": "product_external_id?",
+            "kind": "dynamic_call",
+            "module": "Delivest.Net.ProductCrmIds",
+            "path": "lib/delivest/net/product_crm_ids.ex",
+            "target": "dynamic:e.entity_id/0"
+          },
+          "max_total": 1,
+          "evidence": "e.entity_id"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "c0a53af36d34737f160b711aa4e516d9c8fdeb2fdf4c8587e78449d72f4fd55e",
+            "function": "product_external_id?",
+            "kind": "imported_call",
+            "module": "Delivest.Net.ProductCrmIds",
+            "path": "lib/delivest/net/product_crm_ids.ex",
+            "target": "in/2"
+          },
+          "max_total": 1,
+          "evidence": "e in ProductExternalId"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "d61c9c5fb3c0cdf31552a652e37efc8b95a82d63070919db89bf7bae95653fa8",
+            "function": "product_external_id?",
+            "kind": "imported_call",
+            "module": "Delivest.Net.ProductCrmIds",
+            "path": "lib/delivest/net/product_crm_ids.ex",
+            "target": "from/2"
+          },
+          "max_total": 1,
+          "evidence": "from(e in ProductExternalId,\n  where: e.entity_type == \"product\" and e.entity_id == ^product_id,\n  where: e.branch_id == ^branch_id and e.provider == ^to_string(provider)\n)"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "e63bf16a58fc2db86080168309473c88a5d3767102eb21cfd7826d0a5dff11ad",
+            "function": "product_external_id?",
+            "kind": "imported_call",
+            "module": "Delivest.Net.ProductCrmIds",
+            "path": "lib/delivest/net/product_crm_ids.ex",
+            "target": "and/2"
+          },
+          "max_total": 1,
+          "evidence": "e.entity_type == \"product\" and e.entity_id == ^product_id"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "e85e7bfd5c98c666a49d0bf1d51728bec8b0d8472138210d08b167b61007174c",
+            "function": "product_external_id?",
+            "kind": "dynamic_call",
+            "module": "Delivest.Net.ProductCrmIds",
+            "path": "lib/delivest/net/product_crm_ids.ex",
+            "target": "dynamic:e.provider/0"
+          },
+          "max_total": 1,
+          "evidence": "e.provider"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "f321cce027377f239170897e983849340d3fccb0dd40eed396a682277a8c68ea",
+            "function": "product_external_id?",
+            "kind": "dynamic_call",
+            "module": "Delivest.Net.ProductCrmIds",
+            "path": "lib/delivest/net/product_crm_ids.ex",
+            "target": "dynamic:e.branch_id/0"
+          },
+          "max_total": 1,
+          "evidence": "e.branch_id"
+        }
+      ]
+    },
+    {
+      "repo": "server",
+      "owner": "Catalog",
+      "reason": "Lock batch products and owner branches, reauthorize promotions.update, consult trusted policy, update stars and register transactional audit and invalidation.",
+      "review": "D04 static review against 9b9b815b. lib/delivest/net/product_rewards.ex only. See docs/ddd/D04.md for denial cases and deferred CI.",
+      "denial": "Reject any change of caller, module, arity, kind, path, target or AST fingerprint and any extra occurrence above the exact bound. Existing signatures cannot grow.",
+      "calls": [
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "1b339f258acef1e7acf25f913251dbcd5b4298c72ac1818f004a355f9a281d1e",
+            "function": "update",
+            "kind": "command",
+            "module": "Delivest.Net.ProductRewards",
+            "path": "lib/delivest/net/product_rewards.ex",
+            "target": "Delivest.Repo.rollback/1"
+          },
+          "max_total": 1,
+          "evidence": "Repo.rollback(reason)"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "24e14bea33fde6664b0b056144ce59db0e906171a3e9080ea84bc64e25e7ad9e",
+            "function": "update",
+            "kind": "command",
+            "module": "Delivest.Net.ProductRewards",
+            "path": "lib/delivest/net/product_rewards.ex",
+            "target": "Delivest.Net.Catalogs.bump_versions/1"
+          },
+          "max_total": 1,
+          "evidence": "Catalogs.bump_versions(ids)"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "297fdd42a5cc7087432c01b2db454c44d7e7b53fd5218f5fd0f1be12b1757998",
+            "function": "update",
+            "kind": "dynamic_call",
+            "module": "Delivest.Net.ProductRewards",
+            "path": "lib/delivest/net/product_rewards.ex",
+            "target": "dynamic:event.id/0"
+          },
+          "max_total": 1,
+          "evidence": "event.id"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "2bb22bf2ac0fc5cde36815fd3ec39312eaae117eafb34e3903b6d8ab253ef6fb",
+            "function": "update",
+            "kind": "dynamic_call",
+            "module": "Delivest.Net.ProductRewards",
+            "path": "lib/delivest/net/product_rewards.ex",
+            "target": "dynamic:policy.available?/1"
+          },
+          "max_total": 1,
+          "evidence": "policy.available?(branch_id)"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "3f269177e10e0c822c7a0d48fb3f60256ccb738cba3da54a8206e0f63193f8f2",
+            "function": "update",
+            "kind": "command",
+            "module": "Delivest.Net.ProductRewards",
+            "path": "lib/delivest/net/product_rewards.ex",
+            "target": "Delivest.Identity.fresh_staff/1"
+          },
+          "max_total": 1,
+          "evidence": "Identity.fresh_staff(staff)"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "5c4a2be7be56975d666110138f93d30f194a512c8bb01bf09f14c205c8124bce",
+            "function": "update",
+            "kind": "command",
+            "module": "Delivest.Net.ProductRewards",
+            "path": "lib/delivest/net/product_rewards.ex",
+            "target": "Delivest.Repo.transaction/1"
+          },
+          "max_total": 1,
+          "evidence": "Repo.transaction(fn ->\n  rows = SharedOwnership.lock!(Product, Map.keys(products))\n  owners_by_id = SharedOwnership.branches_by_id(\"Product\", Enum.map(rows, & &1.id))\n  owners = Enum.map(rows, &Map.fetch!(owners_by_id, &1.id))\n  ids = Enum."
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "5e1b2e23568c57defbb2c787d01b134165f6e76bc2d5a8a8f486614d8e6d74c9",
+            "function": "update",
+            "kind": "dynamic_call",
+            "module": "Delivest.Net.ProductRewards",
+            "path": "lib/delivest/net/product_rewards.ex",
+            "target": "dynamic:row.id/0"
+          },
+          "max_total": 1,
+          "evidence": "row.id"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "692123865eae5524b35e2aec9f8a520c50485780431b0bee14a508b52a9245ff",
+            "function": "update",
+            "kind": "dynamic_call",
+            "module": "Delivest.Net.ProductRewards",
+            "path": "lib/delivest/net/product_rewards.ex",
+            "target": "dynamic:&1.id/0"
+          },
+          "max_total": 2,
+          "evidence": "&1.id"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "6abfbb75bb9857d542b5f621cef97c09c263b477b2c1c01be76de8c1ab137a43",
+            "function": "update",
+            "kind": "command",
+            "module": "Delivest.Net.ProductRewards",
+            "path": "lib/delivest/net/product_rewards.ex",
+            "target": "Delivest.Repo.rollback/1"
+          },
+          "max_total": 1,
+          "evidence": "Repo.rollback(:points_unavailable)"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "79103701c1a6946446d5c5861d142e3e0046ea7eabd10d82dfcee3e991fb2bad",
+            "function": "update",
+            "kind": "command",
+            "module": "Delivest.Net.ProductRewards",
+            "path": "lib/delivest/net/product_rewards.ex",
+            "target": "Delivest.Audit.record/4"
+          },
+          "max_total": 1,
+          "evidence": "Audit.record(actor, \"product.updated\", product, publish: false)"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "7949de52ff27bbd5a133f50bd10928694191ea0c2578752f02962fbded9d5653",
+            "function": "update",
+            "kind": "command",
+            "module": "Delivest.Net.ProductRewards",
+            "path": "lib/delivest/net/product_rewards.ex",
+            "target": "Delivest.Repo.after_commit/4"
+          },
+          "max_total": 1,
+          "evidence": "Repo.after_commit(\n  {:audit_event, event.id},\n  event,\n  fn _, latest -> latest end,\n  &Audit.publish/1\n)"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "7b8f2372d0261dd9369d9d1af0e6456c274aebce9daf647d6d424d4e22788cdb",
+            "function": "update",
+            "kind": "command",
+            "module": "Delivest.Net.ProductRewards",
+            "path": "lib/delivest/net/product_rewards.ex",
+            "target": "Delivest.Net.SharedOwnership.authorize/3"
+          },
+          "max_total": 1,
+          "evidence": "SharedOwnership.authorize(actor, \"promotions.update\", ids)"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "884c0a7e6b2cf0f66c093c5a1e9eafcfc9ff8924d91c09e04eb0135b6ac37ea6",
+            "function": "update",
+            "kind": "capture",
+            "module": "Delivest.Net.ProductRewards",
+            "path": "lib/delivest/net/product_rewards.ex",
+            "target": "Delivest.Audit.publish/1"
+          },
+          "max_total": 1,
+          "evidence": "&Audit.publish/1"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "88ed783321ff99b00fd9263ab7d12d0d692a1b1b8ed6f462ae6b25d76b63b1fe",
+            "function": "update",
+            "kind": "dynamic_call",
+            "module": "Delivest.Net.ProductRewards",
+            "path": "lib/delivest/net/product_rewards.ex",
+            "target": "function_exported?/3"
+          },
+          "max_total": 1,
+          "evidence": "function_exported?(policy, :available?, 1)"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "a68f796b72c2cdd87c662f02671c0c86a4bf2fc83173deda5ebb5686e3fb2169",
+            "function": "set_products",
+            "kind": "write",
+            "module": "Delivest.Net.ProductRewards",
+            "path": "lib/delivest/net/product_rewards.ex",
+            "target": "update/3"
+          },
+          "max_total": 1,
+          "evidence": "update(staff, branch_id, products)"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "b4c98f8858c07ea5120b2d126cb4c40365deafc6d978002070e5bb991389c92d",
+            "function": "update",
+            "kind": "command",
+            "module": "Delivest.Net.ProductRewards",
+            "path": "lib/delivest/net/product_rewards.ex",
+            "target": "Delivest.Repo.rollback/1"
+          },
+          "max_total": 1,
+          "evidence": "Repo.rollback(:forbidden)"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "cbf30ee460c93a038dad7602389430cf36d87cf58614edb02574f4a9c382acb9",
+            "function": "update",
+            "kind": "command",
+            "module": "Delivest.Net.ProductRewards",
+            "path": "lib/delivest/net/product_rewards.ex",
+            "target": "Delivest.Net.SharedOwnership.branches_by_id/2"
+          },
+          "max_total": 1,
+          "evidence": "SharedOwnership.branches_by_id(\"Product\", Enum.map(rows, & &1.id))"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "d21bb1759aec9f268dc9ccfd0cb046813478e65a5b439f38307d24aff790c40c",
+            "function": "update",
+            "kind": "command",
+            "module": "Delivest.Net.ProductRewards",
+            "path": "lib/delivest/net/product_rewards.ex",
+            "target": "Delivest.Net.SharedOwnership.lock!/2"
+          },
+          "max_total": 1,
+          "evidence": "SharedOwnership.lock!(Product, Map.keys(products))"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "f0bb200f43e28558c46ee25c2cbc3d786f13a80c0883aba6b2acdbbf92ed3c0c",
+            "function": "update",
+            "kind": "write",
+            "module": "Delivest.Net.ProductRewards",
+            "path": "lib/delivest/net/product_rewards.ex",
+            "target": "Delivest.Repo.update/1"
+          },
+          "max_total": 1,
+          "evidence": "Repo.update(Product.changeset(row, attrs))"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "f632ba4966498098d6b2d0e457756e1368f45d1b48c0a1efc3d7ab989e446e5b",
+            "function": "update",
+            "kind": "command",
+            "module": "Delivest.Net.ProductRewards",
+            "path": "lib/delivest/net/product_rewards.ex",
+            "target": "Delivest.Net.Product.changeset/2"
+          },
+          "max_total": 1,
+          "evidence": "Product.changeset(row, attrs)"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "f92c889dac292e2d75ee21e6c9daf91532ab1fb7121f7d46c357118eaf764751",
+            "function": "update",
+            "kind": "command",
+            "module": "Delivest.Net.ProductRewards",
+            "path": "lib/delivest/net/product_rewards.ex",
+            "target": "Delivest.Net.Catalogs.invalidate_menu_caches/1"
+          },
+          "max_total": 1,
+          "evidence": "Catalogs.invalidate_menu_caches(ids)"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "fa4b1e324644c5f3210d8eb8e3b9689fdd4590c0b67d32b38c3e362cf72c5531",
+            "function": "update",
+            "kind": "command",
+            "module": "Delivest.Net.ProductRewards",
+            "path": "lib/delivest/net/product_rewards.ex",
+            "target": "Delivest.Net.SharedOwnership.lock_branches!/1"
+          },
+          "max_total": 1,
+          "evidence": "SharedOwnership.lock_branches!(ids)"
+        },
+        {
+          "signature": {
+            "arity": 4,
+            "fingerprint": "f46eb24974b130d2c2a130ed9006423958423272f1a2ff98cd3a5b9ea644b798",
+            "function": "set_product",
+            "kind": "write",
+            "module": "Delivest.Net.ProductRewards",
+            "path": "lib/delivest/net/product_rewards.ex",
+            "target": "update/3"
+          },
+          "max_total": 1,
+          "evidence": "update(staff, branch_id, %{product_id => attrs})"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "45988e1f5638b8485bf3592046fbffa9613aa5c0fa2517b9e160673d8966003c",
+            "function": null,
+            "kind": "alias",
+            "module": "Delivest.Net.ProductRewards",
+            "path": "lib/delivest/net/product_rewards.ex",
+            "target": "dynamic:Delivest.{Audit, Identity, Repo}"
+          },
+          "max_total": 1,
+          "evidence": "alias Delivest.{Audit, Identity, Repo}"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "cb224a438950a283820a32556316f4ea632e7fcaaa8e5e5112704d5b139c8929",
+            "function": null,
+            "kind": "alias",
+            "module": "Delivest.Net.ProductRewards",
+            "path": "lib/delivest/net/product_rewards.ex",
+            "target": "dynamic:Delivest.Net.{Catalogs, Product, SharedOwnership}"
+          },
+          "max_total": 1,
+          "evidence": "alias Delivest.Net.{Catalogs, Product, SharedOwnership}"
+        }
+      ]
+    },
+    {
+      "repo": "server",
+      "owner": "Catalog",
+      "reason": "Choose permissions by trusted relation type and check current grants including creator and unlinked rules.",
+      "review": "D04 static review against 9b9b815b. lib/delivest/net/relation_policy.ex only. See docs/ddd/D04.md for denial cases and deferred CI.",
+      "denial": "Reject any change of caller, module, arity, kind, path, target or AST fingerprint and any extra occurrence above the exact bound. Existing signatures cannot grow.",
+      "calls": [
+        {
+          "signature": {
+            "arity": 6,
+            "fingerprint": "0520530f634df1c8fb69e67be8b21dd7743ad37183ebc7c15b1cd8356f55caf8",
+            "function": "authorize",
+            "kind": "command",
+            "module": "Delivest.Net.RelationPolicy",
+            "path": "lib/delivest/net/relation_policy.ex",
+            "target": "Delivest.Identity.ownership_staff/2"
+          },
+          "max_total": 1,
+          "evidence": "Identity.ownership_staff(repo, staff)"
+        },
+        {
+          "signature": {
+            "arity": 6,
+            "fingerprint": "8fa66519f3c79f2a6904c8f83805e28c59422a2fbd02cce4d6717ce07e60fe20",
+            "function": "authorize",
+            "kind": "imported_call",
+            "module": "Delivest.Net.RelationPolicy",
+            "path": "lib/delivest/net/relation_policy.ex",
+            "target": "and/2"
+          },
+          "max_total": 1,
+          "evidence": "owners == [] and not Identity.can?(current_staff, \"admin\")"
+        },
+        {
+          "signature": {
+            "arity": 6,
+            "fingerprint": "bf62152679365129018105b8946b3887ed8232c2ad2cf5be9985b85e35b71168",
+            "function": "authorize",
+            "kind": "command",
+            "module": "Delivest.Net.RelationPolicy",
+            "path": "lib/delivest/net/relation_policy.ex",
+            "target": "Delivest.Identity.authorize/3"
+          },
+          "max_total": 1,
+          "evidence": "Identity.authorize(current_staff, permission, &1)"
+        },
+        {
+          "signature": {
+            "arity": 6,
+            "fingerprint": "c8f12c9aca3ddd02af26135633db1255073ecfc2bf13874bcf525d1fe79f3825",
+            "function": "authorize",
+            "kind": "command",
+            "module": "Delivest.Net.RelationPolicy",
+            "path": "lib/delivest/net/relation_policy.ex",
+            "target": "Delivest.Identity.authorize/3"
+          },
+          "max_total": 1,
+          "evidence": "Identity.authorize(\n  current_staff,\n  String.replace_suffix(permission, \".update\", \".create\"),\n  branch_id\n)"
+        },
+        {
+          "signature": {
+            "arity": 6,
+            "fingerprint": "d3234154a05832ca5558ceb17a9f31e9c7c8d0f5eac12d91ac0884a7046200d5",
+            "function": "authorize",
+            "kind": "command",
+            "module": "Delivest.Net.RelationPolicy",
+            "path": "lib/delivest/net/relation_policy.ex",
+            "target": "Delivest.Identity.can?/2"
+          },
+          "max_total": 1,
+          "evidence": "Identity.can?(current_staff, \"admin\")"
+        }
+      ]
+    },
+    {
+      "repo": "server",
+      "owner": "Catalog",
+      "reason": "Persist validated records, links and branch mappings only within the locked restore transaction. Preserve abort semantics.",
+      "review": "D04 static review against 9b9b815b. lib/delivest/net/snapshot_catalog.ex only. See docs/ddd/D04.md for denial cases and deferred CI.",
+      "denial": "Reject any change of caller, module, arity, kind, path, target or AST fingerprint and any extra occurrence above the exact bound. Existing signatures cannot grow.",
+      "calls": [
+        {
+          "signature": {
+            "arity": 0,
+            "fingerprint": "4fef39a983c0f25f74c1dd8c7ef1592bd7acfdad5d6c9b1bac905f2961e5a3bf",
+            "function": "require_transaction!",
+            "kind": "imported_call",
+            "module": "Delivest.Net.SnapshotCatalog",
+            "path": "lib/delivest/net/snapshot_catalog.ex",
+            "target": "unless/2"
+          },
+          "max_total": 1,
+          "evidence": "unless Repo.in_transaction?() do\n  throw({:snapshot_abort, :forbidden})\nend"
+        },
+        {
+          "signature": {
+            "arity": 0,
+            "fingerprint": "5f9bda89e542dd9155aeda275cec4fe7f98a9c4085e105bad94f94729215a66e",
+            "function": "require_transaction!",
+            "kind": "command",
+            "module": "Delivest.Net.SnapshotCatalog",
+            "path": "lib/delivest/net/snapshot_catalog.ex",
+            "target": "Delivest.Repo.in_transaction?/0"
+          },
+          "max_total": 1,
+          "evidence": "Repo.in_transaction?()"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "2d8a564bdb25a6dd50783c495a5db6a0725928df1f14d0a0c08b3c4b3171cca2",
+            "function": "put_link",
+            "kind": "effect",
+            "module": "Delivest.Net.SnapshotCatalog",
+            "path": "lib/delivest/net/snapshot_catalog.ex",
+            "target": "Elixir.Access.get/2"
+          },
+          "max_total": 2,
+          "evidence": "item[\"product_id\"]"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "2f5cec7bf52369b9b19366b67052f3e1a8a84214550dcb054bc2edc09d92ddde",
+            "function": "put_link",
+            "kind": "imported_call",
+            "module": "Delivest.Net.SnapshotCatalog",
+            "path": "lib/delivest/net/snapshot_catalog.ex",
+            "target": "save!/1"
+          },
+          "max_total": 1,
+          "evidence": "save!(changes)"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "334bbcb5f3d7145c510567452473af390e6bd364963df5df6e547555dcda69f7",
+            "function": "save!",
+            "kind": "write",
+            "module": "Delivest.Net.SnapshotCatalog",
+            "path": "lib/delivest/net/snapshot_catalog.ex",
+            "target": "Delivest.Repo.insert_or_update/1"
+          },
+          "max_total": 1,
+          "evidence": "Repo.insert_or_update(changeset)"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "3fef06671acf55a610880577964e68b4373045532a191e33508745bf8b4b34b2",
+            "function": "put_link",
+            "kind": "effect",
+            "module": "Delivest.Net.SnapshotCatalog",
+            "path": "lib/delivest/net/snapshot_catalog.ex",
+            "target": "Elixir.Access.get/2"
+          },
+          "max_total": 1,
+          "evidence": "item[\"position\"]"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "4bd4be8384e476f24c20ccdf27b585b79afe9c7537d8edccb3700f54c19a83fd",
+            "function": "put_link",
+            "kind": "imported_call",
+            "module": "Delivest.Net.SnapshotCatalog",
+            "path": "lib/delivest/net/snapshot_catalog.ex",
+            "target": "require_transaction!/0"
+          },
+          "max_total": 1,
+          "evidence": "require_transaction!()"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "5cae709acd0f312a5eea0cb2eeb68a81a3d9d2c38be98a051e12e75bdceaaddb",
+            "function": "put_link",
+            "kind": "read",
+            "module": "Delivest.Net.SnapshotCatalog",
+            "path": "lib/delivest/net/snapshot_catalog.ex",
+            "target": "Delivest.Repo.get_by/2"
+          },
+          "max_total": 1,
+          "evidence": "Repo.get_by(ProductModifierGroup, product_id: item[\"product_id\"], group_id: item[\"group_id\"])"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "5d9949561237c2aca1114202d2a97efb0609d0397df1f373f85d3f5785032d40",
+            "function": "put_link",
+            "kind": "effect",
+            "module": "Delivest.Net.SnapshotCatalog",
+            "path": "lib/delivest/net/snapshot_catalog.ex",
+            "target": "Elixir.Access.get/2"
+          },
+          "max_total": 2,
+          "evidence": "item[\"group_id\"]"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "835945a145f2c0dafc3b942d5def748249e33e95cf259e1e7c135617f18bfd59",
+            "function": "put_link",
+            "kind": "imported_call",
+            "module": "Delivest.Net.SnapshotCatalog",
+            "path": "lib/delivest/net/snapshot_catalog.ex",
+            "target": "||/2"
+          },
+          "max_total": 1,
+          "evidence": "existing ||\n  %ProductModifierGroup{\n    product_id: item[\"product_id\"],\n    group_id: item[\"group_id\"]\n  }"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "05567d3ea275511b3080461108f966bacc5e6fd917b9230d3d2afc3a37abd343",
+            "function": "put_frontpad_id",
+            "kind": "effect",
+            "module": "Delivest.Net.SnapshotCatalog",
+            "path": "lib/delivest/net/snapshot_catalog.ex",
+            "target": "Elixir.Access.get/2"
+          },
+          "max_total": 1,
+          "evidence": "binding[\"entity_id\"]"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "0e8c3710bca8679514bba2ca6a1d63f99a852861f486240b4a267921a2219d9a",
+            "function": "put_group",
+            "kind": "capture",
+            "module": "Delivest.Net.SnapshotCatalog",
+            "path": "lib/delivest/net/snapshot_catalog.ex",
+            "target": "Delivest.Net.ModifierGroup.changeset/2"
+          },
+          "max_total": 1,
+          "evidence": "&ModifierGroup.changeset/2"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "26fdd0f360379971d3aa608830b44600a738e067e2b060cd30c92009ba5f7d9c",
+            "function": "put_frontpad_id",
+            "kind": "command",
+            "module": "Delivest.Net.SnapshotCatalog",
+            "path": "lib/delivest/net/snapshot_catalog.ex",
+            "target": "Delivest.Net.ProductExternalId.changeset/2"
+          },
+          "max_total": 1,
+          "evidence": "ProductExternalId.changeset(\n  %ProductExternalId{entity_type: binding[\"entity_type\"], entity_id: binding[\"entity_id\"]},\n  attrs\n)"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "48bc6c1dacda5a1495a9b203d0b794ed7049effb2559397f58fbddb0d06565c4",
+            "function": "put_tag",
+            "kind": "capture",
+            "module": "Delivest.Net.SnapshotCatalog",
+            "path": "lib/delivest/net/snapshot_catalog.ex",
+            "target": "Delivest.Net.ProductTag.changeset/2"
+          },
+          "max_total": 1,
+          "evidence": "&ProductTag.changeset/2"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "4bd4be8384e476f24c20ccdf27b585b79afe9c7537d8edccb3700f54c19a83fd",
+            "function": "put_frontpad_id",
+            "kind": "imported_call",
+            "module": "Delivest.Net.SnapshotCatalog",
+            "path": "lib/delivest/net/snapshot_catalog.ex",
+            "target": "require_transaction!/0"
+          },
+          "max_total": 1,
+          "evidence": "require_transaction!()"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "7c781cb43be0fe7a89421878f06c7e3a4586be19e4ff31b13c30e014eee433fe",
+            "function": "put_frontpad_id",
+            "kind": "write",
+            "module": "Delivest.Net.SnapshotCatalog",
+            "path": "lib/delivest/net/snapshot_catalog.ex",
+            "target": "Delivest.Repo.insert/2"
+          },
+          "max_total": 1,
+          "evidence": "Repo.insert(changeset,\n  on_conflict: {:replace, [:branch_id, :external_id, :updated_at]},\n  conflict_target: [:entity_type, :entity_id, :branch_id, :provider]\n)"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "950621abdea49a47cd6bc7e7ba10aff3dcdd9994249578342c4a26d382cbe01c",
+            "function": "put_tag",
+            "kind": "imported_call",
+            "module": "Delivest.Net.SnapshotCatalog",
+            "path": "lib/delivest/net/snapshot_catalog.ex",
+            "target": "put_identified/5"
+          },
+          "max_total": 1,
+          "evidence": "put_identified(ProductTag, item, fields, &ProductTag.changeset/2, [:icon_key, :order])"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "a447131ade21c9929091c16e9ea0cce2b5a3c0f10f89bdd2a54668f0df69d191",
+            "function": "put_frontpad_id",
+            "kind": "effect",
+            "module": "Delivest.Net.SnapshotCatalog",
+            "path": "lib/delivest/net/snapshot_catalog.ex",
+            "target": "Elixir.Access.get/2"
+          },
+          "max_total": 1,
+          "evidence": "binding[\"entity_type\"]"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "cffd41892080b0257efcd1136ec91739f310bfb1ff82d0475ca674a9a2c76825",
+            "function": "put_frontpad_id",
+            "kind": "effect",
+            "module": "Delivest.Net.SnapshotCatalog",
+            "path": "lib/delivest/net/snapshot_catalog.ex",
+            "target": "Elixir.Access.get/2"
+          },
+          "max_total": 1,
+          "evidence": "binding[\"external_id\"]"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "de60949cabce38a27b8265919c845a8eff5a03bfa55dd07a443a46983aecb6f2",
+            "function": "put_group",
+            "kind": "imported_call",
+            "module": "Delivest.Net.SnapshotCatalog",
+            "path": "lib/delivest/net/snapshot_catalog.ex",
+            "target": "put_identified/4"
+          },
+          "max_total": 1,
+          "evidence": "put_identified(ModifierGroup, item, fields, &ModifierGroup.changeset/2)"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "eaa2fc2ebddcc3c9aee34c555eec3d3ca4177d19893447f5c2e3df789100078a",
+            "function": "put_modifier",
+            "kind": "capture",
+            "module": "Delivest.Net.SnapshotCatalog",
+            "path": "lib/delivest/net/snapshot_catalog.ex",
+            "target": "Delivest.Net.Modifier.changeset/2"
+          },
+          "max_total": 1,
+          "evidence": "&Modifier.changeset/2"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "fb3f7313c93446f66fcdd8b0270a6c3fc240abc8c88ef9e93249f4858d50f2ee",
+            "function": "put_modifier",
+            "kind": "imported_call",
+            "module": "Delivest.Net.SnapshotCatalog",
+            "path": "lib/delivest/net/snapshot_catalog.ex",
+            "target": "put_identified/5"
+          },
+          "max_total": 1,
+          "evidence": "put_identified(Modifier, item, fields, &Modifier.changeset/2, [:photo_key])"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "0ce9f023d4180ec64f7bf6ac02cac2ae261c44fc77a3b9c4073302f887addbdd",
+            "function": "attach",
+            "kind": "command",
+            "module": "Delivest.Net.SnapshotCatalog",
+            "path": "lib/delivest/net/snapshot_catalog.ex",
+            "target": "Delivest.Relations.attach/4"
+          },
+          "max_total": 1,
+          "evidence": "Relations.attach(Repo, branch_id, type, id)"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "4bd4be8384e476f24c20ccdf27b585b79afe9c7537d8edccb3700f54c19a83fd",
+            "function": "attach",
+            "kind": "imported_call",
+            "module": "Delivest.Net.SnapshotCatalog",
+            "path": "lib/delivest/net/snapshot_catalog.ex",
+            "target": "require_transaction!/0"
+          },
+          "max_total": 1,
+          "evidence": "require_transaction!()"
+        },
+        {
+          "signature": {
+            "arity": 5,
+            "fingerprint": "07319fa7f5be6779fc637e52fac8ed8645ef7f19200dfd5dbf714979f47bdeb7",
+            "function": "put_identified",
+            "kind": "read",
+            "module": "Delivest.Net.SnapshotCatalog",
+            "path": "lib/delivest/net/snapshot_catalog.ex",
+            "target": "Delivest.Repo.get/2"
+          },
+          "max_total": 1,
+          "evidence": "Repo.get(schema, item[\"id\"])"
+        },
+        {
+          "signature": {
+            "arity": 5,
+            "fingerprint": "11226b8f8dd0a6364c607c591ef6c492e0ec9b92353a6417ed2e92e23db1ffa6",
+            "function": "put_identified",
+            "kind": "imported_call",
+            "module": "Delivest.Net.SnapshotCatalog",
+            "path": "lib/delivest/net/snapshot_catalog.ex",
+            "target": "||/2"
+          },
+          "max_total": 1,
+          "evidence": "old || struct(schema, id: item[\"id\"])"
+        },
+        {
+          "signature": {
+            "arity": 5,
+            "fingerprint": "2f5cec7bf52369b9b19366b67052f3e1a8a84214550dcb054bc2edc09d92ddde",
+            "function": "put_identified",
+            "kind": "imported_call",
+            "module": "Delivest.Net.SnapshotCatalog",
+            "path": "lib/delivest/net/snapshot_catalog.ex",
+            "target": "save!/1"
+          },
+          "max_total": 1,
+          "evidence": "save!(changes)"
+        },
+        {
+          "signature": {
+            "arity": 5,
+            "fingerprint": "34f10ee8c067d472980f618d82f50715c1b00f201736e32642339dcdae04a5c1",
+            "function": "put_identified",
+            "kind": "effect",
+            "module": "Delivest.Net.SnapshotCatalog",
+            "path": "lib/delivest/net/snapshot_catalog.ex",
+            "target": "Elixir.Access.get/2"
+          },
+          "max_total": 2,
+          "evidence": "item[\"id\"]"
+        },
+        {
+          "signature": {
+            "arity": 5,
+            "fingerprint": "4bd4be8384e476f24c20ccdf27b585b79afe9c7537d8edccb3700f54c19a83fd",
+            "function": "put_identified",
+            "kind": "imported_call",
+            "module": "Delivest.Net.SnapshotCatalog",
+            "path": "lib/delivest/net/snapshot_catalog.ex",
+            "target": "require_transaction!/0"
+          },
+          "max_total": 1,
+          "evidence": "require_transaction!()"
+        },
+        {
+          "signature": {
+            "arity": 5,
+            "fingerprint": "4db8641da12bf88d8c1733fdc10d92df716e272edf18b88a8b2498b770495349",
+            "function": "put_identified",
+            "kind": "effect",
+            "module": "Delivest.Net.SnapshotCatalog",
+            "path": "lib/delivest/net/snapshot_catalog.ex",
+            "target": "Map.get/2"
+          },
+          "max_total": 1,
+          "evidence": "Map.get(attrs, Atom.to_string(field))"
+        },
+        {
+          "signature": {
+            "arity": 5,
+            "fingerprint": "f5c2cd8ee853292b65c752bfed6c9440f7cb0907ae1785dd999099ff5f046b33",
+            "function": "put_identified",
+            "kind": "capture",
+            "module": "Delivest.Net.SnapshotCatalog",
+            "path": "lib/delivest/net/snapshot_catalog.ex",
+            "target": "Atom.to_string/1"
+          },
+          "max_total": 1,
+          "evidence": "&Atom.to_string/1"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "bced7f96f5f25f4483db474246f677bf03b724b790223883d21fac8f88769cc6",
+            "function": null,
+            "kind": "alias",
+            "module": "Delivest.Net.SnapshotCatalog",
+            "path": "lib/delivest/net/snapshot_catalog.ex",
+            "target": "dynamic:Delivest.Net.{\n  Catalogs,\n  Category,\n  Modifier,\n  ModifierGroup,\n  Product,\n  ProductExternalId,\n  ProductModifierGroup,\n  ProductTag,\n  SharedOwnership\n}"
+          },
+          "max_total": 1,
+          "evidence": "alias Delivest.Net.{\n  Catalogs,\n  Category,\n  Modifier,\n  ModifierGroup,\n  Product,\n  ProductExternalId,\n  ProductModifierGroup,\n  ProductTag,\n  SharedOwnership\n}"
+        }
+      ]
+    },
+    {
+      "repo": "server",
+      "owner": "Catalog",
+      "reason": "Coalesce cache and stop broadcasts by branch at outer commit.",
+      "review": "D04 static review against 9b9b815b. lib/delivest/net/stops.ex only. See docs/ddd/D04.md for denial cases and deferred CI.",
+      "denial": "Reject any change of caller, module, arity, kind, path, target or AST fingerprint and any extra occurrence above the exact bound. Existing signatures cannot grow.",
+      "calls": [
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "43467ba9c21a010cf301c8bfe9660666324d2da1c0b7476c16b0e87d0b9ebf60",
+            "function": "publish_change",
+            "kind": "command",
+            "module": "Delivest.Net.Stops",
+            "path": "lib/delivest/net/stops.ex",
+            "target": "Delivest.Integrations.Channels.stops_changed/1"
+          },
+          "max_total": 1,
+          "evidence": "Channels.stops_changed(branch_id)"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "46ded18e74975e7b0d4a967384d25fbc8c0ec19e47bb6beadcbc63684ea341ae",
+            "function": "publish_change",
+            "kind": "registration",
+            "module": "Delivest.Net.Stops",
+            "path": "lib/delivest/net/stops.ex",
+            "target": "Phoenix.PubSub.broadcast/3"
+          },
+          "max_total": 1,
+          "evidence": "Phoenix.PubSub.broadcast(Delivest.PubSub, \"branch_products:#{branch_id}\", :stops_changed)"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "a650cd38e7a271bb3c07b5535825fb1ecb8414c4cff44dd0fb258bd962b1679f",
+            "function": "publish_change",
+            "kind": "imported_call",
+            "module": "Delivest.Net.Stops",
+            "path": "lib/delivest/net/stops.ex",
+            "target": "@/1"
+          },
+          "max_total": 1,
+          "evidence": "@cache"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "d429564e6ccb5b72cd060f35de8796a149e580febe023a86a0001660d5624397",
+            "function": "changed",
+            "kind": "capture",
+            "module": "Delivest.Net.Stops",
+            "path": "lib/delivest/net/stops.ex",
+            "target": "MapSet.union/2"
+          },
+          "max_total": 1,
+          "evidence": "&MapSet.union/2"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "ff2237f2422ebeb9633e1be6f21f96e0f60a0426951f85c44e9c47d3297432cb",
+            "function": "changed",
+            "kind": "command",
+            "module": "Delivest.Net.Stops",
+            "path": "lib/delivest/net/stops.ex",
+            "target": "Delivest.Repo.after_commit/4"
+          },
+          "max_total": 1,
+          "evidence": "Repo.after_commit(\n  :stop_invalidation,\n  MapSet.new([branch_id]),\n  &MapSet.union/2,\n  fn branch_ids -> Enum.each(branch_ids, &publish_change/1) end\n)"
+        }
+      ]
+    },
+    {
+      "repo": "server",
+      "owner": "SiteSnapshot",
+      "reason": "Retain restore orchestration and pass mapped catalog records to their owner within the authorized transaction.",
+      "review": "D04 static review against 9b9b815b. lib/delivest/site_snapshot/apply.ex only. See docs/ddd/D04.md for denial cases and deferred CI.",
+      "denial": "Reject any change of caller, module, arity, kind, path, target or AST fingerprint and any extra occurrence above the exact bound. Existing signatures cannot grow.",
+      "calls": [
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "0bbbecf1aa1134981a833cb2694b453b03c53e5adc831a5da072093ef367a188",
+            "function": "put_relations",
+            "kind": "command",
+            "module": "Delivest.SiteSnapshot.Apply",
+            "path": "lib/delivest/site_snapshot/apply.ex",
+            "target": "Delivest.Net.snapshot_attach/3"
+          },
+          "max_total": 1,
+          "evidence": "Delivest.Net.snapshot_attach(entry.target_id, type, &1[\"id\"])"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "279874ee61d1ef5bab0cb7cf127ba60f1693762669c6d6a87b233dacbbfba066",
+            "function": "apply_catalog",
+            "kind": "capture",
+            "module": "Delivest.SiteSnapshot.Apply",
+            "path": "lib/delivest/site_snapshot/apply.ex",
+            "target": "Delivest.Net.snapshot_put_link/1"
+          },
+          "max_total": 1,
+          "evidence": "&Delivest.Net.snapshot_put_link/1"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "a728093d1dcbc09932425d193cd0ed55c4201d288eb6605d9b1c935db5cc378a",
+            "function": "apply_catalog",
+            "kind": "command",
+            "module": "Delivest.SiteSnapshot.Apply",
+            "path": "lib/delivest/site_snapshot/apply.ex",
+            "target": "Delivest.Net.snapshot_put_modifier/2"
+          },
+          "max_total": 1,
+          "evidence": "Delivest.Net.snapshot_put_modifier(\n  attrs,\n  Fields.catalog_fields(\"modifiers\") ++ [:group_id]\n)"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "c313578f4e59ec4a84566bc4a72eeb95e3d0682a1a962a11544189a682bb1aa4",
+            "function": "apply_catalog",
+            "kind": "command",
+            "module": "Delivest.SiteSnapshot.Apply",
+            "path": "lib/delivest/site_snapshot/apply.ex",
+            "target": "Delivest.Net.snapshot_put_tag/2"
+          },
+          "max_total": 1,
+          "evidence": "Delivest.Net.snapshot_put_tag(attrs, Fields.catalog_fields(\"tags\"))"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "ca6eb62e108cca15b0131cb6e28050cf28fd8ae87a6f90be5b7e68d85afd0eef",
+            "function": "apply_catalog",
+            "kind": "command",
+            "module": "Delivest.SiteSnapshot.Apply",
+            "path": "lib/delivest/site_snapshot/apply.ex",
+            "target": "Delivest.Net.snapshot_put_group/2"
+          },
+          "max_total": 1,
+          "evidence": "Delivest.Net.snapshot_put_group(item, Fields.catalog_fields(\"groups\"))"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "ec2e6c3fb679f49d74b4aa422c68f337aa9ad570a482a2a2d5436c60dc3a187c",
+            "function": "apply_catalog",
+            "kind": "command",
+            "module": "Delivest.SiteSnapshot.Apply",
+            "path": "lib/delivest/site_snapshot/apply.ex",
+            "target": "Delivest.Net.snapshot_put_frontpad_id/2"
+          },
+          "max_total": 1,
+          "evidence": "Delivest.Net.snapshot_put_frontpad_id(entry.target_id, &1)"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "68bdd58cac4ec65bfa1c17fb5390c7b1d8e1d65d76e59543d911868bae3ff954",
+            "function": null,
+            "kind": "alias",
+            "module": "Delivest.SiteSnapshot.Apply",
+            "path": "lib/delivest/site_snapshot/apply.ex",
+            "target": "Delivest.Net.Catalogs"
+          },
+          "max_total": 1,
+          "evidence": "alias Delivest.Net.Catalogs"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "8a7b2619e16757c6d3d67baa916d137c0bd4eff84d056b9e464f150357642131",
+            "function": null,
+            "kind": "alias",
+            "module": "Delivest.SiteSnapshot.Apply",
+            "path": "lib/delivest/site_snapshot/apply.ex",
+            "target": "dynamic:Delivest.{Delivery, Media, Repo}"
+          },
+          "max_total": 1,
+          "evidence": "alias Delivest.{Delivery, Media, Repo}"
+        }
+      ]
+    },
+    {
+      "repo": "server",
+      "owner": "Catalog",
+      "reason": "Submit visible and deselected staff reward edits through the Catalog batch command.",
+      "review": "D04 static review against 9b9b815b. lib/delivest_web/live/staff/loyalty_live/index.ex only. See docs/ddd/D04.md for denial cases and deferred CI.",
+      "denial": "Reject any change of caller, module, arity, kind, path, target or AST fingerprint and any extra occurrence above the exact bound. Existing signatures cannot grow.",
+      "calls": [
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "a2fdc2b9baecf0a899efbba307096bedd4553dc6db71c784f03dd8f6b13889ab",
+            "function": "handle_event",
+            "kind": "command",
+            "module": "DelivestWeb.Staff.LoyaltyLive.Index",
+            "path": "lib/delivest_web/live/staff/loyalty_live/index.ex",
+            "target": "Delivest.Net.set_products_stars/3"
+          },
+          "max_total": 1,
+          "evidence": "Delivest.Net.set_products_stars(\n  Identity.fresh_staff(socket.assigns.current_staff),\n  socket.assigns.current_branch.id,\n  pending\n)"
+        }
+      ]
+    },
+    {
+      "repo": "server",
+      "owner": "Catalog",
+      "reason": "Route the branch-specific external identifier through Catalog.",
+      "review": "D04 static review against 9b9b815b. lib/delivest_web/live/staff/product_live/modifiers.ex only. See docs/ddd/D04.md for denial cases and deferred CI.",
+      "denial": "Reject any change of caller, module, arity, kind, path, target or AST fingerprint and any extra occurrence above the exact bound. Existing signatures cannot grow.",
+      "calls": [
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "5c63dcb74fd70be8e57c99d8f56647f69c3615e2d5a3853d82467090ddcc0418",
+            "function": "handle_event",
+            "kind": "command",
+            "module": "DelivestWeb.Staff.ProductLive.Modifiers",
+            "path": "lib/delivest_web/live/staff/product_live/modifiers.ex",
+            "target": "Delivest.Net.put_modifier_crm_id/5"
+          },
+          "max_total": 1,
+          "evidence": "Delivest.Net.put_modifier_crm_id(\n  staff,\n  socket.assigns.article_modifier,\n  branch_id,\n  @provider,\n  params[\"value\"]\n)"
+        }
+      ]
+    },
+    {
+      "repo": "server",
+      "owner": "Catalog",
+      "reason": "Submit workbook import and copy previews to the existing lock and revalidation sequence.",
+      "review": "D04 static review against 9b9b815b. lib/delivest_web/live/staff/product_live/operations.ex only. See docs/ddd/D04.md for denial cases and deferred CI.",
+      "denial": "Reject any change of caller, module, arity, kind, path, target or AST fingerprint and any extra occurrence above the exact bound. Existing signatures cannot grow.",
+      "calls": [
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "1ccb7df5e6fc191efaed51187900b4e744bc71d6468973132a3716f8622f9500",
+            "function": "handle_event",
+            "kind": "command",
+            "module": "DelivestWeb.Staff.ProductLive.Operations",
+            "path": "lib/delivest_web/live/staff/product_live/operations.ex",
+            "target": "Delivest.Net.apply_product_operations/3"
+          },
+          "max_total": 1,
+          "evidence": "Net.apply_product_operations(\n  Identity.fresh_staff(socket.assigns.current_staff),\n  socket.assigns.preview,\n  choices\n)"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "0160e9fbe3e960e2c0684aae5f4660d29c0aed8337b56717d4e3a3386ce0301c",
+            "function": null,
+            "kind": "alias",
+            "module": "DelivestWeb.Staff.ProductLive.Operations",
+            "path": "lib/delivest_web/live/staff/product_live/operations.ex",
+            "target": "Delivest.Net.ProductOperations"
+          },
+          "max_total": 1,
+          "evidence": "alias Delivest.Net.ProductOperations"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "5dec5ff8d200a12ea592f6be2caed9198c98f816d602317d41dc896a08aa7462",
+            "function": null,
+            "kind": "alias",
+            "module": "DelivestWeb.Staff.ProductLive.Operations",
+            "path": "lib/delivest_web/live/staff/product_live/operations.ex",
+            "target": "dynamic:Delivest.{Features, Identity, Net}"
+          },
+          "max_total": 1,
+          "evidence": "alias Delivest.{Features, Identity, Net}"
+        }
+      ]
+    },
+    {
+      "repo": "server",
+      "owner": "Catalog",
+      "reason": "Save the editor snapshot and patch through the Catalog command.",
+      "review": "D04 static review against 9b9b815b. lib/delivest_web/live/staff/product_live/product_form_component.ex only. See docs/ddd/D04.md for denial cases and deferred CI.",
+      "denial": "Reject any change of caller, module, arity, kind, path, target or AST fingerprint and any extra occurrence above the exact bound. Existing signatures cannot grow.",
+      "calls": [
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "33226369c6bd50ac5924d06030e6a1529c12a5243cee85949da1a25f83bc9ba9",
+            "function": "save_event",
+            "kind": "command",
+            "module": "DelivestWeb.Staff.ProductLive.ProductFormComponent",
+            "path": "lib/delivest_web/live/staff/product_live/product_form_component.ex",
+            "target": "Delivest.Net.save_product_editor/4"
+          },
+          "max_total": 1,
+          "evidence": "Net.save_product_editor(staff, branch_id, snapshot, %{\n  attrs: params,\n  modifier_group_ids: socket.assigns.modifier_group_ids,\n  combo_groups: socket.assigns.combo_groups\n})"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1767 @@
+{
+  "stage": "D07",
+  "groups": [
+    {
+      "repo": "server",
+      "owner": "Analytics",
+      "reason": "Expose the same receipt cutoff and transaction-local attribution capture.",
+      "review": "D07 static review against 0c20cf2b. lib/delivest/analytics.ex only. See docs/ddd/D07.md.",
+      "denial": "Reject duplicate, moved, nested or altered calls. Only Checkout.Transaction may compose Orders.Create operations.",
+      "calls": [
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "f39f58c011b6806278de4677163b2eb21b0ca1a1e24fe10709e00072ac49a2a7",
+            "function": null,
+            "kind": "delegation",
+            "module": "Delivest.Analytics",
+            "path": "lib/delivest/analytics.ex",
+            "target": "Delivest.Analytics.OrderReceipts.checkout_receipts_cutoff/0"
+          },
+          "max_total": 1,
+          "evidence": "defdelegate checkout_receipts_cutoff(), to: Delivest.Analytics.OrderReceipts, as: :cutoff"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "8e1d1f0a055ec13d91210ad1314d10d7f1c8fabc668228633a2fd16c005fbea7",
+            "function": null,
+            "kind": "delegation",
+            "module": "Delivest.Analytics",
+            "path": "lib/delivest/analytics.ex",
+            "target": "Delivest.Analytics.OrderReceipts.capture_checkout_receipts/3"
+          },
+          "max_total": 1,
+          "evidence": "defdelegate capture_checkout_receipts(order, opts, as_of_at),\n  to: Delivest.Analytics.OrderReceipts,\n  as: :capture"
+        }
+      ]
+    },
+    {
+      "repo": "server",
+      "owner": "Checkout",
+      "reason": "Route public creation directly to Creation with the existing server-derived context and replay policy.",
+      "review": "D07 static review against 0c20cf2b. lib/delivest/oms/checkout.ex only. See docs/ddd/D07.md.",
+      "denial": "Reject duplicate, moved, nested or altered calls. Only Checkout.Transaction may compose Orders.Create operations.",
+      "calls": [
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "0ad08ee4b18635228ade632551d672b82f7a4dfcb2193db0b7ff9f2c882b9450",
+            "function": null,
+            "kind": "alias",
+            "module": "Delivest.Checkout",
+            "path": "lib/delivest/oms/checkout.ex",
+            "target": "dynamic:Delivest.{Delivery, Identity}"
+          },
+          "max_total": 1,
+          "evidence": "alias Delivest.{Delivery, Identity}"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "658304016b840abc83663f1386de8af262db8fac704abed95336c3e93396a509",
+            "function": null,
+            "kind": "alias",
+            "module": "Delivest.Checkout",
+            "path": "lib/delivest/oms/checkout.ex",
+            "target": "Delivest.Checkout.Creation"
+          },
+          "max_total": 1,
+          "evidence": "alias Delivest.Checkout.Creation"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "d0e8d6b3f1481c2fcf205dc9a984f29a18a71a47da99a482feda0b9f4faaa938",
+            "function": "create_order",
+            "kind": "imported_call",
+            "module": "Delivest.Checkout",
+            "path": "lib/delivest/oms/checkout.ex",
+            "target": "if/2"
+          },
+          "max_total": 1,
+          "evidence": "if key do\n  with :ok <- ensure_keyed_session(client, session_id),\n       {:ok, branch_id} <- cast_branch_id(attrs[\"branch_id\"]) do\n    owner = idempotency_owner(client && client.id, session_id)\n    idempotency = %{owner: owner, key: key, fi"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "4f642c744d055828992d5cf5007fecb7819c3e7f47d31539d1023a867d907a18",
+            "function": "create_order",
+            "kind": "command",
+            "module": "Delivest.Checkout",
+            "path": "lib/delivest/oms/checkout.ex",
+            "target": "Delivest.Checkout.Creation.create_order/2"
+          },
+          "max_total": 1,
+          "evidence": "Creation.create_order(\n  Map.put(attrs, \"branch_id\", branch_id),\n  opts ++ [idempotency: idempotency, preflight: preflight]\n)"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "0cf00b254fba1ee167374bfd4b6faad6ba525cf6dcfea0c8b5b30b6b515582a4",
+            "function": "create_order",
+            "kind": "command",
+            "module": "Delivest.Checkout",
+            "path": "lib/delivest/oms/checkout.ex",
+            "target": "Delivest.Checkout.Creation.create_order/2"
+          },
+          "max_total": 1,
+          "evidence": "Creation.create_order(attrs, opts)"
+        }
+      ]
+    },
+    {
+      "repo": "server",
+      "owner": "Checkout",
+      "reason": "Compose validation, pricing and persistence in the existing lock order. Execute one Multi, retry after certificate verification outside it.",
+      "review": "D07 static review against 0c20cf2b. lib/delivest/oms/checkout/transaction.ex only. See docs/ddd/D07.md.",
+      "denial": "Reject duplicate, moved, nested or altered calls. Only Checkout.Transaction may compose Orders.Create operations.",
+      "calls": [
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "cf81eca6e19c8f44e05e85cfe589cf10d32adc140831d798714247245c7491cf",
+            "function": null,
+            "kind": "alias",
+            "module": "Delivest.Checkout.Transaction",
+            "path": "lib/delivest/oms/checkout/transaction.ex",
+            "target": "dynamic:Delivest.Oms.{Carts, PricingSnapshot}"
+          },
+          "max_total": 1,
+          "evidence": "alias Delivest.Oms.{Carts, PricingSnapshot}"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "1d94548034507e1a4d32dccb44a37bce48c1c86d0a56eb8ec184fcbd317ed47d",
+            "function": null,
+            "kind": "alias",
+            "module": "Delivest.Checkout.Transaction",
+            "path": "lib/delivest/oms/checkout/transaction.ex",
+            "target": "dynamic:Delivest.Oms.Orders.{\n  Attrs,\n  CartGuard,\n  ClientResolver,\n  Create,\n  DeliveryFee,\n  Lines,\n  Notifier,\n  Pricing,\n  StopGuard\n}"
+          },
+          "max_total": 1,
+          "evidence": "alias Delivest.Oms.Orders.{\n  Attrs,\n  CartGuard,\n  ClientResolver,\n  Create,\n  DeliveryFee,\n  Lines,\n  Notifier,\n  Pricing,\n  StopGuard\n}"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "7a2377e1985efad74fd92e85b7e3365a7db7a520f2acb9033c038f57b0fd316a",
+            "function": null,
+            "kind": "alias",
+            "module": "Delivest.Checkout.Transaction",
+            "path": "lib/delivest/oms/checkout/transaction.ex",
+            "target": "dynamic:Delivest.{Analytics, Loyalty, Payments, Promo, Repo, Storefront}"
+          },
+          "max_total": 1,
+          "evidence": "alias Delivest.{Analytics, Loyalty, Payments, Promo, Repo, Storefront}"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "6dabd47c8fd0543e2fec8eafe13c5105ec2c48a123f90b3b8848603bdcd81d82",
+            "function": null,
+            "kind": "alias",
+            "module": "Delivest.Checkout.Transaction",
+            "path": "lib/delivest/oms/checkout/transaction.ex",
+            "target": "Ecto.Multi"
+          },
+          "max_total": 1,
+          "evidence": "alias Ecto.Multi"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "fcb299749842f8aaccd3408abc93b93e7c116d4b3d4d9cacb8cac59029a7fd72",
+            "function": "run",
+            "kind": "sql_dynamic",
+            "module": "Delivest.Checkout.Transaction",
+            "path": "lib/delivest/oms/checkout/transaction.ex",
+            "target": "execute/3"
+          },
+          "max_total": 1,
+          "evidence": "execute(attrs, opts, nil)"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "ad4f89ea5d42b9e9793d2227b85e69d4862dde9a772ab7fab4955bc639218cea",
+            "function": "normalize",
+            "kind": "command",
+            "module": "Delivest.Checkout.Transaction",
+            "path": "lib/delivest/oms/checkout/transaction.ex",
+            "target": "Delivest.Oms.Orders.Attrs.normalize/1"
+          },
+          "max_total": 1,
+          "evidence": "Attrs.normalize(attrs)"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "b801ddb2758fb16f01d2397c7a5c26bfb7e2031d01c64dee7ed42b6566728000",
+            "function": "normalize",
+            "kind": "effect",
+            "module": "Delivest.Checkout.Transaction",
+            "path": "lib/delivest/oms/checkout/transaction.ex",
+            "target": "Elixir.Access.get/2"
+          },
+          "max_total": 1,
+          "evidence": "opts[:online]"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "d6097c2a3a51be86b096aa44efb4f0c21ba418b9affea6ae8b317a1231d85e98",
+            "function": "normalize",
+            "kind": "effect",
+            "module": "Delivest.Checkout.Transaction",
+            "path": "lib/delivest/oms/checkout/transaction.ex",
+            "target": "Map.delete/2"
+          },
+          "max_total": 1,
+          "evidence": "Map.delete(attrs, \"payment_method\")"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "b668b555bacec09e26e0945282af5f94248ab8903f6c619c39f0de2b1f0fa49c",
+            "function": "execute",
+            "kind": "command",
+            "module": "Delivest.Checkout.Transaction",
+            "path": "lib/delivest/oms/checkout/transaction.ex",
+            "target": "Delivest.Repo.transaction/1"
+          },
+          "max_total": 1,
+          "evidence": "Repo.transaction(\n  attrs\n  |> multi(opts, proof)\n)"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "8a6e1b33f955a33eaf7bae658b02fa89a7d285eb24f0aa910d9b778aa010781b",
+            "function": "execute",
+            "kind": "command",
+            "module": "Delivest.Checkout.Transaction",
+            "path": "lib/delivest/oms/checkout/transaction.ex",
+            "target": "Delivest.Oms.Orders.Create.track/2"
+          },
+          "max_total": 1,
+          "evidence": "Create.track(\n  Notifier.publish({:ok, order}, [\n    :order,\n    if(order.awaiting_payment) do\n      :updated\n    else\n      :created\n    end\n  ]),\n  opts\n)"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "5bcadc4251f6be2abde94e30ada1ef79ec5b17686b694baec009ebc02903bb5d",
+            "function": "execute",
+            "kind": "event",
+            "module": "Delivest.Checkout.Transaction",
+            "path": "lib/delivest/oms/checkout/transaction.ex",
+            "target": "Delivest.Oms.Orders.Notifier.publish/2"
+          },
+          "max_total": 1,
+          "evidence": "Notifier.publish({:ok, order}, [\n  :order,\n  if(order.awaiting_payment) do\n    :updated\n  else\n    :created\n  end\n])"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "bd048aecd261c2fac79afd795b6e16aaca1a4c33638d1170d9c5fd9e4e135bb8",
+            "function": "execute",
+            "kind": "dynamic_call",
+            "module": "Delivest.Checkout.Transaction",
+            "path": "lib/delivest/oms/checkout/transaction.ex",
+            "target": "dynamic:order.awaiting_payment/0"
+          },
+          "max_total": 1,
+          "evidence": "order.awaiting_payment"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "8535e87ea8422a6dfabd508048c85a010420989a3b149d8416ca3839fcdf5fb7",
+            "function": "execute",
+            "kind": "command",
+            "module": "Delivest.Checkout.Transaction",
+            "path": "lib/delivest/oms/checkout/transaction.ex",
+            "target": "Delivest.Promo.check_checkout_certificate/1"
+          },
+          "max_total": 1,
+          "evidence": "Promo.check_checkout_certificate(promotion)"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "8dd306c0079e4dce5a64fceb3e60f26f9aa3fa229e2cc349ef88e55460142564",
+            "function": "execute",
+            "kind": "sql_dynamic",
+            "module": "Delivest.Checkout.Transaction",
+            "path": "lib/delivest/oms/checkout/transaction.ex",
+            "target": "execute/3"
+          },
+          "max_total": 1,
+          "evidence": "execute(attrs, opts, verified)"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "b771f73b839eb6ed0122c25c6fbbe5a7722161dabadf81d1ed17c4e9dc43fbde",
+            "function": "execute",
+            "kind": "command",
+            "module": "Delivest.Checkout.Transaction",
+            "path": "lib/delivest/oms/checkout/transaction.ex",
+            "target": "Delivest.Oms.Orders.Create.track/2"
+          },
+          "max_total": 1,
+          "evidence": "Create.track({:error, :certificate, reason}, opts)"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "eb2e4f8545afa61a40e7cc2f42771f5880d4693faf9fb064fddeef7d72d4bca8",
+            "function": "execute",
+            "kind": "command",
+            "module": "Delivest.Checkout.Transaction",
+            "path": "lib/delivest/oms/checkout/transaction.ex",
+            "target": "Delivest.Oms.Orders.Create.track/2"
+          },
+          "max_total": 1,
+          "evidence": "Create.track({:error, step, reason}, opts)"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "57cb6e905e590582e6481ded82dfc90205700456a812cf502969021453af64da",
+            "function": "compose",
+            "kind": "effect",
+            "module": "Delivest.Checkout.Transaction",
+            "path": "lib/delivest/oms/checkout/transaction.ex",
+            "target": "Keyword.get/3"
+          },
+          "max_total": 1,
+          "evidence": "Keyword.get(opts, :update_client, true)"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "9291c67ef772ce4b959daaff29fd73e6c519dab4cd0cfc6a3e32099e1376592d",
+            "function": "compose",
+            "kind": "effect",
+            "module": "Delivest.Checkout.Transaction",
+            "path": "lib/delivest/oms/checkout/transaction.ex",
+            "target": "Keyword.get/3"
+          },
+          "max_total": 1,
+          "evidence": "Keyword.get(opts, :pricing, &Pricing.run/3)"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "a365c92bbf976ceb8f18ea6b0e83136d6e75d4e7405fc4960441ff9ed8347aa8",
+            "function": "compose",
+            "kind": "capture",
+            "module": "Delivest.Checkout.Transaction",
+            "path": "lib/delivest/oms/checkout/transaction.ex",
+            "target": "Delivest.Oms.Orders.Pricing.run/3"
+          },
+          "max_total": 1,
+          "evidence": "&Pricing.run/3"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "d6945a7f92e124ac333098c647147bfcc634f681d2585bab1d41833986b81b81",
+            "function": "compose",
+            "kind": "effect",
+            "module": "Delivest.Checkout.Transaction",
+            "path": "lib/delivest/oms/checkout/transaction.ex",
+            "target": "Elixir.Access.get/2"
+          },
+          "max_total": 1,
+          "evidence": "opts[:idempotency]"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "41e181a14cf41fed5ac0ffa8e5229fb0bb7fc8f7d0de8bdda1a7b12dc23c6ec7",
+            "function": "compose",
+            "kind": "write",
+            "module": "Delivest.Checkout.Transaction",
+            "path": "lib/delivest/oms/checkout/transaction.ex",
+            "target": "Ecto.Multi.run/3"
+          },
+          "max_total": 1,
+          "evidence": "Multi.run(Multi.new(), :idempotency, fn repo, _ ->\n  Create.check_idempotency(repo, attrs, idempotency, opts)\nend)"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "667d3ca3628dd0cc98dc954c0d457ccf85193b40252faae596413c49fdf5b163",
+            "function": "compose",
+            "kind": "command",
+            "module": "Delivest.Checkout.Transaction",
+            "path": "lib/delivest/oms/checkout/transaction.ex",
+            "target": "Delivest.Oms.Orders.Create.check_idempotency/4"
+          },
+          "max_total": 1,
+          "evidence": "Create.check_idempotency(repo, attrs, idempotency, opts)"
+        },
+        {
+          "signature": {
+            "arity": 5,
+            "fingerprint": "6c5ec7b466baa3d6fd16fea0c1e787aa014fdbd747b257d6d9df7fad70e5704d",
+            "function": "validate_cart",
+            "kind": "write",
+            "module": "Delivest.Checkout.Transaction",
+            "path": "lib/delivest/oms/checkout/transaction.ex",
+            "target": "Ecto.Multi.run/3"
+          },
+          "max_total": 1,
+          "evidence": "Multi.run(\n  multi\n  |> Multi.run(:storefront_maintenance, fn repo, _ ->\n    if opts[:public_checkout] do\n      Storefront.ensure_checkout_available(repo, attrs[\"branch_id\"])\n    else\n      {:ok, :not_public}\n    end\n  end)\n  |> Multi.run(:"
+        },
+        {
+          "signature": {
+            "arity": 5,
+            "fingerprint": "4fb080f42a2b4452ecfed6c9fec4a6d1ec7a68be4b9bed22fabe4d60fe3e72e0",
+            "function": "validate_cart",
+            "kind": "write",
+            "module": "Delivest.Checkout.Transaction",
+            "path": "lib/delivest/oms/checkout/transaction.ex",
+            "target": "Ecto.Multi.run/3"
+          },
+          "max_total": 1,
+          "evidence": "Multi.run(\n  multi\n  |> Multi.run(:storefront_maintenance, fn repo, _ ->\n    if opts[:public_checkout] do\n      Storefront.ensure_checkout_available(repo, attrs[\"branch_id\"])\n    else\n      {:ok, :not_public}\n    end\n  end)\n  |> Multi.run(:"
+        },
+        {
+          "signature": {
+            "arity": 5,
+            "fingerprint": "f79a01b9c89904eedc6fdfb496231151ff358f6e271f69711d8d89c6cf458430",
+            "function": "validate_cart",
+            "kind": "write",
+            "module": "Delivest.Checkout.Transaction",
+            "path": "lib/delivest/oms/checkout/transaction.ex",
+            "target": "Ecto.Multi.run/3"
+          },
+          "max_total": 1,
+          "evidence": "Multi.run(\n  multi\n  |> Multi.run(:storefront_maintenance, fn repo, _ ->\n    if opts[:public_checkout] do\n      Storefront.ensure_checkout_available(repo, attrs[\"branch_id\"])\n    else\n      {:ok, :not_public}\n    end\n  end)\n  |> Multi.run(:"
+        },
+        {
+          "signature": {
+            "arity": 5,
+            "fingerprint": "f8f174913ed589d01ee4d59752399e29ab066563ff0c13b93938f9470f833220",
+            "function": "validate_cart",
+            "kind": "write",
+            "module": "Delivest.Checkout.Transaction",
+            "path": "lib/delivest/oms/checkout/transaction.ex",
+            "target": "Ecto.Multi.run/3"
+          },
+          "max_total": 1,
+          "evidence": "Multi.run(\n  multi\n  |> Multi.run(:storefront_maintenance, fn repo, _ ->\n    if opts[:public_checkout] do\n      Storefront.ensure_checkout_available(repo, attrs[\"branch_id\"])\n    else\n      {:ok, :not_public}\n    end\n  end)\n  |> Multi.run(:"
+        },
+        {
+          "signature": {
+            "arity": 5,
+            "fingerprint": "b9f124ef192638fd2bfc2024edb7a273c914639bac17cef960dd81b8af4790eb",
+            "function": "validate_cart",
+            "kind": "write",
+            "module": "Delivest.Checkout.Transaction",
+            "path": "lib/delivest/oms/checkout/transaction.ex",
+            "target": "Ecto.Multi.run/3"
+          },
+          "max_total": 1,
+          "evidence": "Multi.run(\n  multi\n  |> Multi.run(:storefront_maintenance, fn repo, _ ->\n    if opts[:public_checkout] do\n      Storefront.ensure_checkout_available(repo, attrs[\"branch_id\"])\n    else\n      {:ok, :not_public}\n    end\n  end),\n  :client_id,\n "
+        },
+        {
+          "signature": {
+            "arity": 5,
+            "fingerprint": "e6e11c3656a446f30cbb9ac6865081ec3a9ac02dae8eaec7b18399ecc1e283bf",
+            "function": "validate_cart",
+            "kind": "write",
+            "module": "Delivest.Checkout.Transaction",
+            "path": "lib/delivest/oms/checkout/transaction.ex",
+            "target": "Ecto.Multi.run/3"
+          },
+          "max_total": 1,
+          "evidence": "Multi.run(multi, :storefront_maintenance, fn repo, _ ->\n  if opts[:public_checkout] do\n    Storefront.ensure_checkout_available(repo, attrs[\"branch_id\"])\n  else\n    {:ok, :not_public}\n  end\nend)"
+        },
+        {
+          "signature": {
+            "arity": 5,
+            "fingerprint": "0ea1bd334a549c8f21119f7571721b5ae537575c51fbc31f4c9b08c560f7ab31",
+            "function": "validate_cart",
+            "kind": "effect",
+            "module": "Delivest.Checkout.Transaction",
+            "path": "lib/delivest/oms/checkout/transaction.ex",
+            "target": "Elixir.Access.get/2"
+          },
+          "max_total": 1,
+          "evidence": "opts[:public_checkout]"
+        },
+        {
+          "signature": {
+            "arity": 5,
+            "fingerprint": "a39695cd0bf184cdec6534505db73fc2d811bc06970d07f24e924657be43205e",
+            "function": "validate_cart",
+            "kind": "command",
+            "module": "Delivest.Checkout.Transaction",
+            "path": "lib/delivest/oms/checkout/transaction.ex",
+            "target": "Delivest.Storefront.ensure_checkout_available/2"
+          },
+          "max_total": 1,
+          "evidence": "Storefront.ensure_checkout_available(repo, attrs[\"branch_id\"])"
+        },
+        {
+          "signature": {
+            "arity": 5,
+            "fingerprint": "d906c5ad4adb04b7b8bfff93d30741eda1bcdf420fa342b96ea6ff1b7e0001ac",
+            "function": "validate_cart",
+            "kind": "effect",
+            "module": "Delivest.Checkout.Transaction",
+            "path": "lib/delivest/oms/checkout/transaction.ex",
+            "target": "Elixir.Access.get/2"
+          },
+          "max_total": 2,
+          "evidence": "attrs[\"branch_id\"]"
+        },
+        {
+          "signature": {
+            "arity": 5,
+            "fingerprint": "8b2f4ac1556694111e7e5307b98aeb73c9dfccdc0fc4dbc4cd8b65f5726eb28d",
+            "function": "validate_cart",
+            "kind": "command",
+            "module": "Delivest.Checkout.Transaction",
+            "path": "lib/delivest/oms/checkout/transaction.ex",
+            "target": "Delivest.Oms.Orders.ClientResolver.resolve/2"
+          },
+          "max_total": 1,
+          "evidence": "ClientResolver.resolve(attrs, client_opts)"
+        },
+        {
+          "signature": {
+            "arity": 5,
+            "fingerprint": "517795099cf18b7d449733d46fc26f2467f678fe8f8c46281aff390a69c66816",
+            "function": "validate_cart",
+            "kind": "command",
+            "module": "Delivest.Checkout.Transaction",
+            "path": "lib/delivest/oms/checkout/transaction.ex",
+            "target": "Delivest.Oms.Orders.CartGuard.acquire/4"
+          },
+          "max_total": 1,
+          "evidence": "CartGuard.acquire(attrs[\"cart_id\"], attrs[\"branch_id\"], nil, opts)"
+        },
+        {
+          "signature": {
+            "arity": 5,
+            "fingerprint": "75577d2ebfde35beb833e53dbdf6ce7d8c19c538ccb6c4135504c8e2f1e7d195",
+            "function": "validate_cart",
+            "kind": "effect",
+            "module": "Delivest.Checkout.Transaction",
+            "path": "lib/delivest/oms/checkout/transaction.ex",
+            "target": "Elixir.Access.get/2"
+          },
+          "max_total": 1,
+          "evidence": "attrs[\"cart_id\"]"
+        },
+        {
+          "signature": {
+            "arity": 5,
+            "fingerprint": "26e8fcd01ff6fd3815cb0b2d9b6125cb8de0041f3bcf815773bfe7bf51d4743f",
+            "function": "validate_cart",
+            "kind": "command",
+            "module": "Delivest.Checkout.Transaction",
+            "path": "lib/delivest/oms/checkout/transaction.ex",
+            "target": "Delivest.Promo.prepare_checkout_certificate/2"
+          },
+          "max_total": 1,
+          "evidence": "Promo.prepare_checkout_certificate(cart, proof)"
+        },
+        {
+          "signature": {
+            "arity": 5,
+            "fingerprint": "3843c19b7544c498a7f3f6838e455d3f99399a9ad40a659cfe7fd0757f080f04",
+            "function": "validate_cart",
+            "kind": "command",
+            "module": "Delivest.Checkout.Transaction",
+            "path": "lib/delivest/oms/checkout/transaction.ex",
+            "target": "Delivest.Oms.Orders.Create.client_order_lock/4"
+          },
+          "max_total": 1,
+          "evidence": "Create.client_order_lock(repo, cart, id, opts)"
+        },
+        {
+          "signature": {
+            "arity": 4,
+            "fingerprint": "9a69dfea4882798f9577fdb5e6cc078d321351cc87bb51e44c5c362cacfd7e2a",
+            "function": "price_cart",
+            "kind": "write",
+            "module": "Delivest.Checkout.Transaction",
+            "path": "lib/delivest/oms/checkout/transaction.ex",
+            "target": "Ecto.Multi.run/3"
+          },
+          "max_total": 1,
+          "evidence": "Multi.run(\n  multi\n  |> Multi.run(:priced_at, fn _, _ -> {:ok, DateTime.utc_now(:second)} end)\n  |> Multi.run(:pricing, fn _, %{cart: cart, client_id: id, priced_at: now} ->\n    pricing.(\n      cart,\n      attrs\n      |> Map.put(\"source\", K"
+        },
+        {
+          "signature": {
+            "arity": 4,
+            "fingerprint": "ef7a06ba9ee81f9dc4e73de49304f1193df59a44111def1111576b5a9770e70a",
+            "function": "price_cart",
+            "kind": "write",
+            "module": "Delivest.Checkout.Transaction",
+            "path": "lib/delivest/oms/checkout/transaction.ex",
+            "target": "Ecto.Multi.run/3"
+          },
+          "max_total": 1,
+          "evidence": "Multi.run(\n  multi\n  |> Multi.run(:priced_at, fn _, _ -> {:ok, DateTime.utc_now(:second)} end)\n  |> Multi.run(:pricing, fn _, %{cart: cart, client_id: id, priced_at: now} ->\n    pricing.(\n      cart,\n      attrs\n      |> Map.put(\"source\", K"
+        },
+        {
+          "signature": {
+            "arity": 4,
+            "fingerprint": "2eb3b0efb21a9a970522bea8e21f20db9bd40ec2bd09168bb7ff4d18c8c35576",
+            "function": "price_cart",
+            "kind": "write",
+            "module": "Delivest.Checkout.Transaction",
+            "path": "lib/delivest/oms/checkout/transaction.ex",
+            "target": "Ecto.Multi.run/3"
+          },
+          "max_total": 1,
+          "evidence": "Multi.run(\n  multi\n  |> Multi.run(:priced_at, fn _, _ -> {:ok, DateTime.utc_now(:second)} end)\n  |> Multi.run(:pricing, fn _, %{cart: cart, client_id: id, priced_at: now} ->\n    pricing.(\n      cart,\n      attrs\n      |> Map.put(\"source\", K"
+        },
+        {
+          "signature": {
+            "arity": 4,
+            "fingerprint": "f5758c5e4a59b014004c7ddbc327fcc15a1be91def6ab4dbcee37b6b136db53d",
+            "function": "price_cart",
+            "kind": "write",
+            "module": "Delivest.Checkout.Transaction",
+            "path": "lib/delivest/oms/checkout/transaction.ex",
+            "target": "Ecto.Multi.run/3"
+          },
+          "max_total": 1,
+          "evidence": "Multi.run(\n  multi\n  |> Multi.run(:priced_at, fn _, _ -> {:ok, DateTime.utc_now(:second)} end)\n  |> Multi.run(:pricing, fn _, %{cart: cart, client_id: id, priced_at: now} ->\n    pricing.(\n      cart,\n      attrs\n      |> Map.put(\"source\", K"
+        },
+        {
+          "signature": {
+            "arity": 4,
+            "fingerprint": "f4fdc9e551c43ae4e49fec7a5741a052383e31181e4a548eca7bab3150aa6248",
+            "function": "price_cart",
+            "kind": "write",
+            "module": "Delivest.Checkout.Transaction",
+            "path": "lib/delivest/oms/checkout/transaction.ex",
+            "target": "Ecto.Multi.run/3"
+          },
+          "max_total": 1,
+          "evidence": "Multi.run(\n  multi\n  |> Multi.run(:priced_at, fn _, _ -> {:ok, DateTime.utc_now(:second)} end)\n  |> Multi.run(:pricing, fn _, %{cart: cart, client_id: id, priced_at: now} ->\n    pricing.(\n      cart,\n      attrs\n      |> Map.put(\"source\", K"
+        },
+        {
+          "signature": {
+            "arity": 4,
+            "fingerprint": "fd489365040a0d7b4b19b4ce5103788c52b80bbf1d1fb117790ad83ea0fe38c7",
+            "function": "price_cart",
+            "kind": "write",
+            "module": "Delivest.Checkout.Transaction",
+            "path": "lib/delivest/oms/checkout/transaction.ex",
+            "target": "Ecto.Multi.run/3"
+          },
+          "max_total": 1,
+          "evidence": "Multi.run(\n  multi\n  |> Multi.run(:priced_at, fn _, _ -> {:ok, DateTime.utc_now(:second)} end)\n  |> Multi.run(:pricing, fn _, %{cart: cart, client_id: id, priced_at: now} ->\n    pricing.(\n      cart,\n      attrs\n      |> Map.put(\"source\", K"
+        },
+        {
+          "signature": {
+            "arity": 4,
+            "fingerprint": "688242f1f56079a3135352c96d29d83a4e5e414cb1db2db072e4dcfec7f3db06",
+            "function": "price_cart",
+            "kind": "write",
+            "module": "Delivest.Checkout.Transaction",
+            "path": "lib/delivest/oms/checkout/transaction.ex",
+            "target": "Ecto.Multi.run/3"
+          },
+          "max_total": 1,
+          "evidence": "Multi.run(\n  multi\n  |> Multi.run(:priced_at, fn _, _ -> {:ok, DateTime.utc_now(:second)} end)\n  |> Multi.run(:pricing, fn _, %{cart: cart, client_id: id, priced_at: now} ->\n    pricing.(\n      cart,\n      attrs\n      |> Map.put(\"source\", K"
+        },
+        {
+          "signature": {
+            "arity": 4,
+            "fingerprint": "b9e48f47131065b429a15c3eba891a16c667319e1500a24eb1cf0e5565189fe6",
+            "function": "price_cart",
+            "kind": "write",
+            "module": "Delivest.Checkout.Transaction",
+            "path": "lib/delivest/oms/checkout/transaction.ex",
+            "target": "Ecto.Multi.run/3"
+          },
+          "max_total": 1,
+          "evidence": "Multi.run(\n  multi\n  |> Multi.run(:priced_at, fn _, _ -> {:ok, DateTime.utc_now(:second)} end),\n  :pricing,\n  fn _, %{cart: cart, client_id: id, priced_at: now} ->\n    pricing.(\n      cart,\n      attrs\n      |> Map.put(\"source\", Keyword.get"
+        },
+        {
+          "signature": {
+            "arity": 4,
+            "fingerprint": "095d114368358b623bf8d49a3bec5c8ec185bcb1bcaa6d441c6f7eb06982911b",
+            "function": "price_cart",
+            "kind": "write",
+            "module": "Delivest.Checkout.Transaction",
+            "path": "lib/delivest/oms/checkout/transaction.ex",
+            "target": "Ecto.Multi.run/3"
+          },
+          "max_total": 1,
+          "evidence": "Multi.run(multi, :priced_at, fn _, _ -> {:ok, DateTime.utc_now(:second)} end)"
+        },
+        {
+          "signature": {
+            "arity": 4,
+            "fingerprint": "e65abe85ee34f45a1d6012ec6da4d0404eeadcfaf482a000ad4b5c618534422b",
+            "function": "price_cart",
+            "kind": "effect",
+            "module": "Delivest.Checkout.Transaction",
+            "path": "lib/delivest/oms/checkout/transaction.ex",
+            "target": "Map.put/3"
+          },
+          "max_total": 1,
+          "evidence": "Map.put(\n  attrs\n  |> Map.put(\"source\", Keyword.get(opts, :source, \"app\"))\n  |> Map.put(\"_checkout_platform\", Create.checkout_platform(opts))\n  |> Map.put(\"_pricing_now\", now),\n  \"_authenticated_client_id\",\n  Keyword.get(opts, :authenticate"
+        },
+        {
+          "signature": {
+            "arity": 4,
+            "fingerprint": "68dd85ef763e206541e542dde7c7e38d2de91389ab80486bd8dfc6275a130d84",
+            "function": "price_cart",
+            "kind": "effect",
+            "module": "Delivest.Checkout.Transaction",
+            "path": "lib/delivest/oms/checkout/transaction.ex",
+            "target": "Map.put/3"
+          },
+          "max_total": 1,
+          "evidence": "Map.put(\n  attrs\n  |> Map.put(\"source\", Keyword.get(opts, :source, \"app\"))\n  |> Map.put(\"_checkout_platform\", Create.checkout_platform(opts)),\n  \"_pricing_now\",\n  now\n)"
+        },
+        {
+          "signature": {
+            "arity": 4,
+            "fingerprint": "152a529e31317f7869144d1e6d47e5cffcccafafa8ee14ce5afcfce1b71e0d1d",
+            "function": "price_cart",
+            "kind": "effect",
+            "module": "Delivest.Checkout.Transaction",
+            "path": "lib/delivest/oms/checkout/transaction.ex",
+            "target": "Map.put/3"
+          },
+          "max_total": 1,
+          "evidence": "Map.put(\n  attrs\n  |> Map.put(\"source\", Keyword.get(opts, :source, \"app\")),\n  \"_checkout_platform\",\n  Create.checkout_platform(opts)\n)"
+        },
+        {
+          "signature": {
+            "arity": 4,
+            "fingerprint": "23a259da6fa4876da8485ca319708abc0d101ca1b0b7b1b333f30c221b2d560f",
+            "function": "price_cart",
+            "kind": "effect",
+            "module": "Delivest.Checkout.Transaction",
+            "path": "lib/delivest/oms/checkout/transaction.ex",
+            "target": "Map.put/3"
+          },
+          "max_total": 1,
+          "evidence": "Map.put(attrs, \"source\", Keyword.get(opts, :source, \"app\"))"
+        },
+        {
+          "signature": {
+            "arity": 4,
+            "fingerprint": "775131dd9e6ee157a6cfb713846cd04eef72abb434a52c6fed04fbadc0657cce",
+            "function": "price_cart",
+            "kind": "effect",
+            "module": "Delivest.Checkout.Transaction",
+            "path": "lib/delivest/oms/checkout/transaction.ex",
+            "target": "Keyword.get/3"
+          },
+          "max_total": 1,
+          "evidence": "Keyword.get(opts, :source, \"app\")"
+        },
+        {
+          "signature": {
+            "arity": 4,
+            "fingerprint": "adac3ed90f7a9b22de3e52caa7e5940a56ae1252f423642c7aeed1a51970781f",
+            "function": "price_cart",
+            "kind": "command",
+            "module": "Delivest.Checkout.Transaction",
+            "path": "lib/delivest/oms/checkout/transaction.ex",
+            "target": "Delivest.Oms.Orders.Create.checkout_platform/1"
+          },
+          "max_total": 1,
+          "evidence": "Create.checkout_platform(opts)"
+        },
+        {
+          "signature": {
+            "arity": 4,
+            "fingerprint": "21491ad21cdb936ff8abfc9cd69279f9d2817957dcad59db3c07f1f5e327d180",
+            "function": "price_cart",
+            "kind": "effect",
+            "module": "Delivest.Checkout.Transaction",
+            "path": "lib/delivest/oms/checkout/transaction.ex",
+            "target": "Keyword.get/2"
+          },
+          "max_total": 1,
+          "evidence": "Keyword.get(opts, :authenticated_client_id)"
+        },
+        {
+          "signature": {
+            "arity": 4,
+            "fingerprint": "61e66a8a7ea99cf4aaa9e374c242d41de47b8082c7f091f1738f7658a614bdfc",
+            "function": "price_cart",
+            "kind": "command",
+            "module": "Delivest.Checkout.Transaction",
+            "path": "lib/delivest/oms/checkout/transaction.ex",
+            "target": "Delivest.Oms.Orders.StopGuard.check/3"
+          },
+          "max_total": 1,
+          "evidence": "StopGuard.check(cart.branch_id, priced, opts)"
+        },
+        {
+          "signature": {
+            "arity": 4,
+            "fingerprint": "0c141274001f0c9dfa853dfa73e737ec5b53f3b9086f4300473e6d22d8e33f87",
+            "function": "price_cart",
+            "kind": "dynamic_call",
+            "module": "Delivest.Checkout.Transaction",
+            "path": "lib/delivest/oms/checkout/transaction.ex",
+            "target": "dynamic:cart.branch_id/0"
+          },
+          "max_total": 2,
+          "evidence": "cart.branch_id"
+        },
+        {
+          "signature": {
+            "arity": 4,
+            "fingerprint": "572a399dd4b1445b1b9961c8d7e54804339b15256ed165bafb646159f389d2a0",
+            "function": "price_cart",
+            "kind": "command",
+            "module": "Delivest.Checkout.Transaction",
+            "path": "lib/delivest/oms/checkout/transaction.ex",
+            "target": "Delivest.Oms.Orders.DeliveryFee.run_with_quote/4"
+          },
+          "max_total": 1,
+          "evidence": "DeliveryFee.run_with_quote(cart.branch_id, attrs, priced, opts)"
+        },
+        {
+          "signature": {
+            "arity": 4,
+            "fingerprint": "882a62aab3879b383563cde4e8aa25045bc85b10a1fe7b743bc8039c3131ad0b",
+            "function": "price_cart",
+            "kind": "command",
+            "module": "Delivest.Checkout.Transaction",
+            "path": "lib/delivest/oms/checkout/transaction.ex",
+            "target": "Delivest.Oms.Orders.Create.check_timing/3"
+          },
+          "max_total": 1,
+          "evidence": "Create.check_timing(changes, attrs, opts)"
+        },
+        {
+          "signature": {
+            "arity": 4,
+            "fingerprint": "ed1f4e1720738f4b517141fd9f24a91539c43183b20bc79d11a095ccb4dfb7ba",
+            "function": "price_cart",
+            "kind": "effect",
+            "module": "Delivest.Checkout.Transaction",
+            "path": "lib/delivest/oms/checkout/transaction.ex",
+            "target": "Elixir.Access.get/2"
+          },
+          "max_total": 1,
+          "evidence": "opts[:public_guest]"
+        },
+        {
+          "signature": {
+            "arity": 4,
+            "fingerprint": "175497478ec307f7f693ec53b31de7facab59bf70e11e3d436513eedc8beb29b",
+            "function": "price_cart",
+            "kind": "command",
+            "module": "Delivest.Checkout.Transaction",
+            "path": "lib/delivest/oms/checkout/transaction.ex",
+            "target": "Delivest.Oms.PricingSnapshot.guest_owner/1"
+          },
+          "max_total": 1,
+          "evidence": "PricingSnapshot.guest_owner(cart.session_id)"
+        },
+        {
+          "signature": {
+            "arity": 4,
+            "fingerprint": "583a585df03db2495b31b3edf61dc85c3c0219ef5dee489a9d451441e5abd89f",
+            "function": "price_cart",
+            "kind": "dynamic_call",
+            "module": "Delivest.Checkout.Transaction",
+            "path": "lib/delivest/oms/checkout/transaction.ex",
+            "target": "dynamic:cart.session_id/0"
+          },
+          "max_total": 1,
+          "evidence": "cart.session_id"
+        },
+        {
+          "signature": {
+            "arity": 4,
+            "fingerprint": "6281e1d65c84b2c3759ed59e8f78840da711df7f39920d2e762560d17229a068",
+            "function": "price_cart",
+            "kind": "effect",
+            "module": "Delivest.Checkout.Transaction",
+            "path": "lib/delivest/oms/checkout/transaction.ex",
+            "target": "Elixir.Access.get/2"
+          },
+          "max_total": 1,
+          "evidence": "opts[:authenticated_client_id]"
+        },
+        {
+          "signature": {
+            "arity": 4,
+            "fingerprint": "28b18f45d1c93d0f56df301154673286d12065d7fbae520b1c2267b72c75d085",
+            "function": "price_cart",
+            "kind": "command",
+            "module": "Delivest.Checkout.Transaction",
+            "path": "lib/delivest/oms/checkout/transaction.ex",
+            "target": "Delivest.Oms.PricingSnapshot.from_pricing/4"
+          },
+          "max_total": 1,
+          "evidence": "PricingSnapshot.from_pricing(cart, priced, delivery, owner_id: owner, now: now)"
+        },
+        {
+          "signature": {
+            "arity": 4,
+            "fingerprint": "ae4cfd3729b7ceb58c34b1b1df4f577daff37359f3d2e086667210a5da65e0d0",
+            "function": "price_cart",
+            "kind": "command",
+            "module": "Delivest.Checkout.Transaction",
+            "path": "lib/delivest/oms/checkout/transaction.ex",
+            "target": "Delivest.Oms.Orders.Lines.from_pricing/1"
+          },
+          "max_total": 1,
+          "evidence": "Lines.from_pricing(priced)"
+        },
+        {
+          "signature": {
+            "arity": 4,
+            "fingerprint": "b801ddb2758fb16f01d2397c7a5c26bfb7e2031d01c64dee7ed42b6566728000",
+            "function": "price_cart",
+            "kind": "effect",
+            "module": "Delivest.Checkout.Transaction",
+            "path": "lib/delivest/oms/checkout/transaction.ex",
+            "target": "Elixir.Access.get/2"
+          },
+          "max_total": 1,
+          "evidence": "opts[:online]"
+        },
+        {
+          "signature": {
+            "arity": 4,
+            "fingerprint": "fdae823f1d152c4386c9e57f1ea71d9ca794dd5da80bcb2ad4a1c8a74a7fc43b",
+            "function": "price_cart",
+            "kind": "dynamic_call",
+            "module": "Delivest.Checkout.Transaction",
+            "path": "lib/delivest/oms/checkout/transaction.ex",
+            "target": "dynamic:snapshot.total/0"
+          },
+          "max_total": 1,
+          "evidence": "snapshot.total"
+        },
+        {
+          "signature": {
+            "arity": 4,
+            "fingerprint": "c1682f62c44fd84d7fdf22322188d411fb79639988484d08d23968c4b13c320e",
+            "function": "price_cart",
+            "kind": "command",
+            "module": "Delivest.Checkout.Transaction",
+            "path": "lib/delivest/oms/checkout/transaction.ex",
+            "target": "Delivest.Oms.PricingSnapshot.confirm/2"
+          },
+          "max_total": 1,
+          "evidence": "PricingSnapshot.confirm(snapshot, opts[:confirmed_payment_total])"
+        },
+        {
+          "signature": {
+            "arity": 4,
+            "fingerprint": "0301b580025d30387b9910a1649362fa33e4c50ace62601250689980614d542b",
+            "function": "price_cart",
+            "kind": "effect",
+            "module": "Delivest.Checkout.Transaction",
+            "path": "lib/delivest/oms/checkout/transaction.ex",
+            "target": "Elixir.Access.get/2"
+          },
+          "max_total": 1,
+          "evidence": "opts[:confirmed_payment_total]"
+        },
+        {
+          "signature": {
+            "arity": 4,
+            "fingerprint": "113dbea0e44a5244eeb5ca16dcec253dbbf4d60799116649e4baace7c4fd16a1",
+            "function": "persist_order",
+            "kind": "write",
+            "module": "Delivest.Checkout.Transaction",
+            "path": "lib/delivest/oms/checkout/transaction.ex",
+            "target": "Ecto.Multi.run/3"
+          },
+          "max_total": 1,
+          "evidence": "Multi.run(\n  multi\n  |> Multi.run(:number, fn repo, %{cart: cart} -> Create.next_number(repo, cart) end)\n  |> Multi.run(:analytics_cutoff, fn _, _ -> {:ok, Analytics.checkout_receipts_cutoff()} end)\n  |> Create.insert(attrs, opts)\n  |> Mult"
+        },
+        {
+          "signature": {
+            "arity": 4,
+            "fingerprint": "908208ac886d097ccd4dde7596c67b27bfcca229f885b11f97c51d0cf9e9b25c",
+            "function": "persist_order",
+            "kind": "write",
+            "module": "Delivest.Checkout.Transaction",
+            "path": "lib/delivest/oms/checkout/transaction.ex",
+            "target": "Ecto.Multi.run/3"
+          },
+          "max_total": 1,
+          "evidence": "Multi.run(\n  multi\n  |> Multi.run(:number, fn repo, %{cart: cart} -> Create.next_number(repo, cart) end)\n  |> Multi.run(:analytics_cutoff, fn _, _ -> {:ok, Analytics.checkout_receipts_cutoff()} end)\n  |> Create.insert(attrs, opts)\n  |> Mult"
+        },
+        {
+          "signature": {
+            "arity": 4,
+            "fingerprint": "623a7146e2eb94a8c516c23d9683ef65a154c543b6ab5c295eebad89f56aa4a3",
+            "function": "persist_order",
+            "kind": "write",
+            "module": "Delivest.Checkout.Transaction",
+            "path": "lib/delivest/oms/checkout/transaction.ex",
+            "target": "Ecto.Multi.run/3"
+          },
+          "max_total": 1,
+          "evidence": "Multi.run(\n  multi\n  |> Multi.run(:number, fn repo, %{cart: cart} -> Create.next_number(repo, cart) end)\n  |> Multi.run(:analytics_cutoff, fn _, _ -> {:ok, Analytics.checkout_receipts_cutoff()} end)\n  |> Create.insert(attrs, opts)\n  |> Mult"
+        },
+        {
+          "signature": {
+            "arity": 4,
+            "fingerprint": "053251a2f2f942ead9c320cdc77b73495e7ebded9bfa4a34b51773f8b6497d13",
+            "function": "persist_order",
+            "kind": "write",
+            "module": "Delivest.Checkout.Transaction",
+            "path": "lib/delivest/oms/checkout/transaction.ex",
+            "target": "Ecto.Multi.run/3"
+          },
+          "max_total": 1,
+          "evidence": "Multi.run(\n  multi\n  |> Multi.run(:number, fn repo, %{cart: cart} -> Create.next_number(repo, cart) end)\n  |> Multi.run(:analytics_cutoff, fn _, _ -> {:ok, Analytics.checkout_receipts_cutoff()} end)\n  |> Create.insert(attrs, opts)\n  |> Mult"
+        },
+        {
+          "signature": {
+            "arity": 4,
+            "fingerprint": "8aafbe73e9057d1a15865b65906c60bb60b06346d5407960063a26ab94ae080a",
+            "function": "persist_order",
+            "kind": "write",
+            "module": "Delivest.Checkout.Transaction",
+            "path": "lib/delivest/oms/checkout/transaction.ex",
+            "target": "Ecto.Multi.run/3"
+          },
+          "max_total": 1,
+          "evidence": "Multi.run(\n  multi\n  |> Multi.run(:number, fn repo, %{cart: cart} -> Create.next_number(repo, cart) end)\n  |> Multi.run(:analytics_cutoff, fn _, _ -> {:ok, Analytics.checkout_receipts_cutoff()} end)\n  |> Create.insert(attrs, opts)\n  |> Mult"
+        },
+        {
+          "signature": {
+            "arity": 4,
+            "fingerprint": "82108c9f6f2ce9b3c7cb92f29d80d5a9e4457f1943fb87a7a667b16acb62eaf4",
+            "function": "persist_order",
+            "kind": "write",
+            "module": "Delivest.Checkout.Transaction",
+            "path": "lib/delivest/oms/checkout/transaction.ex",
+            "target": "Ecto.Multi.run/3"
+          },
+          "max_total": 1,
+          "evidence": "Multi.run(\n  multi\n  |> Multi.run(:number, fn repo, %{cart: cart} -> Create.next_number(repo, cart) end)\n  |> Multi.run(:analytics_cutoff, fn _, _ -> {:ok, Analytics.checkout_receipts_cutoff()} end)\n  |> Create.insert(attrs, opts)\n  |> Mult"
+        },
+        {
+          "signature": {
+            "arity": 4,
+            "fingerprint": "2f44094eec92a7b3944688bf5ee818f0435ad4ff3c9f742b8a44496ef8891617",
+            "function": "persist_order",
+            "kind": "write",
+            "module": "Delivest.Checkout.Transaction",
+            "path": "lib/delivest/oms/checkout/transaction.ex",
+            "target": "Ecto.Multi.run/3"
+          },
+          "max_total": 1,
+          "evidence": "Multi.run(\n  multi\n  |> Multi.run(:number, fn repo, %{cart: cart} -> Create.next_number(repo, cart) end)\n  |> Multi.run(:analytics_cutoff, fn _, _ -> {:ok, Analytics.checkout_receipts_cutoff()} end)\n  |> Create.insert(attrs, opts)\n  |> Mult"
+        },
+        {
+          "signature": {
+            "arity": 4,
+            "fingerprint": "9c77334b6d73a00c1cdb1c5f427a7317c1d09cd6cf49b239cca8bbd10c55284c",
+            "function": "persist_order",
+            "kind": "write",
+            "module": "Delivest.Checkout.Transaction",
+            "path": "lib/delivest/oms/checkout/transaction.ex",
+            "target": "Ecto.Multi.run/3"
+          },
+          "max_total": 1,
+          "evidence": "Multi.run(\n  multi\n  |> Multi.run(:number, fn repo, %{cart: cart} -> Create.next_number(repo, cart) end)\n  |> Multi.run(:analytics_cutoff, fn _, _ -> {:ok, Analytics.checkout_receipts_cutoff()} end)\n  |> Create.insert(attrs, opts)\n  |> Mult"
+        },
+        {
+          "signature": {
+            "arity": 4,
+            "fingerprint": "31a32037d658edb29b26fbf3c5702d4ed1013b0d72a83c4c20cbce8d3b38771b",
+            "function": "persist_order",
+            "kind": "write",
+            "module": "Delivest.Checkout.Transaction",
+            "path": "lib/delivest/oms/checkout/transaction.ex",
+            "target": "Ecto.Multi.run/3"
+          },
+          "max_total": 1,
+          "evidence": "Multi.run(\n  multi\n  |> Multi.run(:number, fn repo, %{cart: cart} -> Create.next_number(repo, cart) end)\n  |> Multi.run(:analytics_cutoff, fn _, _ -> {:ok, Analytics.checkout_receipts_cutoff()} end)\n  |> Create.insert(attrs, opts),\n  :certi"
+        },
+        {
+          "signature": {
+            "arity": 4,
+            "fingerprint": "9f6b6667968ce27ef284976e753183d35a07ec1c63926c66cd9c3634beb6acc9",
+            "function": "persist_order",
+            "kind": "command",
+            "module": "Delivest.Checkout.Transaction",
+            "path": "lib/delivest/oms/checkout/transaction.ex",
+            "target": "Delivest.Oms.Orders.Create.insert/3"
+          },
+          "max_total": 1,
+          "evidence": "Create.insert(\n  multi\n  |> Multi.run(:number, fn repo, %{cart: cart} -> Create.next_number(repo, cart) end)\n  |> Multi.run(:analytics_cutoff, fn _, _ -> {:ok, Analytics.checkout_receipts_cutoff()} end),\n  attrs,\n  opts\n)"
+        },
+        {
+          "signature": {
+            "arity": 4,
+            "fingerprint": "c5a0c97fbc320fc4627cf86eba48c3273207caa1e7c7b6a613278504d61b3ac5",
+            "function": "persist_order",
+            "kind": "write",
+            "module": "Delivest.Checkout.Transaction",
+            "path": "lib/delivest/oms/checkout/transaction.ex",
+            "target": "Ecto.Multi.run/3"
+          },
+          "max_total": 1,
+          "evidence": "Multi.run(\n  multi\n  |> Multi.run(:number, fn repo, %{cart: cart} -> Create.next_number(repo, cart) end),\n  :analytics_cutoff,\n  fn _, _ -> {:ok, Analytics.checkout_receipts_cutoff()} end\n)"
+        },
+        {
+          "signature": {
+            "arity": 4,
+            "fingerprint": "33a4e142055dbed91eede65065b5e9a4b537a4a8060ede9718306f4aed90bf15",
+            "function": "persist_order",
+            "kind": "write",
+            "module": "Delivest.Checkout.Transaction",
+            "path": "lib/delivest/oms/checkout/transaction.ex",
+            "target": "Ecto.Multi.run/3"
+          },
+          "max_total": 1,
+          "evidence": "Multi.run(multi, :number, fn repo, %{cart: cart} -> Create.next_number(repo, cart) end)"
+        },
+        {
+          "signature": {
+            "arity": 4,
+            "fingerprint": "1fcde3d016899f19c3fc7aee75f997f515091ec71e9f8d88bb880b521e805af5",
+            "function": "persist_order",
+            "kind": "command",
+            "module": "Delivest.Checkout.Transaction",
+            "path": "lib/delivest/oms/checkout/transaction.ex",
+            "target": "Delivest.Oms.Orders.Create.next_number/2"
+          },
+          "max_total": 1,
+          "evidence": "Create.next_number(repo, cart)"
+        },
+        {
+          "signature": {
+            "arity": 4,
+            "fingerprint": "1edbc2df308fdb6aa3bc9d1fdcd0e788cd3c9d7ad7fa6fdd4a0c7926fb2c506f",
+            "function": "persist_order",
+            "kind": "command",
+            "module": "Delivest.Checkout.Transaction",
+            "path": "lib/delivest/oms/checkout/transaction.ex",
+            "target": "Delivest.Analytics.checkout_receipts_cutoff/0"
+          },
+          "max_total": 1,
+          "evidence": "Analytics.checkout_receipts_cutoff()"
+        },
+        {
+          "signature": {
+            "arity": 4,
+            "fingerprint": "889be129e3983ede70eef632f7dd6d575ec590ec5204b0e2e6fcc693a43418f4",
+            "function": "persist_order",
+            "kind": "command",
+            "module": "Delivest.Checkout.Transaction",
+            "path": "lib/delivest/oms/checkout/transaction.ex",
+            "target": "Delivest.Promo.verify_checkout_certificate/2"
+          },
+          "max_total": 1,
+          "evidence": "Promo.verify_checkout_certificate(order, proof)"
+        },
+        {
+          "signature": {
+            "arity": 4,
+            "fingerprint": "4513d1546206374efcf3960a9e27bd9180551c7f2374ec168431e55dde051781",
+            "function": "persist_order",
+            "kind": "command",
+            "module": "Delivest.Checkout.Transaction",
+            "path": "lib/delivest/oms/checkout/transaction.ex",
+            "target": "Delivest.Analytics.capture_checkout_receipts/3"
+          },
+          "max_total": 1,
+          "evidence": "Analytics.capture_checkout_receipts(order, opts, as_of_at)"
+        },
+        {
+          "signature": {
+            "arity": 4,
+            "fingerprint": "73f6e9edde32be4b347b159074d84c1d6a4dbbc51534942bcd2dc75e80dab54d",
+            "function": "persist_order",
+            "kind": "command",
+            "module": "Delivest.Checkout.Transaction",
+            "path": "lib/delivest/oms/checkout/transaction.ex",
+            "target": "Delivest.Loyalty.spend/1"
+          },
+          "max_total": 1,
+          "evidence": "Loyalty.spend(order)"
+        },
+        {
+          "signature": {
+            "arity": 4,
+            "fingerprint": "f414af41e301bea317fdbf495cac3c8d6d8f08171d6c6f8586b7c44a4808e3fe",
+            "function": "persist_order",
+            "kind": "command",
+            "module": "Delivest.Checkout.Transaction",
+            "path": "lib/delivest/oms/checkout/transaction.ex",
+            "target": "Delivest.Payments.open/3"
+          },
+          "max_total": 1,
+          "evidence": "Payments.open(repo, order,\n  paid_online: opts[:paid_online],\n  cash_given: cash_given(attrs),\n  payment_context: opts[:payment_context]\n)"
+        },
+        {
+          "signature": {
+            "arity": 4,
+            "fingerprint": "dc53c1f92190ebacb7190380fbc2192044455c54e4272702becdb10668656abf",
+            "function": "persist_order",
+            "kind": "effect",
+            "module": "Delivest.Checkout.Transaction",
+            "path": "lib/delivest/oms/checkout/transaction.ex",
+            "target": "Elixir.Access.get/2"
+          },
+          "max_total": 1,
+          "evidence": "opts[:paid_online]"
+        },
+        {
+          "signature": {
+            "arity": 4,
+            "fingerprint": "19b6632fbb4b7b30de78ec295abe207d73827432e572cb6bb00d975453ff33dc",
+            "function": "persist_order",
+            "kind": "effect",
+            "module": "Delivest.Checkout.Transaction",
+            "path": "lib/delivest/oms/checkout/transaction.ex",
+            "target": "Elixir.Access.get/2"
+          },
+          "max_total": 1,
+          "evidence": "opts[:payment_context]"
+        },
+        {
+          "signature": {
+            "arity": 4,
+            "fingerprint": "f5512460c8c947f9f487256f888458b3fac97205488dd536648ce14979a8c081",
+            "function": "persist_order",
+            "kind": "effect",
+            "module": "Delivest.Checkout.Transaction",
+            "path": "lib/delivest/oms/checkout/transaction.ex",
+            "target": "Elixir.Access.get/2"
+          },
+          "max_total": 1,
+          "evidence": "opts[:collect]"
+        },
+        {
+          "signature": {
+            "arity": 4,
+            "fingerprint": "8c2d91925b038365791bc0df36816ae8fc5f259953abf804abcb70a2cb782a4e",
+            "function": "persist_order",
+            "kind": "command",
+            "module": "Delivest.Checkout.Transaction",
+            "path": "lib/delivest/oms/checkout/transaction.ex",
+            "target": "Delivest.Oms.Orders.Create.created/3"
+          },
+          "max_total": 1,
+          "evidence": "Create.created(\n  repo,\n  order,\n  opts[:actor] ||\n    if(opts[:channel]) do\n      :channel\n    end\n)"
+        },
+        {
+          "signature": {
+            "arity": 4,
+            "fingerprint": "917da0737631130e2591c1cf3246e9eb36a80a047d1b40b3410c978f01eff167",
+            "function": "persist_order",
+            "kind": "effect",
+            "module": "Delivest.Checkout.Transaction",
+            "path": "lib/delivest/oms/checkout/transaction.ex",
+            "target": "Elixir.Access.get/2"
+          },
+          "max_total": 1,
+          "evidence": "opts[:actor]"
+        },
+        {
+          "signature": {
+            "arity": 4,
+            "fingerprint": "3edd7b6a1e2109029274046315907f1fa26f8c3fc228d63dd833bed448f04870",
+            "function": "persist_order",
+            "kind": "effect",
+            "module": "Delivest.Checkout.Transaction",
+            "path": "lib/delivest/oms/checkout/transaction.ex",
+            "target": "Elixir.Access.get/2"
+          },
+          "max_total": 1,
+          "evidence": "opts[:channel]"
+        },
+        {
+          "signature": {
+            "arity": 4,
+            "fingerprint": "3a8b4040386f2c860a723616ae0be80fcd0fc52c554fba89a3e09d9563b9ba92",
+            "function": "persist_order",
+            "kind": "command",
+            "module": "Delivest.Checkout.Transaction",
+            "path": "lib/delivest/oms/checkout/transaction.ex",
+            "target": "Delivest.Oms.Orders.Create.advance/3"
+          },
+          "max_total": 1,
+          "evidence": "Create.advance(repo, order, opts[:advance])"
+        },
+        {
+          "signature": {
+            "arity": 4,
+            "fingerprint": "c7c1d7e0bf0c936eeee0448d469541a035398b0315fa391f6fbea58a471b4fab",
+            "function": "persist_order",
+            "kind": "effect",
+            "module": "Delivest.Checkout.Transaction",
+            "path": "lib/delivest/oms/checkout/transaction.ex",
+            "target": "Elixir.Access.get/2"
+          },
+          "max_total": 1,
+          "evidence": "opts[:advance]"
+        },
+        {
+          "signature": {
+            "arity": 4,
+            "fingerprint": "3e1cb4d55009aaaa6a4e6ecc483e347dc138a4572930e56a17177d03580b4e25",
+            "function": "persist_order",
+            "kind": "command",
+            "module": "Delivest.Checkout.Transaction",
+            "path": "lib/delivest/oms/checkout/transaction.ex",
+            "target": "Delivest.Promo.redeem/2"
+          },
+          "max_total": 1,
+          "evidence": "Promo.redeem(order, priced)"
+        },
+        {
+          "signature": {
+            "arity": 4,
+            "fingerprint": "3189b1e62e7ea614b28a535c6d890d5bd245fd6b786353d5e30279c8b9361596",
+            "function": "persist_order",
+            "kind": "command",
+            "module": "Delivest.Checkout.Transaction",
+            "path": "lib/delivest/oms/checkout/transaction.ex",
+            "target": "Delivest.Oms.Carts.detach_after_checkout/1"
+          },
+          "max_total": 1,
+          "evidence": "Carts.detach_after_checkout(cart)"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "3edd7b6a1e2109029274046315907f1fa26f8c3fc228d63dd833bed448f04870",
+            "function": "fulfillment",
+            "kind": "effect",
+            "module": "Delivest.Checkout.Transaction",
+            "path": "lib/delivest/oms/checkout/transaction.ex",
+            "target": "Elixir.Access.get/2"
+          },
+          "max_total": 1,
+          "evidence": "opts[:channel]"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "e34d66ddea4d0b5548011f7f87f08362084677a364479cfc829339eef08ec518",
+            "function": "fulfillment",
+            "kind": "effect",
+            "module": "Delivest.Checkout.Transaction",
+            "path": "lib/delivest/oms/checkout/transaction.ex",
+            "target": "Elixir.Access.get/2"
+          },
+          "max_total": 1,
+          "evidence": "opts[:crm]"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "f4da2db7db9e2413d81b68ea0995e7362fbbb8a6ce6ff7ee7e6f596fc176aba4",
+            "function": "fulfillment",
+            "kind": "command",
+            "module": "Delivest.Checkout.Transaction",
+            "path": "lib/delivest/oms/checkout/transaction.ex",
+            "target": "Delivest.Fulfillment.check/2"
+          },
+          "max_total": 1,
+          "evidence": "Delivest.Fulfillment.check(cart.branch_id, attrs[\"fulfillment_type\"] || \"dine_in\")"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "0c141274001f0c9dfa853dfa73e737ec5b53f3b9086f4300473e6d22d8e33f87",
+            "function": "fulfillment",
+            "kind": "dynamic_call",
+            "module": "Delivest.Checkout.Transaction",
+            "path": "lib/delivest/oms/checkout/transaction.ex",
+            "target": "dynamic:cart.branch_id/0"
+          },
+          "max_total": 1,
+          "evidence": "cart.branch_id"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "f7617f3c5192686982841f6d0f525fe9cdab106ae85436c5f0300f72266557f5",
+            "function": "fulfillment",
+            "kind": "effect",
+            "module": "Delivest.Checkout.Transaction",
+            "path": "lib/delivest/oms/checkout/transaction.ex",
+            "target": "Elixir.Access.get/2"
+          },
+          "max_total": 1,
+          "evidence": "attrs[\"fulfillment_type\"]"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "d61dbba72c27f5bead2056713b035aba0cffcd1c4924a972eaf285e495367f12",
+            "function": "collect",
+            "kind": "command",
+            "module": "Delivest.Checkout.Transaction",
+            "path": "lib/delivest/oms/checkout/transaction.ex",
+            "target": "Delivest.Payments.collect/3"
+          },
+          "max_total": 1,
+          "evidence": "Payments.collect(repo, order, by)"
+        }
+      ]
+    },
+    {
+      "repo": "server",
+      "owner": "Checkout",
+      "reason": "Choose local or prepared CRM path before executing the same transaction.",
+      "review": "D07 static review against 0c20cf2b. lib/delivest/oms/order_service.ex only. See docs/ddd/D07.md.",
+      "denial": "Reject duplicate, moved, nested or altered calls. Only Checkout.Transaction may compose Orders.Create operations.",
+      "calls": [
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "be65467eb66657381cd1cd00a3cc179ebc30083f6557977150572c59a5831540",
+            "function": null,
+            "kind": "alias",
+            "module": "Delivest.Checkout.Creation",
+            "path": "lib/delivest/oms/order_service.ex",
+            "target": "Delivest.Checkout.Transaction"
+          },
+          "max_total": 1,
+          "evidence": "alias Delivest.Checkout.Transaction"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "e57edcad67df281681b8bcb9154804fb944e3e278cf6d45f789d23230ae7a525",
+            "function": "create_order",
+            "kind": "command",
+            "module": "Delivest.Checkout.Creation",
+            "path": "lib/delivest/oms/order_service.ex",
+            "target": "Delivest.Checkout.Transaction.run/2"
+          },
+          "max_total": 1,
+          "evidence": "Transaction.run(attrs, auto_accept_staff_order(opts))"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "7961ad5038fab3d1e22637d2910379844bf532b033663b9dfae8ed38225e6087",
+            "function": "create_order",
+            "kind": "command",
+            "module": "Delivest.Checkout.Creation",
+            "path": "lib/delivest/oms/order_service.ex",
+            "target": "Delivest.Checkout.Transaction.run/2"
+          },
+          "max_total": 1,
+          "evidence": "Transaction.run(prepared_attrs, Keyword.put(opts, :crm, crm))"
+        }
+      ]
+    },
+    {
+      "repo": "server",
+      "owner": "Orders",
+      "reason": "Preserve the prepared order delegate without a second transaction.",
+      "review": "D07 static review against 0c20cf2b. lib/delivest/oms/orders.ex only. See docs/ddd/D07.md.",
+      "denial": "Reject duplicate, moved, nested or altered calls. Only Checkout.Transaction may compose Orders.Create operations.",
+      "calls": [
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "2256a4d8deafb47ba6f4f0bd1440950ebefec3808981f70b3256b1b5163def0d",
+            "function": null,
+            "kind": "alias",
+            "module": "Delivest.Oms.Orders",
+            "path": "lib/delivest/oms/orders.ex",
+            "target": "dynamic:Delivest.Oms.Orders.{DraftCart, Filter, Notifier, StatusChange, Update}"
+          },
+          "max_total": 1,
+          "evidence": "alias Delivest.Oms.Orders.{DraftCart, Filter, Notifier, StatusChange, Update}"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "be65467eb66657381cd1cd00a3cc179ebc30083f6557977150572c59a5831540",
+            "function": null,
+            "kind": "alias",
+            "module": "Delivest.Oms.Orders",
+            "path": "lib/delivest/oms/orders.ex",
+            "target": "Delivest.Checkout.Transaction"
+          },
+          "max_total": 1,
+          "evidence": "alias Delivest.Checkout.Transaction"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "b6020639691b0385bb25ea0b87e1c4b5e030027ba345320cf0b50d96e2ac5851",
+            "function": null,
+            "kind": "delegation",
+            "module": "Delivest.Oms.Orders",
+            "path": "lib/delivest/oms/orders.ex",
+            "target": "Delivest.Checkout.Transaction.create_order/2"
+          },
+          "max_total": 1,
+          "evidence": "defdelegate create_order(attrs, opts \\\\ []), to: Transaction, as: :run"
+        }
+      ]
+    },
+    {
+      "repo": "server",
+      "owner": "Orders",
+      "reason": "Own serialization, number allocation, order insertion, event and status rules under Checkout.",
+      "review": "D07 static review against 0c20cf2b. lib/delivest/oms/orders/create.ex only. See docs/ddd/D07.md.",
+      "denial": "Reject duplicate, moved, nested or altered calls. Only Checkout.Transaction may compose Orders.Create operations.",
+      "calls": [
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "90ffe626a776d58ed519afbbc1b5ad215187a2efad42a1a8d3258e70dd21fd5f",
+            "function": null,
+            "kind": "alias",
+            "module": "Delivest.Oms.Orders.Create",
+            "path": "lib/delivest/oms/orders/create.ex",
+            "target": "dynamic:Delivest.Oms.{Order, OrderEvents}"
+          },
+          "max_total": 1,
+          "evidence": "alias Delivest.Oms.{Order, OrderEvents}"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "e71caed840e412ff47fff255c1a87a5a25a308bed1213267189bdc614f3347e6",
+            "function": null,
+            "kind": "alias",
+            "module": "Delivest.Oms.Orders.Create",
+            "path": "lib/delivest/oms/orders/create.ex",
+            "target": "dynamic:Delivest.Oms.Orders.{Assembler, ScheduleGuard, StatusChange}"
+          },
+          "max_total": 1,
+          "evidence": "alias Delivest.Oms.Orders.{Assembler, ScheduleGuard, StatusChange}"
+        },
+        {
+          "signature": {
+            "arity": 4,
+            "fingerprint": "5b2e7fa42676f7c59797c86c9667230c4fab8521d40ce4659e89ce4aab19ee05",
+            "function": "client_order_lock",
+            "kind": "imported_call",
+            "module": "Delivest.Oms.Orders.Create",
+            "path": "lib/delivest/oms/orders/create.ex",
+            "target": "if/2"
+          },
+          "max_total": 1,
+          "evidence": "if id && Keyword.get(opts, :source, \"app\") == \"app\" do\n  Ecto.Adapters.SQL.query!(\n    repo,\n    \"SELECT pg_advisory_xact_lock(hashtextextended($1, 0))\",\n    [\"first-order:#{cart.branch_id}:#{id}\"]\n  )\nend"
+        },
+        {
+          "signature": {
+            "arity": 4,
+            "fingerprint": "526c8696cb4bba9f34435082ff642251270fa9cbd51e8f707376b36f9b52f1b2",
+            "function": "client_order_lock",
+            "kind": "imported_call",
+            "module": "Delivest.Oms.Orders.Create",
+            "path": "lib/delivest/oms/orders/create.ex",
+            "target": "&&/2"
+          },
+          "max_total": 1,
+          "evidence": "id && Keyword.get(opts, :source, \"app\") == \"app\""
+        },
+        {
+          "signature": {
+            "arity": 4,
+            "fingerprint": "775131dd9e6ee157a6cfb713846cd04eef72abb434a52c6fed04fbadc0657cce",
+            "function": "client_order_lock",
+            "kind": "effect",
+            "module": "Delivest.Oms.Orders.Create",
+            "path": "lib/delivest/oms/orders/create.ex",
+            "target": "Keyword.get/3"
+          },
+          "max_total": 1,
+          "evidence": "Keyword.get(opts, :source, \"app\")"
+        },
+        {
+          "signature": {
+            "arity": 4,
+            "fingerprint": "a13569d3c976a1f56c846106e52c1a26adbad9c2c2f6c6034cd5f1fedba67e60",
+            "function": "client_order_lock",
+            "kind": "sql_read",
+            "module": "Delivest.Oms.Orders.Create",
+            "path": "lib/delivest/oms/orders/create.ex",
+            "target": "Ecto.Adapters.SQL.query!/3"
+          },
+          "max_total": 1,
+          "evidence": "Ecto.Adapters.SQL.query!(\n  repo,\n  \"SELECT pg_advisory_xact_lock(hashtextextended($1, 0))\",\n  [\"first-order:#{cart.branch_id}:#{id}\"]\n)"
+        },
+        {
+          "signature": {
+            "arity": 4,
+            "fingerprint": "0c141274001f0c9dfa853dfa73e737ec5b53f3b9086f4300473e6d22d8e33f87",
+            "function": "client_order_lock",
+            "kind": "dynamic_call",
+            "module": "Delivest.Oms.Orders.Create",
+            "path": "lib/delivest/oms/orders/create.ex",
+            "target": "dynamic:cart.branch_id/0"
+          },
+          "max_total": 1,
+          "evidence": "cart.branch_id"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "cfdb8be65754f814538738d2bf714830f66c391b565cda23d46348935887359a",
+            "function": "next_number",
+            "kind": "command",
+            "module": "Delivest.Oms.Orders.Create",
+            "path": "lib/delivest/oms/orders/create.ex",
+            "target": "Delivest.Oms.Order.OrderNumber.next/2"
+          },
+          "max_total": 1,
+          "evidence": "OrderNumber.next(repo, cart.branch_id)"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "0c141274001f0c9dfa853dfa73e737ec5b53f3b9086f4300473e6d22d8e33f87",
+            "function": "next_number",
+            "kind": "dynamic_call",
+            "module": "Delivest.Oms.Orders.Create",
+            "path": "lib/delivest/oms/orders/create.ex",
+            "target": "dynamic:cart.branch_id/0"
+          },
+          "max_total": 1,
+          "evidence": "cart.branch_id"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "5a1100bff14508b26e772d7369121886b8ccf208082df62ca4cc04db39d6d467",
+            "function": "insert",
+            "kind": "write",
+            "module": "Delivest.Oms.Orders.Create",
+            "path": "lib/delivest/oms/orders/create.ex",
+            "target": "Ecto.Multi.insert/3"
+          },
+          "max_total": 1,
+          "evidence": "Multi.insert(multi, :order, &build(attrs, &1, opts))"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "49240fbbcb0d9c701a65c69ed5ea7253a2a28e01096dba3033cd8daef9056d3b",
+            "function": "insert",
+            "kind": "imported_call",
+            "module": "Delivest.Oms.Orders.Create",
+            "path": "lib/delivest/oms/orders/create.ex",
+            "target": "build/3"
+          },
+          "max_total": 1,
+          "evidence": "build(attrs, &1, opts)"
+        }
+      ]
+    },
+    {
+      "repo": "server",
+      "owner": "Promo",
+      "reason": "Separate proof preparation and final local verification from the external check after rollback.",
+      "review": "D07 static review against 0c20cf2b. lib/delivest/promo.ex only. See docs/ddd/D07.md.",
+      "denial": "Reject duplicate, moved, nested or altered calls. Only Checkout.Transaction may compose Orders.Create operations.",
+      "calls": [
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "11fbbbd6e5b5f1c65a3ad048a3ef8d39c9faf01716587749e54495bd1de79250",
+            "function": null,
+            "kind": "delegation",
+            "module": "Delivest.Promo",
+            "path": "lib/delivest/promo.ex",
+            "target": "Delivest.Promo.CertificateReward.prepare_checkout_certificate/2"
+          },
+          "max_total": 1,
+          "evidence": "defdelegate prepare_checkout_certificate(cart, proof),\n  to: Delivest.Promo.CertificateReward,\n  as: :prepare"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "467ef7bddd2c6aa8a4d5148e17088453b6bf10d8ac47b9f5c66444e0457e9cee",
+            "function": null,
+            "kind": "delegation",
+            "module": "Delivest.Promo",
+            "path": "lib/delivest/promo.ex",
+            "target": "Delivest.Promo.CertificateReward.check_checkout_certificate/1"
+          },
+          "max_total": 1,
+          "evidence": "defdelegate check_checkout_certificate(promotion),\n  to: Delivest.Promo.CertificateReward,\n  as: :check_promotion"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "e8f2cd3e3dc180a6ca0fee34e78843403d75c4bae05c5ccdedd14c015af0f88b",
+            "function": null,
+            "kind": "delegation",
+            "module": "Delivest.Promo",
+            "path": "lib/delivest/promo.ex",
+            "target": "Delivest.Promo.CertificateReward.verify_checkout_certificate/2"
+          },
+          "max_total": 1,
+          "evidence": "defdelegate verify_checkout_certificate(order, proof),\n  to: Delivest.Promo.CertificateReward,\n  as: :verify_order"
+        }
+      ]
+    },
+    {
+      "repo": "server",
+      "owner": "Storefront",
+      "reason": "Check maintenance using the checkout repository and branch in the Multi.",
+      "review": "D07 static review against 0c20cf2b. lib/delivest/storefront.ex only. See docs/ddd/D07.md.",
+      "denial": "Reject duplicate, moved, nested or altered calls. Only Checkout.Transaction may compose Orders.Create operations.",
+      "calls": [
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "0f42887776737b6ad2be29eebd7d34ecd5c19aa3abd3168d54ebeda4eae5c285",
+            "function": null,
+            "kind": "imported_call",
+            "module": "Delivest.Storefront",
+            "path": "lib/delivest/storefront.ex",
+            "target": "@/1"
+          },
+          "max_total": 1,
+          "evidence": "@doc \"Transaction scoped availability check for public checkout.\""
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "4b5aa3b1bd9a3dac91278f7897c46ce6831cae9fd372fd517fc7aca89915e5fe",
+            "function": null,
+            "kind": "imported_call",
+            "module": "Delivest.Storefront",
+            "path": "lib/delivest/storefront.ex",
+            "target": "doc/1"
+          },
+          "max_total": 1,
+          "evidence": "doc(\"Transaction scoped availability check for public checkout.\")"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "cb1b27e5a58480f4fe157bafc807b8f39810c673f69b3bf6f4fb6f33de337b0b",
+            "function": null,
+            "kind": "delegation",
+            "module": "Delivest.Storefront",
+            "path": "lib/delivest/storefront.ex",
+            "target": "Delivest.Storefront.Maintenance.ensure_checkout_available/2"
+          },
+          "max_total": 1,
+          "evidence": "defdelegate ensure_checkout_available(repo, branch_id),\n  to: Delivest.Storefront.Maintenance,\n  as: :ensure_available"
+        }
+      ]
+    }
+  ]
+}

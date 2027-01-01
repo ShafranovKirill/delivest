@@ -55,6 +55,28 @@ jobs:
           submodules: recursive
       - name: Build server image with only the assembly context
         run: docker build --file Dockerfile.server --tag delivest-server:relix-check .
+  mobile-contract:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+          fetch-depth: 0
+      - name: Fetch pinned Android checkout fixture
+        uses: actions/checkout@v4
+        with:
+          repository: ShafranovKirill/delivest-mobile
+          ref: 2e954c30234f4767223d11e592835eb3349e9082
+          path: .mobile-contract
+          sparse-checkout: contracts
+          persist-credentials: false
+          token: ${{ secrets.MOBILE_READ_TOKEN || github.token }}
+      - name: Compare checkout v1 at assembly gitlinks and pinned Android revision
+        run: |
+          for repo in client server; do
+            test "$(git rev-parse "HEAD:$repo")" = "$(git -C "$repo" rev-parse HEAD)"
+          done
+          node contracts/check-sync.mjs .mobile-contract/contracts/checkout-v1.json
   server-contract:
     runs-on: ubuntu-24.04
     services:
@@ -80,12 +102,28 @@ jobs:
         working-directory: server
         run: |
           MIX_ENV=dev mix compile --force --warnings-as-errors
+          python3 scripts/athena_graph.py --report > "$RUNNER_TEMP/athena-server-graph.json"
+          MIX_ENV=dev mix xref graph --format dot --no-compile --output "$RUNNER_TEMP/athena-server-xref.dot"
           python3 scripts/athena_graph.py --selftest
           python3 scripts/athena_graph.py --check
+      - name: Upload Athena server graph report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: athena-server-graph-report
+          path: ${{ runner.temp }}/athena-server-graph.json
+          if-no-files-found: warn
+      - name: Upload raw server xref graph
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: athena-server-xref-dot
+          path: ${{ runner.temp }}/athena-server-xref.dot
+          if-no-files-found: warn
       - name: Reject restored Athena graph exceptions
-        if: github.event_name == 'pull_request'
+        if: github.event_name == 'pull_request' || (github.event_name == 'push' && github.ref == 'refs/heads/develop')
         env:
-          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
         run: |
           python3 scripts/athena_ratchet.py --selftest
           python3 scripts/athena_ratchet.py
@@ -97,6 +135,24 @@ jobs:
         working-directory: server
         env:
           MIX_ENV: test
+      - name: Inventory DDD table ownership
+        env:
+          PGHOST: localhost
+          PGPORT: '5432'
+          PGUSER: postgres
+          PGPASSWORD: postgres
+          PGDATABASE: delivest_test
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y postgresql-client
+          python3 scripts/ddd_inventory.py --manifest docs/ddd/owners.json --output "$RUNNER_TEMP/ddd-inventory"
+      - name: Upload DDD ownership inventory
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ddd-ownership-inventory
+          path: ${{ runner.temp }}/ddd-inventory/
+          if-no-files-found: warn
       - name: Check entity relation audit against corrupt and valid fixtures
         env:
           PGHOST: localhost
@@ -105,8 +161,6 @@ jobs:
           PGPASSWORD: postgres
           PGDATABASE: postgres
         run: |
-          sudo apt-get update
-          sudo apt-get install -y postgresql-client
           psql -X -q -v ON_ERROR_STOP=1 -d delivest_test -f docs/tasks/entity-relations/audit.sql > /dev/null
           psql -X -v ON_ERROR_STOP=1 -f docs/tasks/entity-relations/audit-fixture.sql
           PGOPTIONS='-c search_path=entity_relation_audit_fixture' \
@@ -280,7 +334,7 @@ jobs:
           diff -u er.queries candidate.queries
   server:
     name: server
-    needs: [relations-manifest, server-image, server-contract, server-analysis, server-tests, ownership-compare]
+    needs: [relations-manifest, server-image, mobile-contract, server-contract, server-analysis, server-tests, ownership-compare]
     if: always()
     runs-on: ubuntu-24.04
     steps:
@@ -291,14 +345,15 @@ jobs:
         if: always()
         env:
           CONTRACT_RESULT: ${{ needs.server-contract.result }}
+          MOBILE_RESULT: ${{ needs.mobile-contract.result }}
           ANALYSIS_RESULT: ${{ needs.server-analysis.result }}
           OWNERSHIP_RESULT: ${{ needs.ownership-compare.result }}
           TESTS_RESULT: ${{ needs.server-tests.result }}
           MANIFEST_RESULT: ${{ needs.relations-manifest.result }}
           IMAGE_RESULT: ${{ needs.server-image.result }}
         run: |
-          if [[ "$OWNERSHIP_RESULT" != "success" || "$CONTRACT_RESULT" != "success" || "$ANALYSIS_RESULT" != "success" || "$TESTS_RESULT" != "success" || "$MANIFEST_RESULT" != "success" || "$IMAGE_RESULT" != "success" ]]; then
-            echo "Server contract: $CONTRACT_RESULT; analysis: $ANALYSIS_RESULT; tests: $TESTS_RESULT; ownership: $OWNERSHIP_RESULT; manifest: $MANIFEST_RESULT; image: $IMAGE_RESULT"
+          if [[ "$OWNERSHIP_RESULT" != "success" || "$MOBILE_RESULT" != "success" || "$CONTRACT_RESULT" != "success" || "$ANALYSIS_RESULT" != "success" || "$TESTS_RESULT" != "success" || "$MANIFEST_RESULT" != "success" || "$IMAGE_RESULT" != "success" ]]; then
+            echo "Server contract: $CONTRACT_RESULT; mobile: $MOBILE_RESULT; analysis: $ANALYSIS_RESULT; tests: $TESTS_RESULT; ownership: $OWNERSHIP_RESULT; manifest: $MANIFEST_RESULT; image: $IMAGE_RESULT"
             exit 1
           fi
   release-tools:
@@ -314,6 +369,11 @@ jobs:
       - uses: actions/checkout@v4
         with:
           submodules: recursive
+          fetch-depth: 0
+      - uses: erlef/setup-beam@v1
+        with:
+          elixir-version: '1.19.5-otp-28'
+          otp-version: '28.4.2'
       - uses: pnpm/action-setup@v4
         with:
           version: 10.27.0
@@ -322,6 +382,34 @@ jobs:
           node-version: 22.22.2
       - run: pnpm install --frozen-lockfile
         working-directory: client
+      - name: Capture Athena client graph
+        working-directory: client
+        run: node tools/athena-module-graph.mjs --report > "$RUNNER_TEMP/athena-client-graph.json"
+      - name: Upload Athena client graph report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: athena-client-graph-report
+          path: ${{ runner.temp }}/athena-client-graph.json
+          if-no-files-found: warn
+      - name: Check DDD graph scanner fixtures
+        run: |
+          elixir scripts/ddd_server.exs --selftest
+          python3 scripts/ddd_graph.py --selftest
+          node scripts/ddd_client_graph.mjs --selftest
+      - name: Compare DDD graph at assembly gitlinks
+        if: github.event_name == 'pull_request' || (github.event_name == 'push' && github.ref == 'refs/heads/develop')
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+          DDD_GRAPH_REPORT: ${{ runner.temp }}/ddd-graph-report.json
+        run: python3 scripts/ddd_graph.py
+      - name: Upload DDD graph report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ddd-graph-report
+          path: ${{ runner.temp }}/ddd-graph-report.json
+          if-no-files-found: warn
       - name: Check Athena client graph and quote baseline
         working-directory: client
         run: |

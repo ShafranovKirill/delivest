@@ -1,0 +1,1613 @@
+{
+  "stage": "D11",
+  "groups": [
+    {
+      "repo": "server",
+      "owner": "Assembly",
+      "reason": "Bind eight calculations, five maintenance jobs, scope and disable callbacks, attribution, segment impact and trusted notification source.",
+      "review": "D11 static review against b8dee395. config/config.exs only. See docs/ddd/D11.md.",
+      "denial": "Reject a second occurrence beyond the bound, another caller, changed target, moved module or altered expression.",
+      "calls": [
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "53a0f06676d701bb9b42eaa29942efe816d81288489a316638ca40e8ce3e22de",
+            "function": null,
+            "kind": "registration",
+            "module": null,
+            "path": "config/config.exs",
+            "target": "Delivest.Notifications.SourceRegistry"
+          },
+          "max_total": 1,
+          "evidence": "background_feature_disabled_handlers([Delivest.Notifications.SourceRegistry])"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "592729d3d3dd66802ab48662274000b077d3f7a5eb758a85fa619369c479dbcc",
+            "function": null,
+            "kind": "config",
+            "module": null,
+            "path": "config/config.exs",
+            "target": "config/2"
+          },
+          "max_total": 1,
+          "evidence": "config :delivest,\n  attribution_provider: Delivest.Integrations.YandexAds,\n  segments_policy_impact: Delivest.Marketing.SegmentImpact,\n  notification_sources: %{\"marketing_reward\" => {Delivest.Marketing, \"marketing_policies\"}},\n  http_journ"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "b5a310392c331c64a41843007195560437cb6ca2daeb50c21cf7a8fcaee2641c",
+            "function": null,
+            "kind": "registration",
+            "module": null,
+            "path": "config/config.exs",
+            "target": "Delivest.Integrations.YandexAds"
+          },
+          "max_total": 1,
+          "evidence": "attribution_provider(Delivest.Integrations.YandexAds)"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "b95b9ee5f3484797507747b2000edcd1061612e3067b1de05be4f4ec6d63e567",
+            "function": null,
+            "kind": "registration",
+            "module": null,
+            "path": "config/config.exs",
+            "target": "Delivest.Marketing.SegmentImpact"
+          },
+          "max_total": 1,
+          "evidence": "segments_policy_impact(Delivest.Marketing.SegmentImpact)"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "d2cf15bbbed4317356cbf8316d782d804ce62b2dd919edcaa925d0864c0fa587",
+            "function": null,
+            "kind": "registration",
+            "module": null,
+            "path": "config/config.exs",
+            "target": "Delivest.Integrations.Crm.FrontpadStopRefresh"
+          },
+          "max_total": 1,
+          "evidence": "maintenance_branch_eligibility(%{\n  \"frontpad_stop_refresh\" => Delivest.Integrations.Crm.FrontpadStopRefresh\n})"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "da5537fbe835b5e5a06b4c2670403815de92b5c4867810b0b71a7c1dd89d4e03",
+            "function": null,
+            "kind": "config",
+            "module": null,
+            "path": "config/config.exs",
+            "target": "config/2"
+          },
+          "max_total": 1,
+          "evidence": "config :delivest,\n  background_feature_disabled_handlers: [Delivest.Notifications.SourceRegistry],\n  maintenance_branch_eligibility: %{\n    \"frontpad_stop_refresh\" => Delivest.Integrations.Crm.FrontpadStopRefresh\n  },\n  background_tasks: %{"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "dca27e8a30be924c654d9eff2cea1d42b3abc6818cf3ca38f10532e5225818d1",
+            "function": null,
+            "kind": "registration",
+            "module": null,
+            "path": "config/config.exs",
+            "target": "Delivest.Analytics.Reports.Refresh"
+          },
+          "max_total": 3,
+          "evidence": "background_tasks(%{\n  \"analytics.funnel\" => %{\n    manual?: true,\n    feature: \"analytics_funnel\",\n    handler: Delivest.Analytics.Reports.Refresh,\n    interval: 900 - analytics_dispatch_budget - analytics_run_budget,\n    scope: :branch,\n  "
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "dca27e8a30be924c654d9eff2cea1d42b3abc6818cf3ca38f10532e5225818d1",
+            "function": null,
+            "kind": "registration",
+            "module": null,
+            "path": "config/config.exs",
+            "target": "Delivest.Marketing.Evaluate"
+          },
+          "max_total": 1,
+          "evidence": "background_tasks(%{\n  \"analytics.funnel\" => %{\n    manual?: true,\n    feature: \"analytics_funnel\",\n    handler: Delivest.Analytics.Reports.Refresh,\n    interval: 900 - analytics_dispatch_budget - analytics_run_budget,\n    scope: :branch,\n  "
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "dca27e8a30be924c654d9eff2cea1d42b3abc6818cf3ca38f10532e5225818d1",
+            "function": null,
+            "kind": "registration",
+            "module": null,
+            "path": "config/config.exs",
+            "target": "Delivest.Marketing.Preview"
+          },
+          "max_total": 1,
+          "evidence": "background_tasks(%{\n  \"analytics.funnel\" => %{\n    manual?: true,\n    feature: \"analytics_funnel\",\n    handler: Delivest.Analytics.Reports.Refresh,\n    interval: 900 - analytics_dispatch_budget - analytics_run_budget,\n    scope: :branch,\n  "
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "dca27e8a30be924c654d9eff2cea1d42b3abc6818cf3ca38f10532e5225818d1",
+            "function": null,
+            "kind": "registration",
+            "module": null,
+            "path": "config/config.exs",
+            "target": "Delivest.Marketing.Report"
+          },
+          "max_total": 1,
+          "evidence": "background_tasks(%{\n  \"analytics.funnel\" => %{\n    manual?: true,\n    feature: \"analytics_funnel\",\n    handler: Delivest.Analytics.Reports.Refresh,\n    interval: 900 - analytics_dispatch_budget - analytics_run_budget,\n    scope: :branch,\n  "
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "dca27e8a30be924c654d9eff2cea1d42b3abc6818cf3ca38f10532e5225818d1",
+            "function": null,
+            "kind": "registration",
+            "module": null,
+            "path": "config/config.exs",
+            "target": "Delivest.Notifications.Dispatch"
+          },
+          "max_total": 1,
+          "evidence": "background_tasks(%{\n  \"analytics.funnel\" => %{\n    manual?: true,\n    feature: \"analytics_funnel\",\n    handler: Delivest.Analytics.Reports.Refresh,\n    interval: 900 - analytics_dispatch_budget - analytics_run_budget,\n    scope: :branch,\n  "
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "dca27e8a30be924c654d9eff2cea1d42b3abc6818cf3ca38f10532e5225818d1",
+            "function": null,
+            "kind": "registration",
+            "module": null,
+            "path": "config/config.exs",
+            "target": "Delivest.Segments.Refresh"
+          },
+          "max_total": 1,
+          "evidence": "background_tasks(%{\n  \"analytics.funnel\" => %{\n    manual?: true,\n    feature: \"analytics_funnel\",\n    handler: Delivest.Analytics.Reports.Refresh,\n    interval: 900 - analytics_dispatch_budget - analytics_run_budget,\n    scope: :branch,\n  "
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "e6aa6a7be9a0674df1d3cb745c8c2bc7026d5a7c56cc638d075866e97c69b341",
+            "function": null,
+            "kind": "registration",
+            "module": null,
+            "path": "config/config.exs",
+            "target": "Delivest.Integrations.Crm.FrontpadStopRefresh.DailyAdapter"
+          },
+          "max_total": 1,
+          "evidence": "maintenance_tasks([\n  %{\n    key: \"frontpad_stop_refresh\",\n    worker: Delivest.Integrations.Crm.FrontpadStopRefresh.DailyAdapter,\n    scope: :branch,\n    hour: 6,\n    max_attempts: 3\n  },\n  %{\n    key: \"cart_cleanup\",\n    worker: Delivest."
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "e6aa6a7be9a0674df1d3cb745c8c2bc7026d5a7c56cc638d075866e97c69b341",
+            "function": null,
+            "kind": "registration",
+            "module": null,
+            "path": "config/config.exs",
+            "target": "Delivest.Logs.PruneWorker"
+          },
+          "max_total": 1,
+          "evidence": "maintenance_tasks([\n  %{\n    key: \"frontpad_stop_refresh\",\n    worker: Delivest.Integrations.Crm.FrontpadStopRefresh.DailyAdapter,\n    scope: :branch,\n    hour: 6,\n    max_attempts: 3\n  },\n  %{\n    key: \"cart_cleanup\",\n    worker: Delivest."
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "e6aa6a7be9a0674df1d3cb745c8c2bc7026d5a7c56cc638d075866e97c69b341",
+            "function": null,
+            "kind": "registration",
+            "module": null,
+            "path": "config/config.exs",
+            "target": "Delivest.Loyalty.ExpireWorker"
+          },
+          "max_total": 1,
+          "evidence": "maintenance_tasks([\n  %{\n    key: \"frontpad_stop_refresh\",\n    worker: Delivest.Integrations.Crm.FrontpadStopRefresh.DailyAdapter,\n    scope: :branch,\n    hour: 6,\n    max_attempts: 3\n  },\n  %{\n    key: \"cart_cleanup\",\n    worker: Delivest."
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "e6aa6a7be9a0674df1d3cb745c8c2bc7026d5a7c56cc638d075866e97c69b341",
+            "function": null,
+            "kind": "registration",
+            "module": null,
+            "path": "config/config.exs",
+            "target": "Delivest.Media.Workers.ThumbnailBackfillWorker"
+          },
+          "max_total": 1,
+          "evidence": "maintenance_tasks([\n  %{\n    key: \"frontpad_stop_refresh\",\n    worker: Delivest.Integrations.Crm.FrontpadStopRefresh.DailyAdapter,\n    scope: :branch,\n    hour: 6,\n    max_attempts: 3\n  },\n  %{\n    key: \"cart_cleanup\",\n    worker: Delivest."
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "e6aa6a7be9a0674df1d3cb745c8c2bc7026d5a7c56cc638d075866e97c69b341",
+            "function": null,
+            "kind": "registration",
+            "module": null,
+            "path": "config/config.exs",
+            "target": "Delivest.Oms.Workers.CartCleanupWorker"
+          },
+          "max_total": 1,
+          "evidence": "maintenance_tasks([\n  %{\n    key: \"frontpad_stop_refresh\",\n    worker: Delivest.Integrations.Crm.FrontpadStopRefresh.DailyAdapter,\n    scope: :branch,\n    hour: 6,\n    max_attempts: 3\n  },\n  %{\n    key: \"cart_cleanup\",\n    worker: Delivest."
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "ea70bbdb62cbced9c2541e3435547eb2e4fc0b37d6ad2b54ca7fd542ce51bacf",
+            "function": null,
+            "kind": "registration",
+            "module": null,
+            "path": "config/config.exs",
+            "target": "Delivest.Marketing"
+          },
+          "max_total": 1,
+          "evidence": "notification_sources(%{\"marketing_reward\" => {Delivest.Marketing, \"marketing_policies\"}})"
+        }
+      ]
+    },
+    {
+      "repo": "server",
+      "owner": "Attribution and Analytics",
+      "reason": "Keep local order receipts and YandexAds calls synchronous. Use Oms projections for scoped reports.",
+      "review": "D11 static review against b8dee395. lib/delivest/analytics.ex only. See docs/ddd/D11.md.",
+      "denial": "Reject a second occurrence beyond the bound, another caller, changed target, moved module or altered expression.",
+      "calls": [
+        {
+          "signature": {
+            "arity": 0,
+            "fingerprint": "2bc213b6aa9af6eba42300a5c5a5604402f945ff6773635b78232a1818d54010",
+            "function": "period_totals",
+            "kind": "command",
+            "module": "Delivest.Analytics",
+            "path": "lib/delivest/analytics.ex",
+            "target": "Delivest.Oms.sold_filter/0"
+          },
+          "max_total": 1,
+          "evidence": "Oms.sold_filter()"
+        },
+        {
+          "signature": {
+            "arity": 0,
+            "fingerprint": "458d32dcc4442617af6602aeaf0cea20ce62aaa313d7173da77c48400f4de6c4",
+            "function": "period_totals",
+            "kind": "command",
+            "module": "Delivest.Analytics",
+            "path": "lib/delivest/analytics.ex",
+            "target": "Delivest.Oms.cancelled_filter/0"
+          },
+          "max_total": 1,
+          "evidence": "Oms.cancelled_filter()"
+        },
+        {
+          "signature": {
+            "arity": 0,
+            "fingerprint": "8611551c5d030a27738c1d7f3692fa3fa3c1082de3fa5530ff7593e4e684df5e",
+            "function": "period_totals",
+            "kind": "imported_call",
+            "module": "Delivest.Analytics",
+            "path": "lib/delivest/analytics.ex",
+            "target": "dynamic/2"
+          },
+          "max_total": 1,
+          "evidence": "dynamic([o], filter(count(o.id), ^Oms.lost_filter()))"
+        },
+        {
+          "signature": {
+            "arity": 0,
+            "fingerprint": "9b7da82c03aae2609c00960bff614cb2635041133d0cb367a8a825c3f8df8620",
+            "function": "period_totals",
+            "kind": "imported_call",
+            "module": "Delivest.Analytics",
+            "path": "lib/delivest/analytics.ex",
+            "target": "dynamic/2"
+          },
+          "max_total": 1,
+          "evidence": "dynamic([o], filter(count(o.id), ^Oms.cancelled_filter()))"
+        },
+        {
+          "signature": {
+            "arity": 0,
+            "fingerprint": "a4b2a33b4a22ae4cc4b0ea7879f801c7f610e3784855e3f6ca898d82c4aa69c3",
+            "function": "period_totals",
+            "kind": "command",
+            "module": "Delivest.Analytics",
+            "path": "lib/delivest/analytics.ex",
+            "target": "Delivest.Oms.lost_filter/0"
+          },
+          "max_total": 1,
+          "evidence": "Oms.lost_filter()"
+        },
+        {
+          "signature": {
+            "arity": 0,
+            "fingerprint": "bf2f04ca5adf74f6ab4d11fe42c515b25b44e9e60a2243e3f9ea03f57ce74e31",
+            "function": "period_totals",
+            "kind": "imported_call",
+            "module": "Delivest.Analytics",
+            "path": "lib/delivest/analytics.ex",
+            "target": "filter/2"
+          },
+          "max_total": 1,
+          "evidence": "filter(count(o.id), ^Oms.cancelled_filter())"
+        },
+        {
+          "signature": {
+            "arity": 0,
+            "fingerprint": "d0f798be20f0772fd85b168756f336aa24583d703611e94c0bdb3cfb5634da33",
+            "function": "period_totals",
+            "kind": "imported_call",
+            "module": "Delivest.Analytics",
+            "path": "lib/delivest/analytics.ex",
+            "target": "filter/2"
+          },
+          "max_total": 1,
+          "evidence": "filter(count(o.id), ^Oms.lost_filter())"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "62a9475a765f6f0f1d3de3f0f62db4b681881cc1b413017af924e063639952f4",
+            "function": "sales_orders",
+            "kind": "command",
+            "module": "Delivest.Analytics",
+            "path": "lib/delivest/analytics.ex",
+            "target": "Delivest.Oms.sold_orders/1"
+          },
+          "max_total": 1,
+          "evidence": "Oms.sold_orders(\n  branch_id\n  |> period_orders(period)\n)"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "2738952c862ab2b2de3b0ff74df613edd89c8e1bc2f6e0296572f9108c37af4a",
+            "function": "capture_order",
+            "kind": "dynamic_call",
+            "module": "Delivest.Attribution",
+            "path": "lib/delivest/analytics.ex",
+            "target": "dynamic:provider().capture_order/3"
+          },
+          "max_total": 1,
+          "evidence": "provider().capture_order(order, opts, as_of_at)"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "8f2ed9b205f2424a2f1a2c3fc35f26e08fbd83b0822dca45ef0945d46ad6b7b7",
+            "function": "client_summary",
+            "kind": "imported_call",
+            "module": "Delivest.Analytics",
+            "path": "lib/delivest/analytics.ex",
+            "target": "scope_branches/2"
+          },
+          "max_total": 1,
+          "evidence": "scope_branches(\n  Order\n  |> where([o], o.client_id == ^client_id and is_nil(o.deleted_at))\n  |> Oms.sold_orders(),\n  branch_ids\n)"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "d969254072826cb253d632334e3dae08a55e52e74122f7da26af80a1fa20e5cf",
+            "function": "record_transition",
+            "kind": "dynamic_call",
+            "module": "Delivest.Attribution",
+            "path": "lib/delivest/analytics.ex",
+            "target": "dynamic:provider().record_transition/3"
+          },
+          "max_total": 1,
+          "evidence": "provider().record_transition(order, from, to)"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "ee5396a0b51d3d04a3f31fbe85db18407c41ccdf895c06e22d1465cde4bd4218",
+            "function": "client_summary",
+            "kind": "command",
+            "module": "Delivest.Analytics",
+            "path": "lib/delivest/analytics.ex",
+            "target": "Delivest.Oms.sold_orders/1"
+          },
+          "max_total": 1,
+          "evidence": "Oms.sold_orders(\n  Order\n  |> where([o], o.client_id == ^client_id and is_nil(o.deleted_at))\n)"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "1e98f0e23040e59b4963dda600936c5147bd9f9b538335d539cd2db80d6ff5d5",
+            "function": null,
+            "kind": "alias",
+            "module": "Delivest.Analytics",
+            "path": "lib/delivest/analytics.ex",
+            "target": "Delivest.Oms"
+          },
+          "max_total": 1,
+          "evidence": "alias Delivest.Oms"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "4a8ba25fbcb0ffcd899501b3a0c8ba6ecc57f4165bbd3a6924345cd21ad18f8f",
+            "function": null,
+            "kind": "delegation",
+            "module": "Delivest.Attribution",
+            "path": "lib/delivest/analytics.ex",
+            "target": "Delivest.Attribution.Receipts.cutoff/0"
+          },
+          "max_total": 1,
+          "evidence": "defdelegate cutoff(), to: Delivest.Attribution.Receipts"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "b4c2d6d015c1ba961e60a24f3632dc883e1b9e2ea257e8703774c79c2a5a3186",
+            "function": null,
+            "kind": "alias",
+            "module": "Delivest.Analytics",
+            "path": "lib/delivest/analytics.ex",
+            "target": "dynamic:Delivest.Oms.{Order, OrderItem}"
+          },
+          "max_total": 1,
+          "evidence": "alias Delivest.Oms.{Order, OrderItem}"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "b5a64337a3361c2cfb62afaadd7dd230167eaee0705662e65c8ea3c3f31927d5",
+            "function": null,
+            "kind": "delegation",
+            "module": "Delivest.Attribution",
+            "path": "lib/delivest/analytics.ex",
+            "target": "Delivest.Attribution.Receipts.capture/3"
+          },
+          "max_total": 1,
+          "evidence": "defdelegate capture(order, opts, as_of_at), to: Delivest.Attribution.Receipts"
+        }
+      ]
+    },
+    {
+      "repo": "server",
+      "owner": "Attribution",
+      "reason": "Retain feature and generation fencing, identity, link and funnel snapshots and legacy Analytics delegates.",
+      "review": "D11 static review against b8dee395. lib/delivest/analytics/order_receipts.ex only. See docs/ddd/D11.md.",
+      "denial": "Reject a second occurrence beyond the bound, another caller, changed target, moved module or altered expression.",
+      "calls": [
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "6281e1d65c84b2c3759ed59e8f78840da711df7f39920d2e762560d17229a068",
+            "function": "owner",
+            "kind": "effect",
+            "module": "Delivest.Attribution.Receipts",
+            "path": "lib/delivest/analytics/order_receipts.ex",
+            "target": "Elixir.Access.get/2"
+          },
+          "max_total": 2,
+          "evidence": "opts[:authenticated_client_id]"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "d2ee84e8afb59a9778415babdea7d9b30244164e514fe132274ee56663aedee7",
+            "function": "owner",
+            "kind": "effect",
+            "module": "Delivest.Attribution.Receipts",
+            "path": "lib/delivest/analytics/order_receipts.ex",
+            "target": "Elixir.Access.get/2"
+          },
+          "max_total": 2,
+          "evidence": "opts[:analytics_guest_id]"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "2a7d3a9b313bae86b0b99cce5c596f41261a459f4cdce6b1610bc1506eccc137",
+            "function": "capture",
+            "kind": "dynamic_call",
+            "module": "Delivest.Attribution.Receipts",
+            "path": "lib/delivest/analytics/order_receipts.ex",
+            "target": "dynamic:order.branch_id/0"
+          },
+          "max_total": 1,
+          "evidence": "order.branch_id"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "4f43eeb124607cc1fbc6c73840f31632c75b1f9da9751da21434bee151a6fa60",
+            "function": "capture",
+            "kind": "event",
+            "module": "Delivest.Attribution.Receipts",
+            "path": "lib/delivest/analytics/order_receipts.ex",
+            "target": "publish/4"
+          },
+          "max_total": 1,
+          "evidence": "publish(valid, order, opts, as_of_at)"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "6621cd46ed027a22b9f99d1cbf8d3cbae9a08d9f2a4084cabe533d4145c3480f",
+            "function": "capture",
+            "kind": "event",
+            "module": "Delivest.Attribution.Receipts",
+            "path": "lib/delivest/analytics/order_receipts.ex",
+            "target": "publish/4"
+          },
+          "max_total": 1,
+          "evidence": "publish(requests, order, opts, as_of_at)"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "b817b79950addb274be7ba5ea10e6d9cedcf9ad822a7319fc5fa81d437cc6ab9",
+            "function": "capture",
+            "kind": "command",
+            "module": "Delivest.Attribution.Receipts",
+            "path": "lib/delivest/analytics/order_receipts.ex",
+            "target": "Delivest.Features.still_enabled?/3"
+          },
+          "max_total": 1,
+          "evidence": "Features.still_enabled?(feature, scope, token)"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "c813a8de0c3136682bf8e6e833f65251e9e42896fcd1f65eff370c702f5a8132",
+            "function": "capture",
+            "kind": "command",
+            "module": "Delivest.Attribution.Receipts",
+            "path": "lib/delivest/analytics/order_receipts.ex",
+            "target": "Delivest.Attribution.capture_order/3"
+          },
+          "max_total": 1,
+          "evidence": "Delivest.Attribution.capture_order(order, opts, as_of_at)"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "f10319bb554fac59592311f988f60f64d45f8adeae090ffa7ee5f21e0277ebf1",
+            "function": "capture",
+            "kind": "command",
+            "module": "Delivest.Attribution.Receipts",
+            "path": "lib/delivest/analytics/order_receipts.ex",
+            "target": "Delivest.Features.snapshot/2"
+          },
+          "max_total": 1,
+          "evidence": "Features.snapshot(feature, branch)"
+        },
+        {
+          "signature": {
+            "arity": 4,
+            "fingerprint": "25a4ac5b269c4a85167a68d8fadaccfb777d51b0cd3f9067194ec60dd0b8c6db",
+            "function": "publish",
+            "kind": "command",
+            "module": "Delivest.Attribution.Receipts",
+            "path": "lib/delivest/analytics/order_receipts.ex",
+            "target": "Delivest.Features.publish_if_enabled/2"
+          },
+          "max_total": 1,
+          "evidence": "Features.publish_if_enabled(requests, fn ->\n  if requested?(requests, \"analytics_links\") do\n    OrderCapture.capture(\n      order,\n      opts[:authenticated_client_id],\n      opts[:analytics_guest_id],\n      as_of_at\n    )\n  end\n\n  if reque"
+        },
+        {
+          "signature": {
+            "arity": 4,
+            "fingerprint": "289f12390a800f25d887002a9822c36a9fbf0f3a138e7463a5a5fe306577a039",
+            "function": "publish",
+            "kind": "command",
+            "module": "Delivest.Attribution.Receipts",
+            "path": "lib/delivest/analytics/order_receipts.ex",
+            "target": "Delivest.Advertising.OrderCapture.capture/4"
+          },
+          "max_total": 1,
+          "evidence": "OrderCapture.capture(\n  order,\n  opts[:authenticated_client_id],\n  opts[:analytics_guest_id],\n  as_of_at\n)"
+        },
+        {
+          "signature": {
+            "arity": 4,
+            "fingerprint": "3574c0d5a3dd4c2082d6df610a6a25275af6dd2660b730fbb4c415891963a9c8",
+            "function": "publish",
+            "kind": "command",
+            "module": "Delivest.Attribution.Receipts",
+            "path": "lib/delivest/analytics/order_receipts.ex",
+            "target": "Delivest.Funnel.OrderCapture.capture/3"
+          },
+          "max_total": 1,
+          "evidence": "FunnelOrderCapture.capture(order, owner(opts), as_of_at)"
+        },
+        {
+          "signature": {
+            "arity": 4,
+            "fingerprint": "3e7725ca1b40e61d1d15740a3201e6d34502bc97a27a12316f910d475e059eac",
+            "function": "publish",
+            "kind": "command",
+            "module": "Delivest.Attribution.Receipts",
+            "path": "lib/delivest/analytics/order_receipts.ex",
+            "target": "Delivest.Analytics.OrderIdentity.capture/3"
+          },
+          "max_total": 1,
+          "evidence": "OrderIdentity.capture(order, opts, as_of_at)"
+        },
+        {
+          "signature": {
+            "arity": 4,
+            "fingerprint": "6281e1d65c84b2c3759ed59e8f78840da711df7f39920d2e762560d17229a068",
+            "function": "publish",
+            "kind": "effect",
+            "module": "Delivest.Attribution.Receipts",
+            "path": "lib/delivest/analytics/order_receipts.ex",
+            "target": "Elixir.Access.get/2"
+          },
+          "max_total": 1,
+          "evidence": "opts[:authenticated_client_id]"
+        },
+        {
+          "signature": {
+            "arity": 4,
+            "fingerprint": "d2ee84e8afb59a9778415babdea7d9b30244164e514fe132274ee56663aedee7",
+            "function": "publish",
+            "kind": "effect",
+            "module": "Delivest.Attribution.Receipts",
+            "path": "lib/delivest/analytics/order_receipts.ex",
+            "target": "Elixir.Access.get/2"
+          },
+          "max_total": 1,
+          "evidence": "opts[:analytics_guest_id]"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "41301148f4bc9a3d70b0a434c9b2cde9550a1873bc8732b51536ee11dc8658fd",
+            "function": null,
+            "kind": "alias",
+            "module": "Delivest.Attribution.Receipts",
+            "path": "lib/delivest/analytics/order_receipts.ex",
+            "target": "Delivest.Funnel.OrderCapture,dynamic:[as: FunnelOrderCapture]"
+          },
+          "max_total": 1,
+          "evidence": "alias Delivest.Funnel.OrderCapture, as: FunnelOrderCapture"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "434436a9b8a44517db5ac8887d1c5f54a23e87cec9fa06cdfd0df2678c7332e0",
+            "function": null,
+            "kind": "alias",
+            "module": "Delivest.Attribution.Receipts",
+            "path": "lib/delivest/analytics/order_receipts.ex",
+            "target": "Delivest.Features"
+          },
+          "max_total": 1,
+          "evidence": "alias Delivest.Features"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "4a8ba25fbcb0ffcd899501b3a0c8ba6ecc57f4165bbd3a6924345cd21ad18f8f",
+            "function": null,
+            "kind": "delegation",
+            "module": "Delivest.Analytics.OrderReceipts",
+            "path": "lib/delivest/analytics/order_receipts.ex",
+            "target": "Delivest.Attribution.Receipts.cutoff/0"
+          },
+          "max_total": 1,
+          "evidence": "defdelegate cutoff(), to: Delivest.Attribution.Receipts"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "4e3279376ebf747f0ea1e125c3b8a9e3d23a03e8b356a14408b972e2e04b92e6",
+            "function": null,
+            "kind": "alias",
+            "module": "Delivest.Attribution.Receipts",
+            "path": "lib/delivest/analytics/order_receipts.ex",
+            "target": "Delivest.Advertising.OrderCapture"
+          },
+          "max_total": 1,
+          "evidence": "alias Delivest.Advertising.OrderCapture"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "b5a64337a3361c2cfb62afaadd7dd230167eaee0705662e65c8ea3c3f31927d5",
+            "function": null,
+            "kind": "delegation",
+            "module": "Delivest.Analytics.OrderReceipts",
+            "path": "lib/delivest/analytics/order_receipts.ex",
+            "target": "Delivest.Attribution.Receipts.capture/3"
+          },
+          "max_total": 1,
+          "evidence": "defdelegate capture(order, opts, as_of_at), to: Delivest.Attribution.Receipts"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "b652189f12bc3af354457e1ebb8b2f0a16f892ef354486ade433e7e0718b11f4",
+            "function": null,
+            "kind": "alias",
+            "module": "Delivest.Attribution.Receipts",
+            "path": "lib/delivest/analytics/order_receipts.ex",
+            "target": "Delivest.Analytics.OrderIdentity"
+          },
+          "max_total": 1,
+          "evidence": "alias Delivest.Analytics.OrderIdentity"
+        }
+      ]
+    },
+    {
+      "repo": "server",
+      "owner": "Background",
+      "reason": "Notify registered sources of feature disable inside the existing gate.",
+      "review": "D11 static review against b8dee395. lib/delivest/background.ex only. See docs/ddd/D11.md.",
+      "denial": "Reject a second occurrence beyond the bound, another caller, changed target, moved module or altered expression.",
+      "calls": [
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "69b1dc66f707a10a8ae2f1b71b1ed5308e76495df2341201a5b4ac24809323ef",
+            "function": "feature_changed",
+            "kind": "imported_call",
+            "module": "Delivest.Background",
+            "path": "lib/delivest/background.ex",
+            "target": "if/2"
+          },
+          "max_total": 1,
+          "evidence": "if not enabled do\n  Registry.feature_disabled(feature, scope)\n\n  Enum.each(\n    Application.fetch_env!(:delivest, :background_feature_disabled_handlers),\n    fn handler ->\n      handler.feature_disabled(feature, scope)\n    end\n  )\nend"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "b0eb1bb8f97b17f63e33f9c857426d751e70950299e2877957bf3a5f9fda4527",
+            "function": "feature_changed",
+            "kind": "dynamic_call",
+            "module": "Delivest.Background",
+            "path": "lib/delivest/background.ex",
+            "target": "dynamic:handler.feature_disabled/2"
+          },
+          "max_total": 1,
+          "evidence": "handler.feature_disabled(feature, scope)"
+        }
+      ]
+    },
+    {
+      "repo": "server",
+      "owner": "Maintenance",
+      "reason": "Filter branch scope through the registered Frontpad eligibility predicate.",
+      "review": "D11 static review against b8dee395. lib/delivest/maintenance/registry.ex only. See docs/ddd/D11.md.",
+      "denial": "Reject a second occurrence beyond the bound, another caller, changed target, moved module or altered expression.",
+      "calls": [
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "689da4f51023b9ec42b879a2c8db24769cbbc82bfcab26a4d0b83aecd5e866fc",
+            "function": "scopes",
+            "kind": "dynamic_call",
+            "module": "Delivest.Maintenance.Registry",
+            "path": "lib/delivest/maintenance/registry.ex",
+            "target": "dynamic:eligibility.eligible?/1"
+          },
+          "max_total": 1,
+          "evidence": "eligibility.eligible?(id)"
+        }
+      ]
+    },
+    {
+      "repo": "server",
+      "owner": "Marketing",
+      "reason": "Read client, lock promotion and use Promo or Loyalty only within the locked, uniquely inserted issue. Roll back failures.",
+      "review": "D11 static review against b8dee395. lib/delivest/marketing.ex only. See docs/ddd/D11.md.",
+      "denial": "Reject a second occurrence beyond the bound, another caller, changed target, moved module or altered expression.",
+      "calls": [
+        {
+          "signature": {
+            "arity": 5,
+            "fingerprint": "038a44a5815e2d0798ef25689ea1f9f33dbc9c5b3d46e789a6ef7344c377adcf",
+            "function": "grant!",
+            "kind": "command",
+            "module": "Delivest.Marketing.Reward",
+            "path": "lib/delivest/marketing.ex",
+            "target": "Delivest.Repo.rollback/1"
+          },
+          "max_total": 1,
+          "evidence": "Repo.rollback(:promotion_unavailable)"
+        },
+        {
+          "signature": {
+            "arity": 5,
+            "fingerprint": "0ea04f09f471df08b4891ae6ca180fe3ea6672f97cbcdcdc18c81a6fca77fa47",
+            "function": "grant!",
+            "kind": "imported_call",
+            "module": "Delivest.Marketing.Reward",
+            "path": "lib/delivest/marketing.ex",
+            "target": "if/2"
+          },
+          "max_total": 1,
+          "evidence": "if policy.promotion_id do\n  promotion =\n    Repo.one(from(p in Promotion, where: p.id == ^policy.promotion_id, lock: \"FOR SHARE\"))\n\n  if not Policy.promotion_live?(promotion, policy.reward_branch_id, now) do\n    Repo.rollback(:promotion_una"
+        },
+        {
+          "signature": {
+            "arity": 5,
+            "fingerprint": "1b339f258acef1e7acf25f913251dbcd5b4298c72ac1818f004a355f9a281d1e",
+            "function": "grant!",
+            "kind": "command",
+            "module": "Delivest.Marketing.Reward",
+            "path": "lib/delivest/marketing.ex",
+            "target": "Delivest.Repo.rollback/1"
+          },
+          "max_total": 1,
+          "evidence": "Repo.rollback(reason)"
+        },
+        {
+          "signature": {
+            "arity": 5,
+            "fingerprint": "1f2ffbacf9090e3fbaed4b6fe5c83cbf96243c138e1500226fbf9f5b603318b2",
+            "function": "grant!",
+            "kind": "dynamic_call",
+            "module": "Delivest.Marketing.Reward",
+            "path": "lib/delivest/marketing.ex",
+            "target": "dynamic:policy.promotion_id/0"
+          },
+          "max_total": 2,
+          "evidence": "policy.promotion_id"
+        },
+        {
+          "signature": {
+            "arity": 5,
+            "fingerprint": "46aa4b9de3f9ee655de80021b8aab2a9aba11b386a6af2ee6392d45f6c324669",
+            "function": "grant!",
+            "kind": "command",
+            "module": "Delivest.Marketing.Reward",
+            "path": "lib/delivest/marketing.ex",
+            "target": "Delivest.Loyalty.grant_system/5"
+          },
+          "max_total": 1,
+          "evidence": "Loyalty.grant_system(\n  policy.reward_branch_id,\n  client_id,\n  policy.bonus_amount,\n  expires_at,\n  \"marketing issue #{issue.id}\"\n)"
+        },
+        {
+          "signature": {
+            "arity": 5,
+            "fingerprint": "54797a3b0658387b86c13efdfe4480bc444338e02b66c549e683daa08d1ca00e",
+            "function": "grant!",
+            "kind": "imported_call",
+            "module": "Delivest.Marketing.Reward",
+            "path": "lib/delivest/marketing.ex",
+            "target": "from/2"
+          },
+          "max_total": 1,
+          "evidence": "from(p in Promotion, where: p.id == ^policy.promotion_id, lock: \"FOR SHARE\")"
+        },
+        {
+          "signature": {
+            "arity": 5,
+            "fingerprint": "61ace1c5c8325f031c4be99cf9e6bcfa5753fe765b13c224c563711e0320f2a5",
+            "function": "grant!",
+            "kind": "dynamic_call",
+            "module": "Delivest.Marketing.Reward",
+            "path": "lib/delivest/marketing.ex",
+            "target": "dynamic:p.id/0"
+          },
+          "max_total": 1,
+          "evidence": "p.id"
+        },
+        {
+          "signature": {
+            "arity": 5,
+            "fingerprint": "7d093cd394d0bad8068794f001f91c5c79fb6d47b72a6dd7e9e808ba5b171bfd",
+            "function": "grant!",
+            "kind": "read",
+            "module": "Delivest.Marketing.Reward",
+            "path": "lib/delivest/marketing.ex",
+            "target": "Delivest.Repo.get!/2"
+          },
+          "max_total": 1,
+          "evidence": "Repo.get!(Client, client_id)"
+        },
+        {
+          "signature": {
+            "arity": 5,
+            "fingerprint": "7f684ea56316d53b05acca1052a90ac7ad2776eea120ca07fdbef5c401dc9744",
+            "function": "grant!",
+            "kind": "command",
+            "module": "Delivest.Marketing.Reward",
+            "path": "lib/delivest/marketing.ex",
+            "target": "Delivest.Marketing.Policy.promotion_live?/3"
+          },
+          "max_total": 1,
+          "evidence": "Policy.promotion_live?(promotion, policy.reward_branch_id, now)"
+        },
+        {
+          "signature": {
+            "arity": 5,
+            "fingerprint": "9323de6d40f021b3a27efb31eaf48c5a7b32349c3e498595b0b1a4bcf56633d5",
+            "function": "grant!",
+            "kind": "read",
+            "module": "Delivest.Marketing.Reward",
+            "path": "lib/delivest/marketing.ex",
+            "target": "Delivest.Repo.one/1"
+          },
+          "max_total": 1,
+          "evidence": "Repo.one(from(p in Promotion, where: p.id == ^policy.promotion_id, lock: \"FOR SHARE\"))"
+        },
+        {
+          "signature": {
+            "arity": 5,
+            "fingerprint": "bfe6cc9acc2d2ba08b13e0019b71a2955cb91de8b325fb0e60dbe1efc37b72fd",
+            "function": "grant!",
+            "kind": "imported_call",
+            "module": "Delivest.Marketing.Reward",
+            "path": "lib/delivest/marketing.ex",
+            "target": "in/2"
+          },
+          "max_total": 1,
+          "evidence": "p in Promotion"
+        },
+        {
+          "signature": {
+            "arity": 5,
+            "fingerprint": "cbc878a9118b45fee4c8e8c9654cd6fcb2c8a3e3b705481543c86020480c508f",
+            "function": "grant!",
+            "kind": "imported_call",
+            "module": "Delivest.Marketing.Reward",
+            "path": "lib/delivest/marketing.ex",
+            "target": "if/2"
+          },
+          "max_total": 1,
+          "evidence": "if not Policy.promotion_live?(promotion, policy.reward_branch_id, now) do\n  Repo.rollback(:promotion_unavailable)\nend"
+        },
+        {
+          "signature": {
+            "arity": 5,
+            "fingerprint": "e77f751dd42680d08078896aac2800cf3832dfd122ad0bef2ecadf2e18546a78",
+            "function": "grant!",
+            "kind": "dynamic_call",
+            "module": "Delivest.Marketing.Reward",
+            "path": "lib/delivest/marketing.ex",
+            "target": "dynamic:policy.bonus_amount/0"
+          },
+          "max_total": 1,
+          "evidence": "policy.bonus_amount"
+        },
+        {
+          "signature": {
+            "arity": 5,
+            "fingerprint": "e9b81795cb402b38aa93e96d0ccc6f4f132e11d7973a3b4b7fd2df96c9bc014a",
+            "function": "grant!",
+            "kind": "dynamic_call",
+            "module": "Delivest.Marketing.Reward",
+            "path": "lib/delivest/marketing.ex",
+            "target": "dynamic:issue.id/0"
+          },
+          "max_total": 1,
+          "evidence": "issue.id"
+        },
+        {
+          "signature": {
+            "arity": 5,
+            "fingerprint": "eb0dad8367352d34c1af74f529d2296fc673a7a4cfc1891019d189bdc10cc94f",
+            "function": "grant!",
+            "kind": "command",
+            "module": "Delivest.Marketing.Reward",
+            "path": "lib/delivest/marketing.ex",
+            "target": "Delivest.Promo.issue_system/3"
+          },
+          "max_total": 1,
+          "evidence": "Promo.issue_system(promotion, client, expires_at)"
+        },
+        {
+          "signature": {
+            "arity": 5,
+            "fingerprint": "ffb45a2d822db6df301cd96a7fb3c7d52038d0c17499f09a55fd10e5308dc0ec",
+            "function": "grant!",
+            "kind": "dynamic_call",
+            "module": "Delivest.Marketing.Reward",
+            "path": "lib/delivest/marketing.ex",
+            "target": "dynamic:policy.reward_branch_id/0"
+          },
+          "max_total": 2,
+          "evidence": "policy.reward_branch_id"
+        },
+        {
+          "signature": {
+            "arity": 6,
+            "fingerprint": "64a3281c281afb71c8503e41c7d9f312452930a3992ba62d99b452ee306711d2",
+            "function": "issue_locked",
+            "kind": "command",
+            "module": "Delivest.Marketing",
+            "path": "lib/delivest/marketing.ex",
+            "target": "Delivest.Marketing.Reward.grant!/5"
+          },
+          "max_total": 1,
+          "evidence": "Reward.grant!(policy, issue, client_id, now, expires_at)"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "2b3e723a376d1bfd4ae61ac27afdb5d30e79e8eb888d8c63fcbde3d71154f74e",
+            "function": null,
+            "kind": "alias",
+            "module": "Delivest.Marketing",
+            "path": "lib/delivest/marketing.ex",
+            "target": "dynamic:Delivest.Promo.{PromoCode, Promotion}"
+          },
+          "max_total": 1,
+          "evidence": "alias Delivest.Promo.{PromoCode, Promotion}"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "3ed4ad7ff302e04574b74843d5af8f7f4ad826c47f40e3751787c28ba6cce6ca",
+            "function": null,
+            "kind": "alias",
+            "module": "Delivest.Marketing",
+            "path": "lib/delivest/marketing.ex",
+            "target": "dynamic:Delivest.Identity.{Branch, Staff}"
+          },
+          "max_total": 1,
+          "evidence": "alias Delivest.Identity.{Branch, Staff}"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "611aa0c4ed1bc5cbe85056b847bba89764e00b2aea6f5298b6dd3752f1170b62",
+            "function": null,
+            "kind": "alias",
+            "module": "Delivest.Marketing.Reward",
+            "path": "lib/delivest/marketing.ex",
+            "target": "Delivest.Identity.Client"
+          },
+          "max_total": 1,
+          "evidence": "alias Delivest.Identity.Client"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "9547073841d5325f552c2e09dc9162deeb544445e8f612d10c9b9ff538c41270",
+            "function": null,
+            "kind": "import",
+            "module": "Delivest.Marketing.Reward",
+            "path": "lib/delivest/marketing.ex",
+            "target": "Ecto.Query"
+          },
+          "max_total": 1,
+          "evidence": "import Ecto.Query"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "a06258a1e7a8df394f626d5656e125976c2919b0bd1b94f97dc0b6f08f319c4d",
+            "function": null,
+            "kind": "alias",
+            "module": "Delivest.Marketing.Reward",
+            "path": "lib/delivest/marketing.ex",
+            "target": "Delivest.Promo.Promotion"
+          },
+          "max_total": 1,
+          "evidence": "alias Delivest.Promo.Promotion"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "b6758fe28048d639b6a9927965c6c07bc36c071976d06495c1cd6bdf3517fb78",
+            "function": null,
+            "kind": "alias",
+            "module": "Delivest.Marketing",
+            "path": "lib/delivest/marketing.ex",
+            "target": "dynamic:Delivest.{Background, Features, Identity, Notifications, Repo, Segments}"
+          },
+          "max_total": 1,
+          "evidence": "alias Delivest.{Background, Features, Identity, Notifications, Repo, Segments}"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "d5ba1236c05045e6f29c7b4416d075419538065e81015ad98544b7c8d8b0bd03",
+            "function": null,
+            "kind": "alias",
+            "module": "Delivest.Marketing.Reward",
+            "path": "lib/delivest/marketing.ex",
+            "target": "dynamic:Delivest.{Loyalty, Promo, Repo}"
+          },
+          "max_total": 1,
+          "evidence": "alias Delivest.{Loyalty, Promo, Repo}"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "dd4138f470f19897b621f55aca1f8603ae8d8eaa1c5d53567f0de07903df5c0d",
+            "function": null,
+            "kind": "alias",
+            "module": "Delivest.Marketing.Reward",
+            "path": "lib/delivest/marketing.ex",
+            "target": "Delivest.Marketing.Policy"
+          },
+          "max_total": 1,
+          "evidence": "alias Delivest.Marketing.Policy"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "ede11b6541d93d3c55d95db02d58c3743008cddb17a7c387e00d020fa5f92451",
+            "function": null,
+            "kind": "alias",
+            "module": "Delivest.Marketing",
+            "path": "lib/delivest/marketing.ex",
+            "target": "dynamic:Delivest.Marketing.{Issue, Lifecycle, Policy, Queries, Reward, SegmentImpact}"
+          },
+          "max_total": 1,
+          "evidence": "alias Delivest.Marketing.{Issue, Lifecycle, Policy, Queries, Reward, SegmentImpact}"
+        }
+      ]
+    },
+    {
+      "repo": "server",
+      "owner": "Notifications",
+      "reason": "Resolve only configured sources and filter per customer. Batch show, evaluate send individually.",
+      "review": "D11 static review against b8dee395. lib/delivest/notifications/source_registry.ex only. See docs/ddd/D11.md.",
+      "denial": "Reject a second occurrence beyond the bound, another caller, changed target, moved module or altered expression.",
+      "calls": [
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "098525e1b9ee2d075f3c54bab672072775763d78802e62eb59a65df6821e6a20",
+            "function": "filter_current",
+            "kind": "dynamic_call",
+            "module": "Delivest.Notifications.SourceRegistry",
+            "path": "lib/delivest/notifications/source_registry.ex",
+            "target": "dynamic:&1.client_id/0"
+          },
+          "max_total": 1,
+          "evidence": "&1.client_id"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "7f6fe6ecd670ab8be40620df48aeb1249fdbfc1f113012739d9127895a7cac0e",
+            "function": "filter_current",
+            "kind": "dynamic_call",
+            "module": "Delivest.Notifications.SourceRegistry",
+            "path": "lib/delivest/notifications/source_registry.ex",
+            "target": "dynamic:notice.client_id/0"
+          },
+          "max_total": 1,
+          "evidence": "notice.client_id"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "e031466342c64a00f35b998e6d0e48d708bc76217509100fc5f83d7065878c13",
+            "function": "filter_current",
+            "kind": "dynamic_call",
+            "module": "Delivest.Notifications.SourceRegistry",
+            "path": "lib/delivest/notifications/source_registry.ex",
+            "target": "dynamic:module.notification_current?/3"
+          },
+          "max_total": 1,
+          "evidence": "module.notification_current?(&1, client_id, phase)"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "f13ecafe8a48ffa59914b5e5125a97b6985d617f279af800dfb0eeeab964d444",
+            "function": "filter_current",
+            "kind": "dynamic_call",
+            "module": "Delivest.Notifications.SourceRegistry",
+            "path": "lib/delivest/notifications/source_registry.ex",
+            "target": "dynamic:module.notification_current_many?/3"
+          },
+          "max_total": 1,
+          "evidence": "module.notification_current_many?(ids, client_id, phase)"
+        }
+      ]
+    },
+    {
+      "repo": "server",
+      "owner": "Orders",
+      "reason": "Expose order report predicates without granting mutation.",
+      "review": "D11 static review against b8dee395. lib/delivest/oms.ex only. See docs/ddd/D11.md.",
+      "denial": "Reject a second occurrence beyond the bound, another caller, changed target, moved module or altered expression.",
+      "calls": [
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "493145ae053bbf9a4bcd46320f2437e708d026eecdfda7b48c1045ade7a13828",
+            "function": null,
+            "kind": "delegation",
+            "module": "Delivest.Oms",
+            "path": "lib/delivest/oms.ex",
+            "target": "Delivest.Oms.Orders.lost_filter/0"
+          },
+          "max_total": 1,
+          "evidence": "defdelegate lost_filter(), to: Orders"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "64bcabf63003aa404bd7ac1bed4b327dd46365a5378df5c00a849fdc451c172e",
+            "function": null,
+            "kind": "delegation",
+            "module": "Delivest.Oms",
+            "path": "lib/delivest/oms.ex",
+            "target": "Delivest.Oms.Orders.sold_orders/1"
+          },
+          "max_total": 1,
+          "evidence": "defdelegate sold_orders(query), to: Orders"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "753bce06d74d6c9a441e49a24ee2c79351b5c976477e9bc27893e3f174f32a05",
+            "function": null,
+            "kind": "delegation",
+            "module": "Delivest.Oms",
+            "path": "lib/delivest/oms.ex",
+            "target": "Delivest.Oms.Orders.cancelled_filter/0"
+          },
+          "max_total": 1,
+          "evidence": "defdelegate cancelled_filter(), to: Orders"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "9e6dad76fcf76233b2d26c438a3e23382915af9bc989ae33536a8fcada605b9f",
+            "function": null,
+            "kind": "delegation",
+            "module": "Delivest.Oms",
+            "path": "lib/delivest/oms.ex",
+            "target": "Delivest.Oms.Orders.sold_filter/0"
+          },
+          "max_total": 1,
+          "evidence": "defdelegate sold_filter(), to: Orders"
+        }
+      ]
+    },
+    {
+      "repo": "server",
+      "owner": "Checkout",
+      "reason": "Keep cutoff before insertion, reuse cutoff for local receipts. Preserve surrounding Multi steps.",
+      "review": "D11 static review against b8dee395. lib/delivest/oms/checkout/transaction.ex only. See docs/ddd/D11.md.",
+      "denial": "Reject a second occurrence beyond the bound, another caller, changed target, moved module or altered expression.",
+      "calls": [
+        {
+          "signature": {
+            "arity": 4,
+            "fingerprint": "005b137ac2108a0e5690e30c6b61c4b73e89163e42a3e80a04d20a9a7cf242ca",
+            "function": "persist_order",
+            "kind": "write",
+            "module": "Delivest.Checkout.Transaction",
+            "path": "lib/delivest/oms/checkout/transaction.ex",
+            "target": "Ecto.Multi.run/3"
+          },
+          "max_total": 1,
+          "evidence": "Multi.run(\n  multi\n  |> Multi.run(:number, fn repo, %{cart: cart} -> Create.next_number(repo, cart) end)\n  |> Multi.run(:analytics_cutoff, fn _, _ -> {:ok, Attribution.cutoff()} end)\n  |> Create.insert(attrs, opts)\n  |> Multi.run(:certifica"
+        },
+        {
+          "signature": {
+            "arity": 4,
+            "fingerprint": "0afbd2c6246beeaea41b884a18f512a0d2d2c94750cde979e8263f3e415ccb24",
+            "function": "persist_order",
+            "kind": "command",
+            "module": "Delivest.Checkout.Transaction",
+            "path": "lib/delivest/oms/checkout/transaction.ex",
+            "target": "Delivest.Attribution.capture/3"
+          },
+          "max_total": 1,
+          "evidence": "Attribution.capture(order, opts, as_of_at)"
+        },
+        {
+          "signature": {
+            "arity": 4,
+            "fingerprint": "1299506060553798053ad991cc69b94dc9bb11174fe90f681e9da86bf9a944f3",
+            "function": "persist_order",
+            "kind": "command",
+            "module": "Delivest.Checkout.Transaction",
+            "path": "lib/delivest/oms/checkout/transaction.ex",
+            "target": "Delivest.Oms.Orders.Create.insert/3"
+          },
+          "max_total": 1,
+          "evidence": "Create.insert(\n  multi\n  |> Multi.run(:number, fn repo, %{cart: cart} -> Create.next_number(repo, cart) end)\n  |> Multi.run(:analytics_cutoff, fn _, _ -> {:ok, Attribution.cutoff()} end),\n  attrs,\n  opts\n)"
+        },
+        {
+          "signature": {
+            "arity": 4,
+            "fingerprint": "178df94df4a17f82dd02768167a72f4e21133c0d73fbe0280eeab4643bf8c8cc",
+            "function": "persist_order",
+            "kind": "write",
+            "module": "Delivest.Checkout.Transaction",
+            "path": "lib/delivest/oms/checkout/transaction.ex",
+            "target": "Ecto.Multi.run/3"
+          },
+          "max_total": 1,
+          "evidence": "Multi.run(\n  multi\n  |> Multi.run(:number, fn repo, %{cart: cart} -> Create.next_number(repo, cart) end)\n  |> Multi.run(:analytics_cutoff, fn _, _ -> {:ok, Attribution.cutoff()} end)\n  |> Create.insert(attrs, opts)\n  |> Multi.run(:certifica"
+        },
+        {
+          "signature": {
+            "arity": 4,
+            "fingerprint": "4aaa91eee2ebb12eb1b1b0005dd8a9515f3700b75801395b574c72a9cca63b83",
+            "function": "persist_order",
+            "kind": "command",
+            "module": "Delivest.Checkout.Transaction",
+            "path": "lib/delivest/oms/checkout/transaction.ex",
+            "target": "Delivest.Attribution.cutoff/0"
+          },
+          "max_total": 1,
+          "evidence": "Attribution.cutoff()"
+        },
+        {
+          "signature": {
+            "arity": 4,
+            "fingerprint": "5d961b8aa6b432ce3a571d380253f3f7b6211d1ced75311bdcec36331db111f3",
+            "function": "persist_order",
+            "kind": "write",
+            "module": "Delivest.Checkout.Transaction",
+            "path": "lib/delivest/oms/checkout/transaction.ex",
+            "target": "Ecto.Multi.run/3"
+          },
+          "max_total": 1,
+          "evidence": "Multi.run(\n  multi\n  |> Multi.run(:number, fn repo, %{cart: cart} -> Create.next_number(repo, cart) end),\n  :analytics_cutoff,\n  fn _, _ -> {:ok, Attribution.cutoff()} end\n)"
+        },
+        {
+          "signature": {
+            "arity": 4,
+            "fingerprint": "6d11dd46c0bb8220988cbb4520e6d02eaa84f9022f32525dbc0de99bd34c3854",
+            "function": "persist_order",
+            "kind": "write",
+            "module": "Delivest.Checkout.Transaction",
+            "path": "lib/delivest/oms/checkout/transaction.ex",
+            "target": "Ecto.Multi.run/3"
+          },
+          "max_total": 1,
+          "evidence": "Multi.run(\n  multi\n  |> Multi.run(:number, fn repo, %{cart: cart} -> Create.next_number(repo, cart) end)\n  |> Multi.run(:analytics_cutoff, fn _, _ -> {:ok, Attribution.cutoff()} end)\n  |> Create.insert(attrs, opts)\n  |> Multi.run(:certifica"
+        },
+        {
+          "signature": {
+            "arity": 4,
+            "fingerprint": "7e7a9933903313e971499202060d98822eb9d90f7af0b1e08b065d2dd87dfcdc",
+            "function": "persist_order",
+            "kind": "write",
+            "module": "Delivest.Checkout.Transaction",
+            "path": "lib/delivest/oms/checkout/transaction.ex",
+            "target": "Ecto.Multi.run/3"
+          },
+          "max_total": 1,
+          "evidence": "Multi.run(\n  multi\n  |> Multi.run(:number, fn repo, %{cart: cart} -> Create.next_number(repo, cart) end)\n  |> Multi.run(:analytics_cutoff, fn _, _ -> {:ok, Attribution.cutoff()} end)\n  |> Create.insert(attrs, opts)\n  |> Multi.run(:certifica"
+        },
+        {
+          "signature": {
+            "arity": 4,
+            "fingerprint": "920fb1ce37b0e3452c546290d788bb3b72c5d7e2087790429a4c117252294798",
+            "function": "persist_order",
+            "kind": "write",
+            "module": "Delivest.Checkout.Transaction",
+            "path": "lib/delivest/oms/checkout/transaction.ex",
+            "target": "Ecto.Multi.run/3"
+          },
+          "max_total": 1,
+          "evidence": "Multi.run(\n  multi\n  |> Multi.run(:number, fn repo, %{cart: cart} -> Create.next_number(repo, cart) end)\n  |> Multi.run(:analytics_cutoff, fn _, _ -> {:ok, Attribution.cutoff()} end)\n  |> Create.insert(attrs, opts)\n  |> Multi.run(:certifica"
+        },
+        {
+          "signature": {
+            "arity": 4,
+            "fingerprint": "946b031358e4cf6da17ac783b15d110656db0503696e2a0a691a80c68bf98515",
+            "function": "persist_order",
+            "kind": "write",
+            "module": "Delivest.Checkout.Transaction",
+            "path": "lib/delivest/oms/checkout/transaction.ex",
+            "target": "Ecto.Multi.run/3"
+          },
+          "max_total": 1,
+          "evidence": "Multi.run(\n  multi\n  |> Multi.run(:number, fn repo, %{cart: cart} -> Create.next_number(repo, cart) end)\n  |> Multi.run(:analytics_cutoff, fn _, _ -> {:ok, Attribution.cutoff()} end)\n  |> Create.insert(attrs, opts)\n  |> Multi.run(:certifica"
+        },
+        {
+          "signature": {
+            "arity": 4,
+            "fingerprint": "c7fb73da88a82ce738e0215bc756359c97fe222a0af009a24d7eee7129a95bb8",
+            "function": "persist_order",
+            "kind": "write",
+            "module": "Delivest.Checkout.Transaction",
+            "path": "lib/delivest/oms/checkout/transaction.ex",
+            "target": "Ecto.Multi.run/3"
+          },
+          "max_total": 1,
+          "evidence": "Multi.run(\n  multi\n  |> Multi.run(:number, fn repo, %{cart: cart} -> Create.next_number(repo, cart) end)\n  |> Multi.run(:analytics_cutoff, fn _, _ -> {:ok, Attribution.cutoff()} end)\n  |> Create.insert(attrs, opts)\n  |> Multi.run(:certifica"
+        },
+        {
+          "signature": {
+            "arity": 4,
+            "fingerprint": "d1d246dfd7a8db9b6267b4f870b001bde2298b20277cdc1078e366f625257141",
+            "function": "persist_order",
+            "kind": "write",
+            "module": "Delivest.Checkout.Transaction",
+            "path": "lib/delivest/oms/checkout/transaction.ex",
+            "target": "Ecto.Multi.run/3"
+          },
+          "max_total": 1,
+          "evidence": "Multi.run(\n  multi\n  |> Multi.run(:number, fn repo, %{cart: cart} -> Create.next_number(repo, cart) end)\n  |> Multi.run(:analytics_cutoff, fn _, _ -> {:ok, Attribution.cutoff()} end)\n  |> Create.insert(attrs, opts)\n  |> Multi.run(:certifica"
+        },
+        {
+          "signature": {
+            "arity": 4,
+            "fingerprint": "dd127838528081f69d3a71437cd5523822c763e930780ea8bd088520903741a3",
+            "function": "persist_order",
+            "kind": "write",
+            "module": "Delivest.Checkout.Transaction",
+            "path": "lib/delivest/oms/checkout/transaction.ex",
+            "target": "Ecto.Multi.run/3"
+          },
+          "max_total": 1,
+          "evidence": "Multi.run(\n  multi\n  |> Multi.run(:number, fn repo, %{cart: cart} -> Create.next_number(repo, cart) end)\n  |> Multi.run(:analytics_cutoff, fn _, _ -> {:ok, Attribution.cutoff()} end)\n  |> Create.insert(attrs, opts),\n  :certificate_export,\n "
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "a4d5160eb9db6b9a29f152f0028b3050a7a6dadfb8302a8da0658438212d95f2",
+            "function": null,
+            "kind": "alias",
+            "module": "Delivest.Checkout.Transaction",
+            "path": "lib/delivest/oms/checkout/transaction.ex",
+            "target": "dynamic:Delivest.{Attribution, Loyalty, Payments, Promo, Repo, Storefront}"
+          },
+          "max_total": 1,
+          "evidence": "alias Delivest.{Attribution, Loyalty, Payments, Promo, Repo, Storefront}"
+        }
+      ]
+    },
+    {
+      "repo": "server",
+      "owner": "Orders",
+      "reason": "Record forward and reverse endpoints only through Attribution in the same transaction.",
+      "review": "D11 static review against b8dee395. lib/delivest/oms/order_events.ex only. See docs/ddd/D11.md.",
+      "denial": "Reject a second occurrence beyond the bound, another caller, changed target, moved module or altered expression.",
+      "calls": [
+        {
+          "signature": {
+            "arity": 6,
+            "fingerprint": "c8c62bd000238208a5306bbdcd3448dc2114aedbd0c422f9c16c0e449030f9f8",
+            "function": "reverted",
+            "kind": "command",
+            "module": "Delivest.Oms.OrderEvents",
+            "path": "lib/delivest/oms/order_events.ex",
+            "target": "Delivest.Attribution.record_transition/3"
+          },
+          "max_total": 1,
+          "evidence": "Delivest.Attribution.record_transition(order, from, to)"
+        },
+        {
+          "signature": {
+            "arity": 6,
+            "fingerprint": "c8c62bd000238208a5306bbdcd3448dc2114aedbd0c422f9c16c0e449030f9f8",
+            "function": "status_changed",
+            "kind": "command",
+            "module": "Delivest.Oms.OrderEvents",
+            "path": "lib/delivest/oms/order_events.ex",
+            "target": "Delivest.Attribution.record_transition/3"
+          },
+          "max_total": 1,
+          "evidence": "Delivest.Attribution.record_transition(order, from, to)"
+        }
+      ]
+    },
+    {
+      "repo": "server",
+      "owner": "Orders",
+      "reason": "Delegate public sold_orders and report filters to OrderScopes sold/1, sold/0, lost/0 and cancelled/0.",
+      "review": "D11 static review against b8dee395. lib/delivest/oms/orders.ex only. See docs/ddd/D11.md.",
+      "denial": "Reject a second occurrence beyond the bound, another caller, changed target, moved module or altered expression.",
+      "calls": [
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "3e8c2ce1021744af44bccc53f80c94f7ac65e06b50fe3b1f0c412f43f7f06ca2",
+            "function": null,
+            "kind": "delegation",
+            "module": "Delivest.Oms.Orders",
+            "path": "lib/delivest/oms/orders.ex",
+            "target": "Delivest.Oms.OrderScopes.sold_filter/0"
+          },
+          "max_total": 1,
+          "evidence": "defdelegate sold_filter(), to: OrderScopes, as: :sold"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "57ab3a89d00952ac7e2ecfdbf68597e279284d6f8860e7f4e320636b1b6c69e4",
+            "function": null,
+            "kind": "delegation",
+            "module": "Delivest.Oms.Orders",
+            "path": "lib/delivest/oms/orders.ex",
+            "target": "Delivest.Oms.OrderScopes.lost_filter/0"
+          },
+          "max_total": 1,
+          "evidence": "defdelegate lost_filter(), to: OrderScopes, as: :lost"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "a34abef9a8e85ea9dfe800b78cbe1c5095acb7b16ce2cf9b1a1aa1b391b9a412",
+            "function": null,
+            "kind": "delegation",
+            "module": "Delivest.Oms.Orders",
+            "path": "lib/delivest/oms/orders.ex",
+            "target": "Delivest.Oms.OrderScopes.cancelled_filter/0"
+          },
+          "max_total": 1,
+          "evidence": "defdelegate cancelled_filter(), to: OrderScopes, as: :cancelled"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "da2539e95f52603ebfac1d511ea72c8e14b791162f78d3d9a44315d7dbcd5fec",
+            "function": null,
+            "kind": "delegation",
+            "module": "Delivest.Oms.Orders",
+            "path": "lib/delivest/oms/orders.ex",
+            "target": "Delivest.Oms.OrderScopes.sold_orders/1"
+          },
+          "max_total": 1,
+          "evidence": "defdelegate sold_orders(query), to: OrderScopes, as: :sold"
+        }
+      ]
+    },
+    {
+      "repo": "server",
+      "owner": "Promo",
+      "reason": "Delegate system issue to existing personal-code writer.",
+      "review": "D11 static review against b8dee395. lib/delivest/promo.ex only. See docs/ddd/D11.md.",
+      "denial": "Reject a second occurrence beyond the bound, another caller, changed target, moved module or altered expression.",
+      "calls": [
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "ad0dfb4136352e03788b80521fdb2be1a0bc3794c0229c6905703bb0de90563e",
+            "function": null,
+            "kind": "delegation",
+            "module": "Delivest.Promo",
+            "path": "lib/delivest/promo.ex",
+            "target": "Delivest.Promo.Issuing.issue_system/3"
+          },
+          "max_total": 1,
+          "evidence": "defdelegate issue_system(promotion, client, expires_at), to: Issuing"
+        }
+      ]
+    },
+    {
+      "repo": "server",
+      "owner": "Segments",
+      "reason": "Recheck policy impact and segment revision before changing membership.",
+      "review": "D11 static review against b8dee395. lib/delivest/segments.ex only. See docs/ddd/D11.md.",
+      "denial": "Reject a second occurrence beyond the bound, another caller, changed target, moved module or altered expression.",
+      "calls": [
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "7eb9ade415150829c5b2c914d1242b18c37d063e93f974fc508af7a806001cb2",
+            "function": "require_policy_confirmation!",
+            "kind": "command",
+            "module": "Delivest.Segments",
+            "path": "lib/delivest/segments.ex",
+            "target": "Delivest.Segments.PolicyImpact.for_segment/1"
+          },
+          "max_total": 1,
+          "evidence": "Delivest.Segments.PolicyImpact.for_segment(segment.id)"
+        }
+      ]
+    },
+    {
+      "repo": "server",
+      "owner": "Segments",
+      "reason": "Dispatch only for_segment/1 to registered Marketing.SegmentImpact.",
+      "review": "D11 static review against b8dee395. lib/delivest/segments/policy_impact.ex only. See docs/ddd/D11.md.",
+      "denial": "Reject a second occurrence beyond the bound, another caller, changed target, moved module or altered expression.",
+      "calls": [
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "087e0b6dd65c5b862b3fd8f93055ac68af3ed3a33a39549dc7152f859978486c",
+            "function": "for_segment",
+            "kind": "dynamic_call",
+            "module": "Delivest.Segments.PolicyImpact",
+            "path": "lib/delivest/segments/policy_impact.ex",
+            "target": "apply/3"
+          },
+          "max_total": 1,
+          "evidence": "apply(\n  :delivest\n  |> Application.fetch_env!(:segments_policy_impact),\n  :for_segment,\n  [segment_id]\n)"
+        }
+      ]
+    }
+  ]
+}

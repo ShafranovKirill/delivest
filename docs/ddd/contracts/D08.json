@@ -1,0 +1,1472 @@
+{
+  "stage": "D08",
+  "groups": [
+    {
+      "repo": "server",
+      "owner": "CompletionLock",
+      "reason": "Serialize inactivity grants and completion by the existing client advisory key.",
+      "review": "D08 static review against 29a237a3. lib/delivest/completion_lock.ex only. See docs/ddd/D08.md.",
+      "denial": "Reject duplicate, moved, nested or altered calls and access outside the named coordinator.",
+      "calls": [
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "fdd6ef5887e07dbf36281570d3501a1f3030514013edac00ea26fecc3197d0b8",
+            "function": "lock",
+            "kind": "sql_read",
+            "module": "Delivest.CompletionLock",
+            "path": "lib/delivest/completion_lock.ex",
+            "target": "Delivest.Repo.query!/2"
+          },
+          "max_total": 1,
+          "evidence": "Repo.query!(\"SELECT pg_advisory_xact_lock(hashtextextended($1, 17))\", [\n  \"marketing-client:\" <> client_id\n])"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "cbb6c606d502af49a10e2e887126a459e095f2dd077203d51c0786c391fd79ab",
+            "function": null,
+            "kind": "alias",
+            "module": "Delivest.CompletionLock",
+            "path": "lib/delivest/completion_lock.ex",
+            "target": "Delivest.Repo"
+          },
+          "max_total": 1,
+          "evidence": "alias Delivest.Repo"
+        }
+      ]
+    },
+    {
+      "repo": "server",
+      "owner": "Couriers",
+      "reason": "Match the picked-up staff attempt or final provider evidence.",
+      "review": "D08 static review against 29a237a3. lib/delivest/couriers/delivery_evidence.ex only. See docs/ddd/D08.md.",
+      "denial": "Reject duplicate, moved, nested or altered calls and access outside the named coordinator.",
+      "calls": [
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "1710d8431ca96cc1aba06356af04bb89aa53cfb9319973e9ef7bfdba522b6ca6",
+            "function": "provider_actual?",
+            "kind": "sql_read",
+            "module": "Delivest.Couriers.DeliveryEvidence",
+            "path": "lib/delivest/couriers/delivery_evidence.ex",
+            "target": "fragment/2"
+          },
+          "max_total": 1,
+          "evidence": "fragment(\"?->>'status' = 'delivered_finish'\", d.details)"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "1aee39bee2ad55f1f616c70571c1d22e392d6c280c1ae351edc0629bc36736fe",
+            "function": "provider_actual?",
+            "kind": "imported_call",
+            "module": "Delivest.Couriers.DeliveryEvidence",
+            "path": "lib/delivest/couriers/delivery_evidence.ex",
+            "target": "is_nil/1"
+          },
+          "max_total": 1,
+          "evidence": "is_nil(d.external_id)"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "1c724e7c49c0e489061b341d610a8eba6e911fd45a8f330b0cf8fe9dfa66ba39",
+            "function": "provider_actual?",
+            "kind": "imported_call",
+            "module": "Delivest.Couriers.DeliveryEvidence",
+            "path": "lib/delivest/couriers/delivery_evidence.ex",
+            "target": "and/2"
+          },
+          "max_total": 1,
+          "evidence": "d.order_id == ^order_id and d.provider == :yandex"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "286f6cd1188be50d34b3e31f2268138e6a2d7008679354b706a5644ac7be11ec",
+            "function": "provider_actual?",
+            "kind": "imported_call",
+            "module": "Delivest.Couriers.DeliveryEvidence",
+            "path": "lib/delivest/couriers/delivery_evidence.ex",
+            "target": "or/2"
+          },
+          "max_total": 1,
+          "evidence": "d.status == :delivered or\n  (d.status == :picked_up and\n     fragment(\"?->>'status' = 'delivered_finish'\", d.details))"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "2a4c974520dbaa89c9aa73a9a8bae55f382df76d8debadd6994e8da3ec7a35f5",
+            "function": "provider_actual?",
+            "kind": "dynamic_call",
+            "module": "Delivest.Couriers.DeliveryEvidence",
+            "path": "lib/delivest/couriers/delivery_evidence.ex",
+            "target": "dynamic:d.external_id/0"
+          },
+          "max_total": 1,
+          "evidence": "d.external_id"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "412f04a7d564abb5ac530cd9acdfb3b9bfa9cce8a79dc6e808ab03688feaa06c",
+            "function": "provider_actual?",
+            "kind": "imported_call",
+            "module": "Delivest.Couriers.DeliveryEvidence",
+            "path": "lib/delivest/couriers/delivery_evidence.ex",
+            "target": "in/2"
+          },
+          "max_total": 1,
+          "evidence": "d in Delivery"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "5059ff69ff751d540b99882bcc1e4afa89e3a622278d3d48b302df3ab38307bd",
+            "function": "provider_actual?",
+            "kind": "dynamic_call",
+            "module": "Delivest.Couriers.DeliveryEvidence",
+            "path": "lib/delivest/couriers/delivery_evidence.ex",
+            "target": "dynamic:d.order_id/0"
+          },
+          "max_total": 1,
+          "evidence": "d.order_id"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "7106319d708bc965b9a8d9f31aa253c7fda020240b2a0a104904128fa0929d95",
+            "function": "provider_actual?",
+            "kind": "dynamic_call",
+            "module": "Delivest.Couriers.DeliveryEvidence",
+            "path": "lib/delivest/couriers/delivery_evidence.ex",
+            "target": "dynamic:repo.exists?/1"
+          },
+          "max_total": 1,
+          "evidence": "repo.exists?(\n  from(d in Delivery,\n    where:\n      d.order_id == ^order_id and d.provider == :yandex and not is_nil(d.external_id) and\n        (d.status == :delivered or\n           (d.status == :picked_up and\n              fragment(\"?->>'"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "7ca736fb701b6a11f0caafcc507c0515896cec3f53aa602550cf381f4ebea9dc",
+            "function": "provider_actual?",
+            "kind": "dynamic_call",
+            "module": "Delivest.Couriers.DeliveryEvidence",
+            "path": "lib/delivest/couriers/delivery_evidence.ex",
+            "target": "dynamic:d.provider/0"
+          },
+          "max_total": 1,
+          "evidence": "d.provider"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "aa3d71fada01a6b64d8c108ab341b1f858e9928baed519984b44ae2e2a746b2c",
+            "function": "provider_actual?",
+            "kind": "imported_call",
+            "module": "Delivest.Couriers.DeliveryEvidence",
+            "path": "lib/delivest/couriers/delivery_evidence.ex",
+            "target": "and/2"
+          },
+          "max_total": 1,
+          "evidence": "d.status == :picked_up and\n  fragment(\"?->>'status' = 'delivered_finish'\", d.details)"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "b0c05d594aa708209f4e9038dea831fdbf4c4347b2e1786d4bc53b72c6567444",
+            "function": "provider_actual?",
+            "kind": "dynamic_call",
+            "module": "Delivest.Couriers.DeliveryEvidence",
+            "path": "lib/delivest/couriers/delivery_evidence.ex",
+            "target": "dynamic:d.details/0"
+          },
+          "max_total": 1,
+          "evidence": "d.details"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "b3327519402cc9ac52b3e6f0b2407b0f9550b7a18f935b40e22db38167ed3894",
+            "function": "provider_actual?",
+            "kind": "imported_call",
+            "module": "Delivest.Couriers.DeliveryEvidence",
+            "path": "lib/delivest/couriers/delivery_evidence.ex",
+            "target": "from/2"
+          },
+          "max_total": 1,
+          "evidence": "from(d in Delivery,\n  where:\n    d.order_id == ^order_id and d.provider == :yandex and not is_nil(d.external_id) and\n      (d.status == :delivered or\n         (d.status == :picked_up and\n            fragment(\"?->>'status' = 'delivered_finis"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "cc4bd6f48ca3ca5173869160b68e50205c8d51edd8de4a458d14de670ba21837",
+            "function": "provider_actual?",
+            "kind": "dynamic_call",
+            "module": "Delivest.Couriers.DeliveryEvidence",
+            "path": "lib/delivest/couriers/delivery_evidence.ex",
+            "target": "dynamic:d.status/0"
+          },
+          "max_total": 2,
+          "evidence": "d.status"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "db344289552a15088b0853e0e03f2350122bcdaf23853385602abe1b9139d9bf",
+            "function": "provider_actual?",
+            "kind": "imported_call",
+            "module": "Delivest.Couriers.DeliveryEvidence",
+            "path": "lib/delivest/couriers/delivery_evidence.ex",
+            "target": "and/2"
+          },
+          "max_total": 1,
+          "evidence": "d.order_id == ^order_id and d.provider == :yandex and not is_nil(d.external_id) and\n  (d.status == :delivered or\n     (d.status == :picked_up and\n        fragment(\"?->>'status' = 'delivered_finish'\", d.details)))"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "f881d897cc95b799a26754b0b2ad78177aa37615bcfcb6669e1f6b41d4315cc0",
+            "function": "provider_actual?",
+            "kind": "imported_call",
+            "module": "Delivest.Couriers.DeliveryEvidence",
+            "path": "lib/delivest/couriers/delivery_evidence.ex",
+            "target": "and/2"
+          },
+          "max_total": 1,
+          "evidence": "d.order_id == ^order_id and d.provider == :yandex and not is_nil(d.external_id)"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "168151715d1b33e9140c4954245483d19efdbbaee90f491bfddb7211ffc73550",
+            "function": "staff_handover",
+            "kind": "imported_call",
+            "module": "Delivest.Couriers.DeliveryEvidence",
+            "path": "lib/delivest/couriers/delivery_evidence.ex",
+            "target": "and/2"
+          },
+          "max_total": 1,
+          "evidence": "d.order_id == ^order_id and d.provider == :staff and d.status == :picked_up and\n  d.courier_id == ^courier_id"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "18e3fcc0feb56c4765023c542969a3c6f1821ea4f1e669bd8fda29892fb44001",
+            "function": "staff_handover",
+            "kind": "dynamic_call",
+            "module": "Delivest.Couriers.DeliveryEvidence",
+            "path": "lib/delivest/couriers/delivery_evidence.ex",
+            "target": "dynamic:d.courier_id/0"
+          },
+          "max_total": 1,
+          "evidence": "d.courier_id"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "34b08e437f165878685c4fbb6807d64733206d6b2498c805984ee15a641ac428",
+            "function": "staff_handover",
+            "kind": "imported_call",
+            "module": "Delivest.Couriers.DeliveryEvidence",
+            "path": "lib/delivest/couriers/delivery_evidence.ex",
+            "target": "and/2"
+          },
+          "max_total": 1,
+          "evidence": "d.order_id == ^order_id and d.provider == :staff and d.status == :picked_up"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "412f04a7d564abb5ac530cd9acdfb3b9bfa9cce8a79dc6e808ab03688feaa06c",
+            "function": "staff_handover",
+            "kind": "imported_call",
+            "module": "Delivest.Couriers.DeliveryEvidence",
+            "path": "lib/delivest/couriers/delivery_evidence.ex",
+            "target": "in/2"
+          },
+          "max_total": 1,
+          "evidence": "d in Delivery"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "5059ff69ff751d540b99882bcc1e4afa89e3a622278d3d48b302df3ab38307bd",
+            "function": "staff_handover",
+            "kind": "dynamic_call",
+            "module": "Delivest.Couriers.DeliveryEvidence",
+            "path": "lib/delivest/couriers/delivery_evidence.ex",
+            "target": "dynamic:d.order_id/0"
+          },
+          "max_total": 1,
+          "evidence": "d.order_id"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "7ca736fb701b6a11f0caafcc507c0515896cec3f53aa602550cf381f4ebea9dc",
+            "function": "staff_handover",
+            "kind": "dynamic_call",
+            "module": "Delivest.Couriers.DeliveryEvidence",
+            "path": "lib/delivest/couriers/delivery_evidence.ex",
+            "target": "dynamic:d.provider/0"
+          },
+          "max_total": 1,
+          "evidence": "d.provider"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "7f957224e588c4f34cbfb51c075c5910a40fd7ec4646042611fdcded84cccc11",
+            "function": "staff_handover",
+            "kind": "imported_call",
+            "module": "Delivest.Couriers.DeliveryEvidence",
+            "path": "lib/delivest/couriers/delivery_evidence.ex",
+            "target": "and/2"
+          },
+          "max_total": 1,
+          "evidence": "d.order_id == ^order_id and d.provider == :staff"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "cc4bd6f48ca3ca5173869160b68e50205c8d51edd8de4a458d14de670ba21837",
+            "function": "staff_handover",
+            "kind": "dynamic_call",
+            "module": "Delivest.Couriers.DeliveryEvidence",
+            "path": "lib/delivest/couriers/delivery_evidence.ex",
+            "target": "dynamic:d.status/0"
+          },
+          "max_total": 1,
+          "evidence": "d.status"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "e6a17dc2cff0b1c442569b9539b633f79f225de469e495e556a343ce13d2001e",
+            "function": "staff_handover",
+            "kind": "dynamic_call",
+            "module": "Delivest.Couriers.DeliveryEvidence",
+            "path": "lib/delivest/couriers/delivery_evidence.ex",
+            "target": "dynamic:repo.one/1"
+          },
+          "max_total": 1,
+          "evidence": "repo.one(\n  from(d in Delivery,\n    where:\n      d.order_id == ^order_id and d.provider == :staff and d.status == :picked_up and\n        d.courier_id == ^courier_id,\n    lock: \"FOR UPDATE\"\n  )\n)"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "f30ceae0672da109b3de7c0efc1d3903c028718c239c1578e4f05a248f723fcb",
+            "function": "staff_handover",
+            "kind": "imported_call",
+            "module": "Delivest.Couriers.DeliveryEvidence",
+            "path": "lib/delivest/couriers/delivery_evidence.ex",
+            "target": "from/2"
+          },
+          "max_total": 1,
+          "evidence": "from(d in Delivery,\n  where:\n    d.order_id == ^order_id and d.provider == :staff and d.status == :picked_up and\n      d.courier_id == ^courier_id,\n  lock: \"FOR UPDATE\"\n)"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "1c4c74278f4d7e2b59bb88d915ea2a88c58675be620143783e82e6ec09b004f1",
+            "function": null,
+            "kind": "alias",
+            "module": "Delivest.Couriers.DeliveryEvidence",
+            "path": "lib/delivest/couriers/delivery_evidence.ex",
+            "target": "Delivest.Couriers.Delivery"
+          },
+          "max_total": 1,
+          "evidence": "alias Delivest.Couriers.Delivery"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "9547073841d5325f552c2e09dc9162deeb544445e8f612d10c9b9ff538c41270",
+            "function": null,
+            "kind": "import",
+            "module": "Delivest.Couriers.DeliveryEvidence",
+            "path": "lib/delivest/couriers/delivery_evidence.ex",
+            "target": "Ecto.Query"
+          },
+          "max_total": 1,
+          "evidence": "import Ecto.Query"
+        }
+      ]
+    },
+    {
+      "repo": "server",
+      "owner": "Couriers",
+      "reason": "Lock, authorize and update the active attempt for the staff transition.",
+      "review": "D08 static review against 29a237a3. lib/delivest/couriers/manual_delivery.ex only. See docs/ddd/D08.md.",
+      "denial": "Reject duplicate, moved, nested or altered calls and access outside the named coordinator.",
+      "calls": [
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "0f11941e61b2ea61cf62ff0ed837c8ac4731f4f8865034169e3c5431a7789f45",
+            "function": "confirm",
+            "kind": "imported_call",
+            "module": "Delivest.Couriers.ManualDelivery",
+            "path": "lib/delivest/couriers/manual_delivery.ex",
+            "target": "when/2"
+          },
+          "max_total": 1,
+          "evidence": ":completed when delivery.provider == :yandex"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "2767ef20da52b7b05c96e37c41af4cb7f89c82bd705530a6dad002af029ed6d6",
+            "function": "confirm",
+            "kind": "effect",
+            "module": "Delivest.Couriers.ManualDelivery",
+            "path": "lib/delivest/couriers/manual_delivery.ex",
+            "target": "Map.put/3"
+          },
+          "max_total": 1,
+          "evidence": "Map.put(delivery.details || %{}, \"manual_pickup\", true)"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "33c5c640ea84abd5fe836ccb36b4228084c9b48078b427f9a8063d1c2bc01c57",
+            "function": "confirm",
+            "kind": "imported_call",
+            "module": "Delivest.Couriers.ManualDelivery",
+            "path": "lib/delivest/couriers/manual_delivery.ex",
+            "target": "if/2"
+          },
+          "max_total": 1,
+          "evidence": "if delivery.provider == :yandex do\n  Ecto.Changeset.put_change(\n    changeset,\n    :details,\n    Map.put(delivery.details || %{}, \"manual_pickup\", true)\n  )\nelse\n  changeset\nend"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "3ba17870aba6147beaab12bff3673701e2728afaac9e630c885e15886a0b2b98",
+            "function": "confirm",
+            "kind": "imported_call",
+            "module": "Delivest.Couriers.ManualDelivery",
+            "path": "lib/delivest/couriers/manual_delivery.ex",
+            "target": "||/2"
+          },
+          "max_total": 2,
+          "evidence": "delivery.details || %{}"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "40e83f9c49fe07948e3754fad0b81f017e05119494ced807ea24c38405d7f17d",
+            "function": "confirm",
+            "kind": "dynamic_call",
+            "module": "Delivest.Couriers.ManualDelivery",
+            "path": "lib/delivest/couriers/manual_delivery.ex",
+            "target": "dynamic:delivery.provider/0"
+          },
+          "max_total": 2,
+          "evidence": "delivery.provider"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "57523f6d8accb3bf783b06890babf82c637c50c9bd72fc37e9704a2839d06cf6",
+            "function": "confirm",
+            "kind": "dynamic_call",
+            "module": "Delivest.Couriers.ManualDelivery",
+            "path": "lib/delivest/couriers/manual_delivery.ex",
+            "target": "dynamic:repo.update/1"
+          },
+          "max_total": 1,
+          "evidence": "repo.update(changeset)"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "7df0b7a9e1caa63b100603a5c86847f45939352a563ff4f7a3494a18d826d655",
+            "function": "confirm",
+            "kind": "dynamic_call",
+            "module": "Delivest.Couriers.ManualDelivery",
+            "path": "lib/delivest/couriers/manual_delivery.ex",
+            "target": "dynamic:delivery.details/0"
+          },
+          "max_total": 2,
+          "evidence": "delivery.details"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "a93018ce679e3855d8f0bbb915db1f4dc23271d3329ebbc228e43d7f31f088a0",
+            "function": "confirm",
+            "kind": "effect",
+            "module": "Delivest.Couriers.ManualDelivery",
+            "path": "lib/delivest/couriers/manual_delivery.ex",
+            "target": "Map.put/3"
+          },
+          "max_total": 1,
+          "evidence": "Map.put(delivery.details || %{}, \"manual_delivered\", true)"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "b4ac22c7ca8b6d8e093390e10e82ac966bc3b40d88f19b4b0766029efc6a73aa",
+            "function": "confirm",
+            "kind": "command",
+            "module": "Delivest.Couriers.ManualDelivery",
+            "path": "lib/delivest/couriers/manual_delivery.ex",
+            "target": "Delivest.Couriers.Delivery.pick_up_changeset/1"
+          },
+          "max_total": 1,
+          "evidence": "Delivery.pick_up_changeset(delivery)"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "c1b08b68b9a9823a18fb5af0172b13617d35566873e928e1c9f234f7d60f9974",
+            "function": "confirm",
+            "kind": "command",
+            "module": "Delivest.Couriers.ManualDelivery",
+            "path": "lib/delivest/couriers/manual_delivery.ex",
+            "target": "Delivest.Couriers.Delivery.close_changeset/3"
+          },
+          "max_total": 1,
+          "evidence": "Delivery.close_changeset(delivery, :delivered, nil)"
+        },
+        {
+          "signature": {
+            "arity": 5,
+            "fingerprint": "00c616cbc222106fe7cc84013f7dfae6f4d967036f6f69569a167892299adfbc",
+            "function": "check",
+            "kind": "imported_call",
+            "module": "Delivest.Couriers.ManualDelivery",
+            "path": "lib/delivest/couriers/manual_delivery.ex",
+            "target": "or/2"
+          },
+          "max_total": 1,
+          "evidence": "not is_binary(reason) or String.trim(reason) == \"\""
+        },
+        {
+          "signature": {
+            "arity": 5,
+            "fingerprint": "277ad3995e896bb1049b0e9289567a8e8ac13831e52a32ded444bc3d31bce8f4",
+            "function": "check",
+            "kind": "imported_call",
+            "module": "Delivest.Couriers.ManualDelivery",
+            "path": "lib/delivest/couriers/manual_delivery.ex",
+            "target": "in/2"
+          },
+          "max_total": 1,
+          "evidence": "to in [:delivering, :completed]"
+        },
+        {
+          "signature": {
+            "arity": 5,
+            "fingerprint": "2a7d3a9b313bae86b0b99cce5c596f41261a459f4cdce6b1610bc1506eccc137",
+            "function": "check",
+            "kind": "dynamic_call",
+            "module": "Delivest.Couriers.ManualDelivery",
+            "path": "lib/delivest/couriers/manual_delivery.ex",
+            "target": "dynamic:order.branch_id/0"
+          },
+          "max_total": 1,
+          "evidence": "order.branch_id"
+        },
+        {
+          "signature": {
+            "arity": 5,
+            "fingerprint": "35695d981130ce4eb544122d351a0b88c00587ec6ec166c16b215513b2f6905a",
+            "function": "check",
+            "kind": "imported_call",
+            "module": "Delivest.Couriers.ManualDelivery",
+            "path": "lib/delivest/couriers/manual_delivery.ex",
+            "target": "if/2"
+          },
+          "max_total": 1,
+          "evidence": "if Keyword.has_key?(opts, :delivery_id) do\n  {:error, :delivery_changed}\nelse\n  {:ok, nil}\nend"
+        },
+        {
+          "signature": {
+            "arity": 5,
+            "fingerprint": "3a0bbda2ae99eab8f3371c40cdc5e34c70c7d36b2700a948711ba4aa8834b352",
+            "function": "check",
+            "kind": "effect",
+            "module": "Delivest.Couriers.ManualDelivery",
+            "path": "lib/delivest/couriers/manual_delivery.ex",
+            "target": "Keyword.get/2"
+          },
+          "max_total": 1,
+          "evidence": "Keyword.get(opts, :delivery_id)"
+        },
+        {
+          "signature": {
+            "arity": 5,
+            "fingerprint": "505579399230637387d87797e9e244cb9c38ab8daad741aac74e168f3e25dddc",
+            "function": "check",
+            "kind": "imported_call",
+            "module": "Delivest.Couriers.ManualDelivery",
+            "path": "lib/delivest/couriers/manual_delivery.ex",
+            "target": "where/3"
+          },
+          "max_total": 1,
+          "evidence": "where(Delivery, [d], d.order_id == ^order.id and d.status in [:searching, :assigned, :picked_up])"
+        },
+        {
+          "signature": {
+            "arity": 5,
+            "fingerprint": "5059ff69ff751d540b99882bcc1e4afa89e3a622278d3d48b302df3ab38307bd",
+            "function": "check",
+            "kind": "dynamic_call",
+            "module": "Delivest.Couriers.ManualDelivery",
+            "path": "lib/delivest/couriers/manual_delivery.ex",
+            "target": "dynamic:d.order_id/0"
+          },
+          "max_total": 1,
+          "evidence": "d.order_id"
+        },
+        {
+          "signature": {
+            "arity": 5,
+            "fingerprint": "61d447422875270557fb5f393157a01cc6577b44acbc4f451004bd659383f460",
+            "function": "check",
+            "kind": "effect",
+            "module": "Delivest.Couriers.ManualDelivery",
+            "path": "lib/delivest/couriers/manual_delivery.ex",
+            "target": "Keyword.get/2"
+          },
+          "max_total": 1,
+          "evidence": "Keyword.get(opts, :reason)"
+        },
+        {
+          "signature": {
+            "arity": 5,
+            "fingerprint": "7c6985914383f6a2d0419df916839da18597a33e2e915058e81da1b9e5a8e596",
+            "function": "check",
+            "kind": "dynamic_call",
+            "module": "Delivest.Couriers.ManualDelivery",
+            "path": "lib/delivest/couriers/manual_delivery.ex",
+            "target": "dynamic:order.fulfillment_type/0"
+          },
+          "max_total": 1,
+          "evidence": "order.fulfillment_type"
+        },
+        {
+          "signature": {
+            "arity": 5,
+            "fingerprint": "868653cb7b85d744d42ab839171447caa9b7654708a24489d03cc9b701bf985f",
+            "function": "check",
+            "kind": "dynamic_call",
+            "module": "Delivest.Couriers.ManualDelivery",
+            "path": "lib/delivest/couriers/manual_delivery.ex",
+            "target": "dynamic:order.id/0"
+          },
+          "max_total": 1,
+          "evidence": "order.id"
+        },
+        {
+          "signature": {
+            "arity": 5,
+            "fingerprint": "887724e8b0dd5310ba44f03ea944e4aeb1251d83043dc5fd8516b01cc64527c7",
+            "function": "check",
+            "kind": "command",
+            "module": "Delivest.Couriers.ManualDelivery",
+            "path": "lib/delivest/couriers/manual_delivery.ex",
+            "target": "Delivest.Identity.authorize_fresh/3"
+          },
+          "max_total": 1,
+          "evidence": "Identity.authorize_fresh(staff, \"orders.update\", order.branch_id)"
+        },
+        {
+          "signature": {
+            "arity": 5,
+            "fingerprint": "a4fa0b1f18850c589be05f5316c38da4e71a8a24b0bfacea743c4464c845453d",
+            "function": "check",
+            "kind": "imported_call",
+            "module": "Delivest.Couriers.ManualDelivery",
+            "path": "lib/delivest/couriers/manual_delivery.ex",
+            "target": "lock/2"
+          },
+          "max_total": 1,
+          "evidence": "lock(\n  Delivery\n  |> where([d], d.order_id == ^order.id and d.status in [:searching, :assigned, :picked_up]),\n  \"FOR UPDATE\"\n)"
+        },
+        {
+          "signature": {
+            "arity": 5,
+            "fingerprint": "a8fe1e166e7cb97914ed4fc00f8aff0bb0c9cc9db09007bc3f6f93277c7a2cc6",
+            "function": "check",
+            "kind": "imported_call",
+            "module": "Delivest.Couriers.ManualDelivery",
+            "path": "lib/delivest/couriers/manual_delivery.ex",
+            "target": "in/2"
+          },
+          "max_total": 1,
+          "evidence": "d.status in [:searching, :assigned, :picked_up]"
+        },
+        {
+          "signature": {
+            "arity": 5,
+            "fingerprint": "b35f887a44b31ba11348ff5bea8a7e298976fe1146e7e7e0a3a74f64c2268d54",
+            "function": "check",
+            "kind": "imported_call",
+            "module": "Delivest.Couriers.ManualDelivery",
+            "path": "lib/delivest/couriers/manual_delivery.ex",
+            "target": "and/2"
+          },
+          "max_total": 1,
+          "evidence": "Enum.any?(steps, fn {_from, to} -> to in [:delivering, :completed] end) and\n  order.fulfillment_type == :delivery"
+        },
+        {
+          "signature": {
+            "arity": 5,
+            "fingerprint": "b5783e21d1227a2eef690275842f74d62aca4fbc413e26c4b77bdeb2a48e53b2",
+            "function": "check",
+            "kind": "imported_call",
+            "module": "Delivest.Couriers.ManualDelivery",
+            "path": "lib/delivest/couriers/manual_delivery.ex",
+            "target": "if/2"
+          },
+          "max_total": 1,
+          "evidence": "if Enum.any?(steps, fn {_from, to} -> to in [:delivering, :completed] end) and\n     order.fulfillment_type == :delivery do\n  delivery =\n    Delivery\n    |> where([d], d.order_id == ^order.id and d.status in [:searching, :assigned, :picked_u"
+        },
+        {
+          "signature": {
+            "arity": 5,
+            "fingerprint": "cc4bd6f48ca3ca5173869160b68e50205c8d51edd8de4a458d14de670ba21837",
+            "function": "check",
+            "kind": "dynamic_call",
+            "module": "Delivest.Couriers.ManualDelivery",
+            "path": "lib/delivest/couriers/manual_delivery.ex",
+            "target": "dynamic:d.status/0"
+          },
+          "max_total": 1,
+          "evidence": "d.status"
+        },
+        {
+          "signature": {
+            "arity": 5,
+            "fingerprint": "ce484b477b049cf4829659e798f6e7ec5a29375a997e42fe3e9c641c413bfb12",
+            "function": "check",
+            "kind": "dynamic_call",
+            "module": "Delivest.Couriers.ManualDelivery",
+            "path": "lib/delivest/couriers/manual_delivery.ex",
+            "target": "dynamic:repo.one/1"
+          },
+          "max_total": 1,
+          "evidence": "repo.one(\n  Delivery\n  |> where([d], d.order_id == ^order.id and d.status in [:searching, :assigned, :picked_up])\n  |> lock(\"FOR UPDATE\")\n)"
+        },
+        {
+          "signature": {
+            "arity": 5,
+            "fingerprint": "ce69dd768e00ab24dd7adaa1b10f501664856cbb49755205e7c11ee561bd1f99",
+            "function": "check",
+            "kind": "imported_call",
+            "module": "Delivest.Couriers.ManualDelivery",
+            "path": "lib/delivest/couriers/manual_delivery.ex",
+            "target": "and/2"
+          },
+          "max_total": 1,
+          "evidence": "d.order_id == ^order.id and d.status in [:searching, :assigned, :picked_up]"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "1c4c74278f4d7e2b59bb88d915ea2a88c58675be620143783e82e6ec09b004f1",
+            "function": null,
+            "kind": "alias",
+            "module": "Delivest.Couriers.ManualDelivery",
+            "path": "lib/delivest/couriers/manual_delivery.ex",
+            "target": "Delivest.Couriers.Delivery"
+          },
+          "max_total": 1,
+          "evidence": "alias Delivest.Couriers.Delivery"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "5ba48f583c3e9be4c9223e30c0a4a552077efced8a3dc1664960c1152bf1085a",
+            "function": null,
+            "kind": "alias",
+            "module": "Delivest.Couriers.ManualDelivery",
+            "path": "lib/delivest/couriers/manual_delivery.ex",
+            "target": "Delivest.Identity"
+          },
+          "max_total": 1,
+          "evidence": "alias Delivest.Identity"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "9547073841d5325f552c2e09dc9162deeb544445e8f612d10c9b9ff538c41270",
+            "function": null,
+            "kind": "import",
+            "module": "Delivest.Couriers.ManualDelivery",
+            "path": "lib/delivest/couriers/manual_delivery.ex",
+            "target": "Ecto.Query"
+          },
+          "max_total": 1,
+          "evidence": "import Ecto.Query"
+        }
+      ]
+    },
+    {
+      "repo": "server",
+      "owner": "DeliveryMeasurement",
+      "reason": "Record history and obtain delivery evidence before delegating order writes.",
+      "review": "D08 static review against 29a237a3. lib/delivest/delivery_measurement.ex only. See docs/ddd/D08.md.",
+      "denial": "Reject duplicate, moved, nested or altered calls and access outside the named coordinator.",
+      "calls": [
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "1a2154823c27ee1cad465ac9488e5f0af7a9cf1a4139cb0b0b476cdb9c30e156",
+            "function": "assert_event!",
+            "kind": "dynamic_call",
+            "module": "Delivest.DeliveryMeasurement",
+            "path": "lib/delivest/delivery_measurement.ex",
+            "target": "dynamic:event.occurred_at/0"
+          },
+          "max_total": 1,
+          "evidence": "event.occurred_at"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "3c6fefb03fe90b330a41a178b76695f6b465fee56f6678da6e1d311d8a9cbd79",
+            "function": "assert_event!",
+            "kind": "command",
+            "module": "Delivest.DeliveryMeasurement",
+            "path": "lib/delivest/delivery_measurement.ex",
+            "target": "Delivest.Repo.rollback/1"
+          },
+          "max_total": 1,
+          "evidence": "Repo.rollback(:event_conflict)"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "868653cb7b85d744d42ab839171447caa9b7654708a24489d03cc9b701bf985f",
+            "function": "assert_event!",
+            "kind": "dynamic_call",
+            "module": "Delivest.DeliveryMeasurement",
+            "path": "lib/delivest/delivery_measurement.ex",
+            "target": "dynamic:order.id/0"
+          },
+          "max_total": 1,
+          "evidence": "order.id"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "91a658374e2e72213f8654fcab336913a3854eb7f1a1058932dd86a1b2df1b04",
+            "function": "assert_event!",
+            "kind": "imported_call",
+            "module": "Delivest.DeliveryMeasurement",
+            "path": "lib/delivest/delivery_measurement.ex",
+            "target": "if/2"
+          },
+          "max_total": 1,
+          "evidence": "if event.order_id != order.id or DateTime.compare(event.occurred_at, occurred_at) != :eq do\n  Repo.rollback(:event_conflict)\nend"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "c074e19ee7940b52a6127ade2e7f64ec4b2524a7809d4a98974fd370957a8541",
+            "function": "assert_event!",
+            "kind": "imported_call",
+            "module": "Delivest.DeliveryMeasurement",
+            "path": "lib/delivest/delivery_measurement.ex",
+            "target": "or/2"
+          },
+          "max_total": 1,
+          "evidence": "event.order_id != order.id or DateTime.compare(event.occurred_at, occurred_at) != :eq"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "fdec21ccce7780aba4da0758d12eea45c1a371a1512a33f079f71a965386935e",
+            "function": "assert_event!",
+            "kind": "dynamic_call",
+            "module": "Delivest.DeliveryMeasurement",
+            "path": "lib/delivest/delivery_measurement.ex",
+            "target": "dynamic:event.order_id/0"
+          },
+          "max_total": 1,
+          "evidence": "event.order_id"
+        },
+        {
+          "signature": {
+            "arity": 4,
+            "fingerprint": "1d192bd314e1c9df46775b1ded2221639b9c8e57c228e2b7bba29c8c3921cf94",
+            "function": "record_provider_actual",
+            "kind": "command",
+            "module": "Delivest.DeliveryMeasurement",
+            "path": "lib/delivest/delivery_measurement.ex",
+            "target": "Delivest.Oms.Orders.DeliveryFacts.actual/5"
+          },
+          "max_total": 1,
+          "evidence": "DeliveryFacts.actual(Repo, order, occurred_at, now, source_name)"
+        },
+        {
+          "signature": {
+            "arity": 4,
+            "fingerprint": "1e3351160ffce887823dcc19b2ab37db0b9ace7a7895ca823105ce8145230cff",
+            "function": "record_provider_actual",
+            "kind": "imported_call",
+            "module": "Delivest.DeliveryMeasurement",
+            "path": "lib/delivest/delivery_measurement.ex",
+            "target": "if/2"
+          },
+          "max_total": 1,
+          "evidence": "if existing do\n  assert_event!(existing, order, occurred_at)\n  order\nelse\n  now = DateTime.utc_now() |> DateTime.truncate(:second)\n\n  {:ok, _} =\n    Repo.insert(\n      %ActualEvent{\n        order_id: order.id,\n        source: source_name,\n "
+        },
+        {
+          "signature": {
+            "arity": 4,
+            "fingerprint": "2333930afe401cf8240d2aa022ae08b105f7111ac357b53bfed25ff73c80b6c8",
+            "function": "record_provider_actual",
+            "kind": "imported_call",
+            "module": "Delivest.DeliveryMeasurement",
+            "path": "lib/delivest/delivery_measurement.ex",
+            "target": "unless/2"
+          },
+          "max_total": 1,
+          "evidence": "unless order.fulfillment_type == :delivery and order.status == :completed and\n         DateTime.compare(occurred_at, order.inserted_at) != :lt and\n         DeliveryEvidence.provider_actual?(Repo, order.id) do\n  Repo.rollback(:not_eligible)\n"
+        },
+        {
+          "signature": {
+            "arity": 4,
+            "fingerprint": "2a918bbd9f3380f9fa450745dc75270c6b40db79af7cb17ebcb67ff34f90a587",
+            "function": "record_provider_actual",
+            "kind": "command",
+            "module": "Delivest.DeliveryMeasurement",
+            "path": "lib/delivest/delivery_measurement.ex",
+            "target": "Delivest.Repo.transaction/1"
+          },
+          "max_total": 1,
+          "evidence": "Repo.transaction(fn ->\n  order = lock_order!(order_id)\n\n  unless match?(%Order{}, order) do\n    Repo.rollback(:not_found)\n  end\n\n  unless order.fulfillment_type == :delivery and order.status == :completed and\n           DateTime.compare(occ"
+        },
+        {
+          "signature": {
+            "arity": 4,
+            "fingerprint": "31bba8adc186da2062e5acccfd1dd9588627d280a36acf0235dfcf6266f23dbd",
+            "function": "record_handover",
+            "kind": "command",
+            "module": "Delivest.DeliveryMeasurement",
+            "path": "lib/delivest/delivery_measurement.ex",
+            "target": "Delivest.Oms.Orders.DeliveryFacts.actual/5"
+          },
+          "max_total": 1,
+          "evidence": "DeliveryFacts.actual(repo, order, now, now, source)"
+        },
+        {
+          "signature": {
+            "arity": 4,
+            "fingerprint": "3a22857af951c41bbec669c057e5b37fcb7bf1eb8f3428d4d89150099a10f07a",
+            "function": "record_provider_actual",
+            "kind": "imported_call",
+            "module": "Delivest.DeliveryMeasurement",
+            "path": "lib/delivest/delivery_measurement.ex",
+            "target": "assert_event!/3"
+          },
+          "max_total": 1,
+          "evidence": "assert_event!(event, order, occurred_at)"
+        },
+        {
+          "signature": {
+            "arity": 4,
+            "fingerprint": "71c29cb612060608d2212ac83a29196b015b036bf8698ae7795880d1405b0417",
+            "function": "record_provider_actual",
+            "kind": "imported_call",
+            "module": "Delivest.DeliveryMeasurement",
+            "path": "lib/delivest/delivery_measurement.ex",
+            "target": "unwrap/1"
+          },
+          "max_total": 1,
+          "evidence": "unwrap(\n  Repo.transaction(fn ->\n    order = lock_order!(order_id)\n\n    unless match?(%Order{}, order) do\n      Repo.rollback(:not_found)\n    end\n\n    unless order.fulfillment_type == :delivery and order.status == :completed and\n           "
+        },
+        {
+          "signature": {
+            "arity": 4,
+            "fingerprint": "72bec61c4df13b8a6def6d04ab515a9f03e0a5c90fca4f2bd1a5e1372e6cc3ac",
+            "function": "record_provider_actual",
+            "kind": "write",
+            "module": "Delivest.DeliveryMeasurement",
+            "path": "lib/delivest/delivery_measurement.ex",
+            "target": "Delivest.Repo.insert/2"
+          },
+          "max_total": 1,
+          "evidence": "Repo.insert(\n  %ActualEvent{\n    order_id: order.id,\n    source: source_name,\n    event_id: event_id,\n    occurred_at: occurred_at,\n    received_at: now\n  },\n  on_conflict: :nothing,\n  conflict_target: [:source, :event_id]\n)"
+        },
+        {
+          "signature": {
+            "arity": 4,
+            "fingerprint": "94cb48fc7e46e02452a2ade12571f66cdfa219aadb1d89bf99c64043fd6ea875",
+            "function": "record_provider_actual",
+            "kind": "imported_call",
+            "module": "Delivest.DeliveryMeasurement",
+            "path": "lib/delivest/delivery_measurement.ex",
+            "target": "and/2"
+          },
+          "max_total": 1,
+          "evidence": "order.fulfillment_type == :delivery and order.status == :completed and\n  DateTime.compare(occurred_at, order.inserted_at) != :lt and\n  DeliveryEvidence.provider_actual?(Repo, order.id)"
+        },
+        {
+          "signature": {
+            "arity": 4,
+            "fingerprint": "a5b0e72e94a2b0ddfc44a26bf3c11d47752678df1a6affc10e162d190284edb7",
+            "function": "record_handover",
+            "kind": "command",
+            "module": "Delivest.DeliveryMeasurement",
+            "path": "lib/delivest/delivery_measurement.ex",
+            "target": "Delivest.Couriers.DeliveryEvidence.staff_handover/3"
+          },
+          "max_total": 1,
+          "evidence": "DeliveryEvidence.staff_handover(repo, order.id, courier_id)"
+        },
+        {
+          "signature": {
+            "arity": 4,
+            "fingerprint": "acf43565015f862c291e5ac8168183d2a1b4732ecf8251d7c5d9b33198f6e30d",
+            "function": "record_handover",
+            "kind": "imported_call",
+            "module": "Delivest.DeliveryMeasurement",
+            "path": "lib/delivest/delivery_measurement.ex",
+            "target": "if/2"
+          },
+          "max_total": 1,
+          "evidence": "if Enum.any?(steps, fn {from, to} -> from == :delivering and to == :completed end) do\n  delivery = DeliveryEvidence.staff_handover(repo, order.id, courier_id)\n\n  if delivery do\n    source = \"staff_handover\"\n    event_id = \"staff_handover:#{"
+        },
+        {
+          "signature": {
+            "arity": 4,
+            "fingerprint": "bec7a28c4e3eeaeb7adeeb359b09cc4b7ba03889c4ba985c1ea43a43bd633d6b",
+            "function": "record_provider_actual",
+            "kind": "read",
+            "module": "Delivest.DeliveryMeasurement",
+            "path": "lib/delivest/delivery_measurement.ex",
+            "target": "Delivest.Repo.get_by!/2"
+          },
+          "max_total": 1,
+          "evidence": "Repo.get_by!(ActualEvent, source: source_name, event_id: event_id)"
+        },
+        {
+          "signature": {
+            "arity": 4,
+            "fingerprint": "c59f4c030397e2590e3919024bdfa39dbf77f96473485e94150b4d32f02af252",
+            "function": "record_handover",
+            "kind": "imported_call",
+            "module": "Delivest.DeliveryMeasurement",
+            "path": "lib/delivest/delivery_measurement.ex",
+            "target": "if/2"
+          },
+          "max_total": 1,
+          "evidence": "if delivery do\n  source = \"staff_handover\"\n  event_id = \"staff_handover:#{delivery.id}\"\n  now = DateTime.utc_now() |> DateTime.truncate(:second)\n\n  if is_nil(repo.get_by(ActualEvent, source: source, event_id: event_id)) do\n    {:ok, _} =\n  "
+        },
+        {
+          "signature": {
+            "arity": 4,
+            "fingerprint": "cd2948142339261fcd7777deb027a716e6ec5bdd4c05506e580576fd573c2b3c",
+            "function": "record_provider_actual",
+            "kind": "command",
+            "module": "Delivest.DeliveryMeasurement",
+            "path": "lib/delivest/delivery_measurement.ex",
+            "target": "Delivest.Couriers.DeliveryEvidence.provider_actual?/2"
+          },
+          "max_total": 1,
+          "evidence": "DeliveryEvidence.provider_actual?(Repo, order.id)"
+        },
+        {
+          "signature": {
+            "arity": 4,
+            "fingerprint": "d4c033d07faf401b7eaf9ccfc12090dd33ee673da92f2c093804e365c8b921bf",
+            "function": "record_provider_actual",
+            "kind": "imported_call",
+            "module": "Delivest.DeliveryMeasurement",
+            "path": "lib/delivest/delivery_measurement.ex",
+            "target": "assert_event!/3"
+          },
+          "max_total": 1,
+          "evidence": "assert_event!(existing, order, occurred_at)"
+        },
+        {
+          "signature": {
+            "arity": 5,
+            "fingerprint": "1228113cc6012d0327a4502f126f2562ca67105f98991ccfa6c2b01d0ba69b22",
+            "function": "confirm_promise",
+            "kind": "command",
+            "module": "Delivest.DeliveryMeasurement",
+            "path": "lib/delivest/delivery_measurement.ex",
+            "target": "Delivest.Identity.authorize_fresh/3"
+          },
+          "max_total": 1,
+          "evidence": "Identity.authorize_fresh(staff, \"orders.update\", branch_id)"
+        },
+        {
+          "signature": {
+            "arity": 5,
+            "fingerprint": "14c1df1bd3bff53ccf3276e14146436f56cb802da8c6c5e711d53af07366fd8c",
+            "function": "confirm_promise",
+            "kind": "command",
+            "module": "Delivest.DeliveryMeasurement",
+            "path": "lib/delivest/delivery_measurement.ex",
+            "target": "Delivest.Repo.transaction/1"
+          },
+          "max_total": 1,
+          "evidence": "Repo.transaction(fn ->\n  order = lock_order!(order_id)\n  assert_branch!(order, branch_id)\n\n  unless Identity.authorize_fresh(staff, \"orders.update\", branch_id) == :ok do\n    Repo.rollback(:forbidden)\n  end\n\n  unless order.fulfillment_type ="
+        },
+        {
+          "signature": {
+            "arity": 5,
+            "fingerprint": "19ca592af76336f5f8e4470d36d440a287e3d112575e852377f65e85b48cd295",
+            "function": "confirm_promise",
+            "kind": "read",
+            "module": "Delivest.DeliveryMeasurement",
+            "path": "lib/delivest/delivery_measurement.ex",
+            "target": "Delivest.Repo.preload/3"
+          },
+          "max_total": 1,
+          "evidence": "Repo.preload(order, [:client, items: :modifiers, deliveries: :courier], force: true)"
+        },
+        {
+          "signature": {
+            "arity": 5,
+            "fingerprint": "2e4047f3421cf5ddf8cd6fca9d6436088401a3939346539a14fe93fa0143831f",
+            "function": "confirm_promise",
+            "kind": "event",
+            "module": "Delivest.DeliveryMeasurement",
+            "path": "lib/delivest/delivery_measurement.ex",
+            "target": "Delivest.Oms.Orders.Notifier.publish/2"
+          },
+          "max_total": 1,
+          "evidence": "Notifier.publish({:ok, order}, [:order, :updated])"
+        },
+        {
+          "signature": {
+            "arity": 5,
+            "fingerprint": "33956e48ef2b975343c2c819e951473173ae893fe78e21e638e1024317af540d",
+            "function": "confirm_promise",
+            "kind": "imported_call",
+            "module": "Delivest.DeliveryMeasurement",
+            "path": "lib/delivest/delivery_measurement.ex",
+            "target": "unless/2"
+          },
+          "max_total": 1,
+          "evidence": "unless Identity.authorize_fresh(staff, \"orders.update\", branch_id) == :ok do\n  Repo.rollback(:forbidden)\nend"
+        },
+        {
+          "signature": {
+            "arity": 5,
+            "fingerprint": "3a718a5d4c6d8413e771221f21fc063e19751a856aefb4033f68e8e720959629",
+            "function": "confirm_promise",
+            "kind": "imported_call",
+            "module": "Delivest.DeliveryMeasurement",
+            "path": "lib/delivest/delivery_measurement.ex",
+            "target": "if/2"
+          },
+          "max_total": 1,
+          "evidence": "if order.promised_delivery_at &&\n     DateTime.compare(order.promised_delivery_at, promised_at) == :eq do\n  {order, false}\nelse\n  initial? = is_nil(order.initial_promised_delivery_at)\n\n  reason =\n    if is_binary(reason) do\n      String.tri"
+        },
+        {
+          "signature": {
+            "arity": 5,
+            "fingerprint": "b4c98f8858c07ea5120b2d126cb4c40365deafc6d978002070e5bb991389c92d",
+            "function": "confirm_promise",
+            "kind": "command",
+            "module": "Delivest.DeliveryMeasurement",
+            "path": "lib/delivest/delivery_measurement.ex",
+            "target": "Delivest.Repo.rollback/1"
+          },
+          "max_total": 1,
+          "evidence": "Repo.rollback(:forbidden)"
+        },
+        {
+          "signature": {
+            "arity": 5,
+            "fingerprint": "e6e749d8d16d60b4c30721ab7d28e41d87fa026b76a7deb826f1af85e8f57d05",
+            "function": "confirm_promise",
+            "kind": "command",
+            "module": "Delivest.DeliveryMeasurement",
+            "path": "lib/delivest/delivery_measurement.ex",
+            "target": "Delivest.Oms.Orders.DeliveryFacts.promise/4"
+          },
+          "max_total": 1,
+          "evidence": "DeliveryFacts.promise(Repo, order, promised_at, initial?)"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "0390191b54f59bccee28ad86e75fef2249e078ff298317e4710b9ab3fe2448a7",
+            "function": null,
+            "kind": "alias",
+            "module": "Delivest.DeliveryMeasurement",
+            "path": "lib/delivest/delivery_measurement.ex",
+            "target": "Delivest.Couriers.DeliveryEvidence"
+          },
+          "max_total": 1,
+          "evidence": "alias Delivest.Couriers.DeliveryEvidence"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "e7c56abc23f23f326f972c21f06c9b14259971de0eadaad61ee1362e87a5ae1f",
+            "function": null,
+            "kind": "alias",
+            "module": "Delivest.DeliveryMeasurement",
+            "path": "lib/delivest/delivery_measurement.ex",
+            "target": "Delivest.Oms.Orders.DeliveryFacts"
+          },
+          "max_total": 1,
+          "evidence": "alias Delivest.Oms.Orders.DeliveryFacts"
+        }
+      ]
+    },
+    {
+      "repo": "server",
+      "owner": "Marketing",
+      "reason": "Use the common client lock before the policy row.",
+      "review": "D08 static review against 29a237a3. lib/delivest/marketing.ex only. See docs/ddd/D08.md.",
+      "denial": "Reject duplicate, moved, nested or altered calls and access outside the named coordinator.",
+      "calls": [
+        {
+          "signature": {
+            "arity": 4,
+            "fingerprint": "06a559489172110d8c0ee02d62e7fd7727fa8ed246fb9302d1a444ce10a5fec8",
+            "function": "issue",
+            "kind": "event",
+            "module": "Delivest.Marketing",
+            "path": "lib/delivest/marketing.ex",
+            "target": "Delivest.Background.publish/5"
+          },
+          "max_total": 1,
+          "evidence": "Background.publish(\n  context,\n  {:branch, policy.reward_branch_id},\n  token,\n  [{\"notifications\", {:branch, policy.reward_branch_id}, notifications_token}],\n  fn ->\n    CompletionLock.lock(client_id)\n    current = Repo.one(from(p in Policy"
+        },
+        {
+          "signature": {
+            "arity": 4,
+            "fingerprint": "e44c0cd2153d82e0f5258f0ad8bc24ee54f80252ca7cb3edb6d5b248b4f9b518",
+            "function": "issue",
+            "kind": "command",
+            "module": "Delivest.Marketing",
+            "path": "lib/delivest/marketing.ex",
+            "target": "Delivest.CompletionLock.lock/1"
+          },
+          "max_total": 1,
+          "evidence": "CompletionLock.lock(client_id)"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "e673290c67199768535c547f26e3c32c97fc408ec973d92ee86fde805f80ab01",
+            "function": null,
+            "kind": "alias",
+            "module": "Delivest.Marketing",
+            "path": "lib/delivest/marketing.ex",
+            "target": "Delivest.CompletionLock"
+          },
+          "max_total": 1,
+          "evidence": "alias Delivest.CompletionLock"
+        }
+      ]
+    },
+    {
+      "repo": "server",
+      "owner": "Orders",
+      "reason": "Write only promise and first actual fields under the existing order lock.",
+      "review": "D08 static review against 29a237a3. lib/delivest/oms/orders/delivery_facts.ex only. See docs/ddd/D08.md.",
+      "denial": "Reject duplicate, moved, nested or altered calls and access outside the named coordinator.",
+      "calls": [
+        {
+          "signature": {
+            "arity": 4,
+            "fingerprint": "18781756d4192fd9536a20dd2f83fd2ce04efa0053822288ed161478ee1177b6",
+            "function": "promise",
+            "kind": "effect",
+            "module": "Delivest.Oms.Orders.DeliveryFacts",
+            "path": "lib/delivest/oms/orders/delivery_facts.ex",
+            "target": "Map.put/3"
+          },
+          "max_total": 1,
+          "evidence": "Map.put(attrs, :initial_promised_delivery_at, promised_at)"
+        },
+        {
+          "signature": {
+            "arity": 4,
+            "fingerprint": "bbe18a28964bf6ddf2af7574c4d5c64e3e4fa1ad54d6e9ec1b08f1aa79af7411",
+            "function": "promise",
+            "kind": "dynamic_call",
+            "module": "Delivest.Oms.Orders.DeliveryFacts",
+            "path": "lib/delivest/oms/orders/delivery_facts.ex",
+            "target": "dynamic:repo.update/1"
+          },
+          "max_total": 1,
+          "evidence": "repo.update(order |> Ecto.Changeset.change(attrs))"
+        },
+        {
+          "signature": {
+            "arity": 5,
+            "fingerprint": "3a63e5542ab1d9498106e3f19698d9949720ac9781e6491a4f9943d26fbc97f7",
+            "function": "actual",
+            "kind": "dynamic_call",
+            "module": "Delivest.Oms.Orders.DeliveryFacts",
+            "path": "lib/delivest/oms/orders/delivery_facts.ex",
+            "target": "dynamic:repo.update/1"
+          },
+          "max_total": 1,
+          "evidence": "repo.update(\n  order\n  |> Ecto.Changeset.change(%{\n    delivered_at: occurred_at,\n    delivery_actual_received_at: received_at,\n    delivery_actual_source: source\n  })\n)"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "3ec3243e7894f80338b50cf1895a2082d922d981c73c3ea6a955465c448e3837",
+            "function": null,
+            "kind": "alias",
+            "module": "Delivest.Oms.Orders.DeliveryFacts",
+            "path": "lib/delivest/oms/orders/delivery_facts.ex",
+            "target": "Delivest.Oms.Order"
+          },
+          "max_total": 1,
+          "evidence": "alias Delivest.Oms.Order"
+        }
+      ]
+    },
+    {
+      "repo": "server",
+      "owner": "Orders",
+      "reason": "Run the manual checks and confirmation around persistence and lock completing clients.",
+      "review": "D08 static review against 29a237a3. lib/delivest/oms/orders/status_change.ex only. See docs/ddd/D08.md.",
+      "denial": "Reject duplicate, moved, nested or altered calls and access outside the named coordinator.",
+      "calls": [
+        {
+          "signature": {
+            "arity": 5,
+            "fingerprint": "30c3a4eed90f48d232c9c710d2ec20a29fd02f8e92cf245393bbf49c798a165b",
+            "function": "persist",
+            "kind": "imported_call",
+            "module": "Delivest.Oms.Orders.StatusChange",
+            "path": "lib/delivest/oms/orders/status_change.ex",
+            "target": "and/2"
+          },
+          "max_total": 1,
+          "evidence": "is_binary(client_id) and\n  Enum.any?(steps, fn {_from, to} -> to == :completed end) and\n  Features.enabled?(\"marketing_policies\", {:branch, order.branch_id})"
+        },
+        {
+          "signature": {
+            "arity": 5,
+            "fingerprint": "434c01a80aa6f2d51d5cf1c0b261b7a0750e02727cef015542e5804944dd7346",
+            "function": "persist",
+            "kind": "imported_call",
+            "module": "Delivest.Oms.Orders.StatusChange",
+            "path": "lib/delivest/oms/orders/status_change.ex",
+            "target": "and/2"
+          },
+          "max_total": 1,
+          "evidence": "is_binary(client_id) and\n  Enum.any?(steps, fn {_from, to} -> to == :completed end)"
+        },
+        {
+          "signature": {
+            "arity": 5,
+            "fingerprint": "65ffc54a8eeb15c3c9353e2cb295120b2bb750ba833cd7822729132331bc386b",
+            "function": "apply",
+            "kind": "command",
+            "module": "Delivest.Oms.Orders.StatusChange",
+            "path": "lib/delivest/oms/orders/status_change.ex",
+            "target": "Delivest.Couriers.ManualDelivery.confirm/3"
+          },
+          "max_total": 1,
+          "evidence": "ManualDelivery.confirm(repo, delivery, steps)"
+        },
+        {
+          "signature": {
+            "arity": 5,
+            "fingerprint": "75aba659a210fcdb3993139f10a11fccc1371599bc3f4092c24072552f20c69a",
+            "function": "apply",
+            "kind": "command",
+            "module": "Delivest.Oms.Orders.StatusChange",
+            "path": "lib/delivest/oms/orders/status_change.ex",
+            "target": "Delivest.Couriers.ManualDelivery.check/5"
+          },
+          "max_total": 1,
+          "evidence": "ManualDelivery.check(repo, order, steps, by, opts)"
+        },
+        {
+          "signature": {
+            "arity": 5,
+            "fingerprint": "9b006ca332772b7534605cc845341076887728f33971ff25b6489782658ebf86",
+            "function": "persist",
+            "kind": "command",
+            "module": "Delivest.Oms.Orders.StatusChange",
+            "path": "lib/delivest/oms/orders/status_change.ex",
+            "target": "Delivest.Features.enabled?/2"
+          },
+          "max_total": 1,
+          "evidence": "Features.enabled?(\"marketing_policies\", {:branch, order.branch_id})"
+        },
+        {
+          "signature": {
+            "arity": 5,
+            "fingerprint": "cc9ba5cae482984d0ce298f403025b4730f87902001a15b8174d75ee5cc71a0b",
+            "function": "persist",
+            "kind": "imported_call",
+            "module": "Delivest.Oms.Orders.StatusChange",
+            "path": "lib/delivest/oms/orders/status_change.ex",
+            "target": "if/2"
+          },
+          "max_total": 1,
+          "evidence": "if is_binary(client_id) and\n     Enum.any?(steps, fn {_from, to} -> to == :completed end) and\n     Features.enabled?(\"marketing_policies\", {:branch, order.branch_id}) do\n  CompletionLock.lock(client_id)\nend"
+        },
+        {
+          "signature": {
+            "arity": 5,
+            "fingerprint": "e44c0cd2153d82e0f5258f0ad8bc24ee54f80252ca7cb3edb6d5b248b4f9b518",
+            "function": "persist",
+            "kind": "command",
+            "module": "Delivest.Oms.Orders.StatusChange",
+            "path": "lib/delivest/oms/orders/status_change.ex",
+            "target": "Delivest.CompletionLock.lock/1"
+          },
+          "max_total": 1,
+          "evidence": "CompletionLock.lock(client_id)"
+        },
+        {
+          "signature": {
+            "arity": 5,
+            "fingerprint": "f28b8deb00e467d4da85c2693f191087e69fc1397bb70448544e9a6de9e27b12",
+            "function": "apply",
+            "kind": "command",
+            "module": "Delivest.Oms.Orders.StatusChange",
+            "path": "lib/delivest/oms/orders/status_change.ex",
+            "target": "Delivest.Couriers.ManualDelivery.normalize_reason/2"
+          },
+          "max_total": 1,
+          "evidence": "ManualDelivery.normalize_reason(opts, delivery)"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "2ff6919662d860b3bbdf8ca7a355d5a91107342cb68eadaa5743bdd5f0eabb24",
+            "function": null,
+            "kind": "alias",
+            "module": "Delivest.Oms.Orders.StatusChange",
+            "path": "lib/delivest/oms/orders/status_change.ex",
+            "target": "Delivest.Couriers.ManualDelivery"
+          },
+          "max_total": 1,
+          "evidence": "alias Delivest.Couriers.ManualDelivery"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "7e124e1cb2b9fcd9827cdd8d726039f422307fb7cea9680de48291d5a65cee5b",
+            "function": null,
+            "kind": "alias",
+            "module": "Delivest.Oms.Orders.StatusChange",
+            "path": "lib/delivest/oms/orders/status_change.ex",
+            "target": "dynamic:Delivest.{Audit, CompletionLock, Features, Payments, Repo}"
+          },
+          "max_total": 1,
+          "evidence": "alias Delivest.{Audit, CompletionLock, Features, Payments, Repo}"
+        }
+      ]
+    }
+  ]
+}
