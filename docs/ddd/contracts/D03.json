@@ -1264,7 +1264,7 @@
       "repo": "server",
       "owner": "OrderIntake",
       "reason": "Read server facts through public facades. Derive method reasons, maintenance precedence and effective source from the supplied snapshot.",
-      "review": "D03 static review against 11e82be3. lib/delivest/order_intake.ex only. See docs/ddd/D03.md for denial cases and deferred CI.",
+      "review": "D03 static review against 11e82be3. lib/delivest/oms/order_intake.ex only. See docs/ddd/D03.md for denial cases and deferred CI.",
       "denial": "Reject any change of caller, module, arity, kind, path, target or AST fingerprint and any extra occurrence above the exact bound. Existing signatures cannot grow.",
       "calls": [
         {
@@ -1274,7 +1274,7 @@
             "function": "decide",
             "kind": "dynamic_call",
             "module": "Delivest.OrderIntake",
-            "path": "lib/delivest/order_intake.ex",
+            "path": "lib/delivest/oms/order_intake.ex",
             "target": "dynamic:state.reason/0"
           },
           "max_total": 2,
@@ -1287,7 +1287,7 @@
             "function": "decide",
             "kind": "effect",
             "module": "Delivest.OrderIntake",
-            "path": "lib/delivest/order_intake.ex",
+            "path": "lib/delivest/oms/order_intake.ex",
             "target": "Keyword.get/2"
           },
           "max_total": 1,
@@ -1300,7 +1300,7 @@
             "function": "decide",
             "kind": "dynamic_call",
             "module": "Delivest.OrderIntake",
-            "path": "lib/delivest/order_intake.ex",
+            "path": "lib/delivest/oms/order_intake.ex",
             "target": "dynamic:maintenance.enabled/0"
           },
           "max_total": 1,
@@ -1313,7 +1313,7 @@
             "function": "decide",
             "kind": "dynamic_call",
             "module": "Delivest.OrderIntake",
-            "path": "lib/delivest/order_intake.ex",
+            "path": "lib/delivest/oms/order_intake.ex",
             "target": "dynamic:intake.mode/0"
           },
           "max_total": 1,
@@ -1326,7 +1326,7 @@
             "function": "read",
             "kind": "command",
             "module": "Delivest.OrderIntake",
-            "path": "lib/delivest/order_intake.ex",
+            "path": "lib/delivest/oms/order_intake.ex",
             "target": "Delivest.Identity.get_branch/2"
           },
           "max_total": 1,
@@ -1339,7 +1339,7 @@
             "function": "decide",
             "kind": "effect",
             "module": "Delivest.OrderIntake",
-            "path": "lib/delivest/order_intake.ex",
+            "path": "lib/delivest/oms/order_intake.ex",
             "target": "Map.get/2"
           },
           "max_total": 1,
@@ -1352,7 +1352,7 @@
             "function": "decide",
             "kind": "effect",
             "module": "Delivest.OrderIntake",
-            "path": "lib/delivest/order_intake.ex",
+            "path": "lib/delivest/oms/order_intake.ex",
             "target": "Keyword.get/2"
           },
           "max_total": 1,
@@ -1365,7 +1365,7 @@
             "function": "decide",
             "kind": "command",
             "module": "Delivest.OrderIntake",
-            "path": "lib/delivest/order_intake.ex",
+            "path": "lib/delivest/oms/order_intake.ex",
             "target": "Delivest.Intake.status_of/2"
           },
           "max_total": 1,
@@ -1378,7 +1378,7 @@
             "function": "read",
             "kind": "command",
             "module": "Delivest.OrderIntake",
-            "path": "lib/delivest/order_intake.ex",
+            "path": "lib/delivest/oms/order_intake.ex",
             "target": "Delivest.Gateway.mode/1"
           },
           "max_total": 1,
@@ -1391,7 +1391,7 @@
             "function": "decide",
             "kind": "effect",
             "module": "Delivest.OrderIntake",
-            "path": "lib/delivest/order_intake.ex",
+            "path": "lib/delivest/oms/order_intake.ex",
             "target": "Keyword.get/2"
           },
           "max_total": 1,
@@ -1404,7 +1404,7 @@
             "function": "decide",
             "kind": "dynamic_call",
             "module": "Delivest.OrderIntake",
-            "path": "lib/delivest/order_intake.ex",
+            "path": "lib/delivest/oms/order_intake.ex",
             "target": "dynamic:source.reason/0"
           },
           "max_total": 2,
@@ -1417,7 +1417,7 @@
             "function": "read",
             "kind": "command",
             "module": "Delivest.OrderIntake",
-            "path": "lib/delivest/order_intake.ex",
+            "path": "lib/delivest/oms/order_intake.ex",
             "target": "Delivest.Gateway.source_provider/3"
           },
           "max_total": 1,
@@ -1430,7 +1430,7 @@
             "function": "read",
             "kind": "command",
             "module": "Delivest.OrderIntake",
-            "path": "lib/delivest/order_intake.ex",
+            "path": "lib/delivest/oms/order_intake.ex",
             "target": "Delivest.Franchise.get_settings/0"
           },
           "max_total": 1,
@@ -1443,7 +1443,7 @@
             "function": "decide",
             "kind": "effect",
             "module": "Delivest.OrderIntake",
-            "path": "lib/delivest/order_intake.ex",
+            "path": "lib/delivest/oms/order_intake.ex",
             "target": "Keyword.get/3"
           },
           "max_total": 1,
@@ -1456,7 +1456,7 @@
             "function": "decide",
             "kind": "dynamic_call",
             "module": "Delivest.OrderIntake",
-            "path": "lib/delivest/order_intake.ex",
+            "path": "lib/delivest/oms/order_intake.ex",
             "target": "dynamic:info.maintenance_enabled/0"
           },
           "max_total": 1,
@@ -1469,7 +1469,7 @@
             "function": "decide",
             "kind": "dynamic_call",
             "module": "Delivest.OrderIntake",
-            "path": "lib/delivest/order_intake.ex",
+            "path": "lib/delivest/oms/order_intake.ex",
             "target": "dynamic:info.fulfillment/0"
           },
           "max_total": 1,
@@ -1482,7 +1482,7 @@
             "function": "decide",
             "kind": "effect",
             "module": "Delivest.OrderIntake",
-            "path": "lib/delivest/order_intake.ex",
+            "path": "lib/delivest/oms/order_intake.ex",
             "target": "Map.get/2"
           },
           "max_total": 1,
@@ -1495,7 +1495,7 @@
             "function": "decide",
             "kind": "dynamic_call",
             "module": "Delivest.OrderIntake",
-            "path": "lib/delivest/order_intake.ex",
+            "path": "lib/delivest/oms/order_intake.ex",
             "target": "dynamic:info.intake/0"
           },
           "max_total": 2,
@@ -1508,7 +1508,7 @@
             "function": "read",
             "kind": "dynamic_call",
             "module": "Delivest.OrderIntake",
-            "path": "lib/delivest/order_intake.ex",
+            "path": "lib/delivest/oms/order_intake.ex",
             "target": "dynamic:info.timezone/0"
           },
           "max_total": 1,
@@ -1521,7 +1521,7 @@
             "function": "read",
             "kind": "command",
             "module": "Delivest.OrderIntake",
-            "path": "lib/delivest/order_intake.ex",
+            "path": "lib/delivest/oms/order_intake.ex",
             "target": "Delivest.Oms.ordering_open?/2"
           },
           "max_total": 1,
@@ -1534,7 +1534,7 @@
             "function": "decide",
             "kind": "effect",
             "module": "Delivest.OrderIntake",
-            "path": "lib/delivest/order_intake.ex",
+            "path": "lib/delivest/oms/order_intake.ex",
             "target": "Map.get/2"
           },
           "max_total": 1,
@@ -1547,7 +1547,7 @@
             "function": "read",
             "kind": "dynamic_call",
             "module": "Delivest.OrderIntake",
-            "path": "lib/delivest/order_intake.ex",
+            "path": "lib/delivest/oms/order_intake.ex",
             "target": "dynamic:branch.info/0"
           },
           "max_total": 1,
@@ -1560,7 +1560,7 @@
             "function": "decide",
             "kind": "command",
             "module": "Delivest.OrderIntake",
-            "path": "lib/delivest/order_intake.ex",
+            "path": "lib/delivest/oms/order_intake.ex",
             "target": "Delivest.Fulfillment.enabled_settings/1"
           },
           "max_total": 1,
@@ -1573,7 +1573,7 @@
             "function": "decide",
             "kind": "dynamic_call",
             "module": "Delivest.OrderIntake",
-            "path": "lib/delivest/order_intake.ex",
+            "path": "lib/delivest/oms/order_intake.ex",
             "target": "dynamic:info.crm/0"
           },
           "max_total": 2,
@@ -1586,7 +1586,7 @@
             "function": "read",
             "kind": "command",
             "module": "Delivest.OrderIntake",
-            "path": "lib/delivest/order_intake.ex",
+            "path": "lib/delivest/oms/order_intake.ex",
             "target": "Delivest.Oms.physical_open?/2"
           },
           "max_total": 1,
@@ -1599,7 +1599,7 @@
             "function": "read",
             "kind": "dynamic_call",
             "module": "Delivest.OrderIntake",
-            "path": "lib/delivest/order_intake.ex",
+            "path": "lib/delivest/oms/order_intake.ex",
             "target": "dynamic:franchise.timezone/0"
           },
           "max_total": 1,
@@ -1612,7 +1612,7 @@
             "function": "decide",
             "kind": "dynamic_call",
             "module": "Delivest.OrderIntake",
-            "path": "lib/delivest/order_intake.ex",
+            "path": "lib/delivest/oms/order_intake.ex",
             "target": "dynamic:source.provider/0"
           },
           "max_total": 1,
@@ -1625,7 +1625,7 @@
             "function": "decide",
             "kind": "effect",
             "module": "Delivest.OrderIntake",
-            "path": "lib/delivest/order_intake.ex",
+            "path": "lib/delivest/oms/order_intake.ex",
             "target": "Map.get/2"
           },
           "max_total": 1,
@@ -1638,7 +1638,7 @@
             "function": "decide",
             "kind": "effect",
             "module": "Delivest.OrderIntake",
-            "path": "lib/delivest/order_intake.ex",
+            "path": "lib/delivest/oms/order_intake.ex",
             "target": "Map.get/2"
           },
           "max_total": 1,
@@ -1651,7 +1651,7 @@
             "function": null,
             "kind": "alias",
             "module": "Delivest.OrderIntake",
-            "path": "lib/delivest/order_intake.ex",
+            "path": "lib/delivest/oms/order_intake.ex",
             "target": "dynamic:Delivest.{Franchise, Fulfillment, Gateway, Identity, Intake, Oms}"
           },
           "max_total": 1,
