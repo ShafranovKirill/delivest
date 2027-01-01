@@ -188,8 +188,6 @@
     "where: r.from_entity_type == \"MarketingPolicy\" and r.to_entity_type == \"Segment\",",
     "def query(:popular_products) do",
     "check!(:popular_products, :grouped)",
-    "from r in EntityRelation,",
-    "where: r.from_entity_type == \"Product\" and r.to_entity_type == \"Branch\",",
     "\"FROM entity_relations WHERE from_entity_type = '#{type_name(source)}' \" <>",
     "\"AND to_entity_type = '#{type_name(target)}')\"",
     "if key == :popular_products, do: raise(ArgumentError, \"popular requires position metadata\")",
@@ -204,10 +202,14 @@
     "alias Delivest.Relations.{Directory, EntityRelation, Query}",
     "@key {:links, :popular_products}",
     "from r in EntityRelation,",
+    "where: r.from_entity_type == \"Product\" and r.to_entity_type == \"Branch\",",
+    "from r in EntityRelation,",
     "r.from_entity_type == \"Product\" and r.to_entity_type == \"Branch\" and",
     "from_entity_type: \"Product\",",
     "to_entity_type: \"Branch\",",
     "{count, actual} = repo.insert_all(EntityRelation, rows, returning: [:from_id, :payload])",
+    "UPDATE entity_relations AS r",
+    "WHERE r.from_entity_type = 'Product' AND r.to_entity_type = 'Branch'",
     "UPDATE entity_relations AS r",
     "WHERE r.from_entity_type = 'Product' AND r.to_entity_type = 'Branch'"
   ],
@@ -537,11 +539,14 @@
     "where: r.to_id == ^branch.id and r.from_entity_type == \"Product\"",
     "from(r in EntityRelation,",
     "where: r.to_id == ^branch.id and r.from_entity_type == \"Product\"",
+    "from(r in EntityRelation,",
+    "where: r.to_id == ^branch.id and r.from_entity_type == \"Product\"",
     "refute Repo.get(EntityRelation, removed.id)",
     "from_entity_type: \"Branch\",",
     "to_entity_type: \"Product\",",
     "{^count, _} = Repo.insert_all(EntityRelation, owners)",
-    "case Regex.run(~r/\\b(UPDATE|DELETE FROM|INSERT INTO)\\s+\"?entity_relations\"?\\b/i, query) do"
+    "case Regex.run(~r/\\b(UPDATE|DELETE FROM|INSERT INTO)\\s+\"?entity_relations\"?\\b/i, query) do",
+    "query =~ ~s(FROM \"entity_relations\") and query =~ \"position\" ->"
   ],
   "server/test/delivest/promo/first_order_concurrency_test.exs": [
     "from r in Delivest.Relations.EntityRelation,"
