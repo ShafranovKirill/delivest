@@ -1,0 +1,127 @@
+"""Compare DDD call occurrences at two assembly gitlinks, independently of Athena."""
+
+import collections
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+import tarfile
+import tempfile
+
+ROOT = Path(__file__).resolve().parents[1]
+NON_BLOCKING = {"module", "definition", "definition_public", "definition_private", "pipe"}
+
+
+def git(*args, cwd=ROOT):
+    return subprocess.check_output(["git", *args], cwd=cwd, text=True).strip()
+
+
+def archive(repo, sha, destination):
+    destination.mkdir(parents=True)
+    with tempfile.TemporaryFile() as stream:
+        subprocess.run(["git", "archive", "--format=tar", sha], cwd=ROOT / repo, stdout=stream, check=True)
+        stream.seek(0)
+        with tarfile.open(fileobj=stream) as tar:
+            for member in tar.getmembers():
+                target = (destination / member.name).resolve()
+                if not target.is_relative_to(destination.resolve()) or member.issym() or member.islnk():
+                    raise ValueError(f"unsafe archive member: {member.name}")
+            tar.extractall(destination, filter="data")
+
+
+def scan(repo, directory):
+    if repo == "server":
+        command = ["elixir", str(ROOT / "scripts/ddd_server.exs"), str(directory)]
+    else:
+        command = ["node", str(ROOT / "scripts/ddd_client_graph.mjs"), str(directory / "src")]
+    output = subprocess.check_output(command, cwd=ROOT / "client" if repo == "client" else ROOT, text=True)
+    rows = [json.loads(line) for line in output.split("\n") if line.strip()]
+    for row in rows:
+        missing = [key for key in ("path", "module", "function", "arity", "kind", "target", "line", "evidence") if key not in row]
+        if missing:
+            raise ValueError(f"{repo} scanner missing {missing}: {row}")
+    return rows
+
+
+def signature(row):
+    return json.dumps({key: value for key, value in row.items() if key not in ("line", "evidence")}, sort_keys=True, ensure_ascii=False)
+
+
+def counts(rows):
+    return collections.Counter(signature(row) for row in rows if row["kind"] not in NON_BLOCKING)
+
+
+def registry(rows, repo, directory, owners):
+    filename = "scripts/athena_graph_exceptions.json" if repo == "server" else "tools/athena-module-graph-exceptions.json"
+    exceptions = json.loads((directory / filename).read_text())
+    by_area = collections.Counter(row["module"].lower() for row in rows if isinstance(row["module"], str))
+    by_path = collections.Counter(row["path"] for row in rows)
+    module_paths = {row["target"]: row["path"] for row in rows if row["kind"] == "module"}
+    by_pair = collections.defaultdict(list)
+    for item in rows:
+        target = item["target"]
+        if repo == "server":
+            target = module_paths.get(target.rpartition(".")[0], target)
+        by_pair[(item["path"], target)].append({"line": item["line"], "kind": item["kind"], "target": item["target"]})
+    owner_stages = {entry.get("owner", "").lower(): entry.get("target_stage", "D14") for entry in owners.get("entries", [])}
+    owner_stages.update({group.get("owner", "").lower(): group.get("target_stage", "D14") for group in owners.get("table_groups", [])})
+    owner_stages.update({"payments": "D09", "identity": "D02", "branches": "D02", "customers": "D02", "catalog": "D04", "net": "D04", "popular": "D05", "storefront": "D05", "marketing": "D11", "carts": "D06", "cart": "D06", "promo": "D06", "loyalty": "D06", "oms": "D08", "orders": "D08", "couriers": "D08", "fiscal": "D09", "crm": "D10", "integrations": "D10", "messages": "D11", "web": "D12", "client": "D12"})
+    report = []
+    for row in exceptions:
+        count = by_path[row["consumer"]] or by_area[row["consumer"].lower()]
+        matches = by_pair[(row["consumer"], row["target"])]
+        # Athena's context pairs do not identify a call site. Preserve manual-review state.
+        report.append({**row, "classification": "matched" if matches else "manual_review", "consumer_occurrences": count, "exact_pair_occurrences": len(matches), "occurrences": matches, "target_stage": owner_stages.get(row["owner"].lower(), "D14"), "rejection_example": "additional call on an existing pair", "review_date": "2027-01-01"})
+    return report
+
+
+def compare(base, current):
+    return list((counts(current) - counts(base)).elements())
+
+
+def selftest():
+    one = {"path": "a", "module": "M", "function": "f", "arity": 1, "kind": "command", "target": "T", "line": 1, "evidence": "T.f()"}
+    assert not compare([one], [{**one, "line": 2, "evidence": "changed"}])
+    assert compare([one], [one, {**one, "line": 2}]) == [signature(one)]
+    assert compare([one], [{**one, "path": "renamed"}])
+    print("ddd graph selftest OK")
+
+
+def main():
+    if "--selftest" in sys.argv:
+        selftest()
+        return
+    base = os.environ.get("BASE_SHA", "")
+    if not base or set(base) == {"0"}:
+        raise ValueError("BASE_SHA must identify the PR base or push before commit")
+    report_path = Path(os.environ.get("DDD_GRAPH_REPORT", "ddd-graph-report.json"))
+    report = {"base_assembly": base, "current_assembly": git("rev-parse", "HEAD"), "repositories": {}}
+    failures = []
+    try:
+        owners = json.loads((ROOT / "docs/ddd/owners.json").read_text())
+        with tempfile.TemporaryDirectory() as temp:
+            for repo in ("server", "client"):
+                base_link = git("rev-parse", f"{base}:{repo}")
+                current_link = git("rev-parse", f"HEAD:{repo}")
+                old_dir = Path(temp) / repo / "base"
+                new_dir = Path(temp) / repo / "current"
+                archive(repo, base_link, old_dir)
+                archive(repo, current_link, new_dir)
+                old_rows, new_rows = scan(repo, old_dir), scan(repo, new_dir)
+                growth = compare(old_rows, new_rows)
+                report["repositories"][repo] = {"base_gitlink": base_link, "current_gitlink": current_link, "base_occurrences": len(old_rows), "current_occurrences": len(new_rows), "growth": [json.loads(key) for key in growth], "registry": registry(new_rows, repo, new_dir, owners), "current": new_rows}
+                if growth:
+                    failures.append(f"{repo}: {len(growth)} added dependency occurrences")
+    except Exception as exc:
+        report["error"] = str(exc)
+        failures.append(str(exc))
+    finally:
+        report_path.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n")
+    if failures:
+        raise ValueError("; ".join(failures))
+    print(f"DDD graph unchanged; report: {report_path}")
+
+
+if __name__ == "__main__":
+    main()
