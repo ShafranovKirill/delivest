@@ -58,9 +58,10 @@ defmodule DddServer do
     import Config
     config :delivest, http_journal: Delivest.Integrations.Journal
     config :delivest, http_journal: Delivest.Unexpected
+    config :delivest, maintenance_release: Delivest.Release
     """, "config/ports.exs")
     assert(for(%{"kind" => "registration", "target" => target} <- ports, do: target) ==
-      ["Delivest.Integrations.Journal", "Delivest.Unexpected"], "journal replacement lost")
+      ["Delivest.Integrations.Journal", "Delivest.Unexpected", "Delivest.Release"], "technical registration lost")
     empty_events = scan_source("import Config\nconfig :delivest, event_subscribers: []", "config/empty_events.exs")
     assert(Enum.all?(empty_events, &(&1["kind"] != "registration")), "empty event registration invented")
     nested = scan_source("""
@@ -159,7 +160,7 @@ defmodule DddServer do
     registrations = for list <- args, is_list(list), {key, value} <- list,
                         key in [:event_subscribers, :event_delivery_replay, :http_journal, :http_journal_mask,
                                 :catalog_channels, :stops_channels, :integration_endpoint, :integration_seo_origin,
-                                :integration_advertising_destination, :integration_gettext_backend,
+                                :integration_advertising_destination, :integration_gettext_backend, :maintenance_release,
                                 :background_tasks, :maintenance_tasks, :background_feature_disabled_handlers,
                                 :maintenance_branch_eligibility, :attribution_provider,
                                 :segments_policy_impact, :notification_sources],

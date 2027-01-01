@@ -145,7 +145,7 @@
         "Delivest.Net.Catalogs (branches.catalog_version)",
         "Identity.Branches (branches and branch_info)",
         "Integrations.Crm.StopSync (frontpad_stop_request_id only, D10)",
-        "SiteSnapshot.Apply (restore, D13)",
+        "Identity.Branches (snapshot_save_branch and snapshot_put_info inside locked import)",
         "ExampleSeed (initial seed, D13)"
       ],
       "write_entries": [
@@ -603,10 +603,22 @@
       "schema_sources": {
         "media_files": "lib/delivest/media/file.ex"
       },
-      "evidence": [],
+      "evidence": [
+        "lib/delivest/media.ex",
+        "lib/delivest/media/thumbnails.ex",
+        "lib/delivest/example_seed.ex"
+      ],
       "status": "review",
-      "physical_writers": [],
-      "write_entries": []
+      "physical_writers": [
+        "Media, Media.Thumbnails, ExampleSeed (CLI seed only)"
+      ],
+      "write_entries": [
+        "Media.create_file/1",
+        "Media.delete_file/1",
+        "Media.delete_file_by_key/1",
+        "Media.snapshot_put_file/2 (SiteSnapshot.Apply only)"
+      ],
+      "target_stage": "D13"
     },
     {
       "owner": "Mobile",
@@ -852,10 +864,24 @@
         "site_snapshot_installation": "lib/delivest/site_snapshot/installation.ex",
         "site_snapshot_mappings": "lib/delivest/site_snapshot/mapping.ex"
       },
-      "evidence": [],
+      "evidence": [
+        "lib/delivest/site_snapshot.ex",
+        "lib/delivest/site_snapshot/archive.ex",
+        "lib/delivest/site_snapshot/branches.ex",
+        "lib/delivest/site_snapshot/import_plan.ex"
+      ],
       "status": "review",
-      "physical_writers": [],
-      "write_entries": []
+      "physical_writers": [
+        "SiteSnapshot.Archive (installation ID)",
+        "SiteSnapshot.Branches and ImportPlan (mappings)"
+      ],
+      "write_entries": [
+        "SiteSnapshot.export/3",
+        "SiteSnapshot.export_franchise/3",
+        "SiteSnapshot.import/3",
+        "SiteSnapshot.import_franchise/2"
+      ],
+      "target_stage": "D13"
     },
     {
       "owner": "Storefront",
@@ -1443,6 +1469,61 @@
       "dto": "event -> order view invalidation",
       "trust": "Configured replay callback only after committed delivery. No new business effect.",
       "status": "D09"
+    },
+    {
+      "name": "SiteSnapshot.import/3",
+      "consumers": [
+        "staff"
+      ],
+      "dto": "staff, target branch, archive -> counts or refusal",
+      "trust": "current grants before upload and again after locking, global catalog authority for shared data",
+      "status": "D13 implemented_pending_ci"
+    },
+    {
+      "name": "SiteSnapshot.import_franchise/2",
+      "consumers": [
+        "staff"
+      ],
+      "dto": "staff, section archive -> counts or refusal",
+      "trust": "fresh franchise write permission and allowed section list",
+      "status": "D13 implemented_pending_ci"
+    },
+    {
+      "name": "InstanceBackup.submit/3",
+      "consumers": [
+        "staff"
+      ],
+      "dto": "staff, export or import, optional archive path -> job ID or refusal",
+      "trust": "current admin under submit lock, active and safe state, protocol v1",
+      "status": "D13 implemented_pending_ci"
+    },
+    {
+      "name": "MaintenanceTask.scoped/2",
+      "consumers": [
+        "registered Mix tasks",
+        "Release"
+      ],
+      "dto": "literal operation and body -> original result",
+      "trust": "compile-time entrypoint and operation, no request-selected subject",
+      "status": "D13 implemented_pending_ci"
+    },
+    {
+      "name": "QueueMetrics.oban_queues/0",
+      "consumers": [
+        "Web.Telemetry"
+      ],
+      "dto": "configured queue state counts -> telemetry",
+      "trust": "read only",
+      "status": "D13 implemented_pending_ci"
+    },
+    {
+      "name": "QueueMetrics.oban_backlog/0",
+      "consumers": [
+        "Web.Telemetry"
+      ],
+      "dto": "eligible job count and oldest age -> telemetry",
+      "trust": "read only",
+      "status": "D13 implemented_pending_ci"
     }
   ],
   "inventory_rules": {
@@ -1659,6 +1740,42 @@
         "docs/ddd/D00.md:17",
         "server/test/delivest/events_remote_recovery_test.exs",
         "docs/ddd/D01.md"
+      ]
+    },
+    {
+      "id": "snapshot_sections",
+      "stage": "D13",
+      "owner": "SiteSnapshot",
+      "current": "SiteSnapshot.Branches -> Identity.snapshot_save_branch. SiteSnapshot.Apply -> Identity, Media, Delivery, Franchise, Integrations and Net snapshot commands.",
+      "tables": [
+        "site_snapshot_mappings",
+        "branches",
+        "branch_info",
+        "media_files",
+        "delivery_settings",
+        "delivery_zones",
+        "franchise_settings",
+        "legal_documents",
+        "dadata_settings",
+        "yookassa_settings",
+        "zvonok_settings",
+        "yandex_eda_settings"
+      ],
+      "fields": [
+        "SiteSnapshot.Fields section lists",
+        "Integrations.snapshot_global_integrations/0"
+      ],
+      "transaction": "Global advisory lock, remap and preflight, refresh access, upload, lock targets and recheck access and ownership, apply all selected sections or rollback.",
+      "events": [
+        "Compensating object deletion on handled apply failure",
+        "Cache invalidation and thumbnail jobs after top-level commit"
+      ],
+      "denial": "No import writes for an unknown section, foreign zone, private file, revoked grant or unregistered provider field.",
+      "evidence": [
+        "server/lib/delivest/site_snapshot.ex",
+        "server/lib/delivest/site_snapshot/apply.ex",
+        "server/test/delivest/site_snapshot_owner_commands_test.exs",
+        "docs/ddd/contracts/D13.json"
       ]
     }
   ]

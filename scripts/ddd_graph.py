@@ -74,7 +74,7 @@ def registry(rows, repo, directory, owners):
         count = by_path[row["consumer"]] or by_area[row["consumer"].lower()]
         matches = by_pair[(row["consumer"], row["target"])]
         # Athena's context pairs do not identify a call site. Preserve manual-review state.
-        report.append({**row, "classification": "matched" if matches else "manual_review", "consumer_occurrences": count, "exact_pair_occurrences": len(matches), "occurrences": matches, "target_stage": owner_stages.get(row["owner"].lower(), "D14"), "rejection_example": "additional call on an existing pair", "review_date": "2027-01-01"})
+        report.append({**row, "classification": "matched" if matches else "manual_review", "consumer_occurrences": count, "exact_pair_occurrences": len(matches), "occurrences": matches, "target_stage": row.get("target_stage", owner_stages.get(row["owner"].lower(), "D14")), "rejection_example": row.get("rejection_example", "additional call on an existing pair"), "review_date": row.get("review_date", "2027-01-01")})
     return report
 
 
@@ -151,8 +151,37 @@ def review_growth(base, current, contracts):
     return approved, unapproved
 
 
+SNAPSHOT_WRITES = tuple(
+    f"Delivest.{owner}.snapshot_{op}"
+    for owner in ("Media", "Franchise", "Delivery", "Identity", "Net", "Integrations")
+    for op in ("put", "attach", "lock")
+)
+
+
+def forbidden_operation(row):
+    """Snapshot writes are transaction participants, never general-purpose commands."""
+    if row["kind"] in NON_BLOCKING:
+        return False
+    target = row["target"]
+    if target == "Delivest.Identity.snapshot_save_branch/1":
+        return (row["path"], row["module"]) != (
+            "lib/delivest/site_snapshot/branches.ex", "Delivest.SiteSnapshot.Branches"
+        )
+    return target.startswith(SNAPSHOT_WRITES) and (
+        row["path"] != "lib/delivest/site_snapshot/apply.ex" or row["module"] != "Delivest.SiteSnapshot.Apply"
+    )
+
+
 def selftest():
     one = {"path": "a", "module": "M", "function": "f", "arity": 1, "kind": "command", "target": "T", "line": 1, "evidence": "T.f()", "fingerprint": "one"}
+    participant = {**one, "path": "lib/delivest/site_snapshot/apply.ex",
+                   "module": "Delivest.SiteSnapshot.Apply", "kind": "command",
+                   "target": "Delivest.Media.snapshot_put_file/2"}
+    assert not forbidden_operation(participant)
+    assert forbidden_operation({**participant, "target": "Delivest.Identity.snapshot_save_branch/1"})
+    assert forbidden_operation({**participant, "path": "lib/delivest/other.ex", "kind": "delegation"})
+    assert forbidden_operation({**participant, "module": "Delivest.SiteSnapshot.Apply.Nested"})
+    assert forbidden_operation({**participant, "path": "lib/delivest_web/other.ex", "kind": "capture"})
     assert not compare([one], [{**one, "line": 2, "evidence": "changed"}])
     assert compare([one], [one, {**one, "line": 2}]) == [signature(one)]
     assert compare([one], [{**one, "path": "renamed"}])
@@ -164,9 +193,9 @@ def selftest():
     assert review_growth([], [one, {**one, "line": 2}], permit)[1]
     assert review_growth([one], [one, {**one, "line": 2}], permit)[1]
 
-    # Exercise the reviewed D03–D12 signatures, not just a synthetic call. Each
+    # Exercise the reviewed D03–D13 signatures, not just a synthetic call. Each
     # group must keep its own total cap and every signature field must match.
-    for stage in ("D03", "D04", "D05", "D06", "D07", "D08", "D09", "D10", "D11", "D12"):
+    for stage in ("D03", "D04", "D05", "D06", "D07", "D08", "D09", "D10", "D11", "D12", "D13"):
         document = json.loads((CONTRACT_DIR / f"{stage}.json").read_text())
         assert document["stage"] == stage and document["groups"]
         for group in document["groups"]:
@@ -224,6 +253,11 @@ def main():
                 archive(repo, base_link, old_dir)
                 archive(repo, current_link, new_dir)
                 old_rows, new_rows = scan(repo, old_dir), scan(repo, new_dir)
+                if repo == "server":
+                    forbidden = [row for row in new_rows if forbidden_operation(row)]
+                    report["unauthorized_snapshot_calls"] = forbidden
+                    if forbidden:
+                        failures.append(f"server: {len(forbidden)} unauthorized snapshot calls")
                 growth = compare(old_rows, new_rows)
                 approved, unapproved = review_growth(old_rows, new_rows, contracts[repo])
                 report["repositories"][repo] = {"base_gitlink": base_link, "current_gitlink": current_link, "base_occurrences": len(old_rows), "current_occurrences": len(new_rows), "growth": [json.loads(key) for key in growth], "approved_growth": approved, "unapproved_growth": unapproved, "registry": registry(new_rows, repo, new_dir, owners), "current": new_rows}

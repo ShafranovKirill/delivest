@@ -1,0 +1,4779 @@
+{
+  "stage": "D13",
+  "groups": [
+    {
+      "repo": "server",
+      "owner": "Assembly",
+      "reason": "Bind the domain translation backend and the only trusted release module.",
+      "review": "D13 review of config/config.exs against server e2ad9085. See docs/ddd/D13.md.",
+      "denial": "Reject a different caller, target, arity, expression, path or additional occurrence.",
+      "calls": [
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "27bfbfc9f0fda6a155bc8cc95e976a1276d2f85c4f92678cbe710945bc48605e",
+            "function": null,
+            "kind": "registration",
+            "module": null,
+            "path": "config/config.exs",
+            "target": "Delivest.Release"
+          },
+          "max_total": 1,
+          "evidence": "maintenance_release(Delivest.Release)"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "5859b171c1cd1d2da45b9ec1d18982c4ab52a37b2b7a317762e5025a815ef455",
+            "function": null,
+            "kind": "config",
+            "module": null,
+            "path": "config/config.exs",
+            "target": "config/2"
+          },
+          "max_total": 1,
+          "evidence": "config :delivest, maintenance_release: Delivest.Release"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "85cc2e0b53a1ebbcf20445a0c3aaadefa3f82bc514b7f1c46e8dba58dfd440a5",
+            "function": null,
+            "kind": "config",
+            "module": null,
+            "path": "config/config.exs",
+            "target": "config/2"
+          },
+          "max_total": 1,
+          "evidence": "config :delivest,\n  attribution_provider: Delivest.Integrations.YandexAds,\n  segments_policy_impact: Delivest.Marketing.SegmentImpact,\n  notification_sources: %{\"marketing_reward\" => {Delivest.Marketing, \"marketing_policies\"}},\n  http_journ"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "f3c80de41da2e69ecce4b644df0783850ec60de5c71bf5ab6ac723ee4ebae1c9",
+            "function": null,
+            "kind": "registration",
+            "module": null,
+            "path": "config/config.exs",
+            "target": "Delivest.Gettext"
+          },
+          "max_total": 1,
+          "evidence": "integration_gettext_backend(Delivest.Gettext)"
+        }
+      ]
+    },
+    {
+      "repo": "server",
+      "owner": "Localization",
+      "reason": "Use the domain Gettext catalog for existing message IDs without a Web backend dependency.",
+      "review": "D13 review of lib/delivest/couriers/staff_provider.ex against server e2ad9085. See docs/ddd/D13.md.",
+      "denial": "Reject a different caller, target, arity, expression, path or additional occurrence.",
+      "calls": [
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "512e3eb31158d02d2de1bf87a992f38084fc7dac5bf711545364a7cfd3124d4d",
+            "function": null,
+            "kind": "registration",
+            "module": "Delivest.Couriers.StaffProvider",
+            "path": "lib/delivest/couriers/staff_provider.ex",
+            "target": "use/2"
+          },
+          "max_total": 1,
+          "evidence": "use Gettext, backend: Delivest.Gettext"
+        }
+      ]
+    },
+    {
+      "repo": "server",
+      "owner": "Delivery",
+      "reason": "Write validated settings and zones only in the import transaction and reject foreign zones.",
+      "review": "D13 review of lib/delivest/delivery.ex against server e2ad9085. See docs/ddd/D13.md.",
+      "denial": "Reject a different caller, target, arity, expression, path or additional occurrence.",
+      "calls": [
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "05e92b795d89c51a2f694d242798c7e411c05491213b2b934bcf5cbb62a7f1e4",
+            "function": "snapshot_put_settings",
+            "kind": "imported_call",
+            "module": "Delivest.Delivery",
+            "path": "lib/delivest/delivery.ex",
+            "target": "if/2"
+          },
+          "max_total": 1,
+          "evidence": "if not Repo.in_transaction?() do\n  raise(ArgumentError, \"snapshot delivery requires a transaction\")\nend"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "36fc0ca54843fe8f97238cd4ffa6bea42ec11074e2dd6bd3992b87ff5cf3ad40",
+            "function": "snapshot_put_settings",
+            "kind": "command",
+            "module": "Delivest.Delivery",
+            "path": "lib/delivest/delivery.ex",
+            "target": "Delivest.Delivery.Settings.changeset/2"
+          },
+          "max_total": 1,
+          "evidence": "Settings.changeset(branch_id |> get_settings(), attrs)"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "5f9bda89e542dd9155aeda275cec4fe7f98a9c4085e105bad94f94729215a66e",
+            "function": "snapshot_put_settings",
+            "kind": "command",
+            "module": "Delivest.Delivery",
+            "path": "lib/delivest/delivery.ex",
+            "target": "Delivest.Repo.in_transaction?/0"
+          },
+          "max_total": 1,
+          "evidence": "Repo.in_transaction?()"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "835add471b325df9ca171dc9a507ca0dd2b5a0e4ec98961b7858c4e0c718f50e",
+            "function": "snapshot_put_settings",
+            "kind": "write",
+            "module": "Delivest.Delivery",
+            "path": "lib/delivest/delivery.ex",
+            "target": "Delivest.Repo.insert_or_update/1"
+          },
+          "max_total": 1,
+          "evidence": "Repo.insert_or_update(branch_id |> get_settings() |> Settings.changeset(attrs))"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "b4555c35765777bcdfe916be686a9231240d94422fa7a85be36d70e067d2b8d1",
+            "function": "snapshot_put_settings",
+            "kind": "imported_call",
+            "module": "Delivest.Delivery",
+            "path": "lib/delivest/delivery.ex",
+            "target": "get_settings/1"
+          },
+          "max_total": 1,
+          "evidence": "get_settings(branch_id)"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "ef1ae477fa472efee19b619ed188abaca5ce9f54cf7ffb5cbb8b3f8cb560db7e",
+            "function": "snapshot_put_settings",
+            "kind": "imported_call",
+            "module": "Delivest.Delivery",
+            "path": "lib/delivest/delivery.ex",
+            "target": "raise/2"
+          },
+          "max_total": 1,
+          "evidence": "raise(ArgumentError, \"snapshot delivery requires a transaction\")"
+        },
+        {
+          "signature": {
+            "arity": 5,
+            "fingerprint": "05e92b795d89c51a2f694d242798c7e411c05491213b2b934bcf5cbb62a7f1e4",
+            "function": "snapshot_put_zone",
+            "kind": "imported_call",
+            "module": "Delivest.Delivery",
+            "path": "lib/delivest/delivery.ex",
+            "target": "if/2"
+          },
+          "max_total": 1,
+          "evidence": "if not Repo.in_transaction?() do\n  raise(ArgumentError, \"snapshot delivery requires a transaction\")\nend"
+        },
+        {
+          "signature": {
+            "arity": 5,
+            "fingerprint": "1469202ee49b144fbc815aa13827ee4b070856251b659c8c3029a40563592a02",
+            "function": "snapshot_put_zone",
+            "kind": "imported_call",
+            "module": "Delivest.Delivery",
+            "path": "lib/delivest/delivery.ex",
+            "target": "||/2"
+          },
+          "max_total": 1,
+          "evidence": "old || %Zone{id: id, branch_id: branch_id}"
+        },
+        {
+          "signature": {
+            "arity": 5,
+            "fingerprint": "25323f55cbe6a5b39afcd908027588defdbd06d6ad35373a14175b999b326112",
+            "function": "snapshot_put_zone",
+            "kind": "imported_call",
+            "module": "Delivest.Delivery",
+            "path": "lib/delivest/delivery.ex",
+            "target": "&&/2"
+          },
+          "max_total": 1,
+          "evidence": "old && old.branch_id != branch_id"
+        },
+        {
+          "signature": {
+            "arity": 5,
+            "fingerprint": "301b32a9d33870c526a456a598fecb1ae9db3ab5b054e9e041f13f1aa989a238",
+            "function": "snapshot_put_zone",
+            "kind": "command",
+            "module": "Delivest.Delivery",
+            "path": "lib/delivest/delivery.ex",
+            "target": "Delivest.Delivery.Zone.changeset/2"
+          },
+          "max_total": 1,
+          "evidence": "Zone.changeset(\n  old || %Zone{id: id, branch_id: branch_id},\n  attrs\n)"
+        },
+        {
+          "signature": {
+            "arity": 5,
+            "fingerprint": "5f9bda89e542dd9155aeda275cec4fe7f98a9c4085e105bad94f94729215a66e",
+            "function": "snapshot_put_zone",
+            "kind": "command",
+            "module": "Delivest.Delivery",
+            "path": "lib/delivest/delivery.ex",
+            "target": "Delivest.Repo.in_transaction?/0"
+          },
+          "max_total": 1,
+          "evidence": "Repo.in_transaction?()"
+        },
+        {
+          "signature": {
+            "arity": 5,
+            "fingerprint": "7b7ae65743a88d3245ec50a2df39896b11ab42b44727b20a5e805b08e835f7d7",
+            "function": "snapshot_put_zone",
+            "kind": "imported_call",
+            "module": "Delivest.Delivery",
+            "path": "lib/delivest/delivery.ex",
+            "target": "if/2"
+          },
+          "max_total": 1,
+          "evidence": "if old && old.branch_id != branch_id do\n  {:error, :zone_conflict}\nelse\n  (old || %Zone{id: id, branch_id: branch_id})\n  |> Zone.changeset(attrs)\n  |> Ecto.Changeset.put_change(:polygon, polygon)\n  |> Ecto.Changeset.put_change(:radius_km, r"
+        },
+        {
+          "signature": {
+            "arity": 5,
+            "fingerprint": "b6c207f1b529adb0b1a5ee691e24b4459ea8c258bc00d1ab9f2ee50d3642a6f3",
+            "function": "snapshot_put_zone",
+            "kind": "read",
+            "module": "Delivest.Delivery",
+            "path": "lib/delivest/delivery.ex",
+            "target": "Delivest.Repo.get/2"
+          },
+          "max_total": 1,
+          "evidence": "Repo.get(Zone, id)"
+        },
+        {
+          "signature": {
+            "arity": 5,
+            "fingerprint": "d43498f1f6c7b07b8258c4f9f364792f528aa6468783bfa9a7e7c8e554eae1fa",
+            "function": "snapshot_put_zone",
+            "kind": "write",
+            "module": "Delivest.Delivery",
+            "path": "lib/delivest/delivery.ex",
+            "target": "Delivest.Repo.insert_or_update/1"
+          },
+          "max_total": 1,
+          "evidence": "Repo.insert_or_update(\n  (old || %Zone{id: id, branch_id: branch_id})\n  |> Zone.changeset(attrs)\n  |> Ecto.Changeset.put_change(:polygon, polygon)\n  |> Ecto.Changeset.put_change(:radius_km, radius_km)\n)"
+        },
+        {
+          "signature": {
+            "arity": 5,
+            "fingerprint": "e0b4e698cdd0804262ac2da3aea9c864032c443b04eefd69111862a20a5afa8a",
+            "function": "snapshot_put_zone",
+            "kind": "dynamic_call",
+            "module": "Delivest.Delivery",
+            "path": "lib/delivest/delivery.ex",
+            "target": "dynamic:old.branch_id/0"
+          },
+          "max_total": 1,
+          "evidence": "old.branch_id"
+        },
+        {
+          "signature": {
+            "arity": 5,
+            "fingerprint": "ef1ae477fa472efee19b619ed188abaca5ce9f54cf7ffb5cbb8b3f8cb560db7e",
+            "function": "snapshot_put_zone",
+            "kind": "imported_call",
+            "module": "Delivest.Delivery",
+            "path": "lib/delivest/delivery.ex",
+            "target": "raise/2"
+          },
+          "max_total": 1,
+          "evidence": "raise(ArgumentError, \"snapshot delivery requires a transaction\")"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "4eef3f3a211b48b747ee0f05cdb0799dbccaa4ba8e1c32456fa2984e331205c1",
+            "function": null,
+            "kind": "imported_call",
+            "module": "Delivest.Delivery",
+            "path": "lib/delivest/delivery.ex",
+            "target": "@/1"
+          },
+          "max_total": 1,
+          "evidence": "@doc \"Apply validated snapshot delivery data inside the caller's transaction.\""
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "c0fb7b159017a40a25f345ce70cf4f457ae40d02ee681d0ceec6f2e7c80441f8",
+            "function": null,
+            "kind": "imported_call",
+            "module": "Delivest.Delivery",
+            "path": "lib/delivest/delivery.ex",
+            "target": "doc/1"
+          },
+          "max_total": 1,
+          "evidence": "doc(\"Apply validated snapshot delivery data inside the caller's transaction.\")"
+        }
+      ]
+    },
+    {
+      "repo": "server",
+      "owner": "Assembly",
+      "reason": "Resolve configured endpoint for infrastructure URLs and token signing without exposing Web to callers.",
+      "review": "D13 review of lib/delivest/endpoint_adapter.ex against server e2ad9085. See docs/ddd/D13.md.",
+      "denial": "Reject a different caller, target, arity, expression, path or additional occurrence.",
+      "calls": [
+        {
+          "signature": {
+            "arity": 0,
+            "fingerprint": "464b9f7de685761eea430179ab6e2a38ae31fbec564e5d07cd2560023e768959",
+            "function": "url",
+            "kind": "effect",
+            "module": "Delivest.EndpointAdapter",
+            "path": "lib/delivest/endpoint_adapter.ex",
+            "target": "Elixir.Access.get/2"
+          },
+          "max_total": 1,
+          "evidence": "Application.get_env(:delivest, endpoint(), [])[:url]"
+        },
+        {
+          "signature": {
+            "arity": 0,
+            "fingerprint": "d0db0d419894351ea8bdece75a8fc1ad1ccb4a37a2d792cdd558011fe96b6aab",
+            "function": "static_url",
+            "kind": "dynamic_call",
+            "module": "Delivest.EndpointAdapter",
+            "path": "lib/delivest/endpoint_adapter.ex",
+            "target": "dynamic:endpoint().static_url/0"
+          },
+          "max_total": 1,
+          "evidence": "endpoint().static_url()"
+        }
+      ]
+    },
+    {
+      "repo": "server",
+      "owner": "Maintenance",
+      "reason": "Reject seeding unless the exact matching CLI scope is active.",
+      "review": "D13 review of lib/delivest/example_seed.ex against server e2ad9085. See docs/ddd/D13.md.",
+      "denial": "Reject a different caller, target, arity, expression, path or additional occurrence.",
+      "calls": [
+        {
+          "signature": {
+            "arity": 0,
+            "fingerprint": "43058843f6dc36837104b83043ae5b4edd51b73c19a6000c5d50a5afed836bd0",
+            "function": "seed_branch",
+            "kind": "command",
+            "module": "Delivest.ExampleSeed",
+            "path": "lib/delivest/example_seed.ex",
+            "target": "Delivest.MaintenanceTask.require_scope!/1"
+          },
+          "max_total": 1,
+          "evidence": "Delivest.MaintenanceTask.require_scope!(:seed_branch)"
+        },
+        {
+          "signature": {
+            "arity": 0,
+            "fingerprint": "4b5e106fab0d7de5f4bd212146db580ee54182a583e61a64afcee6fb88ffada8",
+            "function": "seed_stocks",
+            "kind": "command",
+            "module": "Delivest.ExampleSeed",
+            "path": "lib/delivest/example_seed.ex",
+            "target": "Delivest.MaintenanceTask.require_scope!/1"
+          },
+          "max_total": 1,
+          "evidence": "Delivest.MaintenanceTask.require_scope!(:seed_stocks)"
+        },
+        {
+          "signature": {
+            "arity": 0,
+            "fingerprint": "a853f48c4afed45ae9ef8a8227ec42b4f65512bf88b1d88fdd3a2e54a046dbff",
+            "function": "seed_catalog",
+            "kind": "command",
+            "module": "Delivest.ExampleSeed",
+            "path": "lib/delivest/example_seed.ex",
+            "target": "Delivest.MaintenanceTask.require_scope!/1"
+          },
+          "max_total": 1,
+          "evidence": "Delivest.MaintenanceTask.require_scope!(:seed_catalog)"
+        }
+      ]
+    },
+    {
+      "repo": "server",
+      "owner": "Franchise",
+      "reason": "Route settings and legal documents to the existing franchise writers.",
+      "review": "D13 review of lib/delivest/franchise.ex against server e2ad9085. See docs/ddd/D13.md.",
+      "denial": "Reject a different caller, target, arity, expression, path or additional occurrence.",
+      "calls": [
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "536e887db5d3394d40ce1e3acaba03fb62c198aab8c25b4a3c347956f1c60e52",
+            "function": "snapshot_put_document",
+            "kind": "command",
+            "module": "Delivest.Franchise",
+            "path": "lib/delivest/franchise.ex",
+            "target": "Delivest.Repo.in_transaction?/0"
+          },
+          "max_total": 1,
+          "evidence": "Delivest.Repo.in_transaction?()"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "d3105e28def2b2707369260533b4d5e9c97d278f0bb5d24ad5815c8417d3f698",
+            "function": "snapshot_put_document",
+            "kind": "command",
+            "module": "Delivest.Franchise",
+            "path": "lib/delivest/franchise.ex",
+            "target": "Delivest.Franchise.Documents.save/2"
+          },
+          "max_total": 1,
+          "evidence": "Documents.save(kind, body)"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "0fd73610bc0f4815e36e69f77f67f2413ef01b485ddf38843373aaf8a03df92e",
+            "function": null,
+            "kind": "delegation",
+            "module": "Delivest.Franchise",
+            "path": "lib/delivest/franchise.ex",
+            "target": "Delivest.Franchise.SettingsStore.snapshot_put_settings/2"
+          },
+          "max_total": 1,
+          "evidence": "defdelegate snapshot_put_settings(attrs, images), to: SettingsStore, as: :snapshot_put"
+        }
+      ]
+    },
+    {
+      "repo": "server",
+      "owner": "Localization",
+      "reason": "Use the domain Gettext catalog for existing message IDs without a Web backend dependency.",
+      "review": "D13 review of lib/delivest/franchise/settings.ex against server e2ad9085. See docs/ddd/D13.md.",
+      "denial": "Reject a different caller, target, arity, expression, path or additional occurrence.",
+      "calls": [
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "512e3eb31158d02d2de1bf87a992f38084fc7dac5bf711545364a7cfd3124d4d",
+            "function": null,
+            "kind": "registration",
+            "module": "Delivest.Franchise.Settings",
+            "path": "lib/delivest/franchise/settings.ex",
+            "target": "use/2"
+          },
+          "max_total": 1,
+          "evidence": "use Gettext, backend: Delivest.Gettext"
+        }
+      ]
+    },
+    {
+      "repo": "server",
+      "owner": "Franchise",
+      "reason": "Apply permitted public fields and remapped image keys in the transaction.",
+      "review": "D13 review of lib/delivest/franchise/settings_store.ex against server e2ad9085. See docs/ddd/D13.md.",
+      "denial": "Reject a different caller, target, arity, expression, path or additional occurrence.",
+      "calls": [
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "46934853a9579c4e1396643ddc84a52308fab8ddf5a4a467a59948612897b271",
+            "function": "snapshot_put",
+            "kind": "read",
+            "module": "Delivest.Franchise.SettingsStore",
+            "path": "lib/delivest/franchise/settings_store.ex",
+            "target": "Delivest.Repo.one/1"
+          },
+          "max_total": 1,
+          "evidence": "Repo.one(Settings)"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "5f9bda89e542dd9155aeda275cec4fe7f98a9c4085e105bad94f94729215a66e",
+            "function": "snapshot_put",
+            "kind": "command",
+            "module": "Delivest.Franchise.SettingsStore",
+            "path": "lib/delivest/franchise/settings_store.ex",
+            "target": "Delivest.Repo.in_transaction?/0"
+          },
+          "max_total": 1,
+          "evidence": "Repo.in_transaction?()"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "77f92753f0a628f6cef6f5cd436c3865a42708291d1e70e02d3fa77b440947e0",
+            "function": "snapshot_put",
+            "kind": "write",
+            "module": "Delivest.Franchise.SettingsStore",
+            "path": "lib/delivest/franchise/settings_store.ex",
+            "target": "Delivest.Repo.insert_or_update/1"
+          },
+          "max_total": 1,
+          "evidence": "Repo.insert_or_update(changes)"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "e3f5bcdea53d7bff4846562fed800a888826b56c5e6140480bda3a827d41532c",
+            "function": "snapshot_put",
+            "kind": "command",
+            "module": "Delivest.Franchise.SettingsStore",
+            "path": "lib/delivest/franchise/settings_store.ex",
+            "target": "Delivest.Franchise.Settings.changeset/2"
+          },
+          "max_total": 1,
+          "evidence": "Settings.changeset(settings, attrs)"
+        }
+      ]
+    },
+    {
+      "repo": "server",
+      "owner": "Localization",
+      "reason": "Use the domain Gettext catalog for existing message IDs without a Web backend dependency.",
+      "review": "D13 review of lib/delivest/gettext.ex against server e2ad9085. See docs/ddd/D13.md.",
+      "denial": "Reject a different caller, target, arity, expression, path or additional occurrence.",
+      "calls": [
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "23fa294ffc0dd86cc246994d4afd1a4e9a0d3bdb8091d2b0697b2086d732c84b",
+            "function": null,
+            "kind": "registration",
+            "module": "Delivest.Gettext",
+            "path": "lib/delivest/gettext.ex",
+            "target": "use/2"
+          },
+          "max_total": 1,
+          "evidence": "use Gettext.Backend, otp_app: :delivest"
+        }
+      ]
+    },
+    {
+      "repo": "server",
+      "owner": "Branches",
+      "reason": "Expose branch and branch info import commands through Identity.",
+      "review": "D13 review of lib/delivest/identity.ex against server e2ad9085. See docs/ddd/D13.md.",
+      "denial": "Reject a different caller, target, arity, expression, path or additional occurrence.",
+      "calls": [
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "078cb9c634bd796b0c82620e491d20410f7b3cd8320d699ac8d1b594913b3ac7",
+            "function": null,
+            "kind": "delegation",
+            "module": "Delivest.Identity",
+            "path": "lib/delivest/identity.ex",
+            "target": "Delivest.Identity.Branches.snapshot_put_branch_info/3"
+          },
+          "max_total": 1,
+          "evidence": "defdelegate snapshot_put_branch_info(branch_id, attrs, special_hours \\\\ :preserve),\n  to: Branches,\n  as: :snapshot_put_info"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "5c9975678e2d46116e05e1d8c3243d464f64a708abb4b41282e82926ac63d28b",
+            "function": null,
+            "kind": "delegation",
+            "module": "Delivest.Identity",
+            "path": "lib/delivest/identity.ex",
+            "target": "Delivest.Identity.Branches.snapshot_save_branch/1"
+          },
+          "max_total": 1,
+          "evidence": "defdelegate snapshot_save_branch(changeset), to: Branches"
+        }
+      ]
+    },
+    {
+      "repo": "server",
+      "owner": "Localization",
+      "reason": "Use the domain Gettext catalog for existing message IDs without a Web backend dependency.",
+      "review": "D13 review of lib/delivest/identity/branch.ex against server e2ad9085. See docs/ddd/D13.md.",
+      "denial": "Reject a different caller, target, arity, expression, path or additional occurrence.",
+      "calls": [
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "512e3eb31158d02d2de1bf87a992f38084fc7dac5bf711545364a7cfd3124d4d",
+            "function": null,
+            "kind": "registration",
+            "module": "Delivest.Identity.Branch",
+            "path": "lib/delivest/identity/branch.ex",
+            "target": "use/2"
+          },
+          "max_total": 1,
+          "evidence": "use Gettext, backend: Delivest.Gettext"
+        }
+      ]
+    },
+    {
+      "repo": "server",
+      "owner": "Localization",
+      "reason": "Use the domain Gettext catalog for existing message IDs without a Web backend dependency.",
+      "review": "D13 review of lib/delivest/identity/branch/branch_info.ex against server e2ad9085. See docs/ddd/D13.md.",
+      "denial": "Reject a different caller, target, arity, expression, path or additional occurrence.",
+      "calls": [
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "512e3eb31158d02d2de1bf87a992f38084fc7dac5bf711545364a7cfd3124d4d",
+            "function": null,
+            "kind": "registration",
+            "module": "Delivest.Identity.Branch.BranchInfo",
+            "path": "lib/delivest/identity/branch/branch_info.ex",
+            "target": "use/2"
+          },
+          "max_total": 1,
+          "evidence": "use Gettext, backend: Delivest.Gettext"
+        }
+      ]
+    },
+    {
+      "repo": "server",
+      "owner": "Branches",
+      "reason": "Persist validated branch, info and integration embeds inside the import transaction.",
+      "review": "D13 review of lib/delivest/identity/branches.ex against server e2ad9085. See docs/ddd/D13.md.",
+      "denial": "Reject a different caller, target, arity, expression, path or additional occurrence.",
+      "calls": [
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "1374cac429b9e48ef8a37f6552bc960d15f99a37a6b823b2cb690083fc1f910b",
+            "function": "snapshot_save_branch",
+            "kind": "imported_call",
+            "module": "Delivest.Identity.Branches",
+            "path": "lib/delivest/identity/branches.ex",
+            "target": "raise/2"
+          },
+          "max_total": 1,
+          "evidence": "raise(ArgumentError, \"snapshot branch requires a transaction\")"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "334bbcb5f3d7145c510567452473af390e6bd364963df5df6e547555dcda69f7",
+            "function": "snapshot_save_branch",
+            "kind": "write",
+            "module": "Delivest.Identity.Branches",
+            "path": "lib/delivest/identity/branches.ex",
+            "target": "Delivest.Repo.insert_or_update/1"
+          },
+          "max_total": 1,
+          "evidence": "Repo.insert_or_update(changeset)"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "5f9bda89e542dd9155aeda275cec4fe7f98a9c4085e105bad94f94729215a66e",
+            "function": "snapshot_save_branch",
+            "kind": "command",
+            "module": "Delivest.Identity.Branches",
+            "path": "lib/delivest/identity/branches.ex",
+            "target": "Delivest.Repo.in_transaction?/0"
+          },
+          "max_total": 1,
+          "evidence": "Repo.in_transaction?()"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "6050b2a4697e369cea80f051ea22c485afaf1331ce73ecae6263ceda246c8ec6",
+            "function": "snapshot_save_branch",
+            "kind": "imported_call",
+            "module": "Delivest.Identity.Branches",
+            "path": "lib/delivest/identity/branches.ex",
+            "target": "if/2"
+          },
+          "max_total": 1,
+          "evidence": "if not Repo.in_transaction?() do\n  raise(ArgumentError, \"snapshot branch requires a transaction\")\nend"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "1374cac429b9e48ef8a37f6552bc960d15f99a37a6b823b2cb690083fc1f910b",
+            "function": "snapshot_put_info",
+            "kind": "imported_call",
+            "module": "Delivest.Identity.Branches",
+            "path": "lib/delivest/identity/branches.ex",
+            "target": "raise/2"
+          },
+          "max_total": 1,
+          "evidence": "raise(ArgumentError, \"snapshot branch requires a transaction\")"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "223230fbb17cdfd56fd2e7d06d82d72917c3bc63d129865a2fc6b00f277c7968",
+            "function": "snapshot_put_info",
+            "kind": "read",
+            "module": "Delivest.Identity.Branches",
+            "path": "lib/delivest/identity/branches.ex",
+            "target": "Delivest.Repo.get_by/2"
+          },
+          "max_total": 1,
+          "evidence": "Repo.get_by(BranchInfo, branch_id: branch_id)"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "5f9bda89e542dd9155aeda275cec4fe7f98a9c4085e105bad94f94729215a66e",
+            "function": "snapshot_put_info",
+            "kind": "command",
+            "module": "Delivest.Identity.Branches",
+            "path": "lib/delivest/identity/branches.ex",
+            "target": "Delivest.Repo.in_transaction?/0"
+          },
+          "max_total": 1,
+          "evidence": "Repo.in_transaction?()"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "6050b2a4697e369cea80f051ea22c485afaf1331ce73ecae6263ceda246c8ec6",
+            "function": "snapshot_put_info",
+            "kind": "imported_call",
+            "module": "Delivest.Identity.Branches",
+            "path": "lib/delivest/identity/branches.ex",
+            "target": "if/2"
+          },
+          "max_total": 1,
+          "evidence": "if not Repo.in_transaction?() do\n  raise(ArgumentError, \"snapshot branch requires a transaction\")\nend"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "77f92753f0a628f6cef6f5cd436c3865a42708291d1e70e02d3fa77b440947e0",
+            "function": "snapshot_put_info",
+            "kind": "write",
+            "module": "Delivest.Identity.Branches",
+            "path": "lib/delivest/identity/branches.ex",
+            "target": "Delivest.Repo.insert_or_update/1"
+          },
+          "max_total": 1,
+          "evidence": "Repo.insert_or_update(changes)"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "b5fb3cfde2581b3b280f73b57da7f5759224da342c18a5d05605d657ec24668a",
+            "function": "snapshot_put_info",
+            "kind": "command",
+            "module": "Delivest.Identity.Branches",
+            "path": "lib/delivest/identity/branches.ex",
+            "target": "Delivest.Identity.Branch.BranchInfo.changeset/2"
+          },
+          "max_total": 1,
+          "evidence": "BranchInfo.changeset(current, attrs)"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "c0bd8bd96ddb88097253c3a7559d28004b9221237c48432e89475a71734e632f",
+            "function": "snapshot_put_info",
+            "kind": "imported_call",
+            "module": "Delivest.Identity.Branches",
+            "path": "lib/delivest/identity/branches.ex",
+            "target": "||/2"
+          },
+          "max_total": 1,
+          "evidence": "Repo.get_by(BranchInfo, branch_id: branch_id) || %BranchInfo{branch_id: branch_id}"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "d536c841ba424afeea6d1378042fb71c50f54688dc4bd8e8302e69de03fc6f79",
+            "function": "snapshot_put_info",
+            "kind": "imported_call",
+            "module": "Delivest.Identity.Branches",
+            "path": "lib/delivest/identity/branches.ex",
+            "target": "if/2"
+          },
+          "max_total": 1,
+          "evidence": "if special_hours == :preserve do\n  changes\nelse\n  Ecto.Changeset.put_change(changes, :special_hours, special_hours)\nend"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "40790c8916678e38f6905a13eb0f686dbc06d30ec39324092d1812da75103b8d",
+            "function": null,
+            "kind": "imported_call",
+            "module": "Delivest.Identity.Branches",
+            "path": "lib/delivest/identity/branches.ex",
+            "target": "doc/1"
+          },
+          "max_total": 1,
+          "evidence": "doc(\"Store validated branch information inside a snapshot import transaction.\")"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "5610cce8549f69f0665d0de51e0e2c567b0ebe4c58ad318516029ed7bb21775b",
+            "function": null,
+            "kind": "imported_call",
+            "module": "Delivest.Identity.Branches",
+            "path": "lib/delivest/identity/branches.ex",
+            "target": "@/1"
+          },
+          "max_total": 1,
+          "evidence": "@doc \"Store validated branch information inside a snapshot import transaction.\""
+        }
+      ]
+    },
+    {
+      "repo": "server",
+      "owner": "Localization",
+      "reason": "Use the domain Gettext catalog for existing message IDs without a Web backend dependency.",
+      "review": "D13 review of lib/delivest/identity/client.ex against server e2ad9085. See docs/ddd/D13.md.",
+      "denial": "Reject a different caller, target, arity, expression, path or additional occurrence.",
+      "calls": [
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "512e3eb31158d02d2de1bf87a992f38084fc7dac5bf711545364a7cfd3124d4d",
+            "function": null,
+            "kind": "registration",
+            "module": "Delivest.Identity.Client",
+            "path": "lib/delivest/identity/client.ex",
+            "target": "use/2"
+          },
+          "max_total": 1,
+          "evidence": "use Gettext, backend: Delivest.Gettext"
+        }
+      ]
+    },
+    {
+      "repo": "server",
+      "owner": "Localization",
+      "reason": "Use the domain Gettext catalog for existing message IDs without a Web backend dependency.",
+      "review": "D13 review of lib/delivest/identity/role.ex against server e2ad9085. See docs/ddd/D13.md.",
+      "denial": "Reject a different caller, target, arity, expression, path or additional occurrence.",
+      "calls": [
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "512e3eb31158d02d2de1bf87a992f38084fc7dac5bf711545364a7cfd3124d4d",
+            "function": null,
+            "kind": "registration",
+            "module": "Delivest.Identity.Role",
+            "path": "lib/delivest/identity/role.ex",
+            "target": "use/2"
+          },
+          "max_total": 1,
+          "evidence": "use Gettext, backend: Delivest.Gettext"
+        }
+      ]
+    },
+    {
+      "repo": "server",
+      "owner": "Localization",
+      "reason": "Use the domain Gettext catalog for existing message IDs without a Web backend dependency.",
+      "review": "D13 review of lib/delivest/identity/staff.ex against server e2ad9085. See docs/ddd/D13.md.",
+      "denial": "Reject a different caller, target, arity, expression, path or additional occurrence.",
+      "calls": [
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "512e3eb31158d02d2de1bf87a992f38084fc7dac5bf711545364a7cfd3124d4d",
+            "function": null,
+            "kind": "registration",
+            "module": "Delivest.Identity.Staff",
+            "path": "lib/delivest/identity/staff.ex",
+            "target": "use/2"
+          },
+          "max_total": 1,
+          "evidence": "use Gettext, backend: Delivest.Gettext"
+        }
+      ]
+    },
+    {
+      "repo": "server",
+      "owner": "Localization",
+      "reason": "Use the domain Gettext catalog for existing message IDs without a Web backend dependency.",
+      "review": "D13 review of lib/delivest/identity/staff_branch.ex against server e2ad9085. See docs/ddd/D13.md.",
+      "denial": "Reject a different caller, target, arity, expression, path or additional occurrence.",
+      "calls": [
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "512e3eb31158d02d2de1bf87a992f38084fc7dac5bf711545364a7cfd3124d4d",
+            "function": null,
+            "kind": "registration",
+            "module": "Delivest.Identity.StaffBranch",
+            "path": "lib/delivest/identity/staff_branch.ex",
+            "target": "use/2"
+          },
+          "max_total": 1,
+          "evidence": "use Gettext, backend: Delivest.Gettext"
+        }
+      ]
+    },
+    {
+      "repo": "server",
+      "owner": "InstanceBackup",
+      "reason": "Recheck current admin access before issuing a job, token or download and after waiting for the lock.",
+      "review": "D13 review of lib/delivest/instance_backup.ex against server e2ad9085. See docs/ddd/D13.md.",
+      "denial": "Reject a different caller, target, arity, expression, path or additional occurrence.",
+      "calls": [
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "03d32df9aaae451b4c7cc5606c3bb26baa20eabd7893fca8a6e4c5a9d6a0ce6c",
+            "function": "authorized_fresh?",
+            "kind": "command",
+            "module": "Delivest.InstanceBackup",
+            "path": "lib/delivest/instance_backup.ex",
+            "target": "Delivest.Identity.can?/2"
+          },
+          "max_total": 1,
+          "evidence": "Identity.can?(Identity.fresh_staff(staff), \"admin\")"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "3f269177e10e0c822c7a0d48fb3f60256ccb738cba3da54a8206e0f63193f8f2",
+            "function": "authorized_fresh?",
+            "kind": "command",
+            "module": "Delivest.InstanceBackup",
+            "path": "lib/delivest/instance_backup.ex",
+            "target": "Delivest.Identity.fresh_staff/1"
+          },
+          "max_total": 1,
+          "evidence": "Identity.fresh_staff(staff)"
+        }
+      ]
+    },
+    {
+      "repo": "server",
+      "owner": "Integrations",
+      "reason": "Select only a registered integration schema and approved string keys before writing.",
+      "review": "D13 review of lib/delivest/integrations.ex against server e2ad9085. See docs/ddd/D13.md.",
+      "denial": "Reject a different caller, target, arity, expression, path or additional occurrence.",
+      "calls": [
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "0f55f44e6f42ab3aed71847a29f8ca8315d6e102d09d8097d89c18741f2c7a73",
+            "function": "snapshot_put_global_integration",
+            "kind": "dynamic_call",
+            "module": "Delivest.Integrations",
+            "path": "lib/delivest/integrations.ex",
+            "target": "dynamic:module.changeset/2"
+          },
+          "max_total": 1,
+          "evidence": "module.changeset(current, attrs)"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "33d90a2b130a792b984d54c35dad916f64997d3273208844415afee080d7bf55",
+            "function": "snapshot_put_global_integration",
+            "kind": "read",
+            "module": "Delivest.Integrations",
+            "path": "lib/delivest/integrations.ex",
+            "target": "Delivest.Repo.one/1"
+          },
+          "max_total": 1,
+          "evidence": "Repo.one(module)"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "5f9bda89e542dd9155aeda275cec4fe7f98a9c4085e105bad94f94729215a66e",
+            "function": "snapshot_put_global_integration",
+            "kind": "command",
+            "module": "Delivest.Integrations",
+            "path": "lib/delivest/integrations.ex",
+            "target": "Delivest.Repo.in_transaction?/0"
+          },
+          "max_total": 1,
+          "evidence": "Repo.in_transaction?()"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "c300d0ab4282c6383d12a3cc290d31f2eaec130e8caeee7a49eb98fa24f663a0",
+            "function": "snapshot_put_global_integration",
+            "kind": "write",
+            "module": "Delivest.Integrations",
+            "path": "lib/delivest/integrations.ex",
+            "target": "Delivest.Repo.insert_or_update/1"
+          },
+          "max_total": 1,
+          "evidence": "Repo.insert_or_update(current |> module.changeset(attrs))"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "f5c2cd8ee853292b65c752bfed6c9440f7cb0907ae1785dd999099ff5f046b33",
+            "function": "snapshot_put_global_integration",
+            "kind": "capture",
+            "module": "Delivest.Integrations",
+            "path": "lib/delivest/integrations.ex",
+            "target": "Atom.to_string/1"
+          },
+          "max_total": 1,
+          "evidence": "&Atom.to_string/1"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "cbb6c606d502af49a10e2e887126a459e095f2dd077203d51c0786c391fd79ab",
+            "function": null,
+            "kind": "alias",
+            "module": "Delivest.Integrations",
+            "path": "lib/delivest/integrations.ex",
+            "target": "Delivest.Repo"
+          },
+          "max_total": 1,
+          "evidence": "alias Delivest.Repo"
+        }
+      ]
+    },
+    {
+      "repo": "server",
+      "owner": "Maintenance",
+      "reason": "Compile only registered callers and scopes and restore process context after the operation.",
+      "review": "D13 review of lib/delivest/maintenance_task.ex against server e2ad9085. See docs/ddd/D13.md.",
+      "denial": "Reject a different caller, target, arity, expression, path or additional occurrence.",
+      "calls": [
+        {
+          "signature": {
+            "arity": 0,
+            "fingerprint": "f044eb897bf15e38652c5bcc17dcfcd9d86648f56f765ad9c39510cefbb8b77a",
+            "function": "current",
+            "kind": "effect",
+            "module": "Delivest.MaintenanceTask",
+            "path": "lib/delivest/maintenance_task.ex",
+            "target": "Process.get/1"
+          },
+          "max_total": 1,
+          "evidence": "Process.get(@context_key)"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "06eb9be2c51c0bcc5cea59fb4d03c31389eaf6aea23f91e1dc971fbc196413e0",
+            "function": "scoped",
+            "kind": "dynamic_call",
+            "module": "Delivest.MaintenanceTask",
+            "path": "lib/delivest/maintenance_task.ex",
+            "target": "dynamic:__CALLER__.function/0"
+          },
+          "max_total": 1,
+          "evidence": "__CALLER__.function"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "5d81c6d25c6b479c495fab051534e872ea1416a18ecc8e7fd1bf12db726da4ef",
+            "function": "scoped",
+            "kind": "dynamic_call",
+            "module": "Delivest.MaintenanceTask",
+            "path": "lib/delivest/maintenance_task.ex",
+            "target": "dynamic:__CALLER__.module/0"
+          },
+          "max_total": 1,
+          "evidence": "__CALLER__.module"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "aa08c79be051cc65feec8c6e0746b31faeaac48a7d74cb74fe415d3796dd863e",
+            "function": "scoped",
+            "kind": "dynamic_call",
+            "module": "Delivest.MaintenanceTask",
+            "path": "lib/delivest/maintenance_task.ex",
+            "target": "dynamic:context.actor/0"
+          },
+          "max_total": 1,
+          "evidence": "context.actor"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "ad26b1a277ccd75be55860489d472042f2eaecd00d1a60f5225e068dfd686cfe",
+            "function": "scoped",
+            "kind": "dynamic_call",
+            "module": "Delivest.MaintenanceTask",
+            "path": "lib/delivest/maintenance_task.ex",
+            "target": "dynamic:context.scope/0"
+          },
+          "max_total": 1,
+          "evidence": "context.scope"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "b0cbc9cc573cb5ecd96c046399e220f55a8fa552167cf727ff21bed25b3e32ee",
+            "function": "scoped",
+            "kind": "effect",
+            "module": "Delivest.MaintenanceTask",
+            "path": "lib/delivest/maintenance_task.ex",
+            "target": "Process.get/1"
+          },
+          "max_total": 1,
+          "evidence": "Process.get({Delivest.MaintenanceTask, :context})"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "b3656f2165e059503ebdccd75a0e0d291e0a949b4be2c015be594ecb97d3ecde",
+            "function": "scoped",
+            "kind": "effect",
+            "module": "Delivest.MaintenanceTask",
+            "path": "lib/delivest/maintenance_task.ex",
+            "target": "Process.put/2"
+          },
+          "max_total": 1,
+          "evidence": "Process.put({Delivest.MaintenanceTask, :context}, previous)"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "e331864d692177fd5c37348c2529aa900baefc01d809982af8f770e3fedb5b05",
+            "function": "scoped",
+            "kind": "effect",
+            "module": "Delivest.MaintenanceTask",
+            "path": "lib/delivest/maintenance_task.ex",
+            "target": "Process.delete/1"
+          },
+          "max_total": 1,
+          "evidence": "Process.delete({Delivest.MaintenanceTask, :context})"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "faa4d1b64ed474cd0e416efe791f04d2f11435ac5dfce15d2a36b9e700074230",
+            "function": "scoped",
+            "kind": "effect",
+            "module": "Delivest.MaintenanceTask",
+            "path": "lib/delivest/maintenance_task.ex",
+            "target": "Process.put/2"
+          },
+          "max_total": 1,
+          "evidence": "Process.put({Delivest.MaintenanceTask, :context}, context)"
+        }
+      ]
+    },
+    {
+      "repo": "server",
+      "owner": "Maintenance",
+      "reason": "Attempt independent cleanup of both probe objects even after the first delete raises.",
+      "review": "D13 review of lib/delivest/managed_storage.ex against server e2ad9085. See docs/ddd/D13.md.",
+      "denial": "Reject a different caller, target, arity, expression, path or additional occurrence.",
+      "calls": [
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "fd2691ed8610869f3f9ff9bd3995c7de25fc2e715aa3901768812f622800bd41",
+            "function": "cleanup",
+            "kind": "effect",
+            "module": "Delivest.ManagedStorage",
+            "path": "lib/delivest/managed_storage.ex",
+            "target": "ExAws.request/1"
+          },
+          "max_total": 1,
+          "evidence": "ExAws.request(ExAws.S3.delete_object(bucket, key))"
+        }
+      ]
+    },
+    {
+      "repo": "server",
+      "owner": "Media",
+      "reason": "Store public file metadata and invalidate obsolete derivative references on key change.",
+      "review": "D13 review of lib/delivest/media.ex against server e2ad9085. See docs/ddd/D13.md.",
+      "denial": "Reject a different caller, target, arity, expression, path or additional occurrence.",
+      "calls": [
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "3438e4221cdbc356e449e6549294eedbff9509dca4a1503fe8fedd895901234a",
+            "function": "snapshot_put_file",
+            "kind": "effect",
+            "module": "Delivest.Media",
+            "path": "lib/delivest/media.ex",
+            "target": "Elixir.Access.get/2"
+          },
+          "max_total": 1,
+          "evidence": "item[\"is_private\"]"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "34f10ee8c067d472980f618d82f50715c1b00f201736e32642339dcdae04a5c1",
+            "function": "snapshot_put_file",
+            "kind": "effect",
+            "module": "Delivest.Media",
+            "path": "lib/delivest/media.ex",
+            "target": "Elixir.Access.get/2"
+          },
+          "max_total": 2,
+          "evidence": "item[\"id\"]"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "5f9bda89e542dd9155aeda275cec4fe7f98a9c4085e105bad94f94729215a66e",
+            "function": "snapshot_put_file",
+            "kind": "command",
+            "module": "Delivest.Media",
+            "path": "lib/delivest/media.ex",
+            "target": "Delivest.Repo.in_transaction?/0"
+          },
+          "max_total": 1,
+          "evidence": "Repo.in_transaction?()"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "77f92753f0a628f6cef6f5cd436c3865a42708291d1e70e02d3fa77b440947e0",
+            "function": "snapshot_put_file",
+            "kind": "write",
+            "module": "Delivest.Media",
+            "path": "lib/delivest/media.ex",
+            "target": "Delivest.Repo.insert_or_update/1"
+          },
+          "max_total": 1,
+          "evidence": "Repo.insert_or_update(changes)"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "b765199f783f970f1c032dbe8f404f4a7a38fa6bfc374c0dd3181e1d71e03418",
+            "function": "snapshot_put_file",
+            "kind": "command",
+            "module": "Delivest.Media",
+            "path": "lib/delivest/media.ex",
+            "target": "Delivest.Media.File.changeset/2"
+          },
+          "max_total": 1,
+          "evidence": "File.changeset(old || %File{id: item[\"id\"]}, attrs)"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "dbf7588e74c591ab2498d04d7f5bd0f2e4c3f9e1bfefab86e348e9e95bf326ea",
+            "function": "snapshot_put_file",
+            "kind": "dynamic_call",
+            "module": "Delivest.Media",
+            "path": "lib/delivest/media.ex",
+            "target": "dynamic:old.key/0"
+          },
+          "max_total": 1,
+          "evidence": "old.key"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "f8a128d509988cea091098f0fa57fa8092730a89a6291d40aad00a55f800a695",
+            "function": "snapshot_put_file",
+            "kind": "read",
+            "module": "Delivest.Media",
+            "path": "lib/delivest/media.ex",
+            "target": "Delivest.Repo.get/2"
+          },
+          "max_total": 1,
+          "evidence": "Repo.get(File, item[\"id\"])"
+        }
+      ]
+    },
+    {
+      "repo": "server",
+      "owner": "Localization",
+      "reason": "Use the domain Gettext catalog for existing message IDs without a Web backend dependency.",
+      "review": "D13 review of lib/delivest/media/config.ex against server e2ad9085. See docs/ddd/D13.md.",
+      "denial": "Reject a different caller, target, arity, expression, path or additional occurrence.",
+      "calls": [
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "512e3eb31158d02d2de1bf87a992f38084fc7dac5bf711545364a7cfd3124d4d",
+            "function": null,
+            "kind": "registration",
+            "module": "Delivest.Media.Config",
+            "path": "lib/delivest/media/config.ex",
+            "target": "use/2"
+          },
+          "max_total": 1,
+          "evidence": "use Gettext, backend: Delivest.Gettext"
+        }
+      ]
+    },
+    {
+      "repo": "server",
+      "owner": "Mobile",
+      "reason": "Preserve configured API origin in mobile registry.",
+      "review": "D13 review of lib/delivest/mobile/registry.ex against server e2ad9085. See docs/ddd/D13.md.",
+      "denial": "Reject a different caller, target, arity, expression, path or additional occurrence.",
+      "calls": [
+        {
+          "signature": {
+            "arity": 0,
+            "fingerprint": "3fdcd73ebbf7e92ec0a1dd11e3d9801d5ae8c3083e4bb2b2325165e665d90f48",
+            "function": "trusted_domains",
+            "kind": "command",
+            "module": "Delivest.Mobile.Registry",
+            "path": "lib/delivest/mobile/registry.ex",
+            "target": "Delivest.EndpointAdapter.url/0"
+          },
+          "max_total": 1,
+          "evidence": "Delivest.EndpointAdapter.url()"
+        }
+      ]
+    },
+    {
+      "repo": "server",
+      "owner": "Mobile",
+      "reason": "Keep token salt, session ID and TTL through EndpointAdapter.",
+      "review": "D13 review of lib/delivest/mobile/sessions.ex against server e2ad9085. See docs/ddd/D13.md.",
+      "denial": "Reject a different caller, target, arity, expression, path or additional occurrence.",
+      "calls": [
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "5809b737daced76aff3ba9d5bfcc5162d255c5cdc7da7b34577f5522585c8b86",
+            "function": "authenticate",
+            "kind": "command",
+            "module": "Delivest.Mobile.Sessions",
+            "path": "lib/delivest/mobile/sessions.ex",
+            "target": "Delivest.EndpointAdapter.verify/3"
+          },
+          "max_total": 1,
+          "evidence": "EndpointAdapter.verify(@salt, token, max_age: @access_ttl)"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "b6a27bacb34ad03920934a34ecaf275aba03de9598a81171d7744d7cf714540b",
+            "function": "tokens",
+            "kind": "command",
+            "module": "Delivest.Mobile.Sessions",
+            "path": "lib/delivest/mobile/sessions.ex",
+            "target": "Delivest.EndpointAdapter.sign/2"
+          },
+          "max_total": 1,
+          "evidence": "EndpointAdapter.sign(@salt, session.id)"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "90bc1fd27e682d8c521a080a4b36c81fb1bba11bc728038e417ef932facb6f1a",
+            "function": null,
+            "kind": "alias",
+            "module": "Delivest.Mobile.Sessions",
+            "path": "lib/delivest/mobile/sessions.ex",
+            "target": "dynamic:Delivest.{EndpointAdapter, Identity, Repo}"
+          },
+          "max_total": 1,
+          "evidence": "alias Delivest.{EndpointAdapter, Identity, Repo}"
+        }
+      ]
+    },
+    {
+      "repo": "server",
+      "owner": "Localization",
+      "reason": "Use the domain Gettext catalog for existing message IDs without a Web backend dependency.",
+      "review": "D13 review of lib/delivest/net/product_external_id.ex against server e2ad9085. See docs/ddd/D13.md.",
+      "denial": "Reject a different caller, target, arity, expression, path or additional occurrence.",
+      "calls": [
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "512e3eb31158d02d2de1bf87a992f38084fc7dac5bf711545364a7cfd3124d4d",
+            "function": null,
+            "kind": "registration",
+            "module": "Delivest.Net.ProductExternalId",
+            "path": "lib/delivest/net/product_external_id.ex",
+            "target": "use/2"
+          },
+          "max_total": 1,
+          "evidence": "use Gettext, backend: Delivest.Gettext"
+        }
+      ]
+    },
+    {
+      "repo": "server",
+      "owner": "Localization",
+      "reason": "Use the domain Gettext catalog for existing message IDs without a Web backend dependency.",
+      "review": "D13 review of lib/delivest/net/product_tag.ex against server e2ad9085. See docs/ddd/D13.md.",
+      "denial": "Reject a different caller, target, arity, expression, path or additional occurrence.",
+      "calls": [
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "512e3eb31158d02d2de1bf87a992f38084fc7dac5bf711545364a7cfd3124d4d",
+            "function": null,
+            "kind": "registration",
+            "module": "Delivest.Net.ProductTag",
+            "path": "lib/delivest/net/product_tag.ex",
+            "target": "use/2"
+          },
+          "max_total": 1,
+          "evidence": "use Gettext, backend: Delivest.Gettext"
+        }
+      ]
+    },
+    {
+      "repo": "server",
+      "owner": "Localization",
+      "reason": "Use the domain Gettext catalog for existing message IDs without a Web backend dependency.",
+      "review": "D13 review of lib/delivest/net/product_tags.ex against server e2ad9085. See docs/ddd/D13.md.",
+      "denial": "Reject a different caller, target, arity, expression, path or additional occurrence.",
+      "calls": [
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "512e3eb31158d02d2de1bf87a992f38084fc7dac5bf711545364a7cfd3124d4d",
+            "function": null,
+            "kind": "registration",
+            "module": "Delivest.Net.ProductTags",
+            "path": "lib/delivest/net/product_tags.ex",
+            "target": "use/2"
+          },
+          "max_total": 1,
+          "evidence": "use Gettext, backend: Delivest.Gettext"
+        }
+      ]
+    },
+    {
+      "repo": "server",
+      "owner": "Catalog",
+      "reason": "Read the configured static origin for tag assets.",
+      "review": "D13 review of lib/delivest/net/tag_icons.ex against server e2ad9085. See docs/ddd/D13.md.",
+      "denial": "Reject a different caller, target, arity, expression, path or additional occurrence.",
+      "calls": [
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "23046f0b6e89dbab178f2269913e603c44e4745d4cc7e66a1a78696c43befc71",
+            "function": "url",
+            "kind": "command",
+            "module": "Delivest.Net.TagIcons",
+            "path": "lib/delivest/net/tag_icons.ex",
+            "target": "Delivest.EndpointAdapter.static_url/0"
+          },
+          "max_total": 1,
+          "evidence": "Delivest.EndpointAdapter.static_url()"
+        }
+      ]
+    },
+    {
+      "repo": "server",
+      "owner": "Localization",
+      "reason": "Use the domain Gettext catalog for existing message IDs without a Web backend dependency.",
+      "review": "D13 review of lib/delivest/oms/cart.ex against server e2ad9085. See docs/ddd/D13.md.",
+      "denial": "Reject a different caller, target, arity, expression, path or additional occurrence.",
+      "calls": [
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "512e3eb31158d02d2de1bf87a992f38084fc7dac5bf711545364a7cfd3124d4d",
+            "function": null,
+            "kind": "registration",
+            "module": "Delivest.Oms.Cart",
+            "path": "lib/delivest/oms/cart.ex",
+            "target": "use/2"
+          },
+          "max_total": 1,
+          "evidence": "use Gettext, backend: Delivest.Gettext"
+        }
+      ]
+    },
+    {
+      "repo": "server",
+      "owner": "Localization",
+      "reason": "Use the domain Gettext catalog for existing message IDs without a Web backend dependency.",
+      "review": "D13 review of lib/delivest/oms/order_item.ex against server e2ad9085. See docs/ddd/D13.md.",
+      "denial": "Reject a different caller, target, arity, expression, path or additional occurrence.",
+      "calls": [
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "512e3eb31158d02d2de1bf87a992f38084fc7dac5bf711545364a7cfd3124d4d",
+            "function": null,
+            "kind": "registration",
+            "module": "Delivest.Oms.OrderItem",
+            "path": "lib/delivest/oms/order_item.ex",
+            "target": "use/2"
+          },
+          "max_total": 1,
+          "evidence": "use Gettext, backend: Delivest.Gettext"
+        }
+      ]
+    },
+    {
+      "repo": "server",
+      "owner": "Localization",
+      "reason": "Use the domain Gettext catalog for existing message IDs without a Web backend dependency.",
+      "review": "D13 review of lib/delivest/promo/dsl/semantics.ex against server e2ad9085. See docs/ddd/D13.md.",
+      "denial": "Reject a different caller, target, arity, expression, path or additional occurrence.",
+      "calls": [
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "512e3eb31158d02d2de1bf87a992f38084fc7dac5bf711545364a7cfd3124d4d",
+            "function": null,
+            "kind": "registration",
+            "module": "Delivest.Promo.Dsl.Semantics",
+            "path": "lib/delivest/promo/dsl/semantics.ex",
+            "target": "use/2"
+          },
+          "max_total": 1,
+          "evidence": "use Gettext, backend: Delivest.Gettext"
+        }
+      ]
+    },
+    {
+      "repo": "server",
+      "owner": "Localization",
+      "reason": "Use the domain Gettext catalog for existing message IDs without a Web backend dependency.",
+      "review": "D13 review of lib/delivest/promo/dsl/syntax.ex against server e2ad9085. See docs/ddd/D13.md.",
+      "denial": "Reject a different caller, target, arity, expression, path or additional occurrence.",
+      "calls": [
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "512e3eb31158d02d2de1bf87a992f38084fc7dac5bf711545364a7cfd3124d4d",
+            "function": null,
+            "kind": "registration",
+            "module": "Delivest.Promo.Dsl.Syntax",
+            "path": "lib/delivest/promo/dsl/syntax.ex",
+            "target": "use/2"
+          },
+          "max_total": 1,
+          "evidence": "use Gettext, backend: Delivest.Gettext"
+        }
+      ]
+    },
+    {
+      "repo": "server",
+      "owner": "Localization",
+      "reason": "Use the domain Gettext catalog for existing message IDs without a Web backend dependency.",
+      "review": "D13 review of lib/delivest/promo/promo_code.ex against server e2ad9085. See docs/ddd/D13.md.",
+      "denial": "Reject a different caller, target, arity, expression, path or additional occurrence.",
+      "calls": [
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "512e3eb31158d02d2de1bf87a992f38084fc7dac5bf711545364a7cfd3124d4d",
+            "function": null,
+            "kind": "registration",
+            "module": "Delivest.Promo.PromoCode",
+            "path": "lib/delivest/promo/promo_code.ex",
+            "target": "use/2"
+          },
+          "max_total": 1,
+          "evidence": "use Gettext, backend: Delivest.Gettext"
+        }
+      ]
+    },
+    {
+      "repo": "server",
+      "owner": "Localization",
+      "reason": "Use the domain Gettext catalog for existing message IDs without a Web backend dependency.",
+      "review": "D13 review of lib/delivest/promo/promotion.ex against server e2ad9085. See docs/ddd/D13.md.",
+      "denial": "Reject a different caller, target, arity, expression, path or additional occurrence.",
+      "calls": [
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "512e3eb31158d02d2de1bf87a992f38084fc7dac5bf711545364a7cfd3124d4d",
+            "function": null,
+            "kind": "registration",
+            "module": "Delivest.Promo.Promotion",
+            "path": "lib/delivest/promo/promotion.ex",
+            "target": "use/2"
+          },
+          "max_total": 1,
+          "evidence": "use Gettext, backend: Delivest.Gettext"
+        }
+      ]
+    },
+    {
+      "repo": "server",
+      "owner": "Localization",
+      "reason": "Use the domain Gettext catalog for existing message IDs without a Web backend dependency.",
+      "review": "D13 review of lib/delivest/promo/references.ex against server e2ad9085. See docs/ddd/D13.md.",
+      "denial": "Reject a different caller, target, arity, expression, path or additional occurrence.",
+      "calls": [
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "512e3eb31158d02d2de1bf87a992f38084fc7dac5bf711545364a7cfd3124d4d",
+            "function": null,
+            "kind": "registration",
+            "module": "Delivest.Promo.References",
+            "path": "lib/delivest/promo/references.ex",
+            "target": "use/2"
+          },
+          "max_total": 1,
+          "evidence": "use Gettext, backend: Delivest.Gettext"
+        }
+      ]
+    },
+    {
+      "repo": "server",
+      "owner": "PublicSite",
+      "reason": "Resolve API origin for CORS independently of the canonical storefront domain.",
+      "review": "D13 review of lib/delivest/public_site.ex against server e2ad9085. See docs/ddd/D13.md.",
+      "denial": "Reject a different caller, target, arity, expression, path or additional occurrence.",
+      "calls": [
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "3fdcd73ebbf7e92ec0a1dd11e3d9801d5ae8c3083e4bb2b2325165e665d90f48",
+            "function": "cors_rules",
+            "kind": "command",
+            "module": "Delivest.PublicSite",
+            "path": "lib/delivest/public_site.ex",
+            "target": "Delivest.EndpointAdapter.url/0"
+          },
+          "max_total": 1,
+          "evidence": "Delivest.EndpointAdapter.url()"
+        }
+      ]
+    },
+    {
+      "repo": "server",
+      "owner": "Localization",
+      "reason": "Use the domain Gettext catalog for existing message IDs without a Web backend dependency.",
+      "review": "D13 review of lib/delivest/push/order_message.ex against server e2ad9085. See docs/ddd/D13.md.",
+      "denial": "Reject a different caller, target, arity, expression, path or additional occurrence.",
+      "calls": [
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "512e3eb31158d02d2de1bf87a992f38084fc7dac5bf711545364a7cfd3124d4d",
+            "function": null,
+            "kind": "registration",
+            "module": "Delivest.Push.OrderMessage",
+            "path": "lib/delivest/push/order_message.ex",
+            "target": "use/2"
+          },
+          "max_total": 1,
+          "evidence": "use Gettext, backend: Delivest.Gettext"
+        }
+      ]
+    },
+    {
+      "repo": "server",
+      "owner": "Localization",
+      "reason": "Use the domain Gettext catalog for existing message IDs without a Web backend dependency.",
+      "review": "D13 review of lib/delivest/push/staff_message.ex against server e2ad9085. See docs/ddd/D13.md.",
+      "denial": "Reject a different caller, target, arity, expression, path or additional occurrence.",
+      "calls": [
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "512e3eb31158d02d2de1bf87a992f38084fc7dac5bf711545364a7cfd3124d4d",
+            "function": null,
+            "kind": "registration",
+            "module": "Delivest.Push.StaffMessage",
+            "path": "lib/delivest/push/staff_message.ex",
+            "target": "use/2"
+          },
+          "max_total": 1,
+          "evidence": "use Gettext, backend: Delivest.Gettext"
+        }
+      ]
+    },
+    {
+      "repo": "server",
+      "owner": "QueueMetrics",
+      "reason": "Read configured Oban queue depth and eligible backlog and emit the existing telemetry series.",
+      "review": "D13 review of lib/delivest/queue_metrics.ex against server e2ad9085. See docs/ddd/D13.md.",
+      "denial": "Reject a different caller, target, arity, expression, path or additional occurrence.",
+      "calls": [
+        {
+          "signature": {
+            "arity": 0,
+            "fingerprint": "0080e2b5178c9820f14e7c1adcecf567f6b7287a78a036f2013313e9a2b94036",
+            "function": "oban_backlog",
+            "kind": "imported_call",
+            "module": "Delivest.QueueMetrics",
+            "path": "lib/delivest/queue_metrics.ex",
+            "target": "and/2"
+          },
+          "max_total": 1,
+          "evidence": "j.queue in ^queues and j.state in [\"available\", \"scheduled\", \"retryable\"]"
+        },
+        {
+          "signature": {
+            "arity": 0,
+            "fingerprint": "0ea4d9c192a8d4994c87bf7a4a65931fd8e3c4318ba12d09a0d8b0113d0dfe82",
+            "function": "oban_backlog",
+            "kind": "imported_call",
+            "module": "Delivest.QueueMetrics",
+            "path": "lib/delivest/queue_metrics.ex",
+            "target": "count/1"
+          },
+          "max_total": 1,
+          "evidence": "count(j.id)"
+        },
+        {
+          "signature": {
+            "arity": 0,
+            "fingerprint": "0ea4d9c192a8d4994c87bf7a4a65931fd8e3c4318ba12d09a0d8b0113d0dfe82",
+            "function": "oban_queues",
+            "kind": "imported_call",
+            "module": "Delivest.QueueMetrics",
+            "path": "lib/delivest/queue_metrics.ex",
+            "target": "count/1"
+          },
+          "max_total": 1,
+          "evidence": "count(j.id)"
+        },
+        {
+          "signature": {
+            "arity": 0,
+            "fingerprint": "2272b9a981c35f977d0833677614b421fbadabd629ba401ee51df0ca9d3531d5",
+            "function": "oban_backlog",
+            "kind": "dynamic_call",
+            "module": "Delivest.QueueMetrics",
+            "path": "lib/delivest/queue_metrics.ex",
+            "target": "dynamic:j.scheduled_at/0"
+          },
+          "max_total": 2,
+          "evidence": "j.scheduled_at"
+        },
+        {
+          "signature": {
+            "arity": 0,
+            "fingerprint": "464f957e723b92504a109cc445eba9a6b0e8b146e875da154000b0bce11a7b67",
+            "function": "oban_queues",
+            "kind": "imported_call",
+            "module": "Delivest.QueueMetrics",
+            "path": "lib/delivest/queue_metrics.ex",
+            "target": "@/1"
+          },
+          "max_total": 1,
+          "evidence": "@oban_states"
+        },
+        {
+          "signature": {
+            "arity": 0,
+            "fingerprint": "554b50becfbbd5c053dc0b85e00095dbb2c242b4b3065f2fcd692ff11dcd1ffc",
+            "function": "oban_backlog",
+            "kind": "dynamic_call",
+            "module": "Delivest.QueueMetrics",
+            "path": "lib/delivest/queue_metrics.ex",
+            "target": "dynamic:j.id/0"
+          },
+          "max_total": 1,
+          "evidence": "j.id"
+        },
+        {
+          "signature": {
+            "arity": 0,
+            "fingerprint": "554b50becfbbd5c053dc0b85e00095dbb2c242b4b3065f2fcd692ff11dcd1ffc",
+            "function": "oban_queues",
+            "kind": "dynamic_call",
+            "module": "Delivest.QueueMetrics",
+            "path": "lib/delivest/queue_metrics.ex",
+            "target": "dynamic:j.id/0"
+          },
+          "max_total": 1,
+          "evidence": "j.id"
+        },
+        {
+          "signature": {
+            "arity": 0,
+            "fingerprint": "5d75d4cb2df5b64b4c43aac034acfa003642ae94501b3c527973f2ab3ab4e67f",
+            "function": "oban_backlog",
+            "kind": "imported_call",
+            "module": "Delivest.QueueMetrics",
+            "path": "lib/delivest/queue_metrics.ex",
+            "target": "min/1"
+          },
+          "max_total": 1,
+          "evidence": "min(j.scheduled_at)"
+        },
+        {
+          "signature": {
+            "arity": 0,
+            "fingerprint": "71e741398418526bcffb1d514f7c2420419b2986be06cedf217fafc489b622c2",
+            "function": "oban_backlog",
+            "kind": "imported_call",
+            "module": "Delivest.QueueMetrics",
+            "path": "lib/delivest/queue_metrics.ex",
+            "target": "where/3"
+          },
+          "max_total": 1,
+          "evidence": "where(\n  Oban.Job\n  |> where([j], j.queue in ^queues and j.state in [\"available\", \"scheduled\", \"retryable\"]),\n  [j],\n  j.scheduled_at <= ^now\n)"
+        },
+        {
+          "signature": {
+            "arity": 0,
+            "fingerprint": "79ea8ea6f5fbe33938a32875e6a58f974d4e762d4cfc0fb07bd8a77c90545200",
+            "function": "oban_backlog",
+            "kind": "imported_call",
+            "module": "Delivest.QueueMetrics",
+            "path": "lib/delivest/queue_metrics.ex",
+            "target": "where/3"
+          },
+          "max_total": 1,
+          "evidence": "where(Oban.Job, [j], j.queue in ^queues and j.state in [\"available\", \"scheduled\", \"retryable\"])"
+        },
+        {
+          "signature": {
+            "arity": 0,
+            "fingerprint": "80491d399493ad2a9d4631725b3992a7852fcab571ab6140eb31354091b72a95",
+            "function": "oban_queues",
+            "kind": "effect",
+            "module": "Delivest.QueueMetrics",
+            "path": "lib/delivest/queue_metrics.ex",
+            "target": "Map.get/3"
+          },
+          "max_total": 1,
+          "evidence": "Map.get(counts, {queue, state}, 0)"
+        },
+        {
+          "signature": {
+            "arity": 0,
+            "fingerprint": "84370a2d6f4a0a8152af742d1a14c3ebed3ff043f1dc4b8cc19cb9a334cf8244",
+            "function": "oban_queues",
+            "kind": "imported_call",
+            "module": "Delivest.QueueMetrics",
+            "path": "lib/delivest/queue_metrics.ex",
+            "target": "select/3"
+          },
+          "max_total": 1,
+          "evidence": "select(\n  Oban.Job\n  |> where([j], j.queue in ^queues)\n  |> group_by([j], [j.queue, j.state]),\n  [j],\n  {{j.queue, j.state}, count(j.id)}\n)"
+        },
+        {
+          "signature": {
+            "arity": 0,
+            "fingerprint": "8c3c4708df812f48c2b6d5655af530abdb8e186a6268782f6b020115d3177302",
+            "function": "oban_queues",
+            "kind": "imported_call",
+            "module": "Delivest.QueueMetrics",
+            "path": "lib/delivest/queue_metrics.ex",
+            "target": "group_by/3"
+          },
+          "max_total": 1,
+          "evidence": "group_by(\n  Oban.Job\n  |> where([j], j.queue in ^queues),\n  [j],\n  [j.queue, j.state]\n)"
+        },
+        {
+          "signature": {
+            "arity": 0,
+            "fingerprint": "8ebcc65a5e73346f1d49711f9c9ba0cabfb302fb078808e0ef06e085995bc7f1",
+            "function": "oban_backlog",
+            "kind": "imported_call",
+            "module": "Delivest.QueueMetrics",
+            "path": "lib/delivest/queue_metrics.ex",
+            "target": "group_by/3"
+          },
+          "max_total": 1,
+          "evidence": "group_by(\n  Oban.Job\n  |> where([j], j.queue in ^queues and j.state in [\"available\", \"scheduled\", \"retryable\"])\n  |> where([j], j.scheduled_at <= ^now),\n  [j],\n  j.queue\n)"
+        },
+        {
+          "signature": {
+            "arity": 0,
+            "fingerprint": "97c89ce6b22707c288400f62210213ca11ef89bdac771458cd0045f2c11e35a5",
+            "function": "oban_backlog",
+            "kind": "read",
+            "module": "Delivest.QueueMetrics",
+            "path": "lib/delivest/queue_metrics.ex",
+            "target": "Delivest.Repo.all/1"
+          },
+          "max_total": 1,
+          "evidence": "Repo.all(\n  Oban.Job\n  |> where([j], j.queue in ^queues and j.state in [\"available\", \"scheduled\", \"retryable\"])\n  |> where([j], j.scheduled_at <= ^now)\n  |> group_by([j], j.queue)\n  |> select([j], {j.queue, count(j.id), min(j.scheduled_at)}"
+        },
+        {
+          "signature": {
+            "arity": 0,
+            "fingerprint": "a399d986e56b0345edc0a04f95322ce22cc63e6d05789bf02d827521e7ba5b98",
+            "function": "oban_backlog",
+            "kind": "dynamic_call",
+            "module": "Delivest.QueueMetrics",
+            "path": "lib/delivest/queue_metrics.ex",
+            "target": "dynamic:j.state/0"
+          },
+          "max_total": 1,
+          "evidence": "j.state"
+        },
+        {
+          "signature": {
+            "arity": 0,
+            "fingerprint": "a399d986e56b0345edc0a04f95322ce22cc63e6d05789bf02d827521e7ba5b98",
+            "function": "oban_queues",
+            "kind": "dynamic_call",
+            "module": "Delivest.QueueMetrics",
+            "path": "lib/delivest/queue_metrics.ex",
+            "target": "dynamic:j.state/0"
+          },
+          "max_total": 2,
+          "evidence": "j.state"
+        },
+        {
+          "signature": {
+            "arity": 0,
+            "fingerprint": "b3b78f5c3c2838cb772a3ff8bce038ff85b28944a8e7309be89cdfd1aafd6dcd",
+            "function": "oban_backlog",
+            "kind": "imported_call",
+            "module": "Delivest.QueueMetrics",
+            "path": "lib/delivest/queue_metrics.ex",
+            "target": "select/3"
+          },
+          "max_total": 1,
+          "evidence": "select(\n  Oban.Job\n  |> where([j], j.queue in ^queues and j.state in [\"available\", \"scheduled\", \"retryable\"])\n  |> where([j], j.scheduled_at <= ^now)\n  |> group_by([j], j.queue),\n  [j],\n  {j.queue, count(j.id), min(j.scheduled_at)}\n)"
+        },
+        {
+          "signature": {
+            "arity": 0,
+            "fingerprint": "bbe560340d37e82359704cf43cffc5ffd9689bc82eec89ce186cdfd2503aa6fe",
+            "function": "oban_backlog",
+            "kind": "dynamic_call",
+            "module": "Delivest.QueueMetrics",
+            "path": "lib/delivest/queue_metrics.ex",
+            "target": "dynamic:j.queue/0"
+          },
+          "max_total": 3,
+          "evidence": "j.queue"
+        },
+        {
+          "signature": {
+            "arity": 0,
+            "fingerprint": "bbe560340d37e82359704cf43cffc5ffd9689bc82eec89ce186cdfd2503aa6fe",
+            "function": "oban_queues",
+            "kind": "dynamic_call",
+            "module": "Delivest.QueueMetrics",
+            "path": "lib/delivest/queue_metrics.ex",
+            "target": "dynamic:j.queue/0"
+          },
+          "max_total": 3,
+          "evidence": "j.queue"
+        },
+        {
+          "signature": {
+            "arity": 0,
+            "fingerprint": "bcfe2e43b41e439ada22223aac1a66736f19f329c61a38bcb5bab8a45fe754b9",
+            "function": "oban_backlog",
+            "kind": "effect",
+            "module": "Delivest.QueueMetrics",
+            "path": "lib/delivest/queue_metrics.ex",
+            "target": "Map.get/3"
+          },
+          "max_total": 1,
+          "evidence": "Map.get(counts, queue, {0, nil})"
+        },
+        {
+          "signature": {
+            "arity": 0,
+            "fingerprint": "bde61348e20cf3b95cb295b1504be5c405a71efddd6bca7afaad0ae1ad4e565b",
+            "function": "oban_backlog",
+            "kind": "imported_call",
+            "module": "Delivest.QueueMetrics",
+            "path": "lib/delivest/queue_metrics.ex",
+            "target": "if/2"
+          },
+          "max_total": 1,
+          "evidence": "if oldest do\n  max(DateTime.diff(now, oldest, :second), 0)\nelse\n  0\nend"
+        },
+        {
+          "signature": {
+            "arity": 0,
+            "fingerprint": "c2595408b3576ebec3379aaf3dc74e843097d346b8ce48f78b6c6216592b9cc2",
+            "function": "oban_backlog",
+            "kind": "imported_call",
+            "module": "Delivest.QueueMetrics",
+            "path": "lib/delivest/queue_metrics.ex",
+            "target": "configured_queues/0"
+          },
+          "max_total": 1,
+          "evidence": "configured_queues()"
+        },
+        {
+          "signature": {
+            "arity": 0,
+            "fingerprint": "c2595408b3576ebec3379aaf3dc74e843097d346b8ce48f78b6c6216592b9cc2",
+            "function": "oban_queues",
+            "kind": "imported_call",
+            "module": "Delivest.QueueMetrics",
+            "path": "lib/delivest/queue_metrics.ex",
+            "target": "configured_queues/0"
+          },
+          "max_total": 1,
+          "evidence": "configured_queues()"
+        },
+        {
+          "signature": {
+            "arity": 0,
+            "fingerprint": "d719918274ecee56a6e7ed770cc83dbdd1a544895a891089340f6d252472b0a0",
+            "function": "oban_backlog",
+            "kind": "imported_call",
+            "module": "Delivest.QueueMetrics",
+            "path": "lib/delivest/queue_metrics.ex",
+            "target": "in/2"
+          },
+          "max_total": 1,
+          "evidence": "j.queue in ^queues"
+        },
+        {
+          "signature": {
+            "arity": 0,
+            "fingerprint": "d719918274ecee56a6e7ed770cc83dbdd1a544895a891089340f6d252472b0a0",
+            "function": "oban_queues",
+            "kind": "imported_call",
+            "module": "Delivest.QueueMetrics",
+            "path": "lib/delivest/queue_metrics.ex",
+            "target": "in/2"
+          },
+          "max_total": 1,
+          "evidence": "j.queue in ^queues"
+        },
+        {
+          "signature": {
+            "arity": 0,
+            "fingerprint": "dad5baf5d02c612bb9ebd413d0f0148ce4c6cc5c07e6697538a25cf7ff3a9a42",
+            "function": "oban_backlog",
+            "kind": "imported_call",
+            "module": "Delivest.QueueMetrics",
+            "path": "lib/delivest/queue_metrics.ex",
+            "target": "in/2"
+          },
+          "max_total": 1,
+          "evidence": "j.state in [\"available\", \"scheduled\", \"retryable\"]"
+        },
+        {
+          "signature": {
+            "arity": 0,
+            "fingerprint": "e1201e80d286afa7a8baecc38c095034e6cf4f0091d79ffd8e220beecb184e82",
+            "function": "oban_queues",
+            "kind": "imported_call",
+            "module": "Delivest.QueueMetrics",
+            "path": "lib/delivest/queue_metrics.ex",
+            "target": "where/3"
+          },
+          "max_total": 1,
+          "evidence": "where(Oban.Job, [j], j.queue in ^queues)"
+        },
+        {
+          "signature": {
+            "arity": 0,
+            "fingerprint": "f2357d1193b54d6729f5a5b8c04cc76f042a3a86049969edd6a4c68e4d576cae",
+            "function": "oban_queues",
+            "kind": "read",
+            "module": "Delivest.QueueMetrics",
+            "path": "lib/delivest/queue_metrics.ex",
+            "target": "Delivest.Repo.all/1"
+          },
+          "max_total": 1,
+          "evidence": "Repo.all(\n  Oban.Job\n  |> where([j], j.queue in ^queues)\n  |> group_by([j], [j.queue, j.state])\n  |> select([j], {{j.queue, j.state}, count(j.id)})\n)"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "2346c2632fca73f020d8e1715434c9620a8f2ea48307b38c3ee70daf9efee278",
+            "function": null,
+            "kind": "imported_call",
+            "module": "Delivest.QueueMetrics",
+            "path": "lib/delivest/queue_metrics.ex",
+            "target": "sigil_w/2"
+          },
+          "max_total": 1,
+          "evidence": "~w(available scheduled executing retryable completed cancelled discarded)"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "387edc28d58616e05042cd0f94f438038ed0ba814e78f55702dd68fe665bd34e",
+            "function": null,
+            "kind": "imported_call",
+            "module": "Delivest.QueueMetrics",
+            "path": "lib/delivest/queue_metrics.ex",
+            "target": "doc/1"
+          },
+          "max_total": 1,
+          "evidence": "doc(\n  \"Reports Oban queue depth for the dashboard.\\n\\nRuns from the telemetry poller, so the value is a snapshot that the dashboard\\nshows as the current queue depth rather than a growing sum.\\n\"\n)"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "60cb481bc0bc65de88901785b7df9f25406467b347e51e0ebd7e56b4e7955709",
+            "function": null,
+            "kind": "imported_call",
+            "module": "Delivest.QueueMetrics",
+            "path": "lib/delivest/queue_metrics.ex",
+            "target": "@/1"
+          },
+          "max_total": 1,
+          "evidence": "@doc \"Reports Oban queue depth for the dashboard.\\n\\nRuns from the telemetry poller, so the value is a snapshot that the dashboard\\nshows as the current queue depth rather than a growing sum.\\n\""
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "9547073841d5325f552c2e09dc9162deeb544445e8f612d10c9b9ff538c41270",
+            "function": null,
+            "kind": "import",
+            "module": "Delivest.QueueMetrics",
+            "path": "lib/delivest/queue_metrics.ex",
+            "target": "Ecto.Query"
+          },
+          "max_total": 1,
+          "evidence": "import Ecto.Query"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "cbb6c606d502af49a10e2e887126a459e095f2dd077203d51c0786c391fd79ab",
+            "function": null,
+            "kind": "alias",
+            "module": "Delivest.QueueMetrics",
+            "path": "lib/delivest/queue_metrics.ex",
+            "target": "Delivest.Repo"
+          },
+          "max_total": 1,
+          "evidence": "alias Delivest.Repo"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "edb6ba5487fe43b822392a08d504552ebbcdec60fde494d19d12857454a7b305",
+            "function": null,
+            "kind": "imported_call",
+            "module": "Delivest.QueueMetrics",
+            "path": "lib/delivest/queue_metrics.ex",
+            "target": "@/1"
+          },
+          "max_total": 1,
+          "evidence": "@oban_states ~w(available scheduled executing retryable completed cancelled discarded)"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "f8b72f23b5e84aa1bd0e75e1b7e998a58f42db16f7ff2d1b6e9d4fc37da68a5e",
+            "function": null,
+            "kind": "imported_call",
+            "module": "Delivest.QueueMetrics",
+            "path": "lib/delivest/queue_metrics.ex",
+            "target": "oban_states/1"
+          },
+          "max_total": 1,
+          "evidence": "oban_states(~w(available scheduled executing retryable completed cancelled discarded))"
+        }
+      ]
+    },
+    {
+      "repo": "server",
+      "owner": "Release",
+      "reason": "Bind each host RPC to its own operation before invoking migration, setup, feature or registry logic.",
+      "review": "D13 review of lib/delivest/release.ex against server e2ad9085. See docs/ddd/D13.md.",
+      "denial": "Reject a different caller, target, arity, expression, path or additional occurrence.",
+      "calls": [
+        {
+          "signature": {
+            "arity": 0,
+            "fingerprint": "0e538341e65d44c31f829c945479fa4d544f0099182f5089bdd2d0faba5e05de",
+            "function": "check_managed_storage",
+            "kind": "command",
+            "module": "Delivest.Release",
+            "path": "lib/delivest/release.ex",
+            "target": "Delivest.MaintenanceTask.scoped/2"
+          },
+          "max_total": 1,
+          "evidence": "Delivest.MaintenanceTask.scoped :release_check_managed_storage do\n  check_managed_storage_impl()\nend"
+        },
+        {
+          "signature": {
+            "arity": 0,
+            "fingerprint": "122627e1cc6bee52b5ee6f79ce18b112c135057ba3a7ec698309b6d7a3280fc6",
+            "function": "setup_managed_impl",
+            "kind": "imported_call",
+            "module": "Delivest.Release",
+            "path": "lib/delivest/release.ex",
+            "target": "raise/1"
+          },
+          "max_total": 1,
+          "evidence": "raise(\"managed admin password is missing\")"
+        },
+        {
+          "signature": {
+            "arity": 0,
+            "fingerprint": "17167ccfa9907afd3ac990203fcad7bf0a701c3d210c5ca1d0816eeb31448473",
+            "function": "setup_impl",
+            "kind": "imported_call",
+            "module": "Delivest.Release",
+            "path": "lib/delivest/release.ex",
+            "target": "seed_roles/0"
+          },
+          "max_total": 1,
+          "evidence": "seed_roles()"
+        },
+        {
+          "signature": {
+            "arity": 0,
+            "fingerprint": "17167ccfa9907afd3ac990203fcad7bf0a701c3d210c5ca1d0816eeb31448473",
+            "function": "setup_managed_impl",
+            "kind": "imported_call",
+            "module": "Delivest.Release",
+            "path": "lib/delivest/release.ex",
+            "target": "seed_roles/0"
+          },
+          "max_total": 1,
+          "evidence": "seed_roles()"
+        },
+        {
+          "signature": {
+            "arity": 0,
+            "fingerprint": "1cff072a64dbc252c83e2c2408f1102b2073245f26abf27e0f305925498af2b7",
+            "function": "export_mobile_registry_impl",
+            "kind": "imported_call",
+            "module": "Delivest.Release",
+            "path": "lib/delivest/release.ex",
+            "target": "<>/2"
+          },
+          "max_total": 1,
+          "evidence": "\"DELIVEST_MOBILE_REGISTRY=\" <> Jason.encode!(Delivest.Mobile.Registry.snapshot())"
+        },
+        {
+          "signature": {
+            "arity": 0,
+            "fingerprint": "2317d9c8bdfce16a1d3bb00c154b24768019879b2f70d46cf70fe483821d1ee4",
+            "function": "migrate_impl",
+            "kind": "imported_call",
+            "module": "Delivest.Release",
+            "path": "lib/delivest/release.ex",
+            "target": "if/2"
+          },
+          "max_total": 1,
+          "evidence": "if started_repo == Repo do\n  UiMigrationHistory.prepare!(Repo)\nend"
+        },
+        {
+          "signature": {
+            "arity": 0,
+            "fingerprint": "2d4051d52d3a0fc800cfe3f44a28b4a744302b6278ca5c367f0bab84427379b1",
+            "function": "storage_setup",
+            "kind": "command",
+            "module": "Delivest.Release",
+            "path": "lib/delivest/release.ex",
+            "target": "Delivest.MaintenanceTask.scoped/2"
+          },
+          "max_total": 1,
+          "evidence": "Delivest.MaintenanceTask.scoped :release_storage_setup do\n  storage_setup_impl()\nend"
+        },
+        {
+          "signature": {
+            "arity": 0,
+            "fingerprint": "2fb9db6159326cde390fe0de7c4447c0f1800ad6a5f0eb9a561ef96fc5a390d4",
+            "function": "migrate_impl",
+            "kind": "registration",
+            "module": "Delivest.Release",
+            "path": "lib/delivest/release.ex",
+            "target": "Ecto.Migrator.with_repo/2"
+          },
+          "max_total": 1,
+          "evidence": "Ecto.Migrator.with_repo(repo, fn started_repo ->\n  if started_repo == Repo do\n    UiMigrationHistory.prepare!(Repo)\n  end\n\n  Ecto.Migrator.run(started_repo, :up, all: true)\nend)"
+        },
+        {
+          "signature": {
+            "arity": 0,
+            "fingerprint": "3cb620ed7c8c90c66ab666385f34185f6eea6a35143b1ec4b2ebf159cd3a2a07",
+            "function": "storage_setup_impl",
+            "kind": "command",
+            "module": "Delivest.Release",
+            "path": "lib/delivest/release.ex",
+            "target": "Delivest.Media.public_bucket/0"
+          },
+          "max_total": 1,
+          "evidence": "Delivest.Media.public_bucket()"
+        },
+        {
+          "signature": {
+            "arity": 0,
+            "fingerprint": "444a2f561a4c415cc71bbe8cf6669ba50c037b98e50af6d2a23115dc501a847f",
+            "function": "export_mobile_registry_impl",
+            "kind": "command",
+            "module": "Delivest.Release",
+            "path": "lib/delivest/release.ex",
+            "target": "Delivest.Mobile.Registry.snapshot/0"
+          },
+          "max_total": 1,
+          "evidence": "Delivest.Mobile.Registry.snapshot()"
+        },
+        {
+          "signature": {
+            "arity": 0,
+            "fingerprint": "447e31917fca94a3d3e162fa182bcfbe11fa80eee5b90858afc1020216897e98",
+            "function": "export_mobile_registry",
+            "kind": "command",
+            "module": "Delivest.Release",
+            "path": "lib/delivest/release.ex",
+            "target": "Delivest.MaintenanceTask.scoped/2"
+          },
+          "max_total": 1,
+          "evidence": "Delivest.MaintenanceTask.scoped :release_export_mobile_registry do\n  export_mobile_registry_impl()\nend"
+        },
+        {
+          "signature": {
+            "arity": 0,
+            "fingerprint": "4de6425b046e2a384c448c03fbad89e072b8c93f34754e3e7b6eee4ba078ca28",
+            "function": "setup_managed_impl",
+            "kind": "imported_call",
+            "module": "Delivest.Release",
+            "path": "lib/delivest/release.ex",
+            "target": "||/2"
+          },
+          "max_total": 1,
+          "evidence": "System.get_env(\"ADMIN_LOGIN\") || \"admin123\""
+        },
+        {
+          "signature": {
+            "arity": 0,
+            "fingerprint": "56dec64f6126b0790d79055ba11f88f0cd9b83820fa16dacf986caddf0fa3a52",
+            "function": "setup_impl",
+            "kind": "imported_call",
+            "module": "Delivest.Release",
+            "path": "lib/delivest/release.ex",
+            "target": "storage_setup/0"
+          },
+          "max_total": 1,
+          "evidence": "storage_setup()"
+        },
+        {
+          "signature": {
+            "arity": 0,
+            "fingerprint": "6ffe79fe05e052d6282d0097a20714deda66cbad60a95c946b6a3f80b0341339",
+            "function": "setup_managed_impl",
+            "kind": "imported_call",
+            "module": "Delivest.Release",
+            "path": "lib/delivest/release.ex",
+            "target": "or/2"
+          },
+          "max_total": 1,
+          "evidence": "not is_binary(password) or byte_size(password) < 24"
+        },
+        {
+          "signature": {
+            "arity": 0,
+            "fingerprint": "72f368b53cc608941aef795e9b3f981090048249c352b33bc84d5a37809b40d9",
+            "function": "setup_managed_impl",
+            "kind": "imported_call",
+            "module": "Delivest.Release",
+            "path": "lib/delivest/release.ex",
+            "target": "create_admin/2"
+          },
+          "max_total": 1,
+          "evidence": "create_admin(System.get_env(\"ADMIN_LOGIN\") || \"admin123\", password)"
+        },
+        {
+          "signature": {
+            "arity": 0,
+            "fingerprint": "754e5023c623bfdd250dbb7a14103982852c9fd108a0bdb42fb2080d5f8bce61",
+            "function": "migrate",
+            "kind": "imported_call",
+            "module": "Delivest.Release",
+            "path": "lib/delivest/release.ex",
+            "target": "migrate_impl/0"
+          },
+          "max_total": 1,
+          "evidence": "migrate_impl()"
+        },
+        {
+          "signature": {
+            "arity": 0,
+            "fingerprint": "77b1c15b0e694141d9d39e9e70ae8680894ce5e0df2680157fc3f3e9bbc52832",
+            "function": "setup_managed_impl",
+            "kind": "imported_call",
+            "module": "Delivest.Release",
+            "path": "lib/delivest/release.ex",
+            "target": "managed_storage_setup!/0"
+          },
+          "max_total": 1,
+          "evidence": "managed_storage_setup!()"
+        },
+        {
+          "signature": {
+            "arity": 0,
+            "fingerprint": "783999ffed6ae23aad257874cf6c2de1e43d71aeb48cfd7e227fd9808417d59c",
+            "function": "check_managed_storage_impl",
+            "kind": "imported_call",
+            "module": "Delivest.Release",
+            "path": "lib/delivest/release.ex",
+            "target": "in/2"
+          },
+          "max_total": 1,
+          "evidence": "error in Delivest.ManagedStorage.ProbeError"
+        },
+        {
+          "signature": {
+            "arity": 0,
+            "fingerprint": "785b03e1322715cc91f0c0ee0abdae19969443c81b9f43462808d22dc9416e2f",
+            "function": "migrate_impl",
+            "kind": "command",
+            "module": "Delivest.Release",
+            "path": "lib/delivest/release.ex",
+            "target": "Delivest.Repo.UiMigrationHistory.prepare!/1"
+          },
+          "max_total": 1,
+          "evidence": "UiMigrationHistory.prepare!(Repo)"
+        },
+        {
+          "signature": {
+            "arity": 0,
+            "fingerprint": "79f973eece1afbb53ba0f1114d681b156b8f748c64738918268f662b85df406e",
+            "function": "setup_impl",
+            "kind": "imported_call",
+            "module": "Delivest.Release",
+            "path": "lib/delivest/release.ex",
+            "target": "migrate/0"
+          },
+          "max_total": 1,
+          "evidence": "migrate()"
+        },
+        {
+          "signature": {
+            "arity": 0,
+            "fingerprint": "79f973eece1afbb53ba0f1114d681b156b8f748c64738918268f662b85df406e",
+            "function": "setup_managed_impl",
+            "kind": "imported_call",
+            "module": "Delivest.Release",
+            "path": "lib/delivest/release.ex",
+            "target": "migrate/0"
+          },
+          "max_total": 1,
+          "evidence": "migrate()"
+        },
+        {
+          "signature": {
+            "arity": 0,
+            "fingerprint": "866dfe2732891c2ec8c726bd263e97a1c712cb6a42a48c48e5aeec4189755403",
+            "function": "seed_roles",
+            "kind": "imported_call",
+            "module": "Delivest.Release",
+            "path": "lib/delivest/release.ex",
+            "target": "seed_roles_impl/0"
+          },
+          "max_total": 1,
+          "evidence": "seed_roles_impl()"
+        },
+        {
+          "signature": {
+            "arity": 0,
+            "fingerprint": "86c066d6be811c90a16e4bbc1194b7982326d53d1bf3a446b56ef70e7eb4f109",
+            "function": "seed_roles_impl",
+            "kind": "registration",
+            "module": "Delivest.Release",
+            "path": "lib/delivest/release.ex",
+            "target": "Ecto.Migrator.with_repo/2"
+          },
+          "max_total": 1,
+          "evidence": "Ecto.Migrator.with_repo(Repo, fn _repo ->\n  Enum.each(RolePresets.seed(), fn {result, name} -> IO.puts(\"-> #{result}: #{name}\") end)\n  IO.puts(\"Roles seeding completed.\")\nend)"
+        },
+        {
+          "signature": {
+            "arity": 0,
+            "fingerprint": "933164eb4e9bafae5ef154df8030e439be7b622846f53b6b39df2520c94dd8c0",
+            "function": "migrate_impl",
+            "kind": "registration",
+            "module": "Delivest.Release",
+            "path": "lib/delivest/release.ex",
+            "target": "Ecto.Migrator.run/3"
+          },
+          "max_total": 1,
+          "evidence": "Ecto.Migrator.run(started_repo, :up, all: true)"
+        },
+        {
+          "signature": {
+            "arity": 0,
+            "fingerprint": "9859812722f00e5108cfed9c545e215b85d2e1a1065f07e03135b56244786fb7",
+            "function": "seed_roles_impl",
+            "kind": "command",
+            "module": "Delivest.Release",
+            "path": "lib/delivest/release.ex",
+            "target": "Delivest.Identity.RolePresets.seed/0"
+          },
+          "max_total": 1,
+          "evidence": "RolePresets.seed()"
+        },
+        {
+          "signature": {
+            "arity": 0,
+            "fingerprint": "9dce811c5edc05dc59b3ab3139e9b1a9d041af5b430c4f9b219337c5b29a32e6",
+            "function": "migrate_impl",
+            "kind": "imported_call",
+            "module": "Delivest.Release",
+            "path": "lib/delivest/release.ex",
+            "target": "repos/0"
+          },
+          "max_total": 1,
+          "evidence": "repos()"
+        },
+        {
+          "signature": {
+            "arity": 0,
+            "fingerprint": "a135df24a818a8ede72a0f41e533b02cedf04dcea7b30e803fa95e93cda00e70",
+            "function": "seed_roles",
+            "kind": "command",
+            "module": "Delivest.Release",
+            "path": "lib/delivest/release.ex",
+            "target": "Delivest.MaintenanceTask.scoped/2"
+          },
+          "max_total": 1,
+          "evidence": "Delivest.MaintenanceTask.scoped :release_seed_roles do\n  seed_roles_impl()\nend"
+        },
+        {
+          "signature": {
+            "arity": 0,
+            "fingerprint": "a518a10a58d4cd0a6e572d38e5dbb15547d9e47c0b03600dd41b1e3878ef3138",
+            "function": "storage_setup",
+            "kind": "imported_call",
+            "module": "Delivest.Release",
+            "path": "lib/delivest/release.ex",
+            "target": "storage_setup_impl/0"
+          },
+          "max_total": 1,
+          "evidence": "storage_setup_impl()"
+        },
+        {
+          "signature": {
+            "arity": 0,
+            "fingerprint": "b128a226f9b7ceb2c4d0f519e8c85e5dce5eb903a309cfd8be69fe6e3acaf39e",
+            "function": "setup",
+            "kind": "command",
+            "module": "Delivest.Release",
+            "path": "lib/delivest/release.ex",
+            "target": "Delivest.MaintenanceTask.scoped/2"
+          },
+          "max_total": 1,
+          "evidence": "Delivest.MaintenanceTask.scoped :release_setup do\n  setup_impl()\nend"
+        },
+        {
+          "signature": {
+            "arity": 0,
+            "fingerprint": "b17141e393da1b8d61d1a55c6dd9be0f7a80981aeab20866d5a78a47fe71a425",
+            "function": "storage_setup_impl",
+            "kind": "command",
+            "module": "Delivest.Release",
+            "path": "lib/delivest/release.ex",
+            "target": "Delivest.Media.private_bucket/0"
+          },
+          "max_total": 1,
+          "evidence": "Delivest.Media.private_bucket()"
+        },
+        {
+          "signature": {
+            "arity": 0,
+            "fingerprint": "b4647d5d418680d5f1ed15bab93711cdd887c6a5878381381319433ce67e1ba6",
+            "function": "export_mobile_registry",
+            "kind": "imported_call",
+            "module": "Delivest.Release",
+            "path": "lib/delivest/release.ex",
+            "target": "export_mobile_registry_impl/0"
+          },
+          "max_total": 1,
+          "evidence": "export_mobile_registry_impl()"
+        },
+        {
+          "signature": {
+            "arity": 0,
+            "fingerprint": "b4bbdda1baf429a045f16106d8d11d7e1d55456f03ce46c100e4775c0463472e",
+            "function": "setup_managed",
+            "kind": "imported_call",
+            "module": "Delivest.Release",
+            "path": "lib/delivest/release.ex",
+            "target": "setup_managed_impl/0"
+          },
+          "max_total": 1,
+          "evidence": "setup_managed_impl()"
+        },
+        {
+          "signature": {
+            "arity": 0,
+            "fingerprint": "b70e3dc4243bbbce7ea3462df86384ea6ad6399fda17b2e79e8832ec012903ce",
+            "function": "check_managed_storage",
+            "kind": "imported_call",
+            "module": "Delivest.Release",
+            "path": "lib/delivest/release.ex",
+            "target": "check_managed_storage_impl/0"
+          },
+          "max_total": 1,
+          "evidence": "check_managed_storage_impl()"
+        },
+        {
+          "signature": {
+            "arity": 0,
+            "fingerprint": "bc37df0422c790c9c9e12c2f1eaf688d5dc28fdc1b0f87f9c33c0cc14383faa5",
+            "function": "setup_managed",
+            "kind": "command",
+            "module": "Delivest.Release",
+            "path": "lib/delivest/release.ex",
+            "target": "Delivest.MaintenanceTask.scoped/2"
+          },
+          "max_total": 1,
+          "evidence": "Delivest.MaintenanceTask.scoped :release_setup_managed do\n  setup_managed_impl()\nend"
+        },
+        {
+          "signature": {
+            "arity": 0,
+            "fingerprint": "c216ab4fa13850dcaa67280a2e75c1db7f69ec05c8cac10abadd0f17a577a1a4",
+            "function": "export_mobile_registry_impl",
+            "kind": "imported_call",
+            "module": "Delivest.Release",
+            "path": "lib/delivest/release.ex",
+            "target": "load_app/0"
+          },
+          "max_total": 1,
+          "evidence": "load_app()"
+        },
+        {
+          "signature": {
+            "arity": 0,
+            "fingerprint": "c216ab4fa13850dcaa67280a2e75c1db7f69ec05c8cac10abadd0f17a577a1a4",
+            "function": "migrate_impl",
+            "kind": "imported_call",
+            "module": "Delivest.Release",
+            "path": "lib/delivest/release.ex",
+            "target": "load_app/0"
+          },
+          "max_total": 1,
+          "evidence": "load_app()"
+        },
+        {
+          "signature": {
+            "arity": 0,
+            "fingerprint": "c216ab4fa13850dcaa67280a2e75c1db7f69ec05c8cac10abadd0f17a577a1a4",
+            "function": "seed_roles_impl",
+            "kind": "imported_call",
+            "module": "Delivest.Release",
+            "path": "lib/delivest/release.ex",
+            "target": "load_app/0"
+          },
+          "max_total": 1,
+          "evidence": "load_app()"
+        },
+        {
+          "signature": {
+            "arity": 0,
+            "fingerprint": "c216ab4fa13850dcaa67280a2e75c1db7f69ec05c8cac10abadd0f17a577a1a4",
+            "function": "storage_setup_impl",
+            "kind": "imported_call",
+            "module": "Delivest.Release",
+            "path": "lib/delivest/release.ex",
+            "target": "load_app/0"
+          },
+          "max_total": 1,
+          "evidence": "load_app()"
+        },
+        {
+          "signature": {
+            "arity": 0,
+            "fingerprint": "da0358fa4b4b81900e6132fb90fa66d87233d16439287a46c652e572ee72853e",
+            "function": "setup",
+            "kind": "imported_call",
+            "module": "Delivest.Release",
+            "path": "lib/delivest/release.ex",
+            "target": "setup_impl/0"
+          },
+          "max_total": 1,
+          "evidence": "setup_impl()"
+        },
+        {
+          "signature": {
+            "arity": 0,
+            "fingerprint": "e3fbaa042e1e9110b5b7352b51854a4c38ff36cf1fcaaf328cdbfde12874a7cd",
+            "function": "setup_managed_impl",
+            "kind": "imported_call",
+            "module": "Delivest.Release",
+            "path": "lib/delivest/release.ex",
+            "target": "if/2"
+          },
+          "max_total": 1,
+          "evidence": "if not is_binary(password) or byte_size(password) < 24 do\n  raise(\"managed admin password is missing\")\nend"
+        },
+        {
+          "signature": {
+            "arity": 0,
+            "fingerprint": "e6fa66ded35472a010231a0f77e8abc9c0d7376bf7234438b31b0ef22aa384de",
+            "function": "setup_impl",
+            "kind": "imported_call",
+            "module": "Delivest.Release",
+            "path": "lib/delivest/release.ex",
+            "target": "create_admin/0"
+          },
+          "max_total": 1,
+          "evidence": "create_admin()"
+        },
+        {
+          "signature": {
+            "arity": 0,
+            "fingerprint": "f2f2566daeaad095a5e46a799c54c20505a91d54a9dc171175d72f0675b45114",
+            "function": "check_managed_storage_impl",
+            "kind": "dynamic_call",
+            "module": "Delivest.Release",
+            "path": "lib/delivest/release.ex",
+            "target": "dynamic:error.stage/0"
+          },
+          "max_total": 1,
+          "evidence": "error.stage"
+        },
+        {
+          "signature": {
+            "arity": 0,
+            "fingerprint": "fc3cfc7ee52c8de23d8a07686f55b51c4d15261f2e69c639a0f436cb31eef85d",
+            "function": "check_managed_storage_impl",
+            "kind": "command",
+            "module": "Delivest.Release",
+            "path": "lib/delivest/release.ex",
+            "target": "Delivest.ManagedStorage.check!/0"
+          },
+          "max_total": 1,
+          "evidence": "Delivest.ManagedStorage.check!()"
+        },
+        {
+          "signature": {
+            "arity": 0,
+            "fingerprint": "fc6143cd1f45f962bc62058cc79c8f62ab90ccd5718eef4d876a47ba8f3c6948",
+            "function": "migrate",
+            "kind": "command",
+            "module": "Delivest.Release",
+            "path": "lib/delivest/release.ex",
+            "target": "Delivest.MaintenanceTask.scoped/2"
+          },
+          "max_total": 1,
+          "evidence": "Delivest.MaintenanceTask.scoped :release_migrate do\n  migrate_impl()\nend"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "14a74990d94c13df4c4229bd7900ee729a27b6689da856ab3dafb89b09807e1f",
+            "function": "create_admin_impl",
+            "kind": "imported_call",
+            "module": "Delivest.Release",
+            "path": "lib/delivest/release.ex",
+            "target": "and/2"
+          },
+          "max_total": 1,
+          "evidence": "is_binary(value) and value != \"\""
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "2317d9c8bdfce16a1d3bb00c154b24768019879b2f70d46cf70fe483821d1ee4",
+            "function": "rollback_impl",
+            "kind": "imported_call",
+            "module": "Delivest.Release",
+            "path": "lib/delivest/release.ex",
+            "target": "if/2"
+          },
+          "max_total": 1,
+          "evidence": "if started_repo == Repo do\n  UiMigrationHistory.prepare!(Repo)\nend"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "24b9a6afd740e7f53e6355d8de0d9b289f657a0681f4876c8a9a127e39165a43",
+            "function": "create_admin",
+            "kind": "imported_call",
+            "module": "Delivest.Release",
+            "path": "lib/delivest/release.ex",
+            "target": "create_admin_impl/2"
+          },
+          "max_total": 1,
+          "evidence": "create_admin_impl(login, password)"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "2bae89dac43ca3957fb243727577fd54c718ffd6b506b74efc60be25cd5ea738",
+            "function": "create_admin_impl",
+            "kind": "imported_call",
+            "module": "Delivest.Release",
+            "path": "lib/delivest/release.ex",
+            "target": "insert_admin_staff/3"
+          },
+          "max_total": 1,
+          "evidence": "insert_admin_staff(login, password, role.id)"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "2e3b197455ea4184463988dc53c4d87f658265e437153c3c9a883bc522084ec3",
+            "function": "create_admin_impl",
+            "kind": "dynamic_call",
+            "module": "Delivest.Release",
+            "path": "lib/delivest/release.ex",
+            "target": "dynamic:role.id/0"
+          },
+          "max_total": 1,
+          "evidence": "role.id"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "4ff0d19bf002267fb49b7851949eb9e92622a8706699b150183652a572df0840",
+            "function": "preview_feature_disable",
+            "kind": "imported_call",
+            "module": "Delivest.Release",
+            "path": "lib/delivest/release.ex",
+            "target": "preview_feature_disable_impl/2"
+          },
+          "max_total": 1,
+          "evidence": "preview_feature_disable_impl(feature, scope)"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "582082596fdad0aedf776a155e61131cc45dfe2e512714963c23c7cd2fc27c10",
+            "function": "create_admin_impl",
+            "kind": "imported_call",
+            "module": "Delivest.Release",
+            "path": "lib/delivest/release.ex",
+            "target": "ensure_admin_role/0"
+          },
+          "max_total": 1,
+          "evidence": "ensure_admin_role()"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "5face2b4d11e1d8782e9de5684d4723763cf69a7fdcb9dfa311ffa5aa8217777",
+            "function": "create_admin_impl",
+            "kind": "imported_call",
+            "module": "Delivest.Release",
+            "path": "lib/delivest/release.ex",
+            "target": "||/2"
+          },
+          "max_total": 1,
+          "evidence": "login || System.get_env(\"ADMIN_LOGIN\") || \"admin123\""
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "5fc9644b2578437fa806f1ff19374ce56f020b167e8643fc5013c96832509da0",
+            "function": "create_admin_impl",
+            "kind": "command",
+            "module": "Delivest.Release",
+            "path": "lib/delivest/release.ex",
+            "target": "Delivest.Repo.transaction/1"
+          },
+          "max_total": 1,
+          "evidence": "Repo.transaction(fn ->\n  role = ensure_admin_role()\n  insert_admin_staff(login, password, role.id)\nend)"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "623d78a20704768579609418d120f9ff37697337f4e8abad617ad3488f8eaca4",
+            "function": "preview_feature_disable_impl",
+            "kind": "command",
+            "module": "Delivest.Release",
+            "path": "lib/delivest/release.ex",
+            "target": "Delivest.Features.disable_preview/2"
+          },
+          "max_total": 1,
+          "evidence": "Delivest.Features.disable_preview(feature, scope)"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "6965516199aef7f046d4ea5ecf8f97225aab15cf1b204a17b5da944f156c1252",
+            "function": "rollback",
+            "kind": "command",
+            "module": "Delivest.Release",
+            "path": "lib/delivest/release.ex",
+            "target": "Delivest.MaintenanceTask.scoped/2"
+          },
+          "max_total": 1,
+          "evidence": "Delivest.MaintenanceTask.scoped :release_rollback do\n  rollback_impl(repo, version)\nend"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "70856bde87e716a82beb61340358ed8c71befd26ee40bafffe6736b0399ed42b",
+            "function": "rollback_impl",
+            "kind": "registration",
+            "module": "Delivest.Release",
+            "path": "lib/delivest/release.ex",
+            "target": "Ecto.Migrator.run/3"
+          },
+          "max_total": 1,
+          "evidence": "Ecto.Migrator.run(started_repo, :down, to: version)"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "768cdbbcf97fad8890069a8f7f7bcba8ad53b2e4aaff18d890e38aeef161086e",
+            "function": "rollback",
+            "kind": "imported_call",
+            "module": "Delivest.Release",
+            "path": "lib/delivest/release.ex",
+            "target": "rollback_impl/2"
+          },
+          "max_total": 1,
+          "evidence": "rollback_impl(repo, version)"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "785b03e1322715cc91f0c0ee0abdae19969443c81b9f43462808d22dc9416e2f",
+            "function": "rollback_impl",
+            "kind": "command",
+            "module": "Delivest.Release",
+            "path": "lib/delivest/release.ex",
+            "target": "Delivest.Repo.UiMigrationHistory.prepare!/1"
+          },
+          "max_total": 1,
+          "evidence": "UiMigrationHistory.prepare!(Repo)"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "7a6b08773c1080bc9ccb14a0adb87a38400953f7c53c670df969aa5cf0041674",
+            "function": "create_admin_impl",
+            "kind": "imported_call",
+            "module": "Delivest.Release",
+            "path": "lib/delivest/release.ex",
+            "target": "when/2"
+          },
+          "max_total": 1,
+          "evidence": "value when is_binary(value) and value != \"\""
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "82aac2fb9621f0b15b4a9dece5cce1eb8cc7be656e2405a14ddfad32f31e6470",
+            "function": "create_admin_impl",
+            "kind": "imported_call",
+            "module": "Delivest.Release",
+            "path": "lib/delivest/release.ex",
+            "target": "||/2"
+          },
+          "max_total": 1,
+          "evidence": "login || System.get_env(\"ADMIN_LOGIN\")"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "88a8af61a8e612035a93d76d5be73159a9f8a0bcf00235a89f7c6bfb7a4e12cf",
+            "function": "create_admin_impl",
+            "kind": "registration",
+            "module": "Delivest.Release",
+            "path": "lib/delivest/release.ex",
+            "target": "Ecto.Migrator.with_repo/2"
+          },
+          "max_total": 1,
+          "evidence": "Ecto.Migrator.with_repo(Repo, fn _repo ->\n  Repo.transaction(fn ->\n    role = ensure_admin_role()\n    insert_admin_staff(login, password, role.id)\n  end)\nend)"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "97de3bcae0eb3d1a7d1b6784f654d901bd82a49f07eb4cfef9e2ce18a36dccf3",
+            "function": "create_admin",
+            "kind": "command",
+            "module": "Delivest.Release",
+            "path": "lib/delivest/release.ex",
+            "target": "Delivest.MaintenanceTask.scoped/2"
+          },
+          "max_total": 1,
+          "evidence": "Delivest.MaintenanceTask.scoped :release_create_admin do\n  create_admin_impl(login, password)\nend"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "9a37ca59c1d53643b3f0cb6edbb29143fbc432137694aa622b9774320e831234",
+            "function": "rollback_impl",
+            "kind": "registration",
+            "module": "Delivest.Release",
+            "path": "lib/delivest/release.ex",
+            "target": "Ecto.Migrator.with_repo/2"
+          },
+          "max_total": 1,
+          "evidence": "Ecto.Migrator.with_repo(repo, fn started_repo ->\n  if started_repo == Repo do\n    UiMigrationHistory.prepare!(Repo)\n  end\n\n  Ecto.Migrator.run(started_repo, :down, to: version)\nend)"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "c216ab4fa13850dcaa67280a2e75c1db7f69ec05c8cac10abadd0f17a577a1a4",
+            "function": "create_admin_impl",
+            "kind": "imported_call",
+            "module": "Delivest.Release",
+            "path": "lib/delivest/release.ex",
+            "target": "load_app/0"
+          },
+          "max_total": 1,
+          "evidence": "load_app()"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "c216ab4fa13850dcaa67280a2e75c1db7f69ec05c8cac10abadd0f17a577a1a4",
+            "function": "preview_feature_disable_impl",
+            "kind": "imported_call",
+            "module": "Delivest.Release",
+            "path": "lib/delivest/release.ex",
+            "target": "load_app/0"
+          },
+          "max_total": 1,
+          "evidence": "load_app()"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "c216ab4fa13850dcaa67280a2e75c1db7f69ec05c8cac10abadd0f17a577a1a4",
+            "function": "rollback_impl",
+            "kind": "imported_call",
+            "module": "Delivest.Release",
+            "path": "lib/delivest/release.ex",
+            "target": "load_app/0"
+          },
+          "max_total": 1,
+          "evidence": "load_app()"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "e5ce2ed5cbadcf855e92e3240cf92f0276ae0b59808274be7d65508422588d5c",
+            "function": "create_admin_impl",
+            "kind": "imported_call",
+            "module": "Delivest.Release",
+            "path": "lib/delivest/release.ex",
+            "target": "||/2"
+          },
+          "max_total": 1,
+          "evidence": "password || System.get_env(\"ADMIN_PASSWORD\")"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "f04d123d41bb516331c677bc525c0666024099c6d1f8d9e23f0712771dcae342",
+            "function": "preview_feature_disable",
+            "kind": "command",
+            "module": "Delivest.Release",
+            "path": "lib/delivest/release.ex",
+            "target": "Delivest.MaintenanceTask.scoped/2"
+          },
+          "max_total": 1,
+          "evidence": "Delivest.MaintenanceTask.scoped :release_preview_feature_disable do\n  preview_feature_disable_impl(feature, scope)\nend"
+        },
+        {
+          "signature": {
+            "arity": 5,
+            "fingerprint": "3fca9e4e9d3f7e765c2cee4754ab8c9c9297a3498319225958adf1bc347675b4",
+            "function": "configure_feature_impl",
+            "kind": "effect",
+            "module": "Delivest.Release",
+            "path": "lib/delivest/release.ex",
+            "target": "Keyword.put/3"
+          },
+          "max_total": 1,
+          "evidence": "Keyword.put(opts, :actor, actor)"
+        },
+        {
+          "signature": {
+            "arity": 5,
+            "fingerprint": "a96b36e0ec7bc025a8be216444573b722191cc48c6e93d0dd9f22b7298e7c9a9",
+            "function": "configure_feature",
+            "kind": "imported_call",
+            "module": "Delivest.Release",
+            "path": "lib/delivest/release.ex",
+            "target": "configure_feature_impl/5"
+          },
+          "max_total": 1,
+          "evidence": "configure_feature_impl(feature, scope, enabled, actor, opts)"
+        },
+        {
+          "signature": {
+            "arity": 5,
+            "fingerprint": "c216ab4fa13850dcaa67280a2e75c1db7f69ec05c8cac10abadd0f17a577a1a4",
+            "function": "configure_feature_impl",
+            "kind": "imported_call",
+            "module": "Delivest.Release",
+            "path": "lib/delivest/release.ex",
+            "target": "load_app/0"
+          },
+          "max_total": 1,
+          "evidence": "load_app()"
+        },
+        {
+          "signature": {
+            "arity": 5,
+            "fingerprint": "cd68e3a3b4889acef37fa64f12b94b0f5c76e7781bb081814416e920186820a0",
+            "function": "configure_feature_impl",
+            "kind": "command",
+            "module": "Delivest.Release",
+            "path": "lib/delivest/release.ex",
+            "target": "Delivest.Features.configure/4"
+          },
+          "max_total": 1,
+          "evidence": "Delivest.Features.configure(feature, scope, enabled, Keyword.put(opts, :actor, actor))"
+        },
+        {
+          "signature": {
+            "arity": 5,
+            "fingerprint": "d3653743463bb7915dda69fa31fcead23f0af044817d1894f42d2fda57161e48",
+            "function": "configure_feature",
+            "kind": "command",
+            "module": "Delivest.Release",
+            "path": "lib/delivest/release.ex",
+            "target": "Delivest.MaintenanceTask.scoped/2"
+          },
+          "max_total": 1,
+          "evidence": "Delivest.MaintenanceTask.scoped :release_configure_feature do\n  configure_feature_impl(feature, scope, enabled, actor, opts)\nend"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "9526b30f0d0aa4b607014d3d002f52cfaea39d0a9a9db5d25b38fc9de8c8af65",
+            "function": null,
+            "kind": "registration",
+            "module": "Delivest.Release",
+            "path": "lib/delivest/release.ex",
+            "target": "require/1"
+          },
+          "max_total": 1,
+          "evidence": "require Delivest.MaintenanceTask"
+        }
+      ]
+    },
+    {
+      "repo": "server",
+      "owner": "SiteSnapshot",
+      "reason": "Refresh authority before upload and revalidate the locked plan after upload.",
+      "review": "D13 review of lib/delivest/site_snapshot.ex against server e2ad9085. See docs/ddd/D13.md.",
+      "denial": "Reject a different caller, target, arity, expression, path or additional occurrence.",
+      "calls": [
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "3f269177e10e0c822c7a0d48fb3f60256ccb738cba3da54a8206e0f63193f8f2",
+            "function": "reauthorize!",
+            "kind": "command",
+            "module": "Delivest.SiteSnapshot",
+            "path": "lib/delivest/site_snapshot.ex",
+            "target": "Delivest.Identity.fresh_staff/1"
+          },
+          "max_total": 1,
+          "evidence": "Identity.fresh_staff(staff)"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "e76acfa6d2272bb06fd01b41b32ba7637c75e3073b14d797979d4ed35960dcd1",
+            "function": "upload_and_apply",
+            "kind": "command",
+            "module": "Delivest.SiteSnapshot",
+            "path": "lib/delivest/site_snapshot.ex",
+            "target": "Delivest.SiteSnapshot.ImportPlan.preflight!/1"
+          },
+          "max_total": 1,
+          "evidence": "ImportPlan.preflight!(locked_plan)"
+        }
+      ]
+    },
+    {
+      "repo": "server",
+      "owner": "SiteSnapshot",
+      "reason": "Dispatch the checked sections to their writers inside the same transaction.",
+      "review": "D13 review of lib/delivest/site_snapshot/apply.ex against server e2ad9085. See docs/ddd/D13.md.",
+      "denial": "Reject a different caller, target, arity, expression, path or additional occurrence.",
+      "calls": [
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "25ab17be51d28c9fb15d5c719579eccac882c7af93166e53cd818d641346af3b",
+            "function": "put_documents",
+            "kind": "imported_call",
+            "module": "Delivest.SiteSnapshot.Apply",
+            "path": "lib/delivest/site_snapshot/apply.ex",
+            "target": "save_result!/1"
+          },
+          "max_total": 1,
+          "evidence": "save_result!(Delivest.Franchise.snapshot_put_document(kind, document[\"body\"]))"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "5311830aa39f30735a7d02b10da6cdbe0ef1dd77514d5bbd7b708909446582c7",
+            "function": "put_global_integrations",
+            "kind": "command",
+            "module": "Delivest.SiteSnapshot.Apply",
+            "path": "lib/delivest/site_snapshot/apply.ex",
+            "target": "Delivest.Integrations.snapshot_put_global_integration/2"
+          },
+          "max_total": 1,
+          "evidence": "Delivest.Integrations.snapshot_put_global_integration(key, attrs)"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "63c59a4916177c6bd085542b38af9c0c11f74e5c23abc52e4cd9696cc535625b",
+            "function": "save_result!",
+            "kind": "imported_call",
+            "module": "Delivest.SiteSnapshot.Apply",
+            "path": "lib/delivest/site_snapshot/apply.ex",
+            "target": "abort!/1"
+          },
+          "max_total": 1,
+          "evidence": "abort!(reason)"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "7c6e9bf9b685985d308d1c8343be5df57ea111b4105e7effdfeac10a8da6a0a4",
+            "function": "put_global_integrations",
+            "kind": "imported_call",
+            "module": "Delivest.SiteSnapshot.Apply",
+            "path": "lib/delivest/site_snapshot/apply.ex",
+            "target": "save_result!/1"
+          },
+          "max_total": 1,
+          "evidence": "save_result!(Delivest.Integrations.snapshot_put_global_integration(key, attrs))"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "db4c1e0d8b36838151d68409711a108010c44b9c67478e512c261911aa930cb6",
+            "function": "put_documents",
+            "kind": "command",
+            "module": "Delivest.SiteSnapshot.Apply",
+            "path": "lib/delivest/site_snapshot/apply.ex",
+            "target": "Delivest.Franchise.snapshot_put_document/2"
+          },
+          "max_total": 1,
+          "evidence": "Delivest.Franchise.snapshot_put_document(kind, document[\"body\"])"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "e8e51618fe4cb7c0142f3a2a60932a5e759690b8aeadb6c7a0aabadc705136a4",
+            "function": "put_global_integrations",
+            "kind": "imported_call",
+            "module": "Delivest.SiteSnapshot.Apply",
+            "path": "lib/delivest/site_snapshot/apply.ex",
+            "target": "if/2"
+          },
+          "max_total": 1,
+          "evidence": "if key != \"yandex_rating\" do\n  save_result!(Delivest.Integrations.snapshot_put_global_integration(key, attrs))\nend"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "2555122d816bf92a960b8a5f565f2ae39ab1891b1ff29bf56b52fc4dd70affa8",
+            "function": "put_delivery",
+            "kind": "imported_call",
+            "module": "Delivest.SiteSnapshot.Apply",
+            "path": "lib/delivest/site_snapshot/apply.ex",
+            "target": "save_result!/1"
+          },
+          "max_total": 1,
+          "evidence": "save_result!(\n  Delivery.snapshot_put_zone(\n    branch_id,\n    item[\"id\"],\n    Fields.take(item, Fields.zone_fields() ++ [:thresholds]),\n    item[\"polygon\"],\n    item[\"radius_km\"]\n  )\n)"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "34544cbc8aeabdd8b4b330d13313b58af85c1bf7f45c9f230cdb427425041379",
+            "function": "put_delivery",
+            "kind": "command",
+            "module": "Delivest.SiteSnapshot.Apply",
+            "path": "lib/delivest/site_snapshot/apply.ex",
+            "target": "Delivest.Delivery.snapshot_put_settings/2"
+          },
+          "max_total": 1,
+          "evidence": "Delivery.snapshot_put_settings(branch_id, attrs)"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "83f4992266c08e975653886b2fbb6b98edb05ba9ae81e48dd719efa7a692f158",
+            "function": "put_info",
+            "kind": "command",
+            "module": "Delivest.SiteSnapshot.Apply",
+            "path": "lib/delivest/site_snapshot/apply.ex",
+            "target": "Delivest.Identity.snapshot_put_branch_info/3"
+          },
+          "max_total": 1,
+          "evidence": "Delivest.Identity.snapshot_put_branch_info(branch_id, safe, attrs[\"special_hours\"] || %{})"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "8a73082a8dfe74c958edf86e01914914acc1f885a58316273b1d0a42b5b22a03",
+            "function": "put_branch_integrations",
+            "kind": "command",
+            "module": "Delivest.SiteSnapshot.Apply",
+            "path": "lib/delivest/site_snapshot/apply.ex",
+            "target": "Delivest.Identity.snapshot_put_branch_info/2"
+          },
+          "max_total": 1,
+          "evidence": "Delivest.Identity.snapshot_put_branch_info(branch_id, attrs)"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "bcf860202cf895b2a0a2f6ae39dfd15d885082de1b63a4f1260a5b37d0d10e3d",
+            "function": "put_delivery",
+            "kind": "imported_call",
+            "module": "Delivest.SiteSnapshot.Apply",
+            "path": "lib/delivest/site_snapshot/apply.ex",
+            "target": "save_result!/1"
+          },
+          "max_total": 1,
+          "evidence": "save_result!(Delivery.snapshot_put_settings(branch_id, attrs))"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "c394b95ff0c795c57e4eb5bcaca30818a84fcf90b25eac12b40e25464d686ed2",
+            "function": "put_branch_integrations",
+            "kind": "imported_call",
+            "module": "Delivest.SiteSnapshot.Apply",
+            "path": "lib/delivest/site_snapshot/apply.ex",
+            "target": "save_result!/1"
+          },
+          "max_total": 1,
+          "evidence": "save_result!(Delivest.Identity.snapshot_put_branch_info(branch_id, attrs))"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "d9366bbe1f793f6487170be286106a2a09a4c982bfd35a5feb22c4fcafe4abef",
+            "function": "put_info",
+            "kind": "imported_call",
+            "module": "Delivest.SiteSnapshot.Apply",
+            "path": "lib/delivest/site_snapshot/apply.ex",
+            "target": "save_result!/1"
+          },
+          "max_total": 1,
+          "evidence": "save_result!(\n  Delivest.Identity.snapshot_put_branch_info(branch_id, safe, attrs[\"special_hours\"] || %{})\n)"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "db5217da60944946a22cd85ea420c1e2f8f38efa7b862c6b22e3ca16a3adb24c",
+            "function": "put_delivery",
+            "kind": "command",
+            "module": "Delivest.SiteSnapshot.Apply",
+            "path": "lib/delivest/site_snapshot/apply.ex",
+            "target": "Delivest.Delivery.snapshot_put_zone/5"
+          },
+          "max_total": 1,
+          "evidence": "Delivery.snapshot_put_zone(\n  branch_id,\n  item[\"id\"],\n  Fields.take(item, Fields.zone_fields() ++ [:thresholds]),\n  item[\"polygon\"],\n  item[\"radius_km\"]\n)"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "143b4aee4cef66e3f131921414918e695b3019398cdcdf0bd184be3b6df993b8",
+            "function": "apply_catalog",
+            "kind": "effect",
+            "module": "Delivest.SiteSnapshot.Apply",
+            "path": "lib/delivest/site_snapshot/apply.ex",
+            "target": "Elixir.Access.get/2"
+          },
+          "max_total": 1,
+          "evidence": "item[\"key\"]"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "34f2e03e339143229005f2462f73584e5c99cecec9838e5ad14c8c6b1e34786a",
+            "function": "apply_catalog",
+            "kind": "effect",
+            "module": "Delivest.SiteSnapshot.Apply",
+            "path": "lib/delivest/site_snapshot/apply.ex",
+            "target": "Elixir.Access.get/2"
+          },
+          "max_total": 1,
+          "evidence": "item[\"bucket\"]"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "4f5370e16bb954c00769f42eeed450f701190fe6a6358eb445c2db307f66b814",
+            "function": "put_franchise",
+            "kind": "imported_call",
+            "module": "Delivest.SiteSnapshot.Apply",
+            "path": "lib/delivest/site_snapshot/apply.ex",
+            "target": "save_result!/1"
+          },
+          "max_total": 1,
+          "evidence": "save_result!(Delivest.Franchise.snapshot_put_settings(public, images))"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "517ccff7eb324ccbf400f4e03771153e9280fbbdfc7475434e69f6c27ecfc071",
+            "function": "put_franchise",
+            "kind": "command",
+            "module": "Delivest.SiteSnapshot.Apply",
+            "path": "lib/delivest/site_snapshot/apply.ex",
+            "target": "Delivest.Franchise.snapshot_put_settings/2"
+          },
+          "max_total": 1,
+          "evidence": "Delivest.Franchise.snapshot_put_settings(public, images)"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "63c59a4916177c6bd085542b38af9c0c11f74e5c23abc52e4cd9696cc535625b",
+            "function": "apply_catalog",
+            "kind": "imported_call",
+            "module": "Delivest.SiteSnapshot.Apply",
+            "path": "lib/delivest/site_snapshot/apply.ex",
+            "target": "abort!/1"
+          },
+          "max_total": 1,
+          "evidence": "abort!(reason)"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "efb727f28e5c0509c7fe81eba83402485e0617591b9a6b3aa0fd8743d4a17fde",
+            "function": "apply_catalog",
+            "kind": "command",
+            "module": "Delivest.SiteSnapshot.Apply",
+            "path": "lib/delivest/site_snapshot/apply.ex",
+            "target": "Delivest.Media.snapshot_put_file/2"
+          },
+          "max_total": 1,
+          "evidence": "Media.snapshot_put_file(item, key)"
+        }
+      ]
+    },
+    {
+      "repo": "server",
+      "owner": "SiteSnapshot",
+      "reason": "Send the validated branch to Identity and preserve abort on failure.",
+      "review": "D13 review of lib/delivest/site_snapshot/branches.ex against server e2ad9085. See docs/ddd/D13.md.",
+      "denial": "Reject a different caller, target, arity, expression, path or additional occurrence.",
+      "calls": [
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "9e261268f46d0daebff76755d285c5dc74985d0a929e831c3e8b33ea831b5ae0",
+            "function": "save!",
+            "kind": "command",
+            "module": "Delivest.SiteSnapshot.Branches",
+            "path": "lib/delivest/site_snapshot/branches.ex",
+            "target": "Delivest.Identity.snapshot_save_branch/1"
+          },
+          "max_total": 1,
+          "evidence": "Delivest.Identity.snapshot_save_branch(changeset)"
+        }
+      ]
+    },
+    {
+      "repo": "server",
+      "owner": "SiteSnapshot",
+      "reason": "Read the fixed integration schema list from its owner.",
+      "review": "D13 review of lib/delivest/site_snapshot/fields.ex against server e2ad9085. See docs/ddd/D13.md.",
+      "denial": "Reject a different caller, target, arity, expression, path or additional occurrence.",
+      "calls": [
+        {
+          "signature": {
+            "arity": 0,
+            "fingerprint": "c56440bcc8860d8cb7f6c1796df178cd138bcfbd905447c70780a9a114c6fe27",
+            "function": "global_integrations",
+            "kind": "command",
+            "module": "Delivest.SiteSnapshot.Fields",
+            "path": "lib/delivest/site_snapshot/fields.ex",
+            "target": "Delivest.Integrations.snapshot_global_integrations/0"
+          },
+          "max_total": 1,
+          "evidence": "Delivest.Integrations.snapshot_global_integrations()"
+        }
+      ]
+    },
+    {
+      "repo": "server",
+      "owner": "Storefront",
+      "reason": "Use the input locale and domain catalog for the Popular label.",
+      "review": "D13 review of lib/delivest/storefront/menu_projection.ex against server e2ad9085. See docs/ddd/D13.md.",
+      "denial": "Reject a different caller, target, arity, expression, path or additional occurrence.",
+      "calls": [
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "e318727ed1a974c82f3155b5e8665ef99beb1559c2272548fb9efa86099c6f35",
+            "function": "normalize_locale",
+            "kind": "command",
+            "module": "Delivest.Storefront.MenuProjection",
+            "path": "lib/delivest/storefront/menu_projection.ex",
+            "target": "Delivest.Locale.default/0"
+          },
+          "max_total": 1,
+          "evidence": "Delivest.Locale.default()"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "512e3eb31158d02d2de1bf87a992f38084fc7dac5bf711545364a7cfd3124d4d",
+            "function": null,
+            "kind": "registration",
+            "module": "Delivest.Storefront.MenuProjection",
+            "path": "lib/delivest/storefront/menu_projection.ex",
+            "target": "use/2"
+          },
+          "max_total": 1,
+          "evidence": "use Gettext, backend: Delivest.Gettext"
+        }
+      ]
+    },
+    {
+      "repo": "server",
+      "owner": "Web",
+      "reason": "Share supported locales and defaults with domain translation.",
+      "review": "D13 review of lib/delivest_web/plugs/locale.ex against server e2ad9085. See docs/ddd/D13.md.",
+      "denial": "Reject a different caller, target, arity, expression, path or additional occurrence.",
+      "calls": [
+        {
+          "signature": {
+            "arity": 0,
+            "fingerprint": "0efa3a5ac86a0408f00701030c25d53db11c4e72cecd7d1e1d3ee1b3f46109b5",
+            "function": "supported_locales",
+            "kind": "command",
+            "module": "DelivestWeb.Plugs.Locale",
+            "path": "lib/delivest_web/plugs/locale.ex",
+            "target": "Delivest.Locale.supported/0"
+          },
+          "max_total": 1,
+          "evidence": "Delivest.Locale.supported()"
+        },
+        {
+          "signature": {
+            "arity": 0,
+            "fingerprint": "e318727ed1a974c82f3155b5e8665ef99beb1559c2272548fb9efa86099c6f35",
+            "function": "default_locale",
+            "kind": "command",
+            "module": "DelivestWeb.Plugs.Locale",
+            "path": "lib/delivest_web/plugs/locale.ex",
+            "target": "Delivest.Locale.default/0"
+          },
+          "max_total": 1,
+          "evidence": "Delivest.Locale.default()"
+        }
+      ]
+    },
+    {
+      "repo": "server",
+      "owner": "Web",
+      "reason": "Keep both poller callbacks and delegate the reads to QueueMetrics.",
+      "review": "D13 review of lib/delivest_web/telemetry.ex against server e2ad9085. See docs/ddd/D13.md.",
+      "denial": "Reject a different caller, target, arity, expression, path or additional occurrence.",
+      "calls": [
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "86be0f1a4f2e32f9fab029f40a5352cf81b5f00637fcf39f4bed9cab9fceae34",
+            "function": null,
+            "kind": "delegation",
+            "module": "DelivestWeb.Telemetry",
+            "path": "lib/delivest_web/telemetry.ex",
+            "target": "Delivest.QueueMetrics.oban_queues/0"
+          },
+          "max_total": 1,
+          "evidence": "defdelegate oban_queues(), to: Delivest.QueueMetrics"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "c1446fd9c2b93ec2469b3b5903da4406eccb3557b3e987fed58de95b6ab9b595",
+            "function": null,
+            "kind": "delegation",
+            "module": "DelivestWeb.Telemetry",
+            "path": "lib/delivest_web/telemetry.ex",
+            "target": "Delivest.QueueMetrics.oban_backlog/0"
+          },
+          "max_total": 1,
+          "evidence": "defdelegate oban_backlog(), to: Delivest.QueueMetrics"
+        }
+      ]
+    },
+    {
+      "repo": "server",
+      "owner": "Maintenance",
+      "reason": "Run only the fixed admin.inventory CLI operation. Keep its original arguments, authorization and output.",
+      "review": "D13 review of lib/mix/tasks/admin.inventory.ex against server e2ad9085. See docs/ddd/D13.md.",
+      "denial": "Reject a different caller, target, arity, expression, path or additional occurrence.",
+      "calls": [
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "4f59214bd15366562af032c412fa920a69ee160b518993d803a0dc3d3b3610b4",
+            "function": "run",
+            "kind": "command",
+            "module": "Mix.Tasks.Admin.Inventory",
+            "path": "lib/mix/tasks/admin.inventory.ex",
+            "target": "Delivest.MaintenanceTask.scoped/2"
+          },
+          "max_total": 1,
+          "evidence": "Delivest.MaintenanceTask.scoped :admin_inventory do\n  run_authorized(args)\nend"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "51c46ec63810f10948de0198feb5febab09c0b105b0dd0d713f1159c1f888114",
+            "function": "run_authorized",
+            "kind": "dynamic_call",
+            "module": "Mix.Tasks.Admin.Inventory",
+            "path": "lib/mix/tasks/admin.inventory.ex",
+            "target": "dynamic:Mix.shell().info/1"
+          },
+          "max_total": 1,
+          "evidence": "Mix.shell().info(\"Wrote #{@snapshot} and #{@summary}\")"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "6a16590f268f7cf229c4b930f2e3fd5a5b4fdbc4dc52058808ce8f318d342c4e",
+            "function": "run_authorized",
+            "kind": "effect",
+            "module": "Mix.Tasks.Admin.Inventory",
+            "path": "lib/mix/tasks/admin.inventory.ex",
+            "target": "Elixir.Access.get/2"
+          },
+          "max_total": 2,
+          "evidence": "opts[:write]"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "ba9a96450dff8c4088490982f2d2197e2d1e60fcc1be7d35eb8e55357a14e756",
+            "function": "run_authorized",
+            "kind": "dynamic_call",
+            "module": "Mix.Tasks.Admin.Inventory",
+            "path": "lib/mix/tasks/admin.inventory.ex",
+            "target": "dynamic:Mix.shell().info/1"
+          },
+          "max_total": 1,
+          "evidence": "Mix.shell().info(\"Admin inventory matches current sources\")"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "f65ee9c578260e3a7cb92254bbb9178b6411d9c8f11f8faf98b155b2756abc01",
+            "function": "run_authorized",
+            "kind": "effect",
+            "module": "Mix.Tasks.Admin.Inventory",
+            "path": "lib/mix/tasks/admin.inventory.ex",
+            "target": "Elixir.Access.get/2"
+          },
+          "max_total": 1,
+          "evidence": "opts[:check]"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "9526b30f0d0aa4b607014d3d002f52cfaea39d0a9a9db5d25b38fc9de8c8af65",
+            "function": null,
+            "kind": "registration",
+            "module": "Mix.Tasks.Admin.Inventory",
+            "path": "lib/mix/tasks/admin.inventory.ex",
+            "target": "require/1"
+          },
+          "max_total": 1,
+          "evidence": "require Delivest.MaintenanceTask"
+        }
+      ]
+    },
+    {
+      "repo": "server",
+      "owner": "Maintenance",
+      "reason": "Run only the fixed api.check CLI operation. Keep its original arguments, authorization and output.",
+      "review": "D13 review of lib/mix/tasks/api.check.ex against server e2ad9085. See docs/ddd/D13.md.",
+      "denial": "Reject a different caller, target, arity, expression, path or additional occurrence.",
+      "calls": [
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "119019e19603aa4fffdd8e13af55560ec0e78ab7437ab930563f5dbde74b7bd7",
+            "function": "run_authorized",
+            "kind": "dynamic_call",
+            "module": "Mix.Tasks.Api.Check",
+            "path": "lib/mix/tasks/api.check.ex",
+            "target": "dynamic:Mix.shell().info/1"
+          },
+          "max_total": 1,
+          "evidence": "Mix.shell().info(\"  #{String.upcase(method)} #{path}\")"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "1e510393b4d192cfd9a50a75deeeae2873fee90a888d10b0bf578074fa03bc33",
+            "function": "run_authorized",
+            "kind": "capture",
+            "module": "Mix.Tasks.Api.Check",
+            "path": "lib/mix/tasks/api.check.ex",
+            "target": "Tuple.to_list/1"
+          },
+          "max_total": 1,
+          "evidence": "&Tuple.to_list/1"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "5c3b13c3ab5ffa8502f5a278a69e217fab91259a2478dc4bb8e5c716e81f1d2c",
+            "function": "run_authorized",
+            "kind": "effect",
+            "module": "Mix.Tasks.Api.Check",
+            "path": "lib/mix/tasks/api.check.ex",
+            "target": "Elixir.Access.get/2"
+          },
+          "max_total": 1,
+          "evidence": "opts[:write_baseline]"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "75c2dde7104e76782476dcc9569dfa914cc1c0d279265fc9304c2038fb56994d",
+            "function": "run_authorized",
+            "kind": "dynamic_call",
+            "module": "Mix.Tasks.Api.Check",
+            "path": "lib/mix/tasks/api.check.ex",
+            "target": "dynamic:catalog.baseline_path/0"
+          },
+          "max_total": 2,
+          "evidence": "catalog.baseline_path()"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "94edfc6f187606f85b54917506a87e73a2b2802f5c19b564fc5371eb29f91de0",
+            "function": "run",
+            "kind": "command",
+            "module": "Mix.Tasks.Api.Check",
+            "path": "lib/mix/tasks/api.check.ex",
+            "target": "Delivest.MaintenanceTask.scoped/2"
+          },
+          "max_total": 1,
+          "evidence": "Delivest.MaintenanceTask.scoped :api_check do\n  run_authorized(args)\nend"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "a14a6cf7c062f33d6af9733facbe78f6c1ae5c474e06e5f0ce20e55a870377cd",
+            "function": "run_authorized",
+            "kind": "dynamic_call",
+            "module": "Mix.Tasks.Api.Check",
+            "path": "lib/mix/tasks/api.check.ex",
+            "target": "dynamic:catalog.missing/0"
+          },
+          "max_total": 1,
+          "evidence": "catalog.missing()"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "a64680e2e18e44f3fb975a5c1f7b59af6a21cb50b20f76121af61dd68130a67b",
+            "function": "run_authorized",
+            "kind": "dynamic_call",
+            "module": "Mix.Tasks.Api.Check",
+            "path": "lib/mix/tasks/api.check.ex",
+            "target": "dynamic:Mix.shell().info/1"
+          },
+          "max_total": 1,
+          "evidence": "Mix.shell().info(\"Updated #{catalog.baseline_path()}\")"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "a73af5aa77345deb28b8f47643804eae66e00f66d43fcc9f37414a1d8bbd505f",
+            "function": "run_authorized",
+            "kind": "dynamic_call",
+            "module": "Mix.Tasks.Api.Check",
+            "path": "lib/mix/tasks/api.check.ex",
+            "target": "dynamic:Mix.shell().info/1"
+          },
+          "max_total": 1,
+          "evidence": "Mix.shell().info(\n  \"HTTP API routes: #{length(catalog.routes())}; undocumented contracts: #{length(missing)}\"\n)"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "b15b8b0a61962ba32b0e102f96aecfc6172f7ce92c54b3adc7a3de7290d63272",
+            "function": "run_authorized",
+            "kind": "dynamic_call",
+            "module": "Mix.Tasks.Api.Check",
+            "path": "lib/mix/tasks/api.check.ex",
+            "target": "dynamic:Mix.shell().error/1"
+          },
+          "max_total": 1,
+          "evidence": "Mix.shell().error(\"RESOLVED GAP #{String.upcase(method)} #{path}; update baseline\")"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "c067cbc172c3f68f6575997d3b6b01d69d5ef57a07f8a8143f8565d5ba59d8b6",
+            "function": "run_authorized",
+            "kind": "dynamic_call",
+            "module": "Mix.Tasks.Api.Check",
+            "path": "lib/mix/tasks/api.check.ex",
+            "target": "dynamic:catalog.baseline_diff/1"
+          },
+          "max_total": 1,
+          "evidence": "catalog.baseline_diff(missing)"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "c242dde335e1a624560528423418a9cd119736c38c8eb808c3917df8337b79a5",
+            "function": "run_authorized",
+            "kind": "dynamic_call",
+            "module": "Mix.Tasks.Api.Check",
+            "path": "lib/mix/tasks/api.check.ex",
+            "target": "dynamic:Mix.shell().error/1"
+          },
+          "max_total": 1,
+          "evidence": "Mix.shell().error(\"NEW GAP #{String.upcase(method)} #{path}\")"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "ffd9f076297d97cb1dbceadd8b5705e0b8a51a6ae77e4228813bf3308008525f",
+            "function": "run_authorized",
+            "kind": "dynamic_call",
+            "module": "Mix.Tasks.Api.Check",
+            "path": "lib/mix/tasks/api.check.ex",
+            "target": "dynamic:catalog.routes/0"
+          },
+          "max_total": 1,
+          "evidence": "catalog.routes()"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "9526b30f0d0aa4b607014d3d002f52cfaea39d0a9a9db5d25b38fc9de8c8af65",
+            "function": null,
+            "kind": "registration",
+            "module": "Mix.Tasks.Api.Check",
+            "path": "lib/mix/tasks/api.check.ex",
+            "target": "require/1"
+          },
+          "max_total": 1,
+          "evidence": "require Delivest.MaintenanceTask"
+        }
+      ]
+    },
+    {
+      "repo": "server",
+      "owner": "Maintenance",
+      "reason": "Run only the fixed api.export CLI operation. Keep its original arguments, authorization and output.",
+      "review": "D13 review of lib/mix/tasks/api.export.ex against server e2ad9085. See docs/ddd/D13.md.",
+      "denial": "Reject a different caller, target, arity, expression, path or additional occurrence.",
+      "calls": [
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "0be588012e7107997058c4a92de6e9eb290062758a1852f736f1eab2adf30f9f",
+            "function": "run_authorized",
+            "kind": "effect",
+            "module": "Mix.Tasks.Api.Export",
+            "path": "lib/mix/tasks/api.export.ex",
+            "target": "Elixir.Access.get/2"
+          },
+          "max_total": 1,
+          "evidence": "opts[:output]"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "111e284b47f3cf6cb73ef749709f4e84e439129ae002ffcb5af3b5ed80f6edad",
+            "function": "run_authorized",
+            "kind": "effect",
+            "module": "Mix.Tasks.Api.Export",
+            "path": "lib/mix/tasks/api.export.ex",
+            "target": "Elixir.Access.get/2"
+          },
+          "max_total": 1,
+          "evidence": "opts[:scalar]"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "88e59a7a0b427a43e24782c37649fdfc592200dd309d1888629e459f2738c657",
+            "function": "run_authorized",
+            "kind": "command",
+            "module": "Mix.Tasks.Api.Export",
+            "path": "lib/mix/tasks/api.export.ex",
+            "target": "DelivestWeb.ApiCatalog.public_spec/0"
+          },
+          "max_total": 1,
+          "evidence": "DelivestWeb.ApiCatalog.public_spec()"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "a536460e2dbae4d2cf18bed6c444e6d6258f36a0e5e047a809341b191371a18f",
+            "function": "run",
+            "kind": "command",
+            "module": "Mix.Tasks.Api.Export",
+            "path": "lib/mix/tasks/api.export.ex",
+            "target": "Delivest.MaintenanceTask.scoped/2"
+          },
+          "max_total": 1,
+          "evidence": "Delivest.MaintenanceTask.scoped :api_export do\n  run_authorized(args)\nend"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "ac98a1a914d2fa48f9bbcb62af6321f11f6dcc03f7d4fd77454ef64fffba4565",
+            "function": "run_authorized",
+            "kind": "command",
+            "module": "Mix.Tasks.Api.Export",
+            "path": "lib/mix/tasks/api.export.ex",
+            "target": "DelivestWeb.ApiCatalog.scalar_spec/0"
+          },
+          "max_total": 1,
+          "evidence": "DelivestWeb.ApiCatalog.scalar_spec()"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "f837645056c4b67bc843afe650d9cea5a51392b43f0962f7f6c70c44d25f16d3",
+            "function": "run_authorized",
+            "kind": "dynamic_call",
+            "module": "Mix.Tasks.Api.Export",
+            "path": "lib/mix/tasks/api.export.ex",
+            "target": "dynamic:Mix.shell().info/1"
+          },
+          "max_total": 1,
+          "evidence": "Mix.shell().info(\"Wrote #{path}\")"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "9526b30f0d0aa4b607014d3d002f52cfaea39d0a9a9db5d25b38fc9de8c8af65",
+            "function": null,
+            "kind": "registration",
+            "module": "Mix.Tasks.Api.Export",
+            "path": "lib/mix/tasks/api.export.ex",
+            "target": "require/1"
+          },
+          "max_total": 1,
+          "evidence": "require Delivest.MaintenanceTask"
+        }
+      ]
+    },
+    {
+      "repo": "server",
+      "owner": "Maintenance",
+      "reason": "Run only the fixed create_admin CLI operation. Keep its original arguments, authorization and output.",
+      "review": "D13 review of lib/mix/tasks/delivest/create_admin.ex against server e2ad9085. See docs/ddd/D13.md.",
+      "denial": "Reject a different caller, target, arity, expression, path or additional occurrence.",
+      "calls": [
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "04e23dc767e216b0f5f2abd74b844c1a82c3f65e9c9b1772ba04576f16d2a4bc",
+            "function": "run_authorized",
+            "kind": "command",
+            "module": "Mix.Tasks.Delivest.CreateAdmin",
+            "path": "lib/mix/tasks/delivest/create_admin.ex",
+            "target": "Delivest.Release.create_admin/0"
+          },
+          "max_total": 1,
+          "evidence": "Delivest.Release.create_admin()"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "a3dddfb6a07d1085039454c1fa8b9bcaf135a937e6ddae8b3d8acb49d8b92bbd",
+            "function": "run",
+            "kind": "command",
+            "module": "Mix.Tasks.Delivest.CreateAdmin",
+            "path": "lib/mix/tasks/delivest/create_admin.ex",
+            "target": "Delivest.MaintenanceTask.scoped/2"
+          },
+          "max_total": 1,
+          "evidence": "Delivest.MaintenanceTask.scoped :create_admin do\n  run_authorized(args)\nend"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "9526b30f0d0aa4b607014d3d002f52cfaea39d0a9a9db5d25b38fc9de8c8af65",
+            "function": null,
+            "kind": "registration",
+            "module": "Mix.Tasks.Delivest.CreateAdmin",
+            "path": "lib/mix/tasks/delivest/create_admin.ex",
+            "target": "require/1"
+          },
+          "max_total": 1,
+          "evidence": "require Delivest.MaintenanceTask"
+        }
+      ]
+    },
+    {
+      "repo": "server",
+      "owner": "Maintenance",
+      "reason": "Run only the fixed create_menu CLI operation. Keep its original arguments, authorization and output.",
+      "review": "D13 review of lib/mix/tasks/delivest/create_menu.ex against server e2ad9085. See docs/ddd/D13.md.",
+      "denial": "Reject a different caller, target, arity, expression, path or additional occurrence.",
+      "calls": [
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "02e6d8fa1db597bff80f889a52a0bb2d0cc547d929389e4e685e2fbaf0f0cc41",
+            "function": "run_authorized",
+            "kind": "imported_call",
+            "module": "Mix.Tasks.Delivest.CreateMenu",
+            "path": "lib/mix/tasks/delivest/create_menu.ex",
+            "target": "get_or_create_product/5"
+          },
+          "max_total": 1,
+          "evidence": "get_or_create_product(branch.id, category.id, prod_name, prod_desc, price)"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "452a6176c2a7bfe0b7163ab61ac3dd05e4697a8aebaab8d52d024bb2e6ac9e60",
+            "function": "run_authorized",
+            "kind": "imported_call",
+            "module": "Mix.Tasks.Delivest.CreateMenu",
+            "path": "lib/mix/tasks/delivest/create_menu.ex",
+            "target": "get_or_create_category/3"
+          },
+          "max_total": 1,
+          "evidence": "get_or_create_category(branch.id, cat_name, index * 1.0)"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "4cf808165d5f1bf053719b9da95765e4e9d924a4dce44e26d9cd5c2bee9612c6",
+            "function": "run",
+            "kind": "command",
+            "module": "Mix.Tasks.Delivest.CreateMenu",
+            "path": "lib/mix/tasks/delivest/create_menu.ex",
+            "target": "Delivest.MaintenanceTask.scoped/2"
+          },
+          "max_total": 1,
+          "evidence": "Delivest.MaintenanceTask.scoped :create_menu do\n  run_authorized(args)\nend"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "628a17bf578c89b633529593cad99833295f46af673105620ddae2496c56f363",
+            "function": "run_authorized",
+            "kind": "dynamic_call",
+            "module": "Mix.Tasks.Delivest.CreateMenu",
+            "path": "lib/mix/tasks/delivest/create_menu.ex",
+            "target": "dynamic:branch.id/0"
+          },
+          "max_total": 2,
+          "evidence": "branch.id"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "735cda4331d571dcfb5ad14cdd68d2247c4d9de9c1e6446beab86f189e325a37",
+            "function": "run_authorized",
+            "kind": "dynamic_call",
+            "module": "Mix.Tasks.Delivest.CreateMenu",
+            "path": "lib/mix/tasks/delivest/create_menu.ex",
+            "target": "dynamic:category.id/0"
+          },
+          "max_total": 1,
+          "evidence": "category.id"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "af957563d5f38dd951a88ad2fbb380c4626c331a9e8da65036c8bc6bccfcb701",
+            "function": "run",
+            "kind": "imported_call",
+            "module": "Mix.Tasks.Delivest.CreateMenu",
+            "path": "lib/mix/tasks/delivest/create_menu.ex",
+            "target": "run_authorized/1"
+          },
+          "max_total": 1,
+          "evidence": "run_authorized(args)"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "c8abac06424b9674d40b81aaf6327d9476c29b59e4b3c02c1a7c987714c30a55",
+            "function": "run_authorized",
+            "kind": "imported_call",
+            "module": "Mix.Tasks.Delivest.CreateMenu",
+            "path": "lib/mix/tasks/delivest/create_menu.ex",
+            "target": "get_or_create_branch/0"
+          },
+          "max_total": 1,
+          "evidence": "get_or_create_branch()"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "f56666c86ec0f3e56b516877ea6442c1613eee836dc1a2ed0cdb07a9205880eb",
+            "function": "run_authorized",
+            "kind": "dynamic_call",
+            "module": "Mix.Tasks.Delivest.CreateMenu",
+            "path": "lib/mix/tasks/delivest/create_menu.ex",
+            "target": "dynamic:Mix.shell().info/1"
+          },
+          "max_total": 1,
+          "evidence": "Mix.shell().info(\"Catalog seeding finished successfully!\")"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "9526b30f0d0aa4b607014d3d002f52cfaea39d0a9a9db5d25b38fc9de8c8af65",
+            "function": null,
+            "kind": "registration",
+            "module": "Mix.Tasks.Delivest.CreateMenu",
+            "path": "lib/mix/tasks/delivest/create_menu.ex",
+            "target": "require/1"
+          },
+          "max_total": 1,
+          "evidence": "require Delivest.MaintenanceTask"
+        }
+      ]
+    },
+    {
+      "repo": "server",
+      "owner": "Maintenance",
+      "reason": "Run only the fixed crm_commands CLI operation. Keep its original arguments, authorization and output.",
+      "review": "D13 review of lib/mix/tasks/delivest/crm_commands.ex against server e2ad9085. See docs/ddd/D13.md.",
+      "denial": "Reject a different caller, target, arity, expression, path or additional occurrence.",
+      "calls": [
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "021f7d83b3881229828841a450ca6c00b6517e8caa98d61fcf51bfa168be464d",
+            "function": "run_authorized",
+            "kind": "effect",
+            "module": "Mix.Tasks.Delivest.CrmCommands",
+            "path": "lib/mix/tasks/delivest/crm_commands.ex",
+            "target": "Elixir.Access.get/2"
+          },
+          "max_total": 1,
+          "evidence": "opts[:id]"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "2bc0ec856bf7d0a9f3540c5ca94fdecbed22fb3273cb8285e1da57a77c92c0cf",
+            "function": "run_authorized",
+            "kind": "effect",
+            "module": "Mix.Tasks.Delivest.CrmCommands",
+            "path": "lib/mix/tasks/delivest/crm_commands.ex",
+            "target": "Elixir.Access.get/2"
+          },
+          "max_total": 1,
+          "evidence": "opts[:reason]"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "471ad9e27a661b0087f39832ad7e10de2af3154969463b71e13e5fef87ca5deb",
+            "function": "run_authorized",
+            "kind": "effect",
+            "module": "Mix.Tasks.Delivest.CrmCommands",
+            "path": "lib/mix/tasks/delivest/crm_commands.ex",
+            "target": "Keyword.get/3"
+          },
+          "max_total": 1,
+          "evidence": "Keyword.get(opts, :confirmed_absent, false)"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "5b51b95903db0a3014a4d0898f2d528e100f54327b1ef6fc9c58c37fa8dea66a",
+            "function": "run_authorized",
+            "kind": "command",
+            "module": "Mix.Tasks.Delivest.CrmCommands",
+            "path": "lib/mix/tasks/delivest/crm_commands.ex",
+            "target": "Delivest.Integrations.Crm.Commands.list/1"
+          },
+          "max_total": 1,
+          "evidence": "Commands.list(Keyword.get(opts, :limit, 100))"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "5c7f8b802427f7f19f7a74aa33f969836582f7dfa42d242af494db23d68b65ea",
+            "function": "run_authorized",
+            "kind": "dynamic_call",
+            "module": "Mix.Tasks.Delivest.CrmCommands",
+            "path": "lib/mix/tasks/delivest/crm_commands.ex",
+            "target": "dynamic:Mix.shell().info/1"
+          },
+          "max_total": 1,
+          "evidence": "Mix.shell().info(inspect(&1))"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "79710612e0587e4d968025fdf06bfc9d8a1bbdaf16a158afbac2dcb43b06f808",
+            "function": "run_authorized",
+            "kind": "command",
+            "module": "Mix.Tasks.Delivest.CrmCommands",
+            "path": "lib/mix/tasks/delivest/crm_commands.ex",
+            "target": "Delivest.Integrations.Crm.Commands.resolve/5"
+          },
+          "max_total": 1,
+          "evidence": "Commands.resolve(\n  opts[:id],\n  opts[:actor],\n  opts[:reason],\n  decision,\n  Keyword.get(opts, :confirmed_absent, false)\n)"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "7efc33f62c13d282d6e023faa591e9b957f4378d1c4ffab2bda946647fad8b7b",
+            "function": "run_authorized",
+            "kind": "effect",
+            "module": "Mix.Tasks.Delivest.CrmCommands",
+            "path": "lib/mix/tasks/delivest/crm_commands.ex",
+            "target": "Keyword.get/3"
+          },
+          "max_total": 1,
+          "evidence": "Keyword.get(opts, :limit, 100)"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "917da0737631130e2591c1cf3246e9eb36a80a047d1b40b3410c978f01eff167",
+            "function": "run_authorized",
+            "kind": "effect",
+            "module": "Mix.Tasks.Delivest.CrmCommands",
+            "path": "lib/mix/tasks/delivest/crm_commands.ex",
+            "target": "Elixir.Access.get/2"
+          },
+          "max_total": 1,
+          "evidence": "opts[:actor]"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "b153e24ad617a3bbba77654e7e498ac19592b325007e1d3e7fc0a78020d4d9c4",
+            "function": "run_authorized",
+            "kind": "alias",
+            "module": "Mix.Tasks.Delivest.CrmCommands",
+            "path": "lib/mix/tasks/delivest/crm_commands.ex",
+            "target": "Delivest.Integrations.Crm.Commands"
+          },
+          "max_total": 1,
+          "evidence": "alias Delivest.Integrations.Crm.Commands"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "b9fddca1813f02185755a9f43e568b5a25ad8e867489496137b1113608a04d23",
+            "function": "run_authorized",
+            "kind": "dynamic_call",
+            "module": "Mix.Tasks.Delivest.CrmCommands",
+            "path": "lib/mix/tasks/delivest/crm_commands.ex",
+            "target": "dynamic:Mix.shell().info/1"
+          },
+          "max_total": 1,
+          "evidence": "Mix.shell().info(\"#{action} recorded\")"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "dcf12753c0db1b9e7604b9eeb4c1ade82a12aec3fc17fb308c3f1b2a13fc7d92",
+            "function": "run",
+            "kind": "command",
+            "module": "Mix.Tasks.Delivest.CrmCommands",
+            "path": "lib/mix/tasks/delivest/crm_commands.ex",
+            "target": "Delivest.MaintenanceTask.scoped/2"
+          },
+          "max_total": 1,
+          "evidence": "Delivest.MaintenanceTask.scoped :crm_commands do\n  run_authorized(args)\nend"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "9526b30f0d0aa4b607014d3d002f52cfaea39d0a9a9db5d25b38fc9de8c8af65",
+            "function": null,
+            "kind": "registration",
+            "module": "Mix.Tasks.Delivest.CrmCommands",
+            "path": "lib/mix/tasks/delivest/crm_commands.ex",
+            "target": "require/1"
+          },
+          "max_total": 1,
+          "evidence": "require Delivest.MaintenanceTask"
+        }
+      ]
+    },
+    {
+      "repo": "server",
+      "owner": "Maintenance",
+      "reason": "Run only the fixed events CLI operation. Keep its original arguments, authorization and output.",
+      "review": "D13 review of lib/mix/tasks/delivest/events.ex against server e2ad9085. See docs/ddd/D13.md.",
+      "denial": "Reject a different caller, target, arity, expression, path or additional occurrence.",
+      "calls": [
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "2a77c828838135454964540922b77bac530d587879b7df53409a16db30900341",
+            "function": "run",
+            "kind": "command",
+            "module": "Mix.Tasks.Delivest.Events",
+            "path": "lib/mix/tasks/delivest/events.ex",
+            "target": "Delivest.MaintenanceTask.scoped/2"
+          },
+          "max_total": 1,
+          "evidence": "Delivest.MaintenanceTask.scoped :events do\n  run_authorized(args)\nend"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "2bc0ec856bf7d0a9f3540c5ca94fdecbed22fb3273cb8285e1da57a77c92c0cf",
+            "function": "run_authorized",
+            "kind": "effect",
+            "module": "Mix.Tasks.Delivest.Events",
+            "path": "lib/mix/tasks/delivest/events.ex",
+            "target": "Elixir.Access.get/2"
+          },
+          "max_total": 1,
+          "evidence": "opts[:reason]"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "3cbba01cad677edbbf47ece77efd6aea3348683babf9bb0622c3bba8e81b3e22",
+            "function": "run_authorized",
+            "kind": "effect",
+            "module": "Mix.Tasks.Delivest.Events",
+            "path": "lib/mix/tasks/delivest/events.ex",
+            "target": "Elixir.Access.get/2"
+          },
+          "max_total": 1,
+          "evidence": "opts[:subscriber]"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "5c7f8b802427f7f19f7a74aa33f969836582f7dfa42d242af494db23d68b65ea",
+            "function": "run_authorized",
+            "kind": "dynamic_call",
+            "module": "Mix.Tasks.Delivest.Events",
+            "path": "lib/mix/tasks/delivest/events.ex",
+            "target": "dynamic:Mix.shell().info/1"
+          },
+          "max_total": 1,
+          "evidence": "Mix.shell().info(inspect(&1))"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "771ea4ad2837a9713a4a78799e38fb964f123359ec5d02fb855f340877f33433",
+            "function": "run_authorized",
+            "kind": "command",
+            "module": "Mix.Tasks.Delivest.Events",
+            "path": "lib/mix/tasks/delivest/events.ex",
+            "target": "Delivest.Events.Recovery.list/1"
+          },
+          "max_total": 1,
+          "evidence": "Delivest.Events.Recovery.list(Keyword.get(opts, :limit, 100))"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "7efc33f62c13d282d6e023faa591e9b957f4378d1c4ffab2bda946647fad8b7b",
+            "function": "run_authorized",
+            "kind": "effect",
+            "module": "Mix.Tasks.Delivest.Events",
+            "path": "lib/mix/tasks/delivest/events.ex",
+            "target": "Keyword.get/3"
+          },
+          "max_total": 1,
+          "evidence": "Keyword.get(opts, :limit, 100)"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "917da0737631130e2591c1cf3246e9eb36a80a047d1b40b3410c978f01eff167",
+            "function": "run_authorized",
+            "kind": "effect",
+            "module": "Mix.Tasks.Delivest.Events",
+            "path": "lib/mix/tasks/delivest/events.ex",
+            "target": "Elixir.Access.get/2"
+          },
+          "max_total": 1,
+          "evidence": "opts[:actor]"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "91d7d836a19373310bfb93297f69333c5a37b5487edcf2086211b8ae65858fe6",
+            "function": "run_authorized",
+            "kind": "effect",
+            "module": "Mix.Tasks.Delivest.Events",
+            "path": "lib/mix/tasks/delivest/events.ex",
+            "target": "Elixir.Access.get/2"
+          },
+          "max_total": 1,
+          "evidence": "opts[:event]"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "b9fddca1813f02185755a9f43e568b5a25ad8e867489496137b1113608a04d23",
+            "function": "run_authorized",
+            "kind": "dynamic_call",
+            "module": "Mix.Tasks.Delivest.Events",
+            "path": "lib/mix/tasks/delivest/events.ex",
+            "target": "dynamic:Mix.shell().info/1"
+          },
+          "max_total": 1,
+          "evidence": "Mix.shell().info(\"#{action} recorded\")"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "c0b3d80d9a8b95e0ce364e9293746b99ee6962a4366c6f47f0425e7425a434cc",
+            "function": "run_authorized",
+            "kind": "dynamic_call",
+            "module": "Mix.Tasks.Delivest.Events",
+            "path": "lib/mix/tasks/delivest/events.ex",
+            "target": "apply/3"
+          },
+          "max_total": 1,
+          "evidence": "apply(Delivest.Events.Recovery, String.to_existing_atom(action), [\n  opts[:event],\n  opts[:subscriber],\n  opts[:actor],\n  opts[:reason]\n])"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "9526b30f0d0aa4b607014d3d002f52cfaea39d0a9a9db5d25b38fc9de8c8af65",
+            "function": null,
+            "kind": "registration",
+            "module": "Mix.Tasks.Delivest.Events",
+            "path": "lib/mix/tasks/delivest/events.ex",
+            "target": "require/1"
+          },
+          "max_total": 1,
+          "evidence": "require Delivest.MaintenanceTask"
+        }
+      ]
+    },
+    {
+      "repo": "server",
+      "owner": "Maintenance",
+      "reason": "Run only the fixed seed_branch CLI operation. Keep its original arguments, authorization and output.",
+      "review": "D13 review of lib/mix/tasks/delivest/seed_branch.ex against server e2ad9085. See docs/ddd/D13.md.",
+      "denial": "Reject a different caller, target, arity, expression, path or additional occurrence.",
+      "calls": [
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "4b74843ca0d635f144bfcadb4b28491ba31261b5597e27129a9145c86b6ab809",
+            "function": "run",
+            "kind": "command",
+            "module": "Mix.Tasks.Delivest.SeedBranch",
+            "path": "lib/mix/tasks/delivest/seed_branch.ex",
+            "target": "Delivest.MaintenanceTask.scoped/2"
+          },
+          "max_total": 1,
+          "evidence": "Delivest.MaintenanceTask.scoped :seed_branch do\n  run_authorized(args)\nend"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "7be9c2a70a6583add9108954516e3c03df1a9721e3c2049c1e4676b51292ebc2",
+            "function": "run_authorized",
+            "kind": "command",
+            "module": "Mix.Tasks.Delivest.SeedBranch",
+            "path": "lib/mix/tasks/delivest/seed_branch.ex",
+            "target": "Delivest.ExampleSeed.seed_branch/0"
+          },
+          "max_total": 1,
+          "evidence": "Delivest.ExampleSeed.seed_branch()"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "9526b30f0d0aa4b607014d3d002f52cfaea39d0a9a9db5d25b38fc9de8c8af65",
+            "function": null,
+            "kind": "registration",
+            "module": "Mix.Tasks.Delivest.SeedBranch",
+            "path": "lib/mix/tasks/delivest/seed_branch.ex",
+            "target": "require/1"
+          },
+          "max_total": 1,
+          "evidence": "require Delivest.MaintenanceTask"
+        }
+      ]
+    },
+    {
+      "repo": "server",
+      "owner": "Maintenance",
+      "reason": "Run only the fixed seed_catalog CLI operation. Keep its original arguments, authorization and output.",
+      "review": "D13 review of lib/mix/tasks/delivest/seed_catalog.ex against server e2ad9085. See docs/ddd/D13.md.",
+      "denial": "Reject a different caller, target, arity, expression, path or additional occurrence.",
+      "calls": [
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "bfef5d20edbbfce42cbe8225c19abe60c239b0959800ae19801b10268f1bb724",
+            "function": "run_authorized",
+            "kind": "command",
+            "module": "Mix.Tasks.Delivest.SeedCatalog",
+            "path": "lib/mix/tasks/delivest/seed_catalog.ex",
+            "target": "Delivest.ExampleSeed.seed_catalog/0"
+          },
+          "max_total": 1,
+          "evidence": "Delivest.ExampleSeed.seed_catalog()"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "c603c7c31ca3d7634e8b8d41884d512be7cc6fc23655542fa40fd74136592ec8",
+            "function": "run",
+            "kind": "command",
+            "module": "Mix.Tasks.Delivest.SeedCatalog",
+            "path": "lib/mix/tasks/delivest/seed_catalog.ex",
+            "target": "Delivest.MaintenanceTask.scoped/2"
+          },
+          "max_total": 1,
+          "evidence": "Delivest.MaintenanceTask.scoped :seed_catalog do\n  run_authorized(args)\nend"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "9526b30f0d0aa4b607014d3d002f52cfaea39d0a9a9db5d25b38fc9de8c8af65",
+            "function": null,
+            "kind": "registration",
+            "module": "Mix.Tasks.Delivest.SeedCatalog",
+            "path": "lib/mix/tasks/delivest/seed_catalog.ex",
+            "target": "require/1"
+          },
+          "max_total": 1,
+          "evidence": "require Delivest.MaintenanceTask"
+        }
+      ]
+    },
+    {
+      "repo": "server",
+      "owner": "Maintenance",
+      "reason": "Run only the fixed seed_roles CLI operation. Keep its original arguments, authorization and output.",
+      "review": "D13 review of lib/mix/tasks/delivest/seed_roles.ex against server e2ad9085. See docs/ddd/D13.md.",
+      "denial": "Reject a different caller, target, arity, expression, path or additional occurrence.",
+      "calls": [
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "9859812722f00e5108cfed9c545e215b85d2e1a1065f07e03135b56244786fb7",
+            "function": "run_authorized",
+            "kind": "command",
+            "module": "Mix.Tasks.Delivest.SeedRoles",
+            "path": "lib/mix/tasks/delivest/seed_roles.ex",
+            "target": "Delivest.Identity.RolePresets.seed/0"
+          },
+          "max_total": 1,
+          "evidence": "RolePresets.seed()"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "a7a82a96509194b9e8dca9bfda875b9324793f6af669c5b2f4d5f398692f410c",
+            "function": "run",
+            "kind": "command",
+            "module": "Mix.Tasks.Delivest.SeedRoles",
+            "path": "lib/mix/tasks/delivest/seed_roles.ex",
+            "target": "Delivest.MaintenanceTask.scoped/2"
+          },
+          "max_total": 1,
+          "evidence": "Delivest.MaintenanceTask.scoped :seed_roles do\n  run_authorized(args)\nend"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "b0fe8e7502a3429ab0268a11b81561012668496ab6ad71d94f133d7182b698f6",
+            "function": "run_authorized",
+            "kind": "dynamic_call",
+            "module": "Mix.Tasks.Delivest.SeedRoles",
+            "path": "lib/mix/tasks/delivest/seed_roles.ex",
+            "target": "dynamic:Mix.shell().info/1"
+          },
+          "max_total": 1,
+          "evidence": "Mix.shell().info(\"Roles seeding completed.\")"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "e50f33ceb0d3289807dee094a0824616c02eca83e0675b32505f38354fa5e34e",
+            "function": "run_authorized",
+            "kind": "dynamic_call",
+            "module": "Mix.Tasks.Delivest.SeedRoles",
+            "path": "lib/mix/tasks/delivest/seed_roles.ex",
+            "target": "dynamic:Mix.shell().info/1"
+          },
+          "max_total": 1,
+          "evidence": "Mix.shell().info(\"-> #{result}: #{name}\")"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "9526b30f0d0aa4b607014d3d002f52cfaea39d0a9a9db5d25b38fc9de8c8af65",
+            "function": null,
+            "kind": "registration",
+            "module": "Mix.Tasks.Delivest.SeedRoles",
+            "path": "lib/mix/tasks/delivest/seed_roles.ex",
+            "target": "require/1"
+          },
+          "max_total": 1,
+          "evidence": "require Delivest.MaintenanceTask"
+        }
+      ]
+    },
+    {
+      "repo": "server",
+      "owner": "Maintenance",
+      "reason": "Run only the fixed seed_stocks CLI operation. Keep its original arguments, authorization and output.",
+      "review": "D13 review of lib/mix/tasks/delivest/seed_stocks.ex against server e2ad9085. See docs/ddd/D13.md.",
+      "denial": "Reject a different caller, target, arity, expression, path or additional occurrence.",
+      "calls": [
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "53fc391264780ee72aaf82518fc481022818abf61c26568ba2d211032c3fbb60",
+            "function": "run_authorized",
+            "kind": "command",
+            "module": "Mix.Tasks.Delivest.SeedStocks",
+            "path": "lib/mix/tasks/delivest/seed_stocks.ex",
+            "target": "Delivest.ExampleSeed.seed_stocks/0"
+          },
+          "max_total": 1,
+          "evidence": "Delivest.ExampleSeed.seed_stocks()"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "71e8109f09793178792cc27150d479835276097235e72e9399991edb37526d45",
+            "function": "run",
+            "kind": "command",
+            "module": "Mix.Tasks.Delivest.SeedStocks",
+            "path": "lib/mix/tasks/delivest/seed_stocks.ex",
+            "target": "Delivest.MaintenanceTask.scoped/2"
+          },
+          "max_total": 1,
+          "evidence": "Delivest.MaintenanceTask.scoped :seed_stocks do\n  run_authorized(args)\nend"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "9526b30f0d0aa4b607014d3d002f52cfaea39d0a9a9db5d25b38fc9de8c8af65",
+            "function": null,
+            "kind": "registration",
+            "module": "Mix.Tasks.Delivest.SeedStocks",
+            "path": "lib/mix/tasks/delivest/seed_stocks.ex",
+            "target": "require/1"
+          },
+          "max_total": 1,
+          "evidence": "require Delivest.MaintenanceTask"
+        }
+      ]
+    },
+    {
+      "repo": "server",
+      "owner": "Maintenance",
+      "reason": "Run only the fixed storage_delete CLI operation. Keep its original arguments, authorization and output.",
+      "review": "D13 review of lib/mix/tasks/delivest/storage_delete.ex against server e2ad9085. See docs/ddd/D13.md.",
+      "denial": "Reject a different caller, target, arity, expression, path or additional occurrence.",
+      "calls": [
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "1ca4c0332157af268277eff221003fe038dad9a5038209fbb13772a24cb04530",
+            "function": "run",
+            "kind": "command",
+            "module": "Mix.Tasks.Delivest.StorageDelete",
+            "path": "lib/mix/tasks/delivest/storage_delete.ex",
+            "target": "Delivest.MaintenanceTask.scoped/2"
+          },
+          "max_total": 1,
+          "evidence": "Delivest.MaintenanceTask.scoped :storage_delete do\n  run_authorized(args)\nend"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "6d7883ce43dd68f0eb7de509f3539ed4760c6f3c7a518402e01c1c6413a8f523",
+            "function": "run_authorized",
+            "kind": "effect",
+            "module": "Mix.Tasks.Delivest.StorageDelete",
+            "path": "lib/mix/tasks/delivest/storage_delete.ex",
+            "target": "Elixir.Access.get/2"
+          },
+          "max_total": 1,
+          "evidence": "Application.get_env(:delivest, Delivest.Storage)[:buckets]"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "9526b30f0d0aa4b607014d3d002f52cfaea39d0a9a9db5d25b38fc9de8c8af65",
+            "function": null,
+            "kind": "registration",
+            "module": "Mix.Tasks.Delivest.StorageDelete",
+            "path": "lib/mix/tasks/delivest/storage_delete.ex",
+            "target": "require/1"
+          },
+          "max_total": 1,
+          "evidence": "require Delivest.MaintenanceTask"
+        }
+      ]
+    },
+    {
+      "repo": "server",
+      "owner": "Maintenance",
+      "reason": "Run only the fixed storage_setup CLI operation. Keep its original arguments, authorization and output.",
+      "review": "D13 review of lib/mix/tasks/delivest/storage_setup.ex against server e2ad9085. See docs/ddd/D13.md.",
+      "denial": "Reject a different caller, target, arity, expression, path or additional occurrence.",
+      "calls": [
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "3cb620ed7c8c90c66ab666385f34185f6eea6a35143b1ec4b2ebf159cd3a2a07",
+            "function": "run_authorized",
+            "kind": "command",
+            "module": "Mix.Tasks.Delivest.StorageSetup",
+            "path": "lib/mix/tasks/delivest/storage_setup.ex",
+            "target": "Delivest.Media.public_bucket/0"
+          },
+          "max_total": 1,
+          "evidence": "Delivest.Media.public_bucket()"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "74631d16518701a8ede339f4337cd503b8b62c086ef9e226033e169fb45e76a7",
+            "function": "run",
+            "kind": "command",
+            "module": "Mix.Tasks.Delivest.StorageSetup",
+            "path": "lib/mix/tasks/delivest/storage_setup.ex",
+            "target": "Delivest.MaintenanceTask.scoped/2"
+          },
+          "max_total": 1,
+          "evidence": "Delivest.MaintenanceTask.scoped :storage_setup do\n  run_authorized(args)\nend"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "b17141e393da1b8d61d1a55c6dd9be0f7a80981aeab20866d5a78a47fe71a425",
+            "function": "run_authorized",
+            "kind": "command",
+            "module": "Mix.Tasks.Delivest.StorageSetup",
+            "path": "lib/mix/tasks/delivest/storage_setup.ex",
+            "target": "Delivest.Media.private_bucket/0"
+          },
+          "max_total": 1,
+          "evidence": "Delivest.Media.private_bucket()"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "9526b30f0d0aa4b607014d3d002f52cfaea39d0a9a9db5d25b38fc9de8c8af65",
+            "function": null,
+            "kind": "registration",
+            "module": "Mix.Tasks.Delivest.StorageSetup",
+            "path": "lib/mix/tasks/delivest/storage_setup.ex",
+            "target": "require/1"
+          },
+          "max_total": 1,
+          "evidence": "require Delivest.MaintenanceTask"
+        }
+      ]
+    }
+  ]
+}
