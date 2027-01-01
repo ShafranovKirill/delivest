@@ -1,0 +1,1889 @@
+{
+  "stage": "D03",
+  "groups": [
+    {
+      "repo": "server",
+      "owner": "OrderIntake",
+      "reason": "Reuse the existing enabled method order on a supplied settings snapshot.",
+      "review": "D03 static review against 11e82be3. lib/delivest/fulfillment.ex only. See docs/ddd/D03.md for denial cases and deferred CI.",
+      "denial": "Reject any change of caller, module, arity, kind, path, target or AST fingerprint and any extra occurrence above the exact bound. Existing signatures cannot grow.",
+      "calls": [
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "31bd8bf0eecabeb616ea8acb990b660619e84b3eabf96e83de997d6383ea7ab3",
+            "function": "enabled_settings",
+            "kind": "command",
+            "module": "Delivest.Fulfillment",
+            "path": "lib/delivest/fulfillment.ex",
+            "target": "Delivest.Identity.Branch.FulfillmentSettings.enabled/1"
+          },
+          "max_total": 1,
+          "evidence": "FulfillmentSettings.enabled(settings)"
+        }
+      ]
+    },
+    {
+      "repo": "server",
+      "owner": "Gateway",
+      "reason": "Resolve the configured source against the previously gated provider without another platform lookup.",
+      "review": "D03 static review against 11e82be3. lib/delivest/gateway.ex only. See docs/ddd/D03.md for denial cases and deferred CI.",
+      "denial": "Reject any change of caller, module, arity, kind, path, target or AST fingerprint and any extra occurrence above the exact bound. Existing signatures cannot grow.",
+      "calls": [
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "782e0664c7a56293edc3af6f406094c4b83c8d9402290c61bb2cd84617e89784",
+            "function": "source_provider",
+            "kind": "command",
+            "module": "Delivest.Gateway",
+            "path": "lib/delivest/gateway.ex",
+            "target": "Delivest.Integrations.Crm.BranchSettings.provider_for/2"
+          },
+          "max_total": 1,
+          "evidence": "BranchSettings.provider_for(settings, source)"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "bcbadde1715a5c79f1f28a95cd09cc542bc9a90d5b9ebfbe0f1dd6d482a58f3a",
+            "function": "source_provider",
+            "kind": "dynamic_call",
+            "module": "Delivest.Gateway",
+            "path": "lib/delivest/gateway.ex",
+            "target": "dynamic:route.provider/0"
+          },
+          "max_total": 1,
+          "evidence": "route.provider"
+        }
+      ]
+    },
+    {
+      "repo": "server",
+      "owner": "Branches",
+      "reason": "Forward the three trusted section commands to Branches with no additional writes.",
+      "review": "D03 static review against 11e82be3. lib/delivest/identity.ex only. See docs/ddd/D03.md for denial cases and deferred CI.",
+      "denial": "Reject any change of caller, module, arity, kind, path, target or AST fingerprint and any extra occurrence above the exact bound. Existing signatures cannot grow.",
+      "calls": [
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "c27afe171ab89d2789a8d0c2502c79048cec6c940b6b7212411fc6e99ce755ee",
+            "function": null,
+            "kind": "delegation",
+            "module": "Delivest.Identity",
+            "path": "lib/delivest/identity.ex",
+            "target": "Delivest.Identity.Branches.update_timing/7"
+          },
+          "max_total": 1,
+          "evidence": "defdelegate update_timing(\n              staff,\n              branch,\n              timing_attrs,\n              fixed_minutes,\n              permission,\n              baseline_current?,\n              validate\n            ), to: Branches"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "ddc3851bd95f287da4c6f49119aa4069afa2cf0abfc78d90954543605508c64e",
+            "function": null,
+            "kind": "delegation",
+            "module": "Delivest.Identity",
+            "path": "lib/delivest/identity.ex",
+            "target": "Delivest.Identity.Branches.update_intake_many/5"
+          },
+          "max_total": 1,
+          "evidence": "defdelegate update_intake_many(staff, branch, selected_ids, action, attrs_for_info), to: Branches"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "e8ec0623c0c00c6ac1480b29f8a858789b677d5af347ea9809913b6c1831242f",
+            "function": null,
+            "kind": "delegation",
+            "module": "Delivest.Identity",
+            "path": "lib/delivest/identity.ex",
+            "target": "Delivest.Identity.Branches.update_intake/3"
+          },
+          "max_total": 1,
+          "evidence": "defdelegate update_intake(staff, branch, attrs_for_info), to: Branches"
+        }
+      ]
+    },
+    {
+      "repo": "server",
+      "owner": "Branches",
+      "reason": "Allowlist staff form fields, bind new info to its branch, serialize section patches, recheck scope and apply intake or timing to the current row.",
+      "review": "D03 static review against 11e82be3. lib/delivest/identity/branches.ex only. See docs/ddd/D03.md for denial cases and deferred CI.",
+      "denial": "Reject any change of caller, module, arity, kind, path, target or AST fingerprint and any extra occurrence above the exact bound. Existing signatures cannot grow.",
+      "calls": [
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "16236b96d6c52262183988fb76879d3d8f2eb684b249bdea1d90a51563573a19",
+            "function": "patch_intake",
+            "kind": "command",
+            "module": "Delivest.Identity.Branches",
+            "path": "lib/delivest/identity/branches.ex",
+            "target": "Delivest.Identity.Branch.BranchInfo.changeset/2"
+          },
+          "max_total": 1,
+          "evidence": "BranchInfo.changeset(\n  info,\n  %{intake: attrs}\n)"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "416e1496b7e4684f952502f898d7634f35004d04c45ce76892754d118ff5a97e",
+            "function": "patch_intake",
+            "kind": "dynamic_call",
+            "module": "Delivest.Identity.Branches",
+            "path": "lib/delivest/identity/branches.ex",
+            "target": "dynamic:i.branch_id/0"
+          },
+          "max_total": 1,
+          "evidence": "i.branch_id"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "4b087d4c68403a539cb82e58f574671f98bc83bd6e89587d9506f8b837da8ce7",
+            "function": "patch_intake",
+            "kind": "read",
+            "module": "Delivest.Identity.Branches",
+            "path": "lib/delivest/identity/branches.ex",
+            "target": "Delivest.Repo.one/1"
+          },
+          "max_total": 1,
+          "evidence": "Repo.one(from(i in BranchInfo, where: i.branch_id == ^branch.id, lock: \"FOR UPDATE\"))"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "504329dba9b48f10d6cfb6de74f47554e8e2d59b436d9e7e5b3a2a9c5a182b5a",
+            "function": "patch_intake",
+            "kind": "imported_call",
+            "module": "Delivest.Identity.Branches",
+            "path": "lib/delivest/identity/branches.ex",
+            "target": "in/2"
+          },
+          "max_total": 1,
+          "evidence": "i in BranchInfo"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "628a17bf578c89b633529593cad99833295f46af673105620ddae2496c56f363",
+            "function": "patch_intake",
+            "kind": "dynamic_call",
+            "module": "Delivest.Identity.Branches",
+            "path": "lib/delivest/identity/branches.ex",
+            "target": "dynamic:branch.id/0"
+          },
+          "max_total": 1,
+          "evidence": "branch.id"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "92b2393c6ce3d97357f44a9637c5177ec084d6ecf025ff2081c0e2fe27888e24",
+            "function": "take_fields",
+            "kind": "effect",
+            "module": "Delivest.Identity.Branches",
+            "path": "lib/delivest/identity/branches.ex",
+            "target": "Map.put/3"
+          },
+          "max_total": 1,
+          "evidence": "Map.put(selected, field, Map.fetch!(attrs, field))"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "a3f2a305c3413efd767680cd3f8c2e9e07cc8184e74168235d68b3d3a4f45326",
+            "function": "patch_intake",
+            "kind": "imported_call",
+            "module": "Delivest.Identity.Branches",
+            "path": "lib/delivest/identity/branches.ex",
+            "target": "from/2"
+          },
+          "max_total": 1,
+          "evidence": "from(i in BranchInfo, where: i.branch_id == ^branch.id, lock: \"FOR UPDATE\")"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "ae4c1168aefb36cdeb3830a78f0104f79c635cf2041d294fe71e52a0ad89901d",
+            "function": "take_fields",
+            "kind": "effect",
+            "module": "Delivest.Identity.Branches",
+            "path": "lib/delivest/identity/branches.ex",
+            "target": "Map.put/3"
+          },
+          "max_total": 1,
+          "evidence": "Map.put(selected, field, Map.fetch!(attrs, atom))"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "b500140cb0b6354080a98cad899fa789e032dbeed7180d840c515916f7067794",
+            "function": "patch_intake",
+            "kind": "write",
+            "module": "Delivest.Identity.Branches",
+            "path": "lib/delivest/identity/branches.ex",
+            "target": "Delivest.Repo.update/1"
+          },
+          "max_total": 1,
+          "evidence": "Repo.update(\n  info\n  |> BranchInfo.changeset(%{intake: attrs})\n)"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "5819fe50a86cdd1c8c321f22a3d51ba0871bb9ecffa93ee4469674e7b3ae620a",
+            "function": "do_create_branch",
+            "kind": "command",
+            "module": "Delivest.Identity.Branches",
+            "path": "lib/delivest/identity/branches.ex",
+            "target": "Delivest.Identity.Branch.BranchInfo.changeset/2"
+          },
+          "max_total": 1,
+          "evidence": "BranchInfo.changeset(\n  branch\n  |> Ecto.build_assoc(:info),\n  Map.drop(info_attrs, [:branch_id, \"branch_id\"])\n)"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "7b897c4e45af0baa106d24f336edd32a73ce016d3bfb2b240b1f05acf9a90be6",
+            "function": "update_intake",
+            "kind": "imported_call",
+            "module": "Delivest.Identity.Branches",
+            "path": "lib/delivest/identity/branches.ex",
+            "target": "with_locked_branch_access/4"
+          },
+          "max_total": 1,
+          "evidence": "with_locked_branch_access(staff, \"orders.update\", branch, fn current ->\n  patch_intake(current, attrs_for_info)\nend)"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "87f56b1a2a44b1ac5facaf7146b32d025f2e9de48817ab9cae33e9318e6ba498",
+            "function": "do_create_branch",
+            "kind": "command",
+            "module": "Delivest.Identity.Branches",
+            "path": "lib/delivest/identity/branches.ex",
+            "target": "Delivest.Repo.transaction/1"
+          },
+          "max_total": 1,
+          "evidence": "Repo.transaction(\n  Ecto.Multi.new()\n  |> Ecto.Multi.insert(:branch, Branch.changeset(%Branch{}, with_code(branch_attrs)))\n  |> Ecto.Multi.insert(:branch_info, fn %{branch: branch} ->\n    branch\n    |> Ecto.build_assoc(:info)\n    |> BranchI"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "92f4e7929d92da3038eca51e3a671149d70af5d0adf525ef4ea4a1c639f29da5",
+            "function": "do_create_branch",
+            "kind": "write",
+            "module": "Delivest.Identity.Branches",
+            "path": "lib/delivest/identity/branches.ex",
+            "target": "Ecto.Multi.insert/3"
+          },
+          "max_total": 1,
+          "evidence": "Ecto.Multi.insert(\n  Ecto.Multi.new()\n  |> Ecto.Multi.insert(:branch, Branch.changeset(%Branch{}, with_code(branch_attrs))),\n  :branch_info,\n  fn %{branch: branch} ->\n    branch\n    |> Ecto.build_assoc(:info)\n    |> BranchInfo.changeset(Map"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "c8536179ceee86174d649e5860a2c1de4b7421d5c0dc14d7e52508ff8a195b6e",
+            "function": "do_create_branch",
+            "kind": "imported_call",
+            "module": "Delivest.Identity.Branches",
+            "path": "lib/delivest/identity/branches.ex",
+            "target": "if/2"
+          },
+          "max_total": 1,
+          "evidence": "if Access.can?(Access.fresh_staff(staff), \"branches.create\") do\n  Ecto.Multi.new()\n  |> Ecto.Multi.insert(:branch, Branch.changeset(%Branch{}, with_code(branch_attrs)))\n  |> Ecto.Multi.insert(:branch_info, fn %{branch: branch} ->\n    branch"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "face6eca7810072c6219e221a6b9d72e7c6331f04ab1e891a060bdba9dc1009f",
+            "function": "update_intake",
+            "kind": "imported_call",
+            "module": "Delivest.Identity.Branches",
+            "path": "lib/delivest/identity/branches.ex",
+            "target": "patch_intake/2"
+          },
+          "max_total": 1,
+          "evidence": "patch_intake(current, attrs_for_info)"
+        },
+        {
+          "signature": {
+            "arity": 4,
+            "fingerprint": "42f04ebb1137d68689ada92a5e6b313410a72f574e997c884f0a8f167571630e",
+            "function": "authorize_timing_travel",
+            "kind": "imported_call",
+            "module": "Delivest.Identity.Branches",
+            "path": "lib/delivest/identity/branches.ex",
+            "target": "if/2"
+          },
+          "max_total": 1,
+          "evidence": "if Map.has_key?(attrs, \"travel_minutes\") do\n  authorize_branch(staff, \"delivery.update\", id)\nelse\n  :ok\nend"
+        },
+        {
+          "signature": {
+            "arity": 4,
+            "fingerprint": "fda0fbfed30aac583a56933b17b485b8942e93a1a9c3930d114d0c6b216ac2ba",
+            "function": "authorize_timing_travel",
+            "kind": "imported_call",
+            "module": "Delivest.Identity.Branches",
+            "path": "lib/delivest/identity/branches.ex",
+            "target": "authorize_branch/3"
+          },
+          "max_total": 1,
+          "evidence": "authorize_branch(staff, \"delivery.update\", id)"
+        },
+        {
+          "signature": {
+            "arity": 5,
+            "fingerprint": "0f272dc572d1cd6a742a59e999314c8878edbd4ecfec8c09386fbfcc16993ba7",
+            "function": "update_branch",
+            "kind": "imported_call",
+            "module": "Delivest.Identity.Branches",
+            "path": "lib/delivest/identity/branches.ex",
+            "target": "take_fields/2"
+          },
+          "max_total": 1,
+          "evidence": "take_fields(info_attrs, @branch_info_fields)"
+        },
+        {
+          "signature": {
+            "arity": 5,
+            "fingerprint": "117f64c94268ee58dceb6f51ecc82422d24f5dd45f2b3f36a984c8852f7c3c16",
+            "function": "update_intake_many",
+            "kind": "imported_call",
+            "module": "Delivest.Identity.Branches",
+            "path": "lib/delivest/identity/branches.ex",
+            "target": "if/2"
+          },
+          "max_total": 1,
+          "evidence": "if length(targets) != length(target_ids) do\n  Repo.rollback(:forbidden)\nend"
+        },
+        {
+          "signature": {
+            "arity": 5,
+            "fingerprint": "181d35f9e4f9167b2b535a5d53a23c056c15d3bc41fa2587502211a9c5d84986",
+            "function": "update_intake_many",
+            "kind": "command",
+            "module": "Delivest.Identity.Branches",
+            "path": "lib/delivest/identity/branches.ex",
+            "target": "Delivest.Repo.transaction/1"
+          },
+          "max_total": 1,
+          "evidence": "Repo.transaction(fn ->\n  targets =\n    Repo.all(\n      from(b in Branch,\n        where: b.id in ^target_ids and is_nil(b.deleted_at),\n        order_by: b.id,\n        lock: \"FOR UPDATE\"\n      )\n    )\n\n  if length(targets) != length(target_id"
+        },
+        {
+          "signature": {
+            "arity": 5,
+            "fingerprint": "186336e6072f247624351c0c229cb143fbe3c4c99872e485116b940c26710a5b",
+            "function": "update_branch",
+            "kind": "imported_call",
+            "module": "Delivest.Identity.Branches",
+            "path": "lib/delivest/identity/branches.ex",
+            "target": "do_update_branch/6"
+          },
+          "max_total": 1,
+          "evidence": "do_update_branch(\n  staff,\n  \"branches.update\",\n  branch,\n  branch_attrs,\n  take_fields(info_attrs, @branch_info_fields),\n  opts\n)"
+        },
+        {
+          "signature": {
+            "arity": 5,
+            "fingerprint": "1b339f258acef1e7acf25f913251dbcd5b4298c72ac1818f004a355f9a281d1e",
+            "function": "update_intake_many",
+            "kind": "command",
+            "module": "Delivest.Identity.Branches",
+            "path": "lib/delivest/identity/branches.ex",
+            "target": "Delivest.Repo.rollback/1"
+          },
+          "max_total": 3,
+          "evidence": "Repo.rollback(reason)"
+        },
+        {
+          "signature": {
+            "arity": 5,
+            "fingerprint": "277d5bfe22105912f814fefae2fe56e128968bf1df920d76910fa6679898198f",
+            "function": "update_branch",
+            "kind": "command",
+            "module": "Delivest.Identity.Branches",
+            "path": "lib/delivest/identity/branches.ex",
+            "target": "Delivest.Audit.track/3"
+          },
+          "max_total": 1,
+          "evidence": "Audit.track(\n  staff\n  |> do_update_branch(\n    \"branches.update\",\n    branch,\n    branch_attrs,\n    take_fields(info_attrs, @branch_info_fields),\n    opts\n  ),\n  staff,\n  \"branch.updated\"\n)"
+        },
+        {
+          "signature": {
+            "arity": 5,
+            "fingerprint": "3243069dd98dd18382d97eb86a1b17280c24dffc1cc86d766acf62ab59025edf",
+            "function": "update_intake_many",
+            "kind": "dynamic_call",
+            "module": "Delivest.Identity.Branches",
+            "path": "lib/delivest/identity/branches.ex",
+            "target": "dynamic:b.id/0"
+          },
+          "max_total": 2,
+          "evidence": "b.id"
+        },
+        {
+          "signature": {
+            "arity": 5,
+            "fingerprint": "342c2826fa5441d9a7d717f743195f1c67cd386c458df442bc905c63424ebb3a",
+            "function": "update_intake_many",
+            "kind": "read",
+            "module": "Delivest.Identity.Branches",
+            "path": "lib/delivest/identity/branches.ex",
+            "target": "Delivest.Repo.all/1"
+          },
+          "max_total": 1,
+          "evidence": "Repo.all(\n  from(b in Branch,\n    where: b.id in ^target_ids and is_nil(b.deleted_at),\n    order_by: b.id,\n    lock: \"FOR UPDATE\"\n  )\n)"
+        },
+        {
+          "signature": {
+            "arity": 5,
+            "fingerprint": "5627b300f5bd6e1759bd74eac68088650ee0efecaad72d018f265e4a0da3c0f1",
+            "function": "update_intake_many",
+            "kind": "command",
+            "module": "Delivest.Identity.Branches",
+            "path": "lib/delivest/identity/branches.ex",
+            "target": "Delivest.Identity.Access.authorize_all/4"
+          },
+          "max_total": 1,
+          "evidence": "Access.authorize_all(staff, \"orders.update\", target_ids, :after_lock)"
+        },
+        {
+          "signature": {
+            "arity": 5,
+            "fingerprint": "5d255e190cab39915e9e2cadee3f2777ca6446f32638621175ef65fb3ca442ef",
+            "function": "update_branch",
+            "kind": "imported_call",
+            "module": "Delivest.Identity.Branches",
+            "path": "lib/delivest/identity/branches.ex",
+            "target": "@/1"
+          },
+          "max_total": 1,
+          "evidence": "@branch_info_fields"
+        },
+        {
+          "signature": {
+            "arity": 5,
+            "fingerprint": "628a17bf578c89b633529593cad99833295f46af673105620ddae2496c56f363",
+            "function": "update_intake_many",
+            "kind": "dynamic_call",
+            "module": "Delivest.Identity.Branches",
+            "path": "lib/delivest/identity/branches.ex",
+            "target": "dynamic:branch.id/0"
+          },
+          "max_total": 1,
+          "evidence": "branch.id"
+        },
+        {
+          "signature": {
+            "arity": 5,
+            "fingerprint": "692123865eae5524b35e2aec9f8a520c50485780431b0bee14a508b52a9245ff",
+            "function": "update_intake_many",
+            "kind": "dynamic_call",
+            "module": "Delivest.Identity.Branches",
+            "path": "lib/delivest/identity/branches.ex",
+            "target": "dynamic:&1.id/0"
+          },
+          "max_total": 1,
+          "evidence": "&1.id"
+        },
+        {
+          "signature": {
+            "arity": 5,
+            "fingerprint": "75b3415ad60ffa44e71bd69c9e88ea69f911c000dbc95a9a06fec4b7fa93582b",
+            "function": "update_intake_many",
+            "kind": "dynamic_call",
+            "module": "Delivest.Identity.Branches",
+            "path": "lib/delivest/identity/branches.ex",
+            "target": "dynamic:b.deleted_at/0"
+          },
+          "max_total": 1,
+          "evidence": "b.deleted_at"
+        },
+        {
+          "signature": {
+            "arity": 5,
+            "fingerprint": "7e2e65395133291ddfdaacc2ec4dfa668ac041cc48fe1417e42ba5fe66e98135",
+            "function": "update_intake_many",
+            "kind": "command",
+            "module": "Delivest.Identity.Branches",
+            "path": "lib/delivest/identity/branches.ex",
+            "target": "Delivest.Audit.record/4"
+          },
+          "max_total": 1,
+          "evidence": "Audit.record(staff, action, updated, metadata: metadata, publish: false)"
+        },
+        {
+          "signature": {
+            "arity": 5,
+            "fingerprint": "905e31367fe1ca5a09cd9d7857e9e1ab4ddaa152ebe0350d328002a26a4d5046",
+            "function": "update_intake_many",
+            "kind": "imported_call",
+            "module": "Delivest.Identity.Branches",
+            "path": "lib/delivest/identity/branches.ex",
+            "target": "patch_intake/2"
+          },
+          "max_total": 1,
+          "evidence": "patch_intake(target, attrs_for_info)"
+        },
+        {
+          "signature": {
+            "arity": 5,
+            "fingerprint": "9465d4b4c8098320d3461d8de7e749727192edefc725fed1eaa823a51b51e085",
+            "function": "update_intake_many",
+            "kind": "command",
+            "module": "Delivest.Identity.Branches",
+            "path": "lib/delivest/identity/branches.ex",
+            "target": "Delivest.Identity.Access.authorize_all/3"
+          },
+          "max_total": 1,
+          "evidence": "Access.authorize_all(staff, \"orders.update\", target_ids)"
+        },
+        {
+          "signature": {
+            "arity": 5,
+            "fingerprint": "9df7db16bcc1c434c587fde9eb021a3d85c0fc547c5c3d40c38c931f5a910598",
+            "function": "update_intake_many",
+            "kind": "imported_call",
+            "module": "Delivest.Identity.Branches",
+            "path": "lib/delivest/identity/branches.ex",
+            "target": "list_branch_for_staff/1"
+          },
+          "max_total": 1,
+          "evidence": "list_branch_for_staff(staff)"
+        },
+        {
+          "signature": {
+            "arity": 5,
+            "fingerprint": "ab9269dfdde2531b4566ed12a63ee27d2628c575e867bb6a23213a04582b5498",
+            "function": "update_intake_many",
+            "kind": "imported_call",
+            "module": "Delivest.Identity.Branches",
+            "path": "lib/delivest/identity/branches.ex",
+            "target": "in/2"
+          },
+          "max_total": 1,
+          "evidence": "b.id in ^target_ids"
+        },
+        {
+          "signature": {
+            "arity": 5,
+            "fingerprint": "ae2cf014e3fc50fa1cce76a4464ae553622ad074b1190be7e1fbcb9b7e19de8f",
+            "function": "update_intake_many",
+            "kind": "imported_call",
+            "module": "Delivest.Identity.Branches",
+            "path": "lib/delivest/identity/branches.ex",
+            "target": "in/2"
+          },
+          "max_total": 1,
+          "evidence": "b in Branch"
+        },
+        {
+          "signature": {
+            "arity": 5,
+            "fingerprint": "af5777039eae0f2090bb1f30f48cd7407b7e716a77976f32c238e5d4cebe1013",
+            "function": "update_intake_many",
+            "kind": "imported_call",
+            "module": "Delivest.Identity.Branches",
+            "path": "lib/delivest/identity/branches.ex",
+            "target": "from/2"
+          },
+          "max_total": 1,
+          "evidence": "from(b in Branch,\n  where: b.id in ^target_ids and is_nil(b.deleted_at),\n  order_by: b.id,\n  lock: \"FOR UPDATE\"\n)"
+        },
+        {
+          "signature": {
+            "arity": 5,
+            "fingerprint": "b4c98f8858c07ea5120b2d126cb4c40365deafc6d978002070e5bb991389c92d",
+            "function": "update_intake_many",
+            "kind": "command",
+            "module": "Delivest.Identity.Branches",
+            "path": "lib/delivest/identity/branches.ex",
+            "target": "Delivest.Repo.rollback/1"
+          },
+          "max_total": 1,
+          "evidence": "Repo.rollback(:forbidden)"
+        },
+        {
+          "signature": {
+            "arity": 5,
+            "fingerprint": "c0ac4e994a009c4a43032a0d02109bcf8094d0a7cf75bf213d84bbc4d5a53d9a",
+            "function": "update_intake_many",
+            "kind": "imported_call",
+            "module": "Delivest.Identity.Branches",
+            "path": "lib/delivest/identity/branches.ex",
+            "target": "in/2"
+          },
+          "max_total": 1,
+          "evidence": "&1 in ids"
+        },
+        {
+          "signature": {
+            "arity": 5,
+            "fingerprint": "dabee59b8693640b31b27ff1adfbcd5bfd907fdcf2c6a813bf3a4d8cc5e222b7",
+            "function": "update_intake_many",
+            "kind": "imported_call",
+            "module": "Delivest.Identity.Branches",
+            "path": "lib/delivest/identity/branches.ex",
+            "target": "is_nil/1"
+          },
+          "max_total": 1,
+          "evidence": "is_nil(b.deleted_at)"
+        },
+        {
+          "signature": {
+            "arity": 5,
+            "fingerprint": "ee2df362592d21337378f9b29a43993e4abb9786b3ced6e69714152d4ebf8ef5",
+            "function": "update_intake_many",
+            "kind": "imported_call",
+            "module": "Delivest.Identity.Branches",
+            "path": "lib/delivest/identity/branches.ex",
+            "target": "to_string/1"
+          },
+          "max_total": 1,
+          "evidence": "to_string(v)"
+        },
+        {
+          "signature": {
+            "arity": 5,
+            "fingerprint": "f75b03033080aad8b1334f182115f922c8e230f4576d2357ccbee81d07b97b8d",
+            "function": "update_intake_many",
+            "kind": "imported_call",
+            "module": "Delivest.Identity.Branches",
+            "path": "lib/delivest/identity/branches.ex",
+            "target": "and/2"
+          },
+          "max_total": 1,
+          "evidence": "b.id in ^target_ids and is_nil(b.deleted_at)"
+        },
+        {
+          "signature": {
+            "arity": 7,
+            "fingerprint": "002be5ca51c54e34541d6320e0a3469bb672f4d9bd628e130a7e5ec5d36610f8",
+            "function": "update_timing",
+            "kind": "imported_call",
+            "module": "Delivest.Identity.Branches",
+            "path": "lib/delivest/identity/branches.ex",
+            "target": "if/2"
+          },
+          "max_total": 1,
+          "evidence": "if fixed_minutes == :unchanged do\n  changes\nelse\n  Map.put(changes, \"delivery_time\", fixed_minutes)\nend"
+        },
+        {
+          "signature": {
+            "arity": 7,
+            "fingerprint": "23bbfa5b9d3c75e0a91c575cd9409318b382214cfef49187c9478ed81419832c",
+            "function": "update_timing",
+            "kind": "dynamic_call",
+            "module": "Delivest.Identity.Branches",
+            "path": "lib/delivest/identity/branches.ex",
+            "target": "dynamic:current.id/0"
+          },
+          "max_total": 3,
+          "evidence": "current.id"
+        },
+        {
+          "signature": {
+            "arity": 7,
+            "fingerprint": "305d6a749c14596102512587b8e09e52ae4fca8545156e59e748c826a657c3eb",
+            "function": "update_timing",
+            "kind": "imported_call",
+            "module": "Delivest.Identity.Branches",
+            "path": "lib/delivest/identity/branches.ex",
+            "target": "in/2"
+          },
+          "max_total": 1,
+          "evidence": "&1 in allowed"
+        },
+        {
+          "signature": {
+            "arity": 7,
+            "fingerprint": "416e1496b7e4684f952502f898d7634f35004d04c45ce76892754d118ff5a97e",
+            "function": "update_timing",
+            "kind": "dynamic_call",
+            "module": "Delivest.Identity.Branches",
+            "path": "lib/delivest/identity/branches.ex",
+            "target": "dynamic:i.branch_id/0"
+          },
+          "max_total": 1,
+          "evidence": "i.branch_id"
+        },
+        {
+          "signature": {
+            "arity": 7,
+            "fingerprint": "504329dba9b48f10d6cfb6de74f47554e8e2d59b436d9e7e5b3a2a9c5a182b5a",
+            "function": "update_timing",
+            "kind": "imported_call",
+            "module": "Delivest.Identity.Branches",
+            "path": "lib/delivest/identity/branches.ex",
+            "target": "in/2"
+          },
+          "max_total": 1,
+          "evidence": "i in BranchInfo"
+        },
+        {
+          "signature": {
+            "arity": 7,
+            "fingerprint": "54bd73712d92b1aaccfef6691abfd53109d351e7f77eda7ce333384a937242ee",
+            "function": "update_timing",
+            "kind": "imported_call",
+            "module": "Delivest.Identity.Branches",
+            "path": "lib/delivest/identity/branches.ex",
+            "target": "and/2"
+          },
+          "max_total": 1,
+          "evidence": "Map.has_key?(timing_attrs, \"travel_minutes\") and permission == \"branches.update\""
+        },
+        {
+          "signature": {
+            "arity": 7,
+            "fingerprint": "57d478b87594a9b6d9ab78d7b96dc920a51a37692d21fc72ecff75de9d728c09",
+            "function": "update_timing",
+            "kind": "imported_call",
+            "module": "Delivest.Identity.Branches",
+            "path": "lib/delivest/identity/branches.ex",
+            "target": "sigil_w/2"
+          },
+          "max_total": 1,
+          "evidence": "~w(mode travel_minutes)"
+        },
+        {
+          "signature": {
+            "arity": 7,
+            "fingerprint": "628a17bf578c89b633529593cad99833295f46af673105620ddae2496c56f363",
+            "function": "update_timing",
+            "kind": "dynamic_call",
+            "module": "Delivest.Identity.Branches",
+            "path": "lib/delivest/identity/branches.ex",
+            "target": "dynamic:branch.id/0"
+          },
+          "max_total": 1,
+          "evidence": "branch.id"
+        },
+        {
+          "signature": {
+            "arity": 7,
+            "fingerprint": "737801836b29c86f297993b67a5e172c6d727ef88b7ce561b9f2e8997753c7c1",
+            "function": "update_timing",
+            "kind": "effect",
+            "module": "Delivest.Identity.Branches",
+            "path": "lib/delivest/identity/branches.ex",
+            "target": "Map.put/3"
+          },
+          "max_total": 1,
+          "evidence": "Map.put(changes, \"delivery_time\", fixed_minutes)"
+        },
+        {
+          "signature": {
+            "arity": 7,
+            "fingerprint": "99dcac413ac6d5ef4c078c9a22b8992656076a3d5a8a2522af892bbbd225dfb7",
+            "function": "update_timing",
+            "kind": "imported_call",
+            "module": "Delivest.Identity.Branches",
+            "path": "lib/delivest/identity/branches.ex",
+            "target": "with_locked_branch_access/4"
+          },
+          "max_total": 1,
+          "evidence": "with_locked_branch_access(staff, permission, branch, fn current ->\n  info =\n    Repo.one(from(i in BranchInfo, where: i.branch_id == ^current.id, lock: \"FOR UPDATE\")) ||\n      %BranchInfo{branch_id: current.id}\n\n  cond do\n    Map.has_key?(t"
+        },
+        {
+          "signature": {
+            "arity": 7,
+            "fingerprint": "9d84f6f695403bd9b269ba241a97739b26a71a59819372435fb771b153d48b69",
+            "function": "update_timing",
+            "kind": "read",
+            "module": "Delivest.Identity.Branches",
+            "path": "lib/delivest/identity/branches.ex",
+            "target": "Delivest.Repo.one/1"
+          },
+          "max_total": 1,
+          "evidence": "Repo.one(from(i in BranchInfo, where: i.branch_id == ^current.id, lock: \"FOR UPDATE\"))"
+        },
+        {
+          "signature": {
+            "arity": 7,
+            "fingerprint": "9ea91c86bad515fc8a0ec317c7abc1a471486fe2c2a579f4771f49733f3ea64d",
+            "function": "update_timing",
+            "kind": "imported_call",
+            "module": "Delivest.Identity.Branches",
+            "path": "lib/delivest/identity/branches.ex",
+            "target": "authorize_timing_travel/4"
+          },
+          "max_total": 1,
+          "evidence": "authorize_timing_travel(staff, branch.id, timing_attrs, permission)"
+        },
+        {
+          "signature": {
+            "arity": 7,
+            "fingerprint": "aef51e797a9c518b14e9016775350fbb8f89a59003c3581bd4baf5fe8f65bb30",
+            "function": "update_timing",
+            "kind": "imported_call",
+            "module": "Delivest.Identity.Branches",
+            "path": "lib/delivest/identity/branches.ex",
+            "target": "authorize_branch/3"
+          },
+          "max_total": 1,
+          "evidence": "authorize_branch(staff, \"delivery.update\", current.id)"
+        },
+        {
+          "signature": {
+            "arity": 7,
+            "fingerprint": "c6cff48cf586fb09fb051c06240774c9f5c08dd427633ab38403746f301d0e31",
+            "function": "update_timing",
+            "kind": "command",
+            "module": "Delivest.Identity.Branches",
+            "path": "lib/delivest/identity/branches.ex",
+            "target": "Delivest.Identity.Branch.BranchInfo.changeset/2"
+          },
+          "max_total": 1,
+          "evidence": "BranchInfo.changeset(info, changes)"
+        },
+        {
+          "signature": {
+            "arity": 7,
+            "fingerprint": "cb5192c464aa7a9194be29a5d9f4cb26f76215ff0a6c01e0974ba9197a194cef",
+            "function": "update_timing",
+            "kind": "imported_call",
+            "module": "Delivest.Identity.Branches",
+            "path": "lib/delivest/identity/branches.ex",
+            "target": "@/1"
+          },
+          "max_total": 1,
+          "evidence": "@timing_fields"
+        },
+        {
+          "signature": {
+            "arity": 7,
+            "fingerprint": "dbbd97c2bb6f33bdf252185ccbce54eee35fd69f6d2b195ddd62c8feb27f5cbd",
+            "function": "update_timing",
+            "kind": "imported_call",
+            "module": "Delivest.Identity.Branches",
+            "path": "lib/delivest/identity/branches.ex",
+            "target": "if/2"
+          },
+          "max_total": 1,
+          "evidence": "if permission == \"delivery.update\" do\n  ~w(mode travel_minutes)\nelse\n  @timing_fields\nend"
+        },
+        {
+          "signature": {
+            "arity": 7,
+            "fingerprint": "dbf2f82c925e98ce685c84f1243fd98dca4f62fd63551f9319ead51e5b7cca41",
+            "function": "update_timing",
+            "kind": "imported_call",
+            "module": "Delivest.Identity.Branches",
+            "path": "lib/delivest/identity/branches.ex",
+            "target": "from/2"
+          },
+          "max_total": 1,
+          "evidence": "from(i in BranchInfo, where: i.branch_id == ^current.id, lock: \"FOR UPDATE\")"
+        },
+        {
+          "signature": {
+            "arity": 7,
+            "fingerprint": "dc285cdca387b0ceaebdc795ff55d7048bac4a8ba5a569b42eaf1224d89ab989",
+            "function": "update_timing",
+            "kind": "write",
+            "module": "Delivest.Identity.Branches",
+            "path": "lib/delivest/identity/branches.ex",
+            "target": "Delivest.Repo.insert_or_update/1"
+          },
+          "max_total": 1,
+          "evidence": "Repo.insert_or_update(info |> BranchInfo.changeset(changes))"
+        },
+        {
+          "signature": {
+            "arity": 7,
+            "fingerprint": "e31e06c73625b6638ca47496d129689eaa55e77e6c0709ee6a90101617f94017",
+            "function": "update_timing",
+            "kind": "imported_call",
+            "module": "Delivest.Identity.Branches",
+            "path": "lib/delivest/identity/branches.ex",
+            "target": "||/2"
+          },
+          "max_total": 1,
+          "evidence": "Repo.one(from(i in BranchInfo, where: i.branch_id == ^current.id, lock: \"FOR UPDATE\")) ||\n  %BranchInfo{branch_id: current.id}"
+        },
+        {
+          "signature": {
+            "arity": 7,
+            "fingerprint": "fa4f8829b194dd84fe1e5bbfc785063b175a0a2ecbed37c9df3478bad7dbc069",
+            "function": "update_timing",
+            "kind": "imported_call",
+            "module": "Delivest.Identity.Branches",
+            "path": "lib/delivest/identity/branches.ex",
+            "target": "and/2"
+          },
+          "max_total": 1,
+          "evidence": "Map.has_key?(timing_attrs, \"travel_minutes\") and permission == \"branches.update\" and\n  authorize_branch(staff, \"delivery.update\", current.id) != :ok"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "0a64ac72417511374d56763437cb7af21d47e6ff8f15d5b9a4ca7a81e91ce914",
+            "function": null,
+            "kind": "imported_call",
+            "module": "Delivest.Identity.Branches",
+            "path": "lib/delivest/identity/branches.ex",
+            "target": "@/1"
+          },
+          "max_total": 1,
+          "evidence": "@branch_info_fields ~w(address city latitude longitude phone_number delivery_time manual_rating timezone working_hours vk_url whatsapp_url instagram_url fulfillment kitchen maintenance_enabled)"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "185d1e904f539f5981010ecb68e2b23f56854102792ecc793957dfb9e40d30f1",
+            "function": null,
+            "kind": "imported_call",
+            "module": "Delivest.Identity.Branches",
+            "path": "lib/delivest/identity/branches.ex",
+            "target": "timing_fields/1"
+          },
+          "max_total": 1,
+          "evidence": "timing_fields(\n  ~w(mode travel_minutes kitchen_minutes packing_minutes category_minutes product_minutes)\n)"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "8b3ecb7f24a5e903303b41ff2aea8f2625e6193469a1fd659a060930566b193b",
+            "function": null,
+            "kind": "imported_call",
+            "module": "Delivest.Identity.Branches",
+            "path": "lib/delivest/identity/branches.ex",
+            "target": "sigil_w/2"
+          },
+          "max_total": 1,
+          "evidence": "~w(mode travel_minutes kitchen_minutes packing_minutes category_minutes product_minutes)"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "b3b729bf3a6180a72e27609cd5867968e0a2e0c4ad304e9d675d6917605b105e",
+            "function": null,
+            "kind": "imported_call",
+            "module": "Delivest.Identity.Branches",
+            "path": "lib/delivest/identity/branches.ex",
+            "target": "branch_info_fields/1"
+          },
+          "max_total": 1,
+          "evidence": "branch_info_fields(\n  ~w(address city latitude longitude phone_number delivery_time manual_rating timezone working_hours vk_url whatsapp_url instagram_url fulfillment kitchen maintenance_enabled)\n)"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "bc3ace5343ff46fe007ed95e68ee0e552555f9958f44e1b64e5926090e1ba736",
+            "function": null,
+            "kind": "imported_call",
+            "module": "Delivest.Identity.Branches",
+            "path": "lib/delivest/identity/branches.ex",
+            "target": "sigil_w/2"
+          },
+          "max_total": 1,
+          "evidence": "~w(address city latitude longitude phone_number delivery_time manual_rating timezone working_hours vk_url whatsapp_url instagram_url fulfillment kitchen maintenance_enabled)"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "f5ed188dd336fb72cad983d9d1ed240b6472c19eaa722a8adf83146d9eda5921",
+            "function": null,
+            "kind": "imported_call",
+            "module": "Delivest.Identity.Branches",
+            "path": "lib/delivest/identity/branches.ex",
+            "target": "@/1"
+          },
+          "max_total": 1,
+          "evidence": "@timing_fields ~w(mode travel_minutes kitchen_minutes packing_minutes category_minutes product_minutes)"
+        }
+      ]
+    },
+    {
+      "repo": "server",
+      "owner": "OrderIntake",
+      "reason": "Build pause and load fields from locked branch facts. Delegate persistence and publish only for successful results.",
+      "review": "D03 static review against 11e82be3. lib/delivest/intake.ex only. See docs/ddd/D03.md for denial cases and deferred CI.",
+      "denial": "Reject any change of caller, module, arity, kind, path, target or AST fingerprint and any extra occurrence above the exact bound. Existing signatures cannot grow.",
+      "calls": [
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "6e2833f7301daa292f176f0d3cbd4747e3c57e24fab8653f9cc1d737b0b10dd3",
+            "function": "resume",
+            "kind": "write",
+            "module": "Delivest.Intake",
+            "path": "lib/delivest/intake.ex",
+            "target": "update/4"
+          },
+          "max_total": 1,
+          "evidence": "update(staff, branch, \"intake.resumed\", fn _info ->\n  %{\n    paused_until: nil,\n    pause_reason: nil,\n    load_minutes: 0,\n    load_until: nil\n  }\nend)"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "8c7b98852b83051d5f2e788faa6a96b672cc4eb818156177a486b3af4c140bb6",
+            "function": "pause_until",
+            "kind": "command",
+            "module": "Delivest.Intake",
+            "path": "lib/delivest/intake.ex",
+            "target": "Delivest.LocalTime.timezone/1"
+          },
+          "max_total": 1,
+          "evidence": "LocalTime.timezone(info)"
+        },
+        {
+          "signature": {
+            "arity": 4,
+            "fingerprint": "09ec10efd3e6c793d048a4800a03af12b8664bce85bccd393e9bebb222b65503",
+            "function": "pause",
+            "kind": "write",
+            "module": "Delivest.Intake",
+            "path": "lib/delivest/intake.ex",
+            "target": "update/4"
+          },
+          "max_total": 1,
+          "evidence": "update(\n  staff,\n  branch,\n  \"intake.paused\",\n  fn info ->\n    %{\n      paused_until: pause_until(duration, info),\n      pause_reason: blank_to_nil(reason)\n    }\n  end\n)"
+        },
+        {
+          "signature": {
+            "arity": 4,
+            "fingerprint": "54c76375b2df19aed9d7dce9f66e7265689272e04777ef4512400fac56390347",
+            "function": "start_load",
+            "kind": "write",
+            "module": "Delivest.Intake",
+            "path": "lib/delivest/intake.ex",
+            "target": "update/4"
+          },
+          "max_total": 1,
+          "evidence": "update(\n  staff,\n  branch,\n  \"intake.load_started\",\n  fn info ->\n    %{\n      load_minutes: minutes,\n      load_until: pause_until(duration, info)\n    }\n  end\n)"
+        },
+        {
+          "signature": {
+            "arity": 4,
+            "fingerprint": "5af298850caf8500e407cfd9945012ce5b77ef29ab722878675d0f9dec85c307",
+            "function": "update",
+            "kind": "command",
+            "module": "Delivest.Intake",
+            "path": "lib/delivest/intake.ex",
+            "target": "Delivest.Identity.update_intake/3"
+          },
+          "max_total": 1,
+          "evidence": "Identity.update_intake(staff, branch, attrs_for_info)"
+        },
+        {
+          "signature": {
+            "arity": 4,
+            "fingerprint": "628a17bf578c89b633529593cad99833295f46af673105620ddae2496c56f363",
+            "function": "update",
+            "kind": "dynamic_call",
+            "module": "Delivest.Intake",
+            "path": "lib/delivest/intake.ex",
+            "target": "dynamic:branch.id/0"
+          },
+          "max_total": 1,
+          "evidence": "branch.id"
+        },
+        {
+          "signature": {
+            "arity": 4,
+            "fingerprint": "8ffb3a70d22d21db0c8229404d57cf5c02a24e2ee2607b69abd5e79424b95003",
+            "function": "update",
+            "kind": "dynamic_call",
+            "module": "Delivest.Intake",
+            "path": "lib/delivest/intake.ex",
+            "target": "dynamic:info.intake/0"
+          },
+          "max_total": 1,
+          "evidence": "info.intake"
+        },
+        {
+          "signature": {
+            "arity": 4,
+            "fingerprint": "c0b451651a22a5b905cd220e693074ada25b38ed43f42eec1b6ed2bf97248e03",
+            "function": "update",
+            "kind": "command",
+            "module": "Delivest.Intake",
+            "path": "lib/delivest/intake.ex",
+            "target": "Delivest.Audit.record/4"
+          },
+          "max_total": 1,
+          "evidence": "Audit.record(staff, action, branch, metadata: Map.new(attrs, fn {k, v} -> {k, to_string(v)} end))"
+        },
+        {
+          "signature": {
+            "arity": 5,
+            "fingerprint": "573102094b6412efd49d6b462ac517f2e5708eb0543dbe78959f1de2e746b903",
+            "function": "update_many",
+            "kind": "event",
+            "module": "Delivest.Intake",
+            "path": "lib/delivest/intake.ex",
+            "target": "Delivest.Audit.publish/1"
+          },
+          "max_total": 1,
+          "evidence": "Audit.publish(event)"
+        },
+        {
+          "signature": {
+            "arity": 5,
+            "fingerprint": "dc7fa5b8d0b07df1b176315300b7d70c2b53dfbd2193b780f7269034fcbc1d23",
+            "function": "update_many",
+            "kind": "dynamic_call",
+            "module": "Delivest.Intake",
+            "path": "lib/delivest/intake.ex",
+            "target": "dynamic:target.id/0"
+          },
+          "max_total": 1,
+          "evidence": "target.id"
+        },
+        {
+          "signature": {
+            "arity": 5,
+            "fingerprint": "e32d40c7dedd8866db9c534652781d59fee3be90ae4071322bcfd63cd70f88e6",
+            "function": "update_many",
+            "kind": "command",
+            "module": "Delivest.Intake",
+            "path": "lib/delivest/intake.ex",
+            "target": "Delivest.Identity.update_intake_many/5"
+          },
+          "max_total": 1,
+          "evidence": "Identity.update_intake_many(staff, branch, selected_ids, action, attrs_for_branch)"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "fa47e4363473c8641a2a7c5289335647fe09c865a59ad114f9088b3bafbb9ed1",
+            "function": null,
+            "kind": "alias",
+            "module": "Delivest.Intake",
+            "path": "lib/delivest/intake.ex",
+            "target": "dynamic:Delivest.{Audit, Identity, LocalTime}"
+          },
+          "max_total": 1,
+          "evidence": "alias Delivest.{Audit, Identity, LocalTime}"
+        }
+      ]
+    },
+    {
+      "repo": "server",
+      "owner": "Orders",
+      "reason": "Expose the existing immediate ordering window through the Orders facade.",
+      "review": "D03 static review against 11e82be3. lib/delivest/oms.ex only. See docs/ddd/D03.md for denial cases and deferred CI.",
+      "denial": "Reject any change of caller, module, arity, kind, path, target or AST fingerprint and any extra occurrence above the exact bound. Existing signatures cannot grow.",
+      "calls": [
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "15826faecc765873671eef81513443ce56bd9f759107b8a84648bb8f18283e63",
+            "function": null,
+            "kind": "delegation",
+            "module": "Delivest.Oms",
+            "path": "lib/delivest/oms.ex",
+            "target": "Delivest.Oms.Orders.ScheduleGuard.ordering_open?/2"
+          },
+          "max_total": 1,
+          "evidence": "defdelegate ordering_open?(info, now), to: ScheduleGuard"
+        }
+      ]
+    },
+    {
+      "repo": "server",
+      "owner": "Orders",
+      "reason": "Keep stale editor and override checks in OrderTiming. Delegate the constrained patch to Identity.",
+      "review": "D03 static review against 11e82be3. lib/delivest/oms/order_timing.ex only. See docs/ddd/D03.md for denial cases and deferred CI.",
+      "denial": "Reject any change of caller, module, arity, kind, path, target or AST fingerprint and any extra occurrence above the exact bound. Existing signatures cannot grow.",
+      "calls": [
+        {
+          "signature": {
+            "arity": 5,
+            "fingerprint": "2561ce37a95824a1a5b5a1a63cda494e2b89baf7513256fe8a64480385a337e2",
+            "function": "save",
+            "kind": "imported_call",
+            "module": "Delivest.Oms.OrderTiming",
+            "path": "lib/delivest/oms/order_timing.ex",
+            "target": "||/2"
+          },
+          "max_total": 1,
+          "evidence": "saved || %Settings{}"
+        },
+        {
+          "signature": {
+            "arity": 5,
+            "fingerprint": "781716e9d82aec9bd67744ba2f9fd21fe455fcddaa769e97833aa014580a354c",
+            "function": "save",
+            "kind": "effect",
+            "module": "Delivest.Oms.OrderTiming",
+            "path": "lib/delivest/oms/order_timing.ex",
+            "target": "Map.get/3"
+          },
+          "max_total": 1,
+          "evidence": "Map.get(attrs, \"fixed_delivery_minutes\", :unchanged)"
+        },
+        {
+          "signature": {
+            "arity": 5,
+            "fingerprint": "bf049c7bafa080e5f1ef6c221389e3f3ba3c0a2ec451af775ba8e34f7f87bd01",
+            "function": "save",
+            "kind": "imported_call",
+            "module": "Delivest.Oms.OrderTiming",
+            "path": "lib/delivest/oms/order_timing.ex",
+            "target": "if/2"
+          },
+          "max_total": 1,
+          "evidence": "if initial do\n  current = editor_values(info.timing || %Settings{}, info.delivery_time)\n  fields = [\"mode\" | Map.keys(attrs)]\n  Map.take(current, fields) == Map.take(initial, fields)\nelse\n  true\nend"
+        },
+        {
+          "signature": {
+            "arity": 5,
+            "fingerprint": "e16c2e5c71a29af5e1fde8ea4de74462100aaee30a8f20110bccb015fdfde4f1",
+            "function": "save",
+            "kind": "command",
+            "module": "Delivest.Oms.OrderTiming",
+            "path": "lib/delivest/oms/order_timing.ex",
+            "target": "Delivest.Identity.update_timing/7"
+          },
+          "max_total": 1,
+          "evidence": "Identity.update_timing(\n  staff,\n  branch_id,\n  timing_attrs,\n  fixed_minutes,\n  permission,\n  baseline_current?,\n  fn changes -> validate_overrides!(branch_id, changes) end\n)"
+        },
+        {
+          "signature": {
+            "arity": 5,
+            "fingerprint": "eb700b5f5ec5374243406ff8cb4e7d4b90c40554db767944fd919cfb9a9b0b57",
+            "function": "save",
+            "kind": "imported_call",
+            "module": "Delivest.Oms.OrderTiming",
+            "path": "lib/delivest/oms/order_timing.ex",
+            "target": "validate_overrides!/2"
+          },
+          "max_total": 1,
+          "evidence": "validate_overrides!(branch_id, changes)"
+        }
+      ]
+    },
+    {
+      "repo": "server",
+      "owner": "OrderIntake",
+      "reason": "Read server facts through public facades. Derive method reasons, maintenance precedence and effective source from the supplied snapshot.",
+      "review": "D03 static review against 11e82be3. lib/delivest/order_intake.ex only. See docs/ddd/D03.md for denial cases and deferred CI.",
+      "denial": "Reject any change of caller, module, arity, kind, path, target or AST fingerprint and any extra occurrence above the exact bound. Existing signatures cannot grow.",
+      "calls": [
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "00127348b73ee5d0ec073e5ff70b85fc0388cc88012d9f789dc719206cab8c82",
+            "function": "decide",
+            "kind": "dynamic_call",
+            "module": "Delivest.OrderIntake",
+            "path": "lib/delivest/order_intake.ex",
+            "target": "dynamic:state.reason/0"
+          },
+          "max_total": 2,
+          "evidence": "state.reason"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "13f6b317a898d0039470fe337ddfa65548c7dffa888e86f9f54b3465f8eeb82b",
+            "function": "decide",
+            "kind": "effect",
+            "module": "Delivest.OrderIntake",
+            "path": "lib/delivest/order_intake.ex",
+            "target": "Keyword.get/2"
+          },
+          "max_total": 1,
+          "evidence": "Keyword.get(opts, :source)"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "1caa36c7c843289eb2608b04893dfaae15d7fb4f356a03afe803ab72408ad0bf",
+            "function": "decide",
+            "kind": "dynamic_call",
+            "module": "Delivest.OrderIntake",
+            "path": "lib/delivest/order_intake.ex",
+            "target": "dynamic:maintenance.enabled/0"
+          },
+          "max_total": 1,
+          "evidence": "maintenance.enabled"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "24080b61133bc55e87eb108ff1614fed69464f6a87da6e57e2a27fae78b651c6",
+            "function": "decide",
+            "kind": "dynamic_call",
+            "module": "Delivest.OrderIntake",
+            "path": "lib/delivest/order_intake.ex",
+            "target": "dynamic:intake.mode/0"
+          },
+          "max_total": 1,
+          "evidence": "intake.mode"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "2ae4c9b65a99bcebb97a0c4f7fe9359023001dc284315935bf9954046e95c7c6",
+            "function": "read",
+            "kind": "command",
+            "module": "Delivest.OrderIntake",
+            "path": "lib/delivest/order_intake.ex",
+            "target": "Delivest.Identity.get_branch/2"
+          },
+          "max_total": 1,
+          "evidence": "Identity.get_branch(branch_id, preload: :info)"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "3d8096d477bd097402a2bf6e244803a62ca8c2250279adc9dd481f248a3709d6",
+            "function": "decide",
+            "kind": "effect",
+            "module": "Delivest.OrderIntake",
+            "path": "lib/delivest/order_intake.ex",
+            "target": "Map.get/2"
+          },
+          "max_total": 1,
+          "evidence": "Map.get(franchise, :updated_at)"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "4090c1add9b78a8e00b5e7fe5fcbc8d7c01b37ed54d5f484ac0509fa0a94005e",
+            "function": "decide",
+            "kind": "effect",
+            "module": "Delivest.OrderIntake",
+            "path": "lib/delivest/order_intake.ex",
+            "target": "Keyword.get/2"
+          },
+          "max_total": 1,
+          "evidence": "Keyword.get(opts, :physical_open?)"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "551b92b42f4f1e3bed4fb6fe429b3e1661ce5c613ccdc3027f629fa3912bf122",
+            "function": "decide",
+            "kind": "command",
+            "module": "Delivest.OrderIntake",
+            "path": "lib/delivest/order_intake.ex",
+            "target": "Delivest.Intake.status_of/2"
+          },
+          "max_total": 1,
+          "evidence": "Intake.status_of(info.intake, now)"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "56d9bd5a9d7eae9298cceb445df49888edb947f4aeefbdb1fc75c476985612e9",
+            "function": "read",
+            "kind": "command",
+            "module": "Delivest.OrderIntake",
+            "path": "lib/delivest/order_intake.ex",
+            "target": "Delivest.Gateway.mode/1"
+          },
+          "max_total": 1,
+          "evidence": "Gateway.mode(branch)"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "60984d42faeaf506c5bb3ff181e8177dd530c2ae3fc87bce28da2b6658448d39",
+            "function": "decide",
+            "kind": "effect",
+            "module": "Delivest.OrderIntake",
+            "path": "lib/delivest/order_intake.ex",
+            "target": "Keyword.get/2"
+          },
+          "max_total": 1,
+          "evidence": "Keyword.get(opts, :route)"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "622b126756e4356ad61aabe2f603bca180ce32db71d99ca19a629a75560ea646",
+            "function": "decide",
+            "kind": "dynamic_call",
+            "module": "Delivest.OrderIntake",
+            "path": "lib/delivest/order_intake.ex",
+            "target": "dynamic:source.reason/0"
+          },
+          "max_total": 2,
+          "evidence": "source.reason"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "6c1136bcff534b5f862db0ea9e1b1d99b5dd827fe8a839d3ed20149bf0f2288c",
+            "function": "read",
+            "kind": "command",
+            "module": "Delivest.OrderIntake",
+            "path": "lib/delivest/order_intake.ex",
+            "target": "Delivest.Gateway.source_provider/3"
+          },
+          "max_total": 1,
+          "evidence": "Gateway.source_provider(branch, source, route)"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "6d0607c94c5ecfa2208d68a9016e28363f9fe99e0c9fb4188d1be8d69f2ff6fe",
+            "function": "read",
+            "kind": "command",
+            "module": "Delivest.OrderIntake",
+            "path": "lib/delivest/order_intake.ex",
+            "target": "Delivest.Franchise.get_settings/0"
+          },
+          "max_total": 1,
+          "evidence": "Franchise.get_settings()"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "72ea1c34b4772c6903706821604955d4fcad5e19ba1c8e96a48272f3bc11c91f",
+            "function": "decide",
+            "kind": "effect",
+            "module": "Delivest.OrderIntake",
+            "path": "lib/delivest/order_intake.ex",
+            "target": "Keyword.get/3"
+          },
+          "max_total": 1,
+          "evidence": "Keyword.get(opts, :ordering_open?, open?)"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "75d2353852fa867f85798fb8571c3ef3446ca648ab62eb29d8e448e78c8777f0",
+            "function": "decide",
+            "kind": "dynamic_call",
+            "module": "Delivest.OrderIntake",
+            "path": "lib/delivest/order_intake.ex",
+            "target": "dynamic:info.maintenance_enabled/0"
+          },
+          "max_total": 1,
+          "evidence": "info.maintenance_enabled"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "881da4357158700a25cb18176d0b3ee9ea4028912037df7a4e0fa7188b1ab74c",
+            "function": "decide",
+            "kind": "dynamic_call",
+            "module": "Delivest.OrderIntake",
+            "path": "lib/delivest/order_intake.ex",
+            "target": "dynamic:info.fulfillment/0"
+          },
+          "max_total": 1,
+          "evidence": "info.fulfillment"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "88ae8b840fae737dc1f9aa025e21bf412fa17eb6b9433375455c6382637c3d93",
+            "function": "decide",
+            "kind": "effect",
+            "module": "Delivest.OrderIntake",
+            "path": "lib/delivest/order_intake.ex",
+            "target": "Map.get/2"
+          },
+          "max_total": 1,
+          "evidence": "Map.get(franchise || %{}, :maintenance_enabled)"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "8ffb3a70d22d21db0c8229404d57cf5c02a24e2ee2607b69abd5e79424b95003",
+            "function": "decide",
+            "kind": "dynamic_call",
+            "module": "Delivest.OrderIntake",
+            "path": "lib/delivest/order_intake.ex",
+            "target": "dynamic:info.intake/0"
+          },
+          "max_total": 2,
+          "evidence": "info.intake"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "a760ba3aa02a2c1d6d4974a6e0c1bc8c00282c5768ec3f26e32c193104a1f874",
+            "function": "read",
+            "kind": "dynamic_call",
+            "module": "Delivest.OrderIntake",
+            "path": "lib/delivest/order_intake.ex",
+            "target": "dynamic:info.timezone/0"
+          },
+          "max_total": 1,
+          "evidence": "info.timezone"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "a878b7a1f11432bb01490e50756276d864360aeb4c2c3a2cbbd9ac2299b7b246",
+            "function": "read",
+            "kind": "command",
+            "module": "Delivest.OrderIntake",
+            "path": "lib/delivest/order_intake.ex",
+            "target": "Delivest.Oms.ordering_open?/2"
+          },
+          "max_total": 1,
+          "evidence": "Oms.ordering_open?(schedule_info, now)"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "a8d144da9bfbca667a66f6e2a0496f490f36b8f9812f59220bd7aa6ad817db60",
+            "function": "decide",
+            "kind": "effect",
+            "module": "Delivest.OrderIntake",
+            "path": "lib/delivest/order_intake.ex",
+            "target": "Map.get/2"
+          },
+          "max_total": 1,
+          "evidence": "Map.get(info, :updated_at)"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "ae270a4c3c78155aeee167ec90f5f1af14f22689815383c4c8b17b9ce6c38c93",
+            "function": "read",
+            "kind": "dynamic_call",
+            "module": "Delivest.OrderIntake",
+            "path": "lib/delivest/order_intake.ex",
+            "target": "dynamic:branch.info/0"
+          },
+          "max_total": 1,
+          "evidence": "branch.info"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "bb0c77f66f81683152440250bf93b168764b8df3808d7d86b48a8e27e4a93925",
+            "function": "decide",
+            "kind": "command",
+            "module": "Delivest.OrderIntake",
+            "path": "lib/delivest/order_intake.ex",
+            "target": "Delivest.Fulfillment.enabled_settings/1"
+          },
+          "max_total": 1,
+          "evidence": "Fulfillment.enabled_settings(fulfillment)"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "bfcacc7133c0ddc946dcdf02e3908a8f81a79c7e4073c3defe56a3e8c2657d55",
+            "function": "decide",
+            "kind": "dynamic_call",
+            "module": "Delivest.OrderIntake",
+            "path": "lib/delivest/order_intake.ex",
+            "target": "dynamic:info.crm/0"
+          },
+          "max_total": 2,
+          "evidence": "info.crm"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "c908c9e997de90b9eaf23dc851fdb722cb7dd5302292f175fc3823c1fbb7c91c",
+            "function": "read",
+            "kind": "command",
+            "module": "Delivest.OrderIntake",
+            "path": "lib/delivest/order_intake.ex",
+            "target": "Delivest.Oms.physical_open?/2"
+          },
+          "max_total": 1,
+          "evidence": "Oms.physical_open?(schedule_info, now)"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "ce701e80aeb992543fc6b47cde375b7fc9a82e6c336a05a81d4a221e281e8de9",
+            "function": "read",
+            "kind": "dynamic_call",
+            "module": "Delivest.OrderIntake",
+            "path": "lib/delivest/order_intake.ex",
+            "target": "dynamic:franchise.timezone/0"
+          },
+          "max_total": 1,
+          "evidence": "franchise.timezone"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "ceac1e617d81ef8e0740d97734a0dff170e31a59af7d8655cd37b6e1c4d6ab83",
+            "function": "decide",
+            "kind": "dynamic_call",
+            "module": "Delivest.OrderIntake",
+            "path": "lib/delivest/order_intake.ex",
+            "target": "dynamic:source.provider/0"
+          },
+          "max_total": 1,
+          "evidence": "source.provider"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "d5dbe6253f06745c633431b5ebf2149df8b0703795e3ce8a9477856726aecc5c",
+            "function": "decide",
+            "kind": "effect",
+            "module": "Delivest.OrderIntake",
+            "path": "lib/delivest/order_intake.ex",
+            "target": "Map.get/2"
+          },
+          "max_total": 1,
+          "evidence": "Map.get(info.crm, :generation)"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "fe21175e40a071a2e6fba20fd21c6f44e6d8e1f85a51b2a191a1777cdda16b4c",
+            "function": "decide",
+            "kind": "effect",
+            "module": "Delivest.OrderIntake",
+            "path": "lib/delivest/order_intake.ex",
+            "target": "Map.get/2"
+          },
+          "max_total": 1,
+          "evidence": "Map.get(branch, :info)"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "26744782eeb3128ffdd271ea5ed788da24d79648adc89c0f047fdcd582999bbd",
+            "function": null,
+            "kind": "alias",
+            "module": "Delivest.OrderIntake",
+            "path": "lib/delivest/order_intake.ex",
+            "target": "dynamic:Delivest.{Franchise, Fulfillment, Gateway, Identity, Intake, Oms}"
+          },
+          "max_total": 1,
+          "evidence": "alias Delivest.{Franchise, Fulfillment, Gateway, Identity, Intake, Oms}"
+        }
+      ]
+    },
+    {
+      "repo": "server",
+      "owner": "Storefront",
+      "reason": "Use one batched CRM access snapshot and one intake decision for projected settings and extra minutes.",
+      "review": "D03 static review against 11e82be3. lib/delivest/storefront/branch_projection.ex only. See docs/ddd/D03.md for denial cases and deferred CI.",
+      "denial": "Reject any change of caller, module, arity, kind, path, target or AST fingerprint and any extra occurrence above the exact bound. Existing signatures cannot grow.",
+      "calls": [
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "22f3ce7a5ac5a39222f77e3a1314b06fca2239f3afe881898e083647d27f0f22",
+            "function": "prepare",
+            "kind": "dynamic_call",
+            "module": "Delivest.Storefront.BranchProjection",
+            "path": "lib/delivest/storefront/branch_projection.ex",
+            "target": "dynamic:route.areas/0"
+          },
+          "max_total": 1,
+          "evidence": "route.areas"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "4d311ce95a940dbdeaef8858e22d6961a08558cbfcfd4096ed53876a1bf3122c",
+            "function": "prepare",
+            "kind": "command",
+            "module": "Delivest.Storefront.BranchProjection",
+            "path": "lib/delivest/storefront/branch_projection.ex",
+            "target": "Delivest.Gateway.mode/2"
+          },
+          "max_total": 1,
+          "evidence": "Gateway.mode(branch, integration_access)"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "b7331785923a035c5d304d71e48bc5964e68213c811f5d94fafa1b58f4ca503c",
+            "function": "prepare",
+            "kind": "dynamic_call",
+            "module": "Delivest.Storefront.BranchProjection",
+            "path": "lib/delivest/storefront/branch_projection.ex",
+            "target": "dynamic:route.areas.loyalty/0"
+          },
+          "max_total": 1,
+          "evidence": "route.areas.loyalty"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "002a9104569eaf55398650a1ee2e5f359440be9c7270d16347a92fa2e4fff502",
+            "function": "effective_time",
+            "kind": "dynamic_call",
+            "module": "Delivest.Storefront.BranchProjection",
+            "path": "lib/delivest/storefront/branch_projection.ex",
+            "target": "dynamic:settings.kitchen_minutes/0"
+          },
+          "max_total": 1,
+          "evidence": "settings.kitchen_minutes"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "1fd1b83652975f6bc2f3151712ca9e7794ba80fd5a1d37f1dfc07ec06cd27e46",
+            "function": "effective_time",
+            "kind": "dynamic_call",
+            "module": "Delivest.Storefront.BranchProjection",
+            "path": "lib/delivest/storefront/branch_projection.ex",
+            "target": "dynamic:intake.extra_minutes/0"
+          },
+          "max_total": 1,
+          "evidence": "intake.extra_minutes"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "7811528f352b58e55dcceda20ec65fda592e0272dc453cadd2e35d832ecd62e3",
+            "function": "effective_time",
+            "kind": "dynamic_call",
+            "module": "Delivest.Storefront.BranchProjection",
+            "path": "lib/delivest/storefront/branch_projection.ex",
+            "target": "dynamic:settings.packing_minutes/0"
+          },
+          "max_total": 1,
+          "evidence": "settings.packing_minutes"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "db5a7840152edc0e383ecb6981fcb17327f83c00113c85d189542bbde2d704bc",
+            "function": "effective_time",
+            "kind": "dynamic_call",
+            "module": "Delivest.Storefront.BranchProjection",
+            "path": "lib/delivest/storefront/branch_projection.ex",
+            "target": "dynamic:settings.travel_minutes/0"
+          },
+          "max_total": 1,
+          "evidence": "settings.travel_minutes"
+        },
+        {
+          "signature": {
+            "arity": 6,
+            "fingerprint": "143ff2925130cfdb9f93f35bfeb47d24684d61196993e9fe29991a45c0049acb",
+            "function": "branch_info",
+            "kind": "effect",
+            "module": "Delivest.Storefront.BranchProjection",
+            "path": "lib/delivest/storefront/branch_projection.ex",
+            "target": "Elixir.Access.get/2"
+          },
+          "max_total": 2,
+          "evidence": "routes[id]"
+        },
+        {
+          "signature": {
+            "arity": 6,
+            "fingerprint": "1df038e83541f010377a67b52d553bc99a13f192be566725fa6368e281b0ff82",
+            "function": "branch_info",
+            "kind": "dynamic_call",
+            "module": "Delivest.Storefront.BranchProjection",
+            "path": "lib/delivest/storefront/branch_projection.ex",
+            "target": "dynamic:intake_decision.maintenance/0"
+          },
+          "max_total": 1,
+          "evidence": "intake_decision.maintenance"
+        },
+        {
+          "signature": {
+            "arity": 6,
+            "fingerprint": "6a802bbab75e0babe1e145b22be59e8fd3b8496a2934df6a1b5d6cd48d17b108",
+            "function": "branch_info",
+            "kind": "dynamic_call",
+            "module": "Delivest.Storefront.BranchProjection",
+            "path": "lib/delivest/storefront/branch_projection.ex",
+            "target": "dynamic:intake_decision.methods/0"
+          },
+          "max_total": 1,
+          "evidence": "intake_decision.methods"
+        },
+        {
+          "signature": {
+            "arity": 6,
+            "fingerprint": "b29efcfe77f6d02871ee241d00d9b15f018e353de8a15da4d6e0bc4231f98c0e",
+            "function": "branch_info",
+            "kind": "command",
+            "module": "Delivest.Storefront.BranchProjection",
+            "path": "lib/delivest/storefront/branch_projection.ex",
+            "target": "Delivest.Gateway.source_provider/3"
+          },
+          "max_total": 1,
+          "evidence": "Gateway.source_provider(branch, :app, routes[id])"
+        },
+        {
+          "signature": {
+            "arity": 6,
+            "fingerprint": "bc810955e30043c380a99658939711289ac2b5c4f19dbd78ad51e357bb89b756",
+            "function": "branch_info",
+            "kind": "dynamic_call",
+            "module": "Delivest.Storefront.BranchProjection",
+            "path": "lib/delivest/storefront/branch_projection.ex",
+            "target": "dynamic:intake_decision.methods[&1].configured?/0"
+          },
+          "max_total": 1,
+          "evidence": "intake_decision.methods[&1].configured?"
+        },
+        {
+          "signature": {
+            "arity": 6,
+            "fingerprint": "d4ade52fb920be7d80b286c3e21b41ccb90c6eacd6c673936dc6c8d91314cf5b",
+            "function": "branch_info",
+            "kind": "command",
+            "module": "Delivest.Storefront.BranchProjection",
+            "path": "lib/delivest/storefront/branch_projection.ex",
+            "target": "Delivest.OrderIntake.decide/3"
+          },
+          "max_total": 1,
+          "evidence": "Delivest.OrderIntake.decide(%{info: info}, %{maintenance_enabled: franchise_maintenance},\n  now: DateTime.utc_now(),\n  route: routes[id],\n  source: Gateway.source_provider(branch, :app, routes[id])\n)"
+        },
+        {
+          "signature": {
+            "arity": 6,
+            "fingerprint": "f702649c83c8a0f5280ef813f713905302eb1a0e8f20bba03fb7371f2e090c07",
+            "function": "branch_info",
+            "kind": "effect",
+            "module": "Delivest.Storefront.BranchProjection",
+            "path": "lib/delivest/storefront/branch_projection.ex",
+            "target": "Elixir.Access.get/2"
+          },
+          "max_total": 1,
+          "evidence": "intake_decision.methods[&1]"
+        },
+        {
+          "signature": {
+            "arity": 6,
+            "fingerprint": "f70fe788649fa2b282706e853539f7f23abbb55b1bcff3aa36be443c0529e65f",
+            "function": "branch_info",
+            "kind": "dynamic_call",
+            "module": "Delivest.Storefront.BranchProjection",
+            "path": "lib/delivest/storefront/branch_projection.ex",
+            "target": "dynamic:intake_decision.intake/0"
+          },
+          "max_total": 2,
+          "evidence": "intake_decision.intake"
+        }
+      ]
+    },
+    {
+      "repo": "server",
+      "owner": "Storefront",
+      "reason": "Share the maintenance rule without changing write locks or transaction guards.",
+      "review": "D03 static review against 11e82be3. lib/delivest/storefront/maintenance.ex only. See docs/ddd/D03.md for denial cases and deferred CI.",
+      "denial": "Reject any change of caller, module, arity, kind, path, target or AST fingerprint and any extra occurrence above the exact bound. Existing signatures cannot grow.",
+      "calls": [
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "df76e15336ce2af6db95bbbf1112e8bdc64f87610b1e1ff779557b86d71c46db",
+            "function": "status_of",
+            "kind": "command",
+            "module": "Delivest.Storefront.Maintenance",
+            "path": "lib/delivest/storefront/maintenance.ex",
+            "target": "Delivest.OrderIntake.maintenance/2"
+          },
+          "max_total": 1,
+          "evidence": "Delivest.OrderIntake.maintenance(franchise_enabled, branch_enabled)"
+        }
+      ]
+    }
+  ]
+}

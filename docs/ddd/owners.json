@@ -137,9 +137,11 @@
       ],
       "status": "review",
       "physical_writers": [
-        "Delivest.Intake.update/5 (branch_info.intake only)",
         "Delivest.Net.Catalogs (branches.catalog_version)",
-        "Identity.Branches (branches and branch_info)"
+        "Identity.Branches (branches and branch_info)",
+        "Integrations.Crm.StopSync (frontpad_stop_request_id only, D10)",
+        "SiteSnapshot.Apply (restore, D13)",
+        "ExampleSeed (initial seed, D13)"
       ],
       "write_entries": [
         "Branches.update_branch/4,5",
@@ -152,10 +154,13 @@
         "Branches.update_integrations/3",
         "Branches.update_couriers/3",
         "Branches.update_payments/3",
-        "Branches.update_loyalty/3"
+        "Branches.update_loyalty/3",
+        "Branches.update_intake/3",
+        "Branches.update_intake_many/5",
+        "Branches.update_timing/7"
       ],
-      "target_stage": "D02",
-      "review_scope": "D02.md and contracts/D02.json describe reviewed routes only. Other writers remain under review."
+      "target_stage": "D03",
+      "review_scope": "D02 and D03 cover staff commands and section updates. Machine counters, seed and restore are separately scoped."
     },
     {
       "owner": "CRM",
@@ -823,8 +828,8 @@
       ],
       "owner": "Branches",
       "rule": "Each domain validates its own embed; Branches patches one section. Preserve other embeds, lock and expected version.",
-      "current_writer": "Delivest.Intake.update/5 writes intake only; other section writers review",
-      "evidence": "lib/delivest/intake.ex:130",
+      "current_writer": "Identity.Branches for staff changes including intake and timing. Separate seed and restore paths under review.",
+      "evidence": "lib/delivest/identity/branches.ex",
       "status": "review"
     },
     {
@@ -1005,6 +1010,93 @@
       "dto": "mobile session, confirmation ID -> deletion result",
       "trust": "Mobile session and existing confirmation checks remain mandatory.",
       "status": "D02"
+    },
+    {
+      "name": "Branches.update_intake/3",
+      "consumers": [
+        "Identity",
+        "Intake"
+      ],
+      "dto": "staff, branch, internal intake builder -> updated branch and applied fields or error",
+      "trust": "orders.update rechecked after branch lock. No other section is accepted.",
+      "status": "D03"
+    },
+    {
+      "name": "Branches.update_intake_many/5",
+      "consumers": [
+        "Identity",
+        "Intake"
+      ],
+      "dto": "staff, branch, selected IDs, allowlisted action, internal intake builder -> updated branches and audit events or error",
+      "trust": "Authenticated staff only. The builder belongs to Intake. Reauthorize the entire locked scope.",
+      "status": "D03"
+    },
+    {
+      "name": "Branches.update_timing/7",
+      "consumers": [
+        "Identity",
+        "Oms.OrderTiming"
+      ],
+      "dto": "staff, branch ID, timing fields, fixed estimate, permission, baseline and override checks -> updated branch or error",
+      "trust": "Only OrderTiming supplies the checks. Limit delivery scope and recheck permissions under lock.",
+      "status": "D03"
+    },
+    {
+      "name": "OrderIntake.read/1,2,3",
+      "consumers": [
+        "server queries"
+      ],
+      "dto": "branch ID, server timestamp, source -> method decisions, intake, maintenance, route and generations",
+      "trust": "Read model only. Callers must enforce scope. Checkout keeps transactional checks and locks.",
+      "status": "D03"
+    },
+    {
+      "name": "OrderIntake.decide/3",
+      "consumers": [
+        "OrderIntake",
+        "Storefront.BranchProjection"
+      ],
+      "dto": "branch and franchise snapshots, server facts -> decision",
+      "trust": "Only trusted server snapshots. Never use as authorization for a write.",
+      "status": "D03"
+    },
+    {
+      "name": "OrderIntake.maintenance/2",
+      "consumers": [
+        "Storefront.Maintenance",
+        "OrderIntake"
+      ],
+      "dto": "franchise flag and branch flag -> effective maintenance and cause",
+      "trust": "Use freshly locked flags for checkout. Franchise takes precedence.",
+      "status": "D03"
+    },
+    {
+      "name": "Gateway.source_provider/3",
+      "consumers": [
+        "OrderIntake",
+        "Storefront.BranchProjection"
+      ],
+      "dto": "branch, source, gated route -> provider and refusal reason",
+      "trust": "Only use Gateway.mode for the same branch and access snapshot. No client-supplied route.",
+      "status": "D03"
+    },
+    {
+      "name": "Fulfillment.enabled_settings/1",
+      "consumers": [
+        "OrderIntake"
+      ],
+      "dto": "loaded settings -> ordered enabled methods",
+      "trust": "Configuration only, no authorization or schedule decision.",
+      "status": "D03"
+    },
+    {
+      "name": "Oms.ordering_open?/2",
+      "consumers": [
+        "OrderIntake"
+      ],
+      "dto": "loaded branch info and UTC instant -> immediate ordering window",
+      "trust": "Zero lead only. Checkout retains actual lead and preorder validation.",
+      "status": "D03"
     }
   ],
   "inventory_rules": {
@@ -1148,7 +1240,7 @@
       "id": 5,
       "stage": "D03/D04",
       "owner": "Branches",
-      "current": "Delivest.Intake.update/5; Delivest.Net.Catalogs.bump_versions/1",
+      "current": "Identity.Branches for Intake and OrderTiming via Identity, Delivest.Net.Catalogs.bump_versions/1",
       "tables": [
         "branch_info",
         "branches"
@@ -1157,16 +1249,18 @@
         "branch_info.intake",
         "branches.catalog_version"
       ],
-      "transaction": "Intake checks orders.update, reloads BranchInfo, writes intake embed, optionally notifies and audits; Catalogs increments version",
+      "transaction": "Lock active branches, reauthorize staff and patch current section. Intake bulk locks by ID. Catalogs still increments version.",
       "events": [
-        "Intake notification when notify?",
+        "Intake notification after transaction success",
         "audit"
       ],
       "denial": "revoked permission leaves intake, adjacent embeds, notification and audit unchanged",
       "evidence": [
-        "server/lib/delivest/intake.ex:132",
+        "server/lib/delivest/identity/branches.ex",
+        "server/lib/delivest/intake.ex",
+        "server/lib/delivest/oms/order_timing.ex",
         "server/lib/delivest/net/catalogs.ex:211",
-        "docs/ddd/D00.md:15"
+        "docs/ddd/D03.md"
       ]
     },
     {
