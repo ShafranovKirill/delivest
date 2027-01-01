@@ -412,14 +412,19 @@
         "event_deliveries": "lib/delivest/events/delivery.ex"
       },
       "evidence": [
-        "lib/delivest/events.ex:20"
+        "lib/delivest/events.ex:20",
+        "docs/ddd/D09.md"
       ],
       "status": "review",
       "physical_writers": [
-        "Delivest.Events.record/5"
+        "Delivest.Events.record/5",
+        "Delivest.Events.DeliverWorker.perform/1",
+        "Delivest.Events.resolve_delivery/5"
       ],
       "write_entries": [
-        "Delivest.Oms.Orders.Create.created/3 via OrderEvents.created/3"
+        "Delivest.Oms.Orders.Create.created/3 via OrderEvents.created/3",
+        "Delivest.Events.DeliverWorker.perform/1",
+        "Delivest.Events.resolve_delivery/5"
       ]
     },
     {
@@ -444,10 +449,20 @@
       "schema_sources": {
         "fiscal_receipts": "lib/delivest/fiscal/receipt.ex"
       },
-      "evidence": [],
+      "evidence": [
+        "docs/ddd/D09.md"
+      ],
       "status": "review",
-      "physical_writers": [],
-      "write_entries": []
+      "physical_writers": [
+        "Delivest.Fiscal.issue/3",
+        "Delivest.Fiscal.apply_result/3",
+        "Delivest.Fiscal.issue_online_refund/1"
+      ],
+      "write_entries": [
+        "Delivest.Fiscal.issue/3",
+        "Delivest.Fiscal.apply_result/3",
+        "Delivest.Fiscal.issue_online_refund/1"
+      ]
     },
     {
       "owner": "Franchise",
@@ -703,18 +718,26 @@
         "saved_payment_methods": "lib/delivest/payments/saved_payment_method.ex"
       },
       "evidence": [
-        "lib/delivest/payments/online.ex:45"
+        "lib/delivest/payments/online.ex:45",
+        "docs/ddd/D09.md"
       ],
       "status": "review",
       "physical_writers": [
-        "Delivest.Fiscal.after_result/1 (order_payments.fiscalized_by)",
-        "Delivest.Payments.Online.Capture (order_payments.details.release_intent and released)"
+        "Delivest.Payments.Online.Capture (order_payments.details.release_intent and released)",
+        "Delivest.Payments.record_online_capture/4",
+        "Delivest.Payments.mark_fiscalized/1",
+        "Delivest.Payments.refund_once/5",
+        "Delivest.Payments.refund/4"
       ],
       "write_entries": [
         "Delivest.Payments.Online.Capture.prepare_release/2",
         "Delivest.Payments.Online.Capture.finish_release/3",
         "Delivest.Payments.open/3",
-        "Delivest.Payments.collect/3"
+        "Delivest.Payments.collect/3",
+        "Delivest.Payments.record_online_capture/4",
+        "Delivest.Payments.mark_fiscalized/1",
+        "Delivest.Payments.refund_once/5",
+        "Delivest.Payments.refund/4"
       ]
     },
     {
@@ -921,9 +944,9 @@
       ],
       "owner": "Payments",
       "rule": "Fiscal supplies confirmed receipt; Payments checks order, type and repeat before update",
-      "current_writer": "Delivest.Fiscal",
-      "evidence": "lib/delivest/fiscal.ex:594",
-      "status": "review"
+      "current_writer": "Delivest.Payments.mark_fiscalized/1",
+      "evidence": "lib/delivest/payments.ex",
+      "status": "implemented_pending_ci"
     }
   ],
   "entries": [
@@ -972,7 +995,8 @@
       ],
       "dto": "event id, subscriber -> durable delivery result",
       "trust": "subscriber registry is assembly-owned; payload versioned",
-      "status": "proposed"
+      "status": "implemented_pending_ci",
+      "implementation": "Events.DeliverWorker.perform/1 resolves the persisted key via Events.Registry and invokes Events.Subscriber callbacks."
     },
     {
       "name": "Integrations.accept/4",
@@ -986,29 +1010,29 @@
     {
       "name": "Payments.OrderSubscriber.prepare_delivery/1",
       "consumers": [
-        "Events.DeliverWorker"
+        "Payments.OrderSubscriber"
       ],
       "dto": "event -> release claim and transient settings or delivery outcome",
       "trust": "internal payments delivery only; verify persisted intent under lock before applying results",
-      "status": "D01"
+      "status": "D09"
     },
     {
       "name": "Payments.OrderSubscriber.request_release/2",
       "consumers": [
-        "Events.DeliverWorker"
+        "Payments.OrderSubscriber"
       ],
       "dto": "claim, transient settings -> provider observation outside transaction",
       "trust": "internal payments delivery only; verify persisted intent under lock before applying results",
-      "status": "D01"
+      "status": "D09"
     },
     {
       "name": "Payments.OrderSubscriber.finish_release/3",
       "consumers": [
-        "Events.DeliverWorker"
+        "Payments.OrderSubscriber"
       ],
       "dto": "event, claim, observation -> continue, busy or retry",
       "trust": "internal payments delivery only; verify persisted intent under lock before applying results",
-      "status": "D01"
+      "status": "D09"
     },
     {
       "name": "Access.authorize_scopes/3",
@@ -1331,6 +1355,78 @@
       "dto": "client ID -> transaction advisory lock",
       "trust": "Local transaction before completion or policy eligibility.",
       "status": "D08"
+    },
+    {
+      "name": "Payments.confirm_online/1",
+      "consumers": [
+        "Yookassa.Reconciliation"
+      ],
+      "dto": "provider evidence -> payment outcome or mismatch",
+      "trust": "Authenticated provider result. Lock order before payment and check amount and shop.",
+      "status": "D09"
+    },
+    {
+      "name": "Payments.capture_online/2",
+      "consumers": [
+        "Payments.OrderSubscriber"
+      ],
+      "dto": "order and authorized payment -> provider result",
+      "trust": "Legacy direct path only. Match order and branch. Worker uses CaptureAttempt.",
+      "status": "D09"
+    },
+    {
+      "name": "Payments.cancel_online/1",
+      "consumers": [
+        "Payments.OrderSubscriber"
+      ],
+      "dto": "cancelled payment -> release outcome",
+      "trust": "Use persisted D01 release intent and verify before retry.",
+      "status": "D09"
+    },
+    {
+      "name": "Payments.record_online_capture/4",
+      "consumers": [
+        "Checkout.PaymentConfirmation"
+      ],
+      "dto": "repo, locked order and payment, checked amount -> paid payment",
+      "trust": "Coordinator transaction only. Match provider identity, recipient and amount first.",
+      "status": "D09"
+    },
+    {
+      "name": "Payments.mark_fiscalized/1",
+      "consumers": [
+        "Fiscal"
+      ],
+      "dto": "confirmed sale receipt -> count of newly marked payments",
+      "trust": "Caller locks receipt. Validate all paid IDs, order and branch in the same transaction.",
+      "status": "D09"
+    },
+    {
+      "name": "Payments.refund_once/5",
+      "consumers": [
+        "trusted refund commands"
+      ],
+      "dto": "payment, minor units, UUID, attributes, actor -> original or new refund",
+      "trust": "Match payment, amount and key. Count pending reservations. Enqueue only on first insert.",
+      "status": "D09"
+    },
+    {
+      "name": "Events.Subscriber.prepare/1",
+      "consumers": [
+        "Events.DeliverWorker"
+      ],
+      "dto": "event -> local outcome or ephemeral external claim",
+      "trust": "Configured modules only. Request between transactions. Finish under the same delivery key.",
+      "status": "D09"
+    },
+    {
+      "name": "Oms.Orders.Notifier.replayed/1",
+      "consumers": [
+        "Events.Registry"
+      ],
+      "dto": "event -> order view invalidation",
+      "trust": "Configured replay callback only after committed delivery. No new business effect.",
+      "status": "D09"
     }
   ],
   "inventory_rules": {
@@ -1403,21 +1499,22 @@
       "id": 2,
       "stage": "D09",
       "owner": "Payments",
-      "current": "Delivest.Fiscal.after_result/1",
+      "current": "Delivest.Payments.mark_fiscalized/1",
       "tables": [
         "order_payments"
       ],
       "fields": [
         "order_payments.fiscalized_by"
       ],
-      "transaction": "done/sell UPDATE by payment_ids; wait schedules PollWorker when available; branch filter absent in current UPDATE",
+      "transaction": "Fiscal.apply_result locks the receipt. Payments locks sale payments by ID and marks the verified set before the same commit.",
       "events": [
         "Fiscal.PollWorker on wait"
       ],
-      "denial": "foreign payment ID, repeat, fail and refund require checks before migration",
+      "denial": "Rollback on foreign ID or incompatible payment. Ignore refund receipts and never overwrite another fiscalizer.",
       "evidence": [
-        "server/lib/delivest/fiscal.ex:587",
-        "docs/ddd/D00.md:12"
+        "server/lib/delivest/fiscal.ex",
+        "server/lib/delivest/payments.ex",
+        "docs/ddd/D09.md"
       ]
     },
     {

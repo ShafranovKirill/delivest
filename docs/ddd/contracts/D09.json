@@ -1,0 +1,2180 @@
+{
+  "stage": "D09",
+  "groups": [
+    {
+      "repo": "server",
+      "owner": "Assembly",
+      "reason": "Bind seven known handlers and one repeat notification callback. No payment state or executable job payload.",
+      "review": "D09 static review against d3e653a0. config/config.exs only. See docs/ddd/D09.md.",
+      "denial": "Reject a second occurrence beyond the bound, another caller, changed target, moved module or altered expression.",
+      "calls": [
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "2d8b9201ea69d80ba404c77b682caefecb6481135cabb9ffebd8b347f0b81b6b",
+            "function": null,
+            "kind": "registration",
+            "module": null,
+            "path": "config/config.exs",
+            "target": "Delivest.Couriers.OrderSubscriber"
+          },
+          "max_total": 1,
+          "evidence": "event_subscribers([\n  Delivest.Couriers.OrderSubscriber,\n  Delivest.Oms.Kitchen.OrderSubscriber,\n  Delivest.Push.OrderSubscriber,\n  Delivest.Integrations.Crm.OrderSubscriber,\n  Delivest.Fiscal.OrderSubscriber,\n  Delivest.Payments.OrderSubsc"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "2d8b9201ea69d80ba404c77b682caefecb6481135cabb9ffebd8b347f0b81b6b",
+            "function": null,
+            "kind": "registration",
+            "module": null,
+            "path": "config/config.exs",
+            "target": "Delivest.Fiscal.OrderSubscriber"
+          },
+          "max_total": 1,
+          "evidence": "event_subscribers([\n  Delivest.Couriers.OrderSubscriber,\n  Delivest.Oms.Kitchen.OrderSubscriber,\n  Delivest.Push.OrderSubscriber,\n  Delivest.Integrations.Crm.OrderSubscriber,\n  Delivest.Fiscal.OrderSubscriber,\n  Delivest.Payments.OrderSubsc"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "2d8b9201ea69d80ba404c77b682caefecb6481135cabb9ffebd8b347f0b81b6b",
+            "function": null,
+            "kind": "registration",
+            "module": null,
+            "path": "config/config.exs",
+            "target": "Delivest.Integrations.Crm.OrderSubscriber"
+          },
+          "max_total": 1,
+          "evidence": "event_subscribers([\n  Delivest.Couriers.OrderSubscriber,\n  Delivest.Oms.Kitchen.OrderSubscriber,\n  Delivest.Push.OrderSubscriber,\n  Delivest.Integrations.Crm.OrderSubscriber,\n  Delivest.Fiscal.OrderSubscriber,\n  Delivest.Payments.OrderSubsc"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "2d8b9201ea69d80ba404c77b682caefecb6481135cabb9ffebd8b347f0b81b6b",
+            "function": null,
+            "kind": "registration",
+            "module": null,
+            "path": "config/config.exs",
+            "target": "Delivest.Loyalty.OrderSubscriber"
+          },
+          "max_total": 1,
+          "evidence": "event_subscribers([\n  Delivest.Couriers.OrderSubscriber,\n  Delivest.Oms.Kitchen.OrderSubscriber,\n  Delivest.Push.OrderSubscriber,\n  Delivest.Integrations.Crm.OrderSubscriber,\n  Delivest.Fiscal.OrderSubscriber,\n  Delivest.Payments.OrderSubsc"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "2d8b9201ea69d80ba404c77b682caefecb6481135cabb9ffebd8b347f0b81b6b",
+            "function": null,
+            "kind": "registration",
+            "module": null,
+            "path": "config/config.exs",
+            "target": "Delivest.Oms.Kitchen.OrderSubscriber"
+          },
+          "max_total": 1,
+          "evidence": "event_subscribers([\n  Delivest.Couriers.OrderSubscriber,\n  Delivest.Oms.Kitchen.OrderSubscriber,\n  Delivest.Push.OrderSubscriber,\n  Delivest.Integrations.Crm.OrderSubscriber,\n  Delivest.Fiscal.OrderSubscriber,\n  Delivest.Payments.OrderSubsc"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "2d8b9201ea69d80ba404c77b682caefecb6481135cabb9ffebd8b347f0b81b6b",
+            "function": null,
+            "kind": "registration",
+            "module": null,
+            "path": "config/config.exs",
+            "target": "Delivest.Payments.OrderSubscriber"
+          },
+          "max_total": 1,
+          "evidence": "event_subscribers([\n  Delivest.Couriers.OrderSubscriber,\n  Delivest.Oms.Kitchen.OrderSubscriber,\n  Delivest.Push.OrderSubscriber,\n  Delivest.Integrations.Crm.OrderSubscriber,\n  Delivest.Fiscal.OrderSubscriber,\n  Delivest.Payments.OrderSubsc"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "2d8b9201ea69d80ba404c77b682caefecb6481135cabb9ffebd8b347f0b81b6b",
+            "function": null,
+            "kind": "registration",
+            "module": null,
+            "path": "config/config.exs",
+            "target": "Delivest.Push.OrderSubscriber"
+          },
+          "max_total": 1,
+          "evidence": "event_subscribers([\n  Delivest.Couriers.OrderSubscriber,\n  Delivest.Oms.Kitchen.OrderSubscriber,\n  Delivest.Push.OrderSubscriber,\n  Delivest.Integrations.Crm.OrderSubscriber,\n  Delivest.Fiscal.OrderSubscriber,\n  Delivest.Payments.OrderSubsc"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "9b75aed597b3ae00901ebd21752639b04504ada1b0fac16505211e384f851ee1",
+            "function": null,
+            "kind": "registration",
+            "module": null,
+            "path": "config/config.exs",
+            "target": "Delivest.Oms.Orders.Notifier"
+          },
+          "max_total": 1,
+          "evidence": "event_delivery_replay(Delivest.Oms.Orders.Notifier)"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "f8e15396e652f13b1dc71b713a9c0af82ddc7c62871eb06bc981c834793bd6d9",
+            "function": null,
+            "kind": "config",
+            "module": null,
+            "path": "config/config.exs",
+            "target": "config/2"
+          },
+          "max_total": 1,
+          "evidence": "config :delivest,\n  event_subscribers: [\n    Delivest.Couriers.OrderSubscriber,\n    Delivest.Oms.Kitchen.OrderSubscriber,\n    Delivest.Push.OrderSubscriber,\n    Delivest.Integrations.Crm.OrderSubscriber,\n    Delivest.Fiscal.OrderSubscriber,"
+        }
+      ]
+    },
+    {
+      "repo": "server",
+      "owner": "Events",
+      "reason": "Resolve the existing queue by registered subscriber key.",
+      "review": "D09 static review against d3e653a0. lib/delivest/events.ex only. See docs/ddd/D09.md.",
+      "denial": "Reject a second occurrence beyond the bound, another caller, changed target, moved module or altered expression.",
+      "calls": [
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "8f798d8a8aaa332cedb23754f0f391590fc4ff75737edaeaea58de60a5169bd3",
+            "function": "queue",
+            "kind": "command",
+            "module": "Delivest.Events",
+            "path": "lib/delivest/events.ex",
+            "target": "Delivest.Events.Registry.queue/1"
+          },
+          "max_total": 1,
+          "evidence": "Registry.queue(subscriber)"
+        }
+      ]
+    },
+    {
+      "repo": "server",
+      "owner": "Events",
+      "reason": "Dispatch optional callbacks under the delivery lock, request outside the transaction, replay only after acknowledgement.",
+      "review": "D09 static review against d3e653a0. lib/delivest/events/deliver_worker.ex only. See docs/ddd/D09.md.",
+      "denial": "Reject a second occurrence beyond the bound, another caller, changed target, moved module or altered expression.",
+      "calls": [
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "02ee0a2b7ebcacdad349c2aa49f0653e750380f4e6595249f4fcc851c480d5dd",
+            "function": "handler_timeout",
+            "kind": "imported_call",
+            "module": "Delivest.Events.DeliverWorker",
+            "path": "lib/delivest/events/deliver_worker.ex",
+            "target": "if/2"
+          },
+          "max_total": 1,
+          "evidence": "if function_exported?(module, :timeout, 0) do\n  module.timeout()\nelse\n  15000\nend"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "abd4923b429d2f29870e792efc67584296e72f697b213d8a7faf23e54433440b",
+            "function": "handler_timeout",
+            "kind": "dynamic_call",
+            "module": "Delivest.Events.DeliverWorker",
+            "path": "lib/delivest/events/deliver_worker.ex",
+            "target": "function_exported?/3"
+          },
+          "max_total": 1,
+          "evidence": "function_exported?(module, :timeout, 0)"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "ef9a5e2ac1eb213fe97ea54eba4e7b6e40ddc1693f1706945ef4b8915c3d8f56",
+            "function": "handler_timeout",
+            "kind": "dynamic_call",
+            "module": "Delivest.Events.DeliverWorker",
+            "path": "lib/delivest/events/deliver_worker.ex",
+            "target": "dynamic:module.timeout/0"
+          },
+          "max_total": 1,
+          "evidence": "module.timeout()"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "efe7ba40b7b9b3512540096aefc07711922b23dfc5205ea5562806aa74f37480",
+            "function": "timeout",
+            "kind": "imported_call",
+            "module": "Delivest.Events.DeliverWorker",
+            "path": "lib/delivest/events/deliver_worker.ex",
+            "target": "handler_timeout/1"
+          },
+          "max_total": 1,
+          "evidence": "handler_timeout(module)"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "ff830495e44b31ffa63b8287bc1b2bb3fb5e04734c1bf41ad92c5e6dd0a21689",
+            "function": "timeout",
+            "kind": "command",
+            "module": "Delivest.Events.DeliverWorker",
+            "path": "lib/delivest/events/deliver_worker.ex",
+            "target": "Delivest.Events.Registry.fetch/1"
+          },
+          "max_total": 1,
+          "evidence": "Registry.fetch(key)"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "2d0363ad886fcd33df38c5f697b74b0ea2b224ec5a583d8536a1a9c3ae499d0e",
+            "function": "prepare_delivery",
+            "kind": "dynamic_call",
+            "module": "Delivest.Events.DeliverWorker",
+            "path": "lib/delivest/events/deliver_worker.ex",
+            "target": "function_exported?/3"
+          },
+          "max_total": 1,
+          "evidence": "function_exported?(module, :prepare, 1)"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "81e2e2075a4a1738c72415f053404261c3b7fa0b71e4866a473639af44b6fc4b",
+            "function": "prepare_delivery",
+            "kind": "imported_call",
+            "module": "Delivest.Events.DeliverWorker",
+            "path": "lib/delivest/events/deliver_worker.ex",
+            "target": "if/2"
+          },
+          "max_total": 1,
+          "evidence": "if function_exported?(module, :prepare, 1) do\n  module.prepare(event)\nelse\n  module.handle(event)\nend"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "a8439eb04f17e64d556b57bb05d36efffa73052cf66b989d561dbba8144ff228",
+            "function": "prepare_delivery",
+            "kind": "dynamic_call",
+            "module": "Delivest.Events.DeliverWorker",
+            "path": "lib/delivest/events/deliver_worker.ex",
+            "target": "dynamic:module.prepare/1"
+          },
+          "max_total": 1,
+          "evidence": "module.prepare(event)"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "1476a72bcb3d2768dc7627ce6e890857263ee51b759f95f68f29c4cf4e90286b",
+            "function": "deliver",
+            "kind": "imported_call",
+            "module": "Delivest.Events.DeliverWorker",
+            "path": "lib/delivest/events/deliver_worker.ex",
+            "target": "if/2"
+          },
+          "max_total": 1,
+          "evidence": "if function_exported?(module, :abort, 1) do\n  module.abort(claim)\nend"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "249f13f2cb8d36b0ecaf7a9175421f0990ad42dde8f7882ee03274f743e89a8a",
+            "function": "locked_delivery",
+            "kind": "imported_call",
+            "module": "Delivest.Events.DeliverWorker",
+            "path": "lib/delivest/events/deliver_worker.ex",
+            "target": "if/2"
+          },
+          "max_total": 1,
+          "evidence": "if predecessor_pending?(event, key) do\n  :busy\nelse\n  case handler.(event) do\n    :ok -> acknowledge(event, key)\n    {:external, _} = external -> external\n    {:retry, _} = error -> error\n    result when result in [:busy, :continue] -> resu"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "2669a81ecc7e3bcd84850208366800f19c1e96ab5954b01c1ba5e22866b52fcb",
+            "function": "deliver",
+            "kind": "effect",
+            "module": "Delivest.Events.DeliverWorker",
+            "path": "lib/delivest/events/deliver_worker.ex",
+            "target": "dynamic:module.request/1"
+          },
+          "max_total": 1,
+          "evidence": "module.request(claim)"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "48f404a527035551e9a7359a2e08e328654093268569832b4c6df3559b555078",
+            "function": "locked_delivery",
+            "kind": "imported_call",
+            "module": "Delivest.Events.DeliverWorker",
+            "path": "lib/delivest/events/deliver_worker.ex",
+            "target": "if/2"
+          },
+          "max_total": 1,
+          "evidence": "if locked? do\n  delivery =\n    Repo.get_by(Delivery, event_id: event.id, subscriber: key) ||\n      bridge_legacy_delivery(event, key)\n\n  case delivery.status do\n    status when status in [\"delivered\", \"resolved\"] ->\n      :already_done\n\n   "
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "5821549526d321dd6d52cd372f3a3fbf69237e63df818f8c4f6c9a9d8706af48",
+            "function": "deliver",
+            "kind": "dynamic_call",
+            "module": "Delivest.Events.DeliverWorker",
+            "path": "lib/delivest/events/deliver_worker.ex",
+            "target": "function_exported?/3"
+          },
+          "max_total": 1,
+          "evidence": "function_exported?(module, :abort, 1)"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "628263553974990ceb46e9c8a7c69e21bb4c45981e5512d9bdd3be9924162ec0",
+            "function": "deliver",
+            "kind": "imported_call",
+            "module": "Delivest.Events.DeliverWorker",
+            "path": "lib/delivest/events/deliver_worker.ex",
+            "target": "delivery_transaction/4"
+          },
+          "max_total": 1,
+          "evidence": "delivery_transaction(id, key, &prepare_delivery(module, &1), handler_timeout(module))"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "811807e8d3d7ebefbe5ce54472f325fe0dc74897792638446c09fe695b7d1bd7",
+            "function": "deliver",
+            "kind": "imported_call",
+            "module": "Delivest.Events.DeliverWorker",
+            "path": "lib/delivest/events/deliver_worker.ex",
+            "target": "delivery_transaction/4"
+          },
+          "max_total": 1,
+          "evidence": "delivery_transaction(id, key, &module.finish(&1, claim, remote), 15000)"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "d649e19c266b42839b3c5d82b92eb51d74e12dec7a008c0d2fad5350f1549b47",
+            "function": "deliver",
+            "kind": "dynamic_call",
+            "module": "Delivest.Events.DeliverWorker",
+            "path": "lib/delivest/events/deliver_worker.ex",
+            "target": "dynamic:module.finish/3"
+          },
+          "max_total": 1,
+          "evidence": "module.finish(&1, claim, remote)"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "e852e2d416b27b21e9b218fd2c2f87341f6ec49a22f6da0caf2f28349f9b575a",
+            "function": "deliver",
+            "kind": "dynamic_call",
+            "module": "Delivest.Events.DeliverWorker",
+            "path": "lib/delivest/events/deliver_worker.ex",
+            "target": "dynamic:module.abort/1"
+          },
+          "max_total": 1,
+          "evidence": "module.abort(claim)"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "efe7ba40b7b9b3512540096aefc07711922b23dfc5205ea5562806aa74f37480",
+            "function": "deliver",
+            "kind": "imported_call",
+            "module": "Delivest.Events.DeliverWorker",
+            "path": "lib/delivest/events/deliver_worker.ex",
+            "target": "handler_timeout/1"
+          },
+          "max_total": 1,
+          "evidence": "handler_timeout(module)"
+        },
+        {
+          "signature": {
+            "arity": 4,
+            "fingerprint": "18b336df1f46f52e5e800f847c6c9e1d2f6262a04693bdf43ac22fd00fa1f175",
+            "function": "delivery_result",
+            "kind": "imported_call",
+            "module": "Delivest.Events.DeliverWorker",
+            "path": "lib/delivest/events/deliver_worker.ex",
+            "target": "if/2"
+          },
+          "max_total": 1,
+          "evidence": "if event = Repo.get(Event, id) do\n  Registry.replayed(event)\nend"
+        },
+        {
+          "signature": {
+            "arity": 4,
+            "fingerprint": "84cb737545271cd258ebf5c655287da3c10d0c1254e2be0aa443d17f44c3791b",
+            "function": "delivery_result",
+            "kind": "command",
+            "module": "Delivest.Events.DeliverWorker",
+            "path": "lib/delivest/events/deliver_worker.ex",
+            "target": "Delivest.Events.Registry.replayed/1"
+          },
+          "max_total": 1,
+          "evidence": "Registry.replayed(event)"
+        },
+        {
+          "signature": {
+            "arity": 4,
+            "fingerprint": "8a94a26b256185a9ac7d0bbaf8c4fe540558e1bbfb72831c254d81bf8d2c5b7f",
+            "function": "delivery_transaction",
+            "kind": "command",
+            "module": "Delivest.Events.DeliverWorker",
+            "path": "lib/delivest/events/deliver_worker.ex",
+            "target": "Delivest.Repo.transaction/2"
+          },
+          "max_total": 1,
+          "evidence": "Repo.transaction(\n  fn ->\n    Repo.query!(\"SET LOCAL statement_timeout = '175s'\")\n    Repo.query!(\"SET LOCAL idle_in_transaction_session_timeout = '175s'\")\n\n    case Repo.get(Event, id) do\n      nil -> Repo.rollback(:event_not_found)\n      "
+        },
+        {
+          "signature": {
+            "arity": 4,
+            "fingerprint": "fea3c6af836ff94473caa80c9380c1c87030d06797a4615ce32eb7cf820dddca",
+            "function": "delivery_result",
+            "kind": "read",
+            "module": "Delivest.Events.DeliverWorker",
+            "path": "lib/delivest/events/deliver_worker.ex",
+            "target": "Delivest.Repo.get/2"
+          },
+          "max_total": 1,
+          "evidence": "Repo.get(Event, id)"
+        }
+      ]
+    },
+    {
+      "repo": "server",
+      "owner": "Events",
+      "reason": "Use only the configured replay callback and queue method from the registered module.",
+      "review": "D09 static review against d3e653a0. lib/delivest/events/registry.ex only. See docs/ddd/D09.md.",
+      "denial": "Reject a second occurrence beyond the bound, another caller, changed target, moved module or altered expression.",
+      "calls": [
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "a9dfda3c97503a5042dd0170b7a1662294ddcc17e3fc789cf41f0f1391b6f7ec",
+            "function": "replayed",
+            "kind": "dynamic_call",
+            "module": "Delivest.Events.Registry",
+            "path": "lib/delivest/events/registry.ex",
+            "target": "dynamic:module.replayed/1"
+          },
+          "max_total": 1,
+          "evidence": "module.replayed(event)"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "e96ec956f4b992f246177ab68ea42aa1ad498e26b9cf4ecaee615f3d80aa6269",
+            "function": "queue",
+            "kind": "dynamic_call",
+            "module": "Delivest.Events.Registry",
+            "path": "lib/delivest/events/registry.ex",
+            "target": "function_exported?/3"
+          },
+          "max_total": 1,
+          "evidence": "function_exported?(module, :queue, 0)"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "eb0c9d33115db40ff37c9f08039dbdca5d4bc2fad19c9beb77b2d98c653b246c",
+            "function": "queue",
+            "kind": "dynamic_call",
+            "module": "Delivest.Events.Registry",
+            "path": "lib/delivest/events/registry.ex",
+            "target": "dynamic:module.queue/0"
+          },
+          "max_total": 1,
+          "evidence": "module.queue()"
+        }
+      ]
+    },
+    {
+      "repo": "server",
+      "owner": "Fiscal",
+      "reason": "Report the locked, completed sale receipt to the payment owner in the current transaction.",
+      "review": "D09 static review against d3e653a0. lib/delivest/fiscal.ex only. See docs/ddd/D09.md.",
+      "denial": "Reject a second occurrence beyond the bound, another caller, changed target, moved module or altered expression.",
+      "calls": [
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "27f927752880b36fdc43c57e47d5e0ac778205b10512ecf85e4caf3a168f127b",
+            "function": "after_result",
+            "kind": "command",
+            "module": "Delivest.Fiscal",
+            "path": "lib/delivest/fiscal.ex",
+            "target": "Delivest.Payments.mark_fiscalized/1"
+          },
+          "max_total": 1,
+          "evidence": "Delivest.Payments.mark_fiscalized(receipt)"
+        }
+      ]
+    },
+    {
+      "repo": "server",
+      "owner": "Fiscal",
+      "reason": "Check payment scope and any amount in the event before issuing a prepayment receipt.",
+      "review": "D09 static review against d3e653a0. lib/delivest/fiscal/order_subscriber.ex only. See docs/ddd/D09.md.",
+      "denial": "Reject a second occurrence beyond the bound, another caller, changed target, moved module or altered expression.",
+      "calls": [
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "2bd82e1e9a6ba0e331cd96ce32f77bdb6dc913f057d6c37fe7c9a771090dd908",
+            "function": "handle",
+            "kind": "imported_call",
+            "module": "Delivest.Fiscal.OrderSubscriber",
+            "path": "lib/delivest/fiscal/order_subscriber.ex",
+            "target": "payment_matches_event?/3"
+          },
+          "max_total": 1,
+          "evidence": "payment_matches_event?(payment, order, event)"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "2a7d3a9b313bae86b0b99cce5c596f41261a459f4cdce6b1610bc1506eccc137",
+            "function": "payment_matches_event?",
+            "kind": "dynamic_call",
+            "module": "Delivest.Fiscal.OrderSubscriber",
+            "path": "lib/delivest/fiscal/order_subscriber.ex",
+            "target": "dynamic:order.branch_id/0"
+          },
+          "max_total": 1,
+          "evidence": "order.branch_id"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "2e0dadebca127bf7815902bb28f8703ca40ba36754d7e7db85433b36649c8499",
+            "function": "payment_matches_event?",
+            "kind": "dynamic_call",
+            "module": "Delivest.Fiscal.OrderSubscriber",
+            "path": "lib/delivest/fiscal/order_subscriber.ex",
+            "target": "dynamic:payment.branch_id/0"
+          },
+          "max_total": 1,
+          "evidence": "payment.branch_id"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "5ec7c983d556f72820dc1f0b49703a54f01a56bc9325bed24f291cf74785aa60",
+            "function": "payment_matches_event?",
+            "kind": "imported_call",
+            "module": "Delivest.Fiscal.OrderSubscriber",
+            "path": "lib/delivest/fiscal/order_subscriber.ex",
+            "target": "and/2"
+          },
+          "max_total": 1,
+          "evidence": "payment.order_id == order.id and payment.branch_id == order.branch_id"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "7f78264468e1eb42bdaff33d3c79b78e56b2e871dc3a72d731e710dfc39a0e43",
+            "function": "payment_matches_event?",
+            "kind": "dynamic_call",
+            "module": "Delivest.Fiscal.OrderSubscriber",
+            "path": "lib/delivest/fiscal/order_subscriber.ex",
+            "target": "dynamic:payment.amount/0"
+          },
+          "max_total": 1,
+          "evidence": "payment.amount"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "82d3bfe079d70a2beb4e1db3bbb3df0932ba8ef098a4aaf15eca43933e6f5e7e",
+            "function": "payment_matches_event?",
+            "kind": "imported_call",
+            "module": "Delivest.Fiscal.OrderSubscriber",
+            "path": "lib/delivest/fiscal/order_subscriber.ex",
+            "target": "in/2"
+          },
+          "max_total": 1,
+          "evidence": "event.payload[\"amount\"] in [nil, payment.amount]"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "868653cb7b85d744d42ab839171447caa9b7654708a24489d03cc9b701bf985f",
+            "function": "payment_matches_event?",
+            "kind": "dynamic_call",
+            "module": "Delivest.Fiscal.OrderSubscriber",
+            "path": "lib/delivest/fiscal/order_subscriber.ex",
+            "target": "dynamic:order.id/0"
+          },
+          "max_total": 1,
+          "evidence": "order.id"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "de6e5a3ab8b58c27ca5d9487e33149fb4ccdf6b4322a1285c4fd65bede2e70c3",
+            "function": "payment_matches_event?",
+            "kind": "effect",
+            "module": "Delivest.Fiscal.OrderSubscriber",
+            "path": "lib/delivest/fiscal/order_subscriber.ex",
+            "target": "Elixir.Access.get/2"
+          },
+          "max_total": 1,
+          "evidence": "event.payload[\"amount\"]"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "e167f1be13e68aae38033814a0214f8d05172580cd11de5490071e3078ac03b5",
+            "function": "payment_matches_event?",
+            "kind": "dynamic_call",
+            "module": "Delivest.Fiscal.OrderSubscriber",
+            "path": "lib/delivest/fiscal/order_subscriber.ex",
+            "target": "dynamic:event.payload/0"
+          },
+          "max_total": 1,
+          "evidence": "event.payload"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "e3f445a136d7d059a9d6b67a28213ec3051b73b53f10ace29c5188fe2f40f78d",
+            "function": "payment_matches_event?",
+            "kind": "dynamic_call",
+            "module": "Delivest.Fiscal.OrderSubscriber",
+            "path": "lib/delivest/fiscal/order_subscriber.ex",
+            "target": "dynamic:payment.order_id/0"
+          },
+          "max_total": 1,
+          "evidence": "payment.order_id"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "f8d66b646f4e35542a48bacca5d59de40943587dbf367b3c303388ed2daacd1e",
+            "function": "payment_matches_event?",
+            "kind": "imported_call",
+            "module": "Delivest.Fiscal.OrderSubscriber",
+            "path": "lib/delivest/fiscal/order_subscriber.ex",
+            "target": "and/2"
+          },
+          "max_total": 1,
+          "evidence": "payment.order_id == order.id and payment.branch_id == order.branch_id and\n  event.payload[\"amount\"] in [nil, payment.amount]"
+        }
+      ]
+    },
+    {
+      "repo": "server",
+      "owner": "Yookassa",
+      "reason": "Submit provider evidence through the public confirmation command.",
+      "review": "D09 static review against d3e653a0. lib/delivest/integrations/yookassa/reconciliation.ex only. See docs/ddd/D09.md.",
+      "denial": "Reject a second occurrence beyond the bound, another caller, changed target, moved module or altered expression.",
+      "calls": [
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "4e6bc2768496cc903af313c00497ec8289b985d3232b2c2b7d114fd13317afd5",
+            "function": "heal",
+            "kind": "imported_call",
+            "module": "Delivest.Integrations.Yookassa.Reconciliation",
+            "path": "lib/delivest/integrations/yookassa/reconciliation.ex",
+            "target": "if/2"
+          },
+          "max_total": 1,
+          "evidence": "if payment.status == :pending and DateTime.compare(payment.updated_at, stale_pending) == :gt do\n  []\nelse\n  case Payments.confirm_online(body) do\n    {:ok, :unchanged} -> [status: payment.external_id]\n    {:ok, _changed} -> []\n    {:error, "
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "c7cc7ed466a21d7a77b1d6ac51a9fccb0207b276a89a1b9d38f93dadfa5c03d4",
+            "function": "heal",
+            "kind": "command",
+            "module": "Delivest.Integrations.Yookassa.Reconciliation",
+            "path": "lib/delivest/integrations/yookassa/reconciliation.ex",
+            "target": "Delivest.Payments.confirm_online/1"
+          },
+          "max_total": 1,
+          "evidence": "Payments.confirm_online(body)"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "02f4d8a1fb2ece5dde210b0b28875ae9178812d5a26b8dff994bbf46927cce84",
+            "function": null,
+            "kind": "alias",
+            "module": "Delivest.Integrations.Yookassa.Reconciliation",
+            "path": "lib/delivest/integrations/yookassa/reconciliation.ex",
+            "target": "Delivest.Payments.Payment"
+          },
+          "max_total": 1,
+          "evidence": "alias Delivest.Payments.Payment"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "3a5a8d102ad0cc085ff5458a0663780efc159b9d708c3bcd4e81846ca3b596cc",
+            "function": null,
+            "kind": "alias",
+            "module": "Delivest.Integrations.Yookassa.Reconciliation",
+            "path": "lib/delivest/integrations/yookassa/reconciliation.ex",
+            "target": "Delivest.Payments"
+          },
+          "max_total": 1,
+          "evidence": "alias Delivest.Payments"
+        }
+      ]
+    },
+    {
+      "repo": "server",
+      "owner": "Orders",
+      "reason": "Read the committed order by aggregate ID to invalidate order views after repeated delivery.",
+      "review": "D09 static review against d3e653a0. lib/delivest/oms/orders/notifier.ex only. See docs/ddd/D09.md.",
+      "denial": "Reject a second occurrence beyond the bound, another caller, changed target, moved module or altered expression.",
+      "calls": [
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "11b0627757387fb1dcedc62386cdc1457b584f8983cb88d2d29fad07c0d579ed",
+            "function": "replayed",
+            "kind": "read",
+            "module": "Delivest.Oms.Orders.Notifier",
+            "path": "lib/delivest/oms/orders/notifier.ex",
+            "target": "Delivest.Repo.get/2"
+          },
+          "max_total": 1,
+          "evidence": "Repo.get(Order, order_id)"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "6b377b15a7ac841e31cde5a7b820d6fc27541dfa001b197cbc963b3ebeafc423",
+            "function": "replayed",
+            "kind": "event",
+            "module": "Delivest.Oms.Orders.Notifier",
+            "path": "lib/delivest/oms/orders/notifier.ex",
+            "target": "publish/2"
+          },
+          "max_total": 1,
+          "evidence": "publish({:ok, order}, [:order, :updated])"
+        }
+      ]
+    },
+    {
+      "repo": "server",
+      "owner": "Payments",
+      "reason": "Validate sale membership and capture, lock refunds, enforce available balance and insert or return one result per UUID.",
+      "review": "D09 static review against d3e653a0. lib/delivest/payments.ex only. See docs/ddd/D09.md.",
+      "denial": "Reject a second occurrence beyond the bound, another caller, changed target, moved module or altered expression.",
+      "calls": [
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "02eb0b9471403b4e16eedd806048fbe28966e4427a24a1b5e3c9a4f6a34044a7",
+            "function": "mark_fiscalized",
+            "kind": "imported_call",
+            "module": "Delivest.Payments",
+            "path": "lib/delivest/payments.ex",
+            "target": "and/2"
+          },
+          "max_total": 1,
+          "evidence": "p.id in ^ids and p.order_id == ^order_id"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "05666000c51e277d64589ad3142f8d605543a8911bc8c37fd36028af8ecd159f",
+            "function": "mark_fiscalized",
+            "kind": "imported_call",
+            "module": "Delivest.Payments",
+            "path": "lib/delivest/payments.ex",
+            "target": "in/2"
+          },
+          "max_total": 1,
+          "evidence": "&1.fiscalized_by in [nil, :none, :us]"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "0946fe6f667b9b8aec089772b6667392a2ffa2989a2a042294758b055e5a59f2",
+            "function": "mark_fiscalized",
+            "kind": "imported_call",
+            "module": "Delivest.Payments",
+            "path": "lib/delivest/payments.ex",
+            "target": "and/2"
+          },
+          "max_total": 1,
+          "evidence": "p.id in ^ids and p.order_id == ^order_id and p.branch_id == ^branch_id"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "0c7a28579f54c3ca486e458547eaf5dd408fa3d34a2d10925e4e4fb991c9f375",
+            "function": "mark_fiscalized",
+            "kind": "dynamic_call",
+            "module": "Delivest.Payments",
+            "path": "lib/delivest/payments.ex",
+            "target": "dynamic:&1.fiscalized_by/0"
+          },
+          "max_total": 1,
+          "evidence": "&1.fiscalized_by"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "16d7462fdd9a354e17f89bb271410df1ce57c5a9700708d15c524171e5353395",
+            "function": "mark_fiscalized",
+            "kind": "imported_call",
+            "module": "Delivest.Payments",
+            "path": "lib/delivest/payments.ex",
+            "target": "and/2"
+          },
+          "max_total": 1,
+          "evidence": "&1.status == :paid and &1.fiscalized_by in [nil, :none, :us]"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "19a85c862dac29a26cb5ba2231feb12700fac83693f54c3820f0247d7fd2712b",
+            "function": "mark_fiscalized",
+            "kind": "imported_call",
+            "module": "Delivest.Payments",
+            "path": "lib/delivest/payments.ex",
+            "target": "in/2"
+          },
+          "max_total": 2,
+          "evidence": "p in Payment"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "2ec9343c88c5022a8ae22618e081fd8b4951b21625c7cbca98ca371ec51f4229",
+            "function": "mark_fiscalized",
+            "kind": "imported_call",
+            "module": "Delivest.Payments",
+            "path": "lib/delivest/payments.ex",
+            "target": "in/2"
+          },
+          "max_total": 1,
+          "evidence": "p.id in ^ids"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "35e3e44917231ed22da475827fdb6e863d72026b07046991e4a2780c6f77257a",
+            "function": "mark_fiscalized",
+            "kind": "imported_call",
+            "module": "Delivest.Payments",
+            "path": "lib/delivest/payments.ex",
+            "target": "from/2"
+          },
+          "max_total": 1,
+          "evidence": "from(p in Payment,\n  where: p.id in ^ids and p.order_id == ^order_id and p.branch_id == ^branch_id,\n  order_by: [asc: p.id],\n  lock: \"FOR UPDATE\"\n)"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "4140bc25e5fd93913d505109d2797629d12da5124de9006f7ccbd969ec8fcc56",
+            "function": "mark_fiscalized",
+            "kind": "imported_call",
+            "module": "Delivest.Payments",
+            "path": "lib/delivest/payments.ex",
+            "target": "if/2"
+          },
+          "max_total": 1,
+          "evidence": "if unmarked == [] do\n  {0, nil}\nelse\n  Repo.update_all(from(p in Payment, where: p.id in ^unmarked), set: [fiscalized_by: :us])\nend"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "418c389dc29870b02cc201836713b84d91d29776777b2cc2aa019b4e145f4afb",
+            "function": "mark_fiscalized",
+            "kind": "dynamic_call",
+            "module": "Delivest.Payments",
+            "path": "lib/delivest/payments.ex",
+            "target": "dynamic:payment.fiscalized_by/0"
+          },
+          "max_total": 1,
+          "evidence": "payment.fiscalized_by"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "4d4632c6b19cd3b736e8ed03298f1290fa9a708ff6b0437255b111e49539697e",
+            "function": "mark_fiscalized",
+            "kind": "dynamic_call",
+            "module": "Delivest.Payments",
+            "path": "lib/delivest/payments.ex",
+            "target": "dynamic:payment.id/0"
+          },
+          "max_total": 1,
+          "evidence": "payment.id"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "4e210892f33a7aeb624d5e31593be308376666c1073c95257c3a5a203bd6fe0f",
+            "function": "mark_fiscalized",
+            "kind": "imported_call",
+            "module": "Delivest.Payments",
+            "path": "lib/delivest/payments.ex",
+            "target": "if/2"
+          },
+          "max_total": 1,
+          "evidence": "if length(ids) == length(Enum.uniq(ids)) and length(payments) == length(ids) and\n     Enum.all?(payments, &(&1.status == :paid and &1.fiscalized_by in [nil, :none, :us])) do\n  unmarked =\n    for payment <- payments, payment.fiscalized_by !="
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "5aa8464062d6be07cab9abb27595c67a4c2517e5abc77ddabcde2b5439c4a76a",
+            "function": "mark_fiscalized",
+            "kind": "imported_call",
+            "module": "Delivest.Payments",
+            "path": "lib/delivest/payments.ex",
+            "target": "and/2"
+          },
+          "max_total": 1,
+          "evidence": "length(ids) == length(Enum.uniq(ids)) and length(payments) == length(ids)"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "61ace1c5c8325f031c4be99cf9e6bcfa5753fe765b13c224c563711e0320f2a5",
+            "function": "mark_fiscalized",
+            "kind": "dynamic_call",
+            "module": "Delivest.Payments",
+            "path": "lib/delivest/payments.ex",
+            "target": "dynamic:p.id/0"
+          },
+          "max_total": 3,
+          "evidence": "p.id"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "6bf747886d47b30efde0ffe0569ea6fb0cc32cc68e78af1baf7de3277c324998",
+            "function": "mark_fiscalized",
+            "kind": "imported_call",
+            "module": "Delivest.Payments",
+            "path": "lib/delivest/payments.ex",
+            "target": "in/2"
+          },
+          "max_total": 1,
+          "evidence": "p.id in ^unmarked"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "72365d786cca15dab5bb6ef82ecab20fb87c533ba451c15c2841c29b953fccda",
+            "function": "mark_fiscalized",
+            "kind": "imported_call",
+            "module": "Delivest.Payments",
+            "path": "lib/delivest/payments.ex",
+            "target": "and/2"
+          },
+          "max_total": 1,
+          "evidence": "length(ids) == length(Enum.uniq(ids)) and length(payments) == length(ids) and\n  Enum.all?(payments, &(&1.status == :paid and &1.fiscalized_by in [nil, :none, :us]))"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "7c652e2cef806117ff4889158ce777082e297c08f947ef9c10975fc518128571",
+            "function": "mark_fiscalized",
+            "kind": "dynamic_call",
+            "module": "Delivest.Payments",
+            "path": "lib/delivest/payments.ex",
+            "target": "dynamic:p.order_id/0"
+          },
+          "max_total": 1,
+          "evidence": "p.order_id"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "867eb1f86282619ad1c42ea6d82984bf7f087b95f89e7501024509beef2bf176",
+            "function": "mark_fiscalized",
+            "kind": "imported_call",
+            "module": "Delivest.Payments",
+            "path": "lib/delivest/payments.ex",
+            "target": "from/2"
+          },
+          "max_total": 1,
+          "evidence": "from(p in Payment, where: p.id in ^unmarked)"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "8d0a3bc51044d289f51325a8d0b39c8967f8a349208d3bf277b5c5f9b1e5e4ad",
+            "function": "confirm_online",
+            "kind": "command",
+            "module": "Delivest.Payments",
+            "path": "lib/delivest/payments.ex",
+            "target": "Delivest.Payments.Online.apply_remote/1"
+          },
+          "max_total": 1,
+          "evidence": "Online.apply_remote(remote)"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "a3533bb8f9fd7268328aca859246b0a6aad3967de03ce0b23a09db924a156eca",
+            "function": "mark_fiscalized",
+            "kind": "dynamic_call",
+            "module": "Delivest.Payments",
+            "path": "lib/delivest/payments.ex",
+            "target": "dynamic:&1.status/0"
+          },
+          "max_total": 1,
+          "evidence": "&1.status"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "a891c9a9be078f05e389cc3d9fae183ba4e1d0178a84c95541964ccb1b33b540",
+            "function": "mark_fiscalized",
+            "kind": "write",
+            "module": "Delivest.Payments",
+            "path": "lib/delivest/payments.ex",
+            "target": "Delivest.Repo.update_all/2"
+          },
+          "max_total": 1,
+          "evidence": "Repo.update_all(from(p in Payment, where: p.id in ^unmarked), set: [fiscalized_by: :us])"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "ab974f88fbb2a7d44cf6caa5edb9b1811c1ca557111da965d5f572712e9a030f",
+            "function": "mark_fiscalized",
+            "kind": "dynamic_call",
+            "module": "Delivest.Payments",
+            "path": "lib/delivest/payments.ex",
+            "target": "dynamic:p.branch_id/0"
+          },
+          "max_total": 1,
+          "evidence": "p.branch_id"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "c096afc4f77e9b8eba19feecab946c6047acc4136efb85f0f97bd9bcce83e271",
+            "function": "mark_fiscalized",
+            "kind": "read",
+            "module": "Delivest.Payments",
+            "path": "lib/delivest/payments.ex",
+            "target": "Delivest.Repo.all/1"
+          },
+          "max_total": 1,
+          "evidence": "Repo.all(\n  from(p in Payment,\n    where: p.id in ^ids and p.order_id == ^order_id and p.branch_id == ^branch_id,\n    order_by: [asc: p.id],\n    lock: \"FOR UPDATE\"\n  )\n)"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "d9513d57e5727f064226f4974381517f2e5fef56f9ef96dabb85587e1e72a4c1",
+            "function": "mark_fiscalized",
+            "kind": "command",
+            "module": "Delivest.Payments",
+            "path": "lib/delivest/payments.ex",
+            "target": "Delivest.Repo.rollback/1"
+          },
+          "max_total": 1,
+          "evidence": "Repo.rollback(:payment_receipt_mismatch)"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "e8205222aa069c9a8293e79570a0d29a27f40984a4327763f9ef837dc279b313",
+            "function": "cancel_online",
+            "kind": "command",
+            "module": "Delivest.Payments",
+            "path": "lib/delivest/payments.ex",
+            "target": "Delivest.Payments.Online.release/1"
+          },
+          "max_total": 1,
+          "evidence": "Online.release(payment)"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "d0c4a11b3c4f0cad16d1a12a52468f180e185cefb5738cfe71fece1b91c3ff2b",
+            "function": "capture_online",
+            "kind": "command",
+            "module": "Delivest.Payments",
+            "path": "lib/delivest/payments.ex",
+            "target": "Delivest.Payments.Online.capture/2"
+          },
+          "max_total": 1,
+          "evidence": "Online.capture(order, payment)"
+        },
+        {
+          "signature": {
+            "arity": 4,
+            "fingerprint": "16073e56c1f7a78f5358cba5a324a4f9e686720607b5c6d861d9c999b45b7c55",
+            "function": "record_online_capture",
+            "kind": "imported_call",
+            "module": "Delivest.Payments",
+            "path": "lib/delivest/payments.ex",
+            "target": "if/2"
+          },
+          "max_total": 1,
+          "evidence": "if payment.amount == amount do\n  {:ok, payment}\nelse\n  {:error, :amount_mismatch}\nend"
+        },
+        {
+          "signature": {
+            "arity": 4,
+            "fingerprint": "4b6c9460f6e0ca852593e6b4b97759d53e1351e0baa884962cf252044113bd5e",
+            "function": "record_online_capture",
+            "kind": "dynamic_call",
+            "module": "Delivest.Payments",
+            "path": "lib/delivest/payments.ex",
+            "target": "dynamic:order.crm/0"
+          },
+          "max_total": 1,
+          "evidence": "order.crm"
+        },
+        {
+          "signature": {
+            "arity": 4,
+            "fingerprint": "6cfa292b98c517552d3b547bd42bfb3ab9d0318be0d8b87f53a9e31601b50e31",
+            "function": "record_online_capture",
+            "kind": "imported_call",
+            "module": "Delivest.Payments",
+            "path": "lib/delivest/payments.ex",
+            "target": "advance/6"
+          },
+          "max_total": 1,
+          "evidence": "advance(repo, order, payment, :paid, :system, %{\n  paid_at: DateTime.utc_now(:second),\n  fiscalized_by:\n    if(order.crm) do\n      :crm\n    end\n})"
+        },
+        {
+          "signature": {
+            "arity": 4,
+            "fingerprint": "7f78264468e1eb42bdaff33d3c79b78e56b2e871dc3a72d731e710dfc39a0e43",
+            "function": "record_online_capture",
+            "kind": "dynamic_call",
+            "module": "Delivest.Payments",
+            "path": "lib/delivest/payments.ex",
+            "target": "dynamic:payment.amount/0"
+          },
+          "max_total": 2,
+          "evidence": "payment.amount"
+        },
+        {
+          "signature": {
+            "arity": 4,
+            "fingerprint": "849a2149eee24742f16dedddcd83ebd4bbdd03116d2d1dfb167af10a3d8f86bc",
+            "function": "refund",
+            "kind": "imported_call",
+            "module": "Delivest.Payments",
+            "path": "lib/delivest/payments.ex",
+            "target": "refund_locked/5"
+          },
+          "max_total": 1,
+          "evidence": "refund_locked(payment, amount, attrs, by, nil)"
+        },
+        {
+          "signature": {
+            "arity": 4,
+            "fingerprint": "c82a168054eb6ea13d94bdfdef80afce38ed295d450f1e03f5ba0f9be25bd972",
+            "function": "refund",
+            "kind": "command",
+            "module": "Delivest.Payments",
+            "path": "lib/delivest/payments.ex",
+            "target": "Delivest.Repo.transaction/1"
+          },
+          "max_total": 1,
+          "evidence": "Repo.transaction(fn ->\n  payment = Repo.one!(from(p in Payment, where: p.id == ^payment.id, lock: \"FOR UPDATE\"))\n\n  case refund_locked(payment, amount, attrs, by, nil) do\n    {:ok, refund} -> refund\n    {:error, reason} -> Repo.rollback(rea"
+        },
+        {
+          "signature": {
+            "arity": 4,
+            "fingerprint": "c93ca824f2f9ab9eb6e0f170dff248015a9a63f24a0f7e8b8bf368bd51b19442",
+            "function": "record_online_capture",
+            "kind": "imported_call",
+            "module": "Delivest.Payments",
+            "path": "lib/delivest/payments.ex",
+            "target": "if/2"
+          },
+          "max_total": 1,
+          "evidence": "if(order.crm) do\n  :crm\nend"
+        },
+        {
+          "signature": {
+            "arity": 4,
+            "fingerprint": "cf392faaafe2979afaca69d290838d4ef13d0116a0426280dde5f23ade3ca35c",
+            "function": "record_online_capture",
+            "kind": "imported_call",
+            "module": "Delivest.Payments",
+            "path": "lib/delivest/payments.ex",
+            "target": "if/2"
+          },
+          "max_total": 1,
+          "evidence": "if payment.amount == amount do\n  advance(repo, order, payment, :paid, :system, %{\n    paid_at: DateTime.utc_now(:second),\n    fiscalized_by:\n      if(order.crm) do\n        :crm\n      end\n  })\nelse\n  {:error, :amount_mismatch}\nend"
+        },
+        {
+          "signature": {
+            "arity": 5,
+            "fingerprint": "002697d44a36985a66ae6bab0b7ef464d68e4fca65cd8f5edd015db3a7629089",
+            "function": "refund_once_locked",
+            "kind": "imported_call",
+            "module": "Delivest.Payments",
+            "path": "lib/delivest/payments.ex",
+            "target": "if/2"
+          },
+          "max_total": 1,
+          "evidence": "if refund.reason == (Map.get(attrs, :reason) || Map.get(attrs, \"reason\")) do\n  refund\nelse\n  Repo.rollback(:refund_key_conflict)\nend"
+        },
+        {
+          "signature": {
+            "arity": 5,
+            "fingerprint": "028473cdab2468eccd899809ba8704a5d4ff972fecdb6d79abb5c56981e674b8",
+            "function": "refund_locked",
+            "kind": "imported_call",
+            "module": "Delivest.Payments",
+            "path": "lib/delivest/payments.ex",
+            "target": "check_amount/2"
+          },
+          "max_total": 1,
+          "evidence": "check_amount(amount, left)"
+        },
+        {
+          "signature": {
+            "arity": 5,
+            "fingerprint": "19a85c862dac29a26cb5ba2231feb12700fac83693f54c3820f0247d7fd2712b",
+            "function": "refund_once",
+            "kind": "imported_call",
+            "module": "Delivest.Payments",
+            "path": "lib/delivest/payments.ex",
+            "target": "in/2"
+          },
+          "max_total": 1,
+          "evidence": "p in Payment"
+        },
+        {
+          "signature": {
+            "arity": 5,
+            "fingerprint": "1b339f258acef1e7acf25f913251dbcd5b4298c72ac1818f004a355f9a281d1e",
+            "function": "refund_once_locked",
+            "kind": "command",
+            "module": "Delivest.Payments",
+            "path": "lib/delivest/payments.ex",
+            "target": "Delivest.Repo.rollback/1"
+          },
+          "max_total": 1,
+          "evidence": "Repo.rollback(reason)"
+        },
+        {
+          "signature": {
+            "arity": 5,
+            "fingerprint": "1fac13363a8ea27282fb3ec43fa3622a06dc15a67924879498bda853cca5fb34",
+            "function": "refund_locked",
+            "kind": "imported_call",
+            "module": "Delivest.Payments",
+            "path": "lib/delivest/payments.ex",
+            "target": "enqueue_remote/2"
+          },
+          "max_total": 1,
+          "evidence": "enqueue_remote(payment, refund)"
+        },
+        {
+          "signature": {
+            "arity": 5,
+            "fingerprint": "2d7ca94635e6f18fd32c42a423a66a92619dd89a11a198a73bf5f88832eb30a3",
+            "function": "refund_once_locked",
+            "kind": "effect",
+            "module": "Delivest.Payments",
+            "path": "lib/delivest/payments.ex",
+            "target": "Map.get/2"
+          },
+          "max_total": 1,
+          "evidence": "Map.get(attrs, :reason)"
+        },
+        {
+          "signature": {
+            "arity": 5,
+            "fingerprint": "3b3c03b476c6d015bef24c2965de26123d521f7805029d586854916523a8d3c3",
+            "function": "refund_once_locked",
+            "kind": "imported_call",
+            "module": "Delivest.Payments",
+            "path": "lib/delivest/payments.ex",
+            "target": "when/2"
+          },
+          "max_total": 1,
+          "evidence": "%Refund{payment_id: payment_id, amount: existing_amount} = refund\nwhen payment_id == payment.id and existing_amount == amount"
+        },
+        {
+          "signature": {
+            "arity": 5,
+            "fingerprint": "3d5797f2acc9c64b21457b75cb0e35572a0aa4742d173310c83f2bbb0c44831f",
+            "function": "refund_once_locked",
+            "kind": "effect",
+            "module": "Delivest.Payments",
+            "path": "lib/delivest/payments.ex",
+            "target": "Map.get/2"
+          },
+          "max_total": 1,
+          "evidence": "Map.get(attrs, \"reason\")"
+        },
+        {
+          "signature": {
+            "arity": 5,
+            "fingerprint": "4629a42c891b743ab1bc2195fa4faa3e3413599b883e319d6e1950b20529bff7",
+            "function": "refund_locked",
+            "kind": "imported_call",
+            "module": "Delivest.Payments",
+            "path": "lib/delivest/payments.ex",
+            "target": "event/5"
+          },
+          "max_total": 1,
+          "evidence": "event(Repo, order, payment, \"refund\", by)"
+        },
+        {
+          "signature": {
+            "arity": 5,
+            "fingerprint": "48cb385d16afd3be6805a646fe916006936ea6d7d2147583a2729b6a1555a06c",
+            "function": "refund_once",
+            "kind": "read",
+            "module": "Delivest.Payments",
+            "path": "lib/delivest/payments.ex",
+            "target": "Delivest.Repo.get/2"
+          },
+          "max_total": 1,
+          "evidence": "Repo.get(Refund, id)"
+        },
+        {
+          "signature": {
+            "arity": 5,
+            "fingerprint": "48cb385d16afd3be6805a646fe916006936ea6d7d2147583a2729b6a1555a06c",
+            "function": "refund_once_locked",
+            "kind": "read",
+            "module": "Delivest.Payments",
+            "path": "lib/delivest/payments.ex",
+            "target": "Delivest.Repo.get/2"
+          },
+          "max_total": 1,
+          "evidence": "Repo.get(Refund, id)"
+        },
+        {
+          "signature": {
+            "arity": 5,
+            "fingerprint": "4d4632c6b19cd3b736e8ed03298f1290fa9a708ff6b0437255b111e49539697e",
+            "function": "refund_locked",
+            "kind": "dynamic_call",
+            "module": "Delivest.Payments",
+            "path": "lib/delivest/payments.ex",
+            "target": "dynamic:payment.id/0"
+          },
+          "max_total": 1,
+          "evidence": "payment.id"
+        },
+        {
+          "signature": {
+            "arity": 5,
+            "fingerprint": "4d4632c6b19cd3b736e8ed03298f1290fa9a708ff6b0437255b111e49539697e",
+            "function": "refund_once",
+            "kind": "dynamic_call",
+            "module": "Delivest.Payments",
+            "path": "lib/delivest/payments.ex",
+            "target": "dynamic:payment.id/0"
+          },
+          "max_total": 1,
+          "evidence": "payment.id"
+        },
+        {
+          "signature": {
+            "arity": 5,
+            "fingerprint": "4d4632c6b19cd3b736e8ed03298f1290fa9a708ff6b0437255b111e49539697e",
+            "function": "refund_once_locked",
+            "kind": "dynamic_call",
+            "module": "Delivest.Payments",
+            "path": "lib/delivest/payments.ex",
+            "target": "dynamic:payment.id/0"
+          },
+          "max_total": 1,
+          "evidence": "payment.id"
+        },
+        {
+          "signature": {
+            "arity": 5,
+            "fingerprint": "599c18089b3b8bb6696b022208b5b7fff70363d68a9c9f0cd485236e42d22537",
+            "function": "refund_once_locked",
+            "kind": "imported_call",
+            "module": "Delivest.Payments",
+            "path": "lib/delivest/payments.ex",
+            "target": "refund_locked/5"
+          },
+          "max_total": 1,
+          "evidence": "refund_locked(payment, amount, attrs, by, id)"
+        },
+        {
+          "signature": {
+            "arity": 5,
+            "fingerprint": "5a4fa5790ad8f8f8a15f561c505b53737cc159de767cb9d9ae61776e12b65203",
+            "function": "refund_once",
+            "kind": "imported_call",
+            "module": "Delivest.Payments",
+            "path": "lib/delivest/payments.ex",
+            "target": "if/2"
+          },
+          "max_total": 1,
+          "evidence": "if Repo.get(Refund, id) do\n  {:error, :refund_key_conflict}\nelse\n  error\nend"
+        },
+        {
+          "signature": {
+            "arity": 5,
+            "fingerprint": "61ace1c5c8325f031c4be99cf9e6bcfa5753fe765b13c224c563711e0320f2a5",
+            "function": "refund_once",
+            "kind": "dynamic_call",
+            "module": "Delivest.Payments",
+            "path": "lib/delivest/payments.ex",
+            "target": "dynamic:p.id/0"
+          },
+          "max_total": 1,
+          "evidence": "p.id"
+        },
+        {
+          "signature": {
+            "arity": 5,
+            "fingerprint": "6e064f4b65463e70093964718bc270d4998ad967cb0497aeb002c2a274522476",
+            "function": "refund_locked",
+            "kind": "imported_call",
+            "module": "Delivest.Payments",
+            "path": "lib/delivest/payments.ex",
+            "target": "taken/1"
+          },
+          "max_total": 1,
+          "evidence": "taken(payment.id)"
+        },
+        {
+          "signature": {
+            "arity": 5,
+            "fingerprint": "719d070661182f85b5faee57285832061b8e77e26e537b5948bb45385818f023",
+            "function": "refund_locked",
+            "kind": "dynamic_call",
+            "module": "Delivest.Payments",
+            "path": "lib/delivest/payments.ex",
+            "target": "dynamic:payment.method/0"
+          },
+          "max_total": 1,
+          "evidence": "payment.method"
+        },
+        {
+          "signature": {
+            "arity": 5,
+            "fingerprint": "7f78264468e1eb42bdaff33d3c79b78e56b2e871dc3a72d731e710dfc39a0e43",
+            "function": "refund_locked",
+            "kind": "dynamic_call",
+            "module": "Delivest.Payments",
+            "path": "lib/delivest/payments.ex",
+            "target": "dynamic:payment.amount/0"
+          },
+          "max_total": 1,
+          "evidence": "payment.amount"
+        },
+        {
+          "signature": {
+            "arity": 5,
+            "fingerprint": "8095886e4d29419a89b4357fa0dbb66533d0d3560cdc01fa0744239001134d96",
+            "function": "refund_once_locked",
+            "kind": "command",
+            "module": "Delivest.Payments",
+            "path": "lib/delivest/payments.ex",
+            "target": "Delivest.Repo.rollback/1"
+          },
+          "max_total": 2,
+          "evidence": "Repo.rollback(:refund_key_conflict)"
+        },
+        {
+          "signature": {
+            "arity": 5,
+            "fingerprint": "835b39b05cf49bfe7142c31577bb4ce613c87dc8c7f998ed58b196fa61e90d6c",
+            "function": "refund_once",
+            "kind": "read",
+            "module": "Delivest.Payments",
+            "path": "lib/delivest/payments.ex",
+            "target": "Delivest.Repo.one!/1"
+          },
+          "max_total": 1,
+          "evidence": "Repo.one!(from(p in Payment, where: p.id == ^payment.id, lock: \"FOR UPDATE\"))"
+        },
+        {
+          "signature": {
+            "arity": 5,
+            "fingerprint": "a83c614410e3a80705e0b6042a3c10e10becdc14ad784024c414d90386b41c4d",
+            "function": "refund_once_locked",
+            "kind": "imported_call",
+            "module": "Delivest.Payments",
+            "path": "lib/delivest/payments.ex",
+            "target": "and/2"
+          },
+          "max_total": 1,
+          "evidence": "payment_id == payment.id and existing_amount == amount"
+        },
+        {
+          "signature": {
+            "arity": 5,
+            "fingerprint": "c2a073285c0054980b21a850df4bb95bfc1fe9869b5851395cc9b7396a17991d",
+            "function": "refund_once",
+            "kind": "command",
+            "module": "Delivest.Payments",
+            "path": "lib/delivest/payments.ex",
+            "target": "Delivest.Repo.transaction/1"
+          },
+          "max_total": 1,
+          "evidence": "Repo.transaction(fn ->\n  locked = Repo.one!(from(p in Payment, where: p.id == ^payment.id, lock: \"FOR UPDATE\"))\n  refund_once_locked(locked, amount, attrs, by, id)\nend)"
+        },
+        {
+          "signature": {
+            "arity": 5,
+            "fingerprint": "c75204d7f2747d417899cd3e958b22710bd2a41f360e1f3e9bfa97450d128425",
+            "function": "refund_locked",
+            "kind": "read",
+            "module": "Delivest.Payments",
+            "path": "lib/delivest/payments.ex",
+            "target": "Delivest.Repo.get!/2"
+          },
+          "max_total": 1,
+          "evidence": "Repo.get!(Order, payment.order_id)"
+        },
+        {
+          "signature": {
+            "arity": 5,
+            "fingerprint": "d654bf03119a2089060832bf1c0829d7fb08c96e4f3d8a33b91cdba5442a4673",
+            "function": "refund_locked",
+            "kind": "imported_call",
+            "module": "Delivest.Payments",
+            "path": "lib/delivest/payments.ex",
+            "target": "in/2"
+          },
+          "max_total": 1,
+          "evidence": "payment.method in [:cash, :card]"
+        },
+        {
+          "signature": {
+            "arity": 5,
+            "fingerprint": "d8ddd3e7466ed7254280ac49eb9220284131b4621246a8e731317717463639c6",
+            "function": "refund_once",
+            "kind": "imported_call",
+            "module": "Delivest.Payments",
+            "path": "lib/delivest/payments.ex",
+            "target": "refund_once_locked/5"
+          },
+          "max_total": 1,
+          "evidence": "refund_once_locked(locked, amount, attrs, by, id)"
+        },
+        {
+          "signature": {
+            "arity": 5,
+            "fingerprint": "d9d9680e8feb4fba47aa58f6ed439c288bb992568dfee6ae08a2f6937e301a8a",
+            "function": "refund_locked",
+            "kind": "imported_call",
+            "module": "Delivest.Payments",
+            "path": "lib/delivest/payments.ex",
+            "target": "insert_refund/6"
+          },
+          "max_total": 1,
+          "evidence": "insert_refund(payment, amount, attrs, by, instant?, id)"
+        },
+        {
+          "signature": {
+            "arity": 5,
+            "fingerprint": "deb7119a963a4c0df7040d973379e86d8149c63832331f8bbd3f84e8eb02b08c",
+            "function": "refund_once_locked",
+            "kind": "dynamic_call",
+            "module": "Delivest.Payments",
+            "path": "lib/delivest/payments.ex",
+            "target": "dynamic:refund.reason/0"
+          },
+          "max_total": 1,
+          "evidence": "refund.reason"
+        },
+        {
+          "signature": {
+            "arity": 5,
+            "fingerprint": "e332d74977d58166404c580e79cc4d698280a6c4f1e293dd90edd3ac47a8c870",
+            "function": "refund_once",
+            "kind": "imported_call",
+            "module": "Delivest.Payments",
+            "path": "lib/delivest/payments.ex",
+            "target": "from/2"
+          },
+          "max_total": 1,
+          "evidence": "from(p in Payment, where: p.id == ^payment.id, lock: \"FOR UPDATE\")"
+        },
+        {
+          "signature": {
+            "arity": 5,
+            "fingerprint": "e3f445a136d7d059a9d6b67a28213ec3051b73b53f10ace29c5188fe2f40f78d",
+            "function": "refund_locked",
+            "kind": "dynamic_call",
+            "module": "Delivest.Payments",
+            "path": "lib/delivest/payments.ex",
+            "target": "dynamic:payment.order_id/0"
+          },
+          "max_total": 1,
+          "evidence": "payment.order_id"
+        },
+        {
+          "signature": {
+            "arity": 5,
+            "fingerprint": "fa9a6d840c88de8df53b2de691c0ee4742ca2a6504deb25ac468d63bbe994711",
+            "function": "refund_once_locked",
+            "kind": "imported_call",
+            "module": "Delivest.Payments",
+            "path": "lib/delivest/payments.ex",
+            "target": "||/2"
+          },
+          "max_total": 1,
+          "evidence": "Map.get(attrs, :reason) || Map.get(attrs, \"reason\")"
+        },
+        {
+          "signature": {
+            "arity": 6,
+            "fingerprint": "0e2c9721254f0960e9c141a1b154bc22b37087e1312c2ec14bf9ee092f70a058",
+            "function": "insert_refund",
+            "kind": "imported_call",
+            "module": "Delivest.Payments",
+            "path": "lib/delivest/payments.ex",
+            "target": "maybe_refund_id/2"
+          },
+          "max_total": 1,
+          "evidence": "maybe_refund_id(\n  %Refund{},\n  id\n)"
+        },
+        {
+          "signature": {
+            "arity": 6,
+            "fingerprint": "1010058a3ad4bb484ddb96d12078dd49406089f1bd86be9898c921805bc47ad4",
+            "function": "insert_refund",
+            "kind": "dynamic_call",
+            "module": "Delivest.Payments",
+            "path": "lib/delivest/payments.ex",
+            "target": "dynamic:payment.provider/0"
+          },
+          "max_total": 1,
+          "evidence": "payment.provider"
+        },
+        {
+          "signature": {
+            "arity": 6,
+            "fingerprint": "208b9957be855abbd7c3715bb14a529742ad8bf1d1bbd19f0b97ab6144be57d0",
+            "function": "insert_refund",
+            "kind": "imported_call",
+            "module": "Delivest.Payments",
+            "path": "lib/delivest/payments.ex",
+            "target": "if/2"
+          },
+          "max_total": 1,
+          "evidence": "if(instant?) do\n  DateTime.utc_now(:second)\nend"
+        },
+        {
+          "signature": {
+            "arity": 6,
+            "fingerprint": "2d7ca94635e6f18fd32c42a423a66a92619dd89a11a198a73bf5f88832eb30a3",
+            "function": "insert_refund",
+            "kind": "effect",
+            "module": "Delivest.Payments",
+            "path": "lib/delivest/payments.ex",
+            "target": "Map.get/2"
+          },
+          "max_total": 1,
+          "evidence": "Map.get(attrs, :reason)"
+        },
+        {
+          "signature": {
+            "arity": 6,
+            "fingerprint": "2ec3f7bf40f58b0ed42b36b14b88294e2d9e6d23d07431174d7874d342f267ad",
+            "function": "insert_refund",
+            "kind": "imported_call",
+            "module": "Delivest.Payments",
+            "path": "lib/delivest/payments.ex",
+            "target": "staff_id/1"
+          },
+          "max_total": 1,
+          "evidence": "staff_id(by)"
+        },
+        {
+          "signature": {
+            "arity": 6,
+            "fingerprint": "3bd4df7231d13f8aadb9bb61a72ce9ead740405f0d893ec7b453f554808f7874",
+            "function": "insert_refund",
+            "kind": "imported_call",
+            "module": "Delivest.Payments",
+            "path": "lib/delivest/payments.ex",
+            "target": "if/2"
+          },
+          "max_total": 1,
+          "evidence": "if(instant?) do\n  :succeeded\nelse\n  :pending\nend"
+        },
+        {
+          "signature": {
+            "arity": 6,
+            "fingerprint": "3d5797f2acc9c64b21457b75cb0e35572a0aa4742d173310c83f2bbb0c44831f",
+            "function": "insert_refund",
+            "kind": "effect",
+            "module": "Delivest.Payments",
+            "path": "lib/delivest/payments.ex",
+            "target": "Map.get/2"
+          },
+          "max_total": 1,
+          "evidence": "Map.get(attrs, \"reason\")"
+        },
+        {
+          "signature": {
+            "arity": 6,
+            "fingerprint": "47e16b334c382bedef3ebace673bb717c75fa6d1e92882a4ea2d639bdef0d1b6",
+            "function": "insert_refund",
+            "kind": "imported_call",
+            "module": "Delivest.Payments",
+            "path": "lib/delivest/payments.ex",
+            "target": "if/2"
+          },
+          "max_total": 1,
+          "evidence": "if(payment.method == :online and payment.provider == \"yookassa\") do\n  \"yookassa\"\nend"
+        },
+        {
+          "signature": {
+            "arity": 6,
+            "fingerprint": "4d4632c6b19cd3b736e8ed03298f1290fa9a708ff6b0437255b111e49539697e",
+            "function": "insert_refund",
+            "kind": "dynamic_call",
+            "module": "Delivest.Payments",
+            "path": "lib/delivest/payments.ex",
+            "target": "dynamic:payment.id/0"
+          },
+          "max_total": 1,
+          "evidence": "payment.id"
+        },
+        {
+          "signature": {
+            "arity": 6,
+            "fingerprint": "52a1e11bb372a4591f27c3aef487d72dbbd6033382827dac9811e93c157748c3",
+            "function": "insert_refund",
+            "kind": "write",
+            "module": "Delivest.Payments",
+            "path": "lib/delivest/payments.ex",
+            "target": "Delivest.Repo.insert/1"
+          },
+          "max_total": 1,
+          "evidence": "Repo.insert(\n  %Refund{}\n  |> maybe_refund_id(id)\n  |> Refund.changeset(\n    Map.merge(%{reason: Map.get(attrs, :reason) || Map.get(attrs, \"reason\")}, %{\n      payment_id: payment.id,\n      order_id: payment.order_id,\n      amount: amount,\n"
+        },
+        {
+          "signature": {
+            "arity": 6,
+            "fingerprint": "719d070661182f85b5faee57285832061b8e77e26e537b5948bb45385818f023",
+            "function": "insert_refund",
+            "kind": "dynamic_call",
+            "module": "Delivest.Payments",
+            "path": "lib/delivest/payments.ex",
+            "target": "dynamic:payment.method/0"
+          },
+          "max_total": 1,
+          "evidence": "payment.method"
+        },
+        {
+          "signature": {
+            "arity": 6,
+            "fingerprint": "78fcea2a77ffe7ef3dc2bc4e13133cf1961909d1c693c0fd75c56b3d6c0ebd75",
+            "function": "insert_refund",
+            "kind": "imported_call",
+            "module": "Delivest.Payments",
+            "path": "lib/delivest/payments.ex",
+            "target": "and/2"
+          },
+          "max_total": 1,
+          "evidence": "payment.method == :online and payment.provider == \"yookassa\""
+        },
+        {
+          "signature": {
+            "arity": 6,
+            "fingerprint": "7973bef9c88dca3e66d853809201fb6045bba858cbc8854305c2330958ad49a5",
+            "function": "insert_refund",
+            "kind": "command",
+            "module": "Delivest.Payments",
+            "path": "lib/delivest/payments.ex",
+            "target": "Delivest.Payments.Refund.changeset/2"
+          },
+          "max_total": 1,
+          "evidence": "Refund.changeset(\n  %Refund{}\n  |> maybe_refund_id(id),\n  Map.merge(%{reason: Map.get(attrs, :reason) || Map.get(attrs, \"reason\")}, %{\n    payment_id: payment.id,\n    order_id: payment.order_id,\n    amount: amount,\n    status:\n      if(inst"
+        },
+        {
+          "signature": {
+            "arity": 6,
+            "fingerprint": "e3f445a136d7d059a9d6b67a28213ec3051b73b53f10ace29c5188fe2f40f78d",
+            "function": "insert_refund",
+            "kind": "dynamic_call",
+            "module": "Delivest.Payments",
+            "path": "lib/delivest/payments.ex",
+            "target": "dynamic:payment.order_id/0"
+          },
+          "max_total": 1,
+          "evidence": "payment.order_id"
+        },
+        {
+          "signature": {
+            "arity": 6,
+            "fingerprint": "fa9a6d840c88de8df53b2de691c0ee4742ca2a6504deb25ac468d63bbe994711",
+            "function": "insert_refund",
+            "kind": "imported_call",
+            "module": "Delivest.Payments",
+            "path": "lib/delivest/payments.ex",
+            "target": "||/2"
+          },
+          "max_total": 1,
+          "evidence": "Map.get(attrs, :reason) || Map.get(attrs, \"reason\")"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "85d6a0a76d074012249d4f9c553207640c98c6d1eeb81b15af7ab9707f03eaa6",
+            "function": null,
+            "kind": "imported_call",
+            "module": "Delivest.Payments",
+            "path": "lib/delivest/payments.ex",
+            "target": "doc/1"
+          },
+          "max_total": 1,
+          "evidence": "doc(\"Creates one refund per caller-supplied UUID, returning the same refund on retry.\")"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "87641a3b63f7b3173281e058edb6218be6e5854577deadaa1859a26989596cb8",
+            "function": null,
+            "kind": "imported_call",
+            "module": "Delivest.Payments",
+            "path": "lib/delivest/payments.ex",
+            "target": "doc/1"
+          },
+          "max_total": 1,
+          "evidence": "doc(\"Records a confirmed online capture under the coordinator's order and payment locks.\")"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "9ecfdfca4c2e7459fa1646390be8e683a58e59e01c1d7459dac5888a450d3fc7",
+            "function": null,
+            "kind": "imported_call",
+            "module": "Delivest.Payments",
+            "path": "lib/delivest/payments.ex",
+            "target": "@/1"
+          },
+          "max_total": 1,
+          "evidence": "@doc \"Creates one refund per caller-supplied UUID, returning the same refund on retry.\""
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "aa24882d93e0e7ae408c1d3481474e1447d01b8960952d20d4a7ce3d42e0a13d",
+            "function": null,
+            "kind": "imported_call",
+            "module": "Delivest.Payments",
+            "path": "lib/delivest/payments.ex",
+            "target": "doc/1"
+          },
+          "max_total": 1,
+          "evidence": "doc(\"Marks the receipt's paid payments fiscalized within the caller's transaction.\")"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "be03119756333d5a816972f7e63c0908cdf06a078b5eae4590d7fc455d76b626",
+            "function": null,
+            "kind": "imported_call",
+            "module": "Delivest.Payments",
+            "path": "lib/delivest/payments.ex",
+            "target": "@/1"
+          },
+          "max_total": 1,
+          "evidence": "@doc \"Records a confirmed online capture under the coordinator's order and payment locks.\""
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "e41add61957688bcc29c28e343f9da262dfbe1c1553405ade40682ed5775c898",
+            "function": null,
+            "kind": "imported_call",
+            "module": "Delivest.Payments",
+            "path": "lib/delivest/payments.ex",
+            "target": "@/1"
+          },
+          "max_total": 1,
+          "evidence": "@doc \"Marks the receipt's paid payments fiscalized within the caller's transaction.\""
+        }
+      ]
+    },
+    {
+      "repo": "server",
+      "owner": "Checkout.PaymentConfirmation",
+      "reason": "Verify provider account and coordinate the three successful capture paths through Payments.",
+      "review": "D09 static review against d3e653a0. lib/delivest/payments/online.ex only. See docs/ddd/D09.md.",
+      "denial": "Reject a second occurrence beyond the bound, another caller, changed target, moved module or altered expression.",
+      "calls": [
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "932bf70aa67b78f5c1e0146b7c8a8770f8aea390b4f5bb7fc0d213d20e85d0dd",
+            "function": "check_payment_recipient",
+            "kind": "command",
+            "module": "Delivest.Checkout.PaymentConfirmation",
+            "path": "lib/delivest/payments/online.ex",
+            "target": "Delivest.Integrations.Yookassa.get_settings/0"
+          },
+          "max_total": 1,
+          "evidence": "Delivest.Integrations.Yookassa.get_settings()"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "a998aaba979248d3f3a75d093595b561f22f9ae65e22aed5431072d836c91b1d",
+            "function": "check_payment_recipient",
+            "kind": "command",
+            "module": "Delivest.Checkout.PaymentConfirmation",
+            "path": "lib/delivest/payments/online.ex",
+            "target": "Delivest.Payments.Online.Response.check_recipient/2"
+          },
+          "max_total": 1,
+          "evidence": "Response.check_recipient(remote, shop_id)"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "bcbca50655e5e1e69e0b841c8c4242c53a64be005ca77fb503f46acde0c4e15e",
+            "function": "check_payment_recipient",
+            "kind": "dynamic_call",
+            "module": "Delivest.Checkout.PaymentConfirmation",
+            "path": "lib/delivest/payments/online.ex",
+            "target": "dynamic:Delivest.Integrations.Yookassa.get_settings().shop_id/0"
+          },
+          "max_total": 1,
+          "evidence": "Delivest.Integrations.Yookassa.get_settings().shop_id"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "d2a1da3ec6ddb05fa7124d7c830f1109d64556948254643a4b0b6ae89b565333",
+            "function": "check_payment_recipient",
+            "kind": "command",
+            "module": "Delivest.Checkout.PaymentConfirmation",
+            "path": "lib/delivest/payments/online.ex",
+            "target": "Delivest.Payments.Online.Response.check_recipient/2"
+          },
+          "max_total": 1,
+          "evidence": "Response.check_recipient(remote, Delivest.Integrations.Yookassa.get_settings().shop_id)"
+        },
+        {
+          "signature": {
+            "arity": 5,
+            "fingerprint": "0f911f05b5399becc91199e850eae360ab58caaa661d12abb7b3b1080b7736ed",
+            "function": "move",
+            "kind": "command",
+            "module": "Delivest.Checkout.PaymentConfirmation",
+            "path": "lib/delivest/payments/online.ex",
+            "target": "Delivest.Payments.record_online_capture/4"
+          },
+          "max_total": 3,
+          "evidence": "Payments.record_online_capture(Repo, order, payment, amount)"
+        }
+      ]
+    },
+    {
+      "repo": "server",
+      "owner": "Payments",
+      "reason": "Keep claim contents, remote request, lease handling and legacy capture and release within Payments.",
+      "review": "D09 static review against d3e653a0. lib/delivest/payments/order_subscriber.ex only. See docs/ddd/D09.md.",
+      "denial": "Reject a second occurrence beyond the bound, another caller, changed target, moved module or altered expression.",
+      "calls": [
+        {
+          "signature": {
+            "arity": 0,
+            "fingerprint": "51673483474b7b0888a9253ab355ae5d930b26b020cfe46f9dc24467269eaade",
+            "function": "timeout",
+            "kind": "command",
+            "module": "Delivest.Payments.OrderSubscriber",
+            "path": "lib/delivest/payments/order_subscriber.ex",
+            "target": "Delivest.Payments.CaptureAttempt.worker_timeout/0"
+          },
+          "max_total": 1,
+          "evidence": "CaptureAttempt.worker_timeout()"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "53b5ad430438735e64abed2c2663d8c6c49ac6d362815c7f1820392ab1a6d50b",
+            "function": "abort",
+            "kind": "command",
+            "module": "Delivest.Payments.OrderSubscriber",
+            "path": "lib/delivest/payments/order_subscriber.ex",
+            "target": "Delivest.Payments.CaptureAttempt.release_claim/1"
+          },
+          "max_total": 1,
+          "evidence": "CaptureAttempt.release_claim(attempt)"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "b315afd72bc4da44633d9a3668615590c6a8b6d558234d3fd5538de48f08a5e2",
+            "function": "prepare",
+            "kind": "imported_call",
+            "module": "Delivest.Payments.OrderSubscriber",
+            "path": "lib/delivest/payments/order_subscriber.ex",
+            "target": "prepare_delivery/1"
+          },
+          "max_total": 1,
+          "evidence": "prepare_delivery(event)"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "bf1cc040dac3085c2f1b57cd66f3b08847b58a3a86b058ca0bd984944bf0e16e",
+            "function": "request",
+            "kind": "imported_call",
+            "module": "Delivest.Payments.OrderSubscriber",
+            "path": "lib/delivest/payments/order_subscriber.ex",
+            "target": "request_release/2"
+          },
+          "max_total": 1,
+          "evidence": "request_release(claim, settings)"
+        },
+        {
+          "signature": {
+            "arity": 1,
+            "fingerprint": "c4d8dd2d9c628e07c18f593dbeac36e19f78bb6af6cdfb0b372196c9f59d418e",
+            "function": "request",
+            "kind": "effect",
+            "module": "Delivest.Payments.OrderSubscriber",
+            "path": "lib/delivest/payments/order_subscriber.ex",
+            "target": "Delivest.Payments.CaptureAttempt.request/3"
+          },
+          "max_total": 1,
+          "evidence": "CaptureAttempt.request(attempt, settings, mode)"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "3e916be6ed7560b2f8fe3e1bf6ee99272ba10cfcfae7fb122034b8a2f51c778d",
+            "function": "step",
+            "kind": "command",
+            "module": "Delivest.Payments.OrderSubscriber",
+            "path": "lib/delivest/payments/order_subscriber.ex",
+            "target": "Delivest.Payments.capture_online/2"
+          },
+          "max_total": 1,
+          "evidence": "Payments.capture_online(order, payment)"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "936fd502ff340bf1e13887098ec3c883d7cf86f7149800116247fe4ce2db93b4",
+            "function": "step",
+            "kind": "command",
+            "module": "Delivest.Payments.OrderSubscriber",
+            "path": "lib/delivest/payments/order_subscriber.ex",
+            "target": "Delivest.Payments.cancel_online/1"
+          },
+          "max_total": 1,
+          "evidence": "Payments.cancel_online(payment)"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "bb401bfd372b40946384bb0c0c85cf8f11ad41610efca82324390b496ee62631",
+            "function": "step",
+            "kind": "imported_call",
+            "module": "Delivest.Payments.OrderSubscriber",
+            "path": "lib/delivest/payments/order_subscriber.ex",
+            "target": "if/2"
+          },
+          "max_total": 1,
+          "evidence": "if CaptureAttempt.eligible?(order, payment) do\n  Payments.capture_online(order, payment)\nelse\n  :ok\nend"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "219ae298257cae8ffafda01bebedf1f462dc6530a3fcca1b7746e225e7e039f5",
+            "function": "finish",
+            "kind": "command",
+            "module": "Delivest.Payments.OrderSubscriber",
+            "path": "lib/delivest/payments/order_subscriber.ex",
+            "target": "Delivest.Payments.CaptureAttempt.finish/3"
+          },
+          "max_total": 1,
+          "evidence": "CaptureAttempt.finish(event, attempt, result)"
+        },
+        {
+          "signature": {
+            "arity": 3,
+            "fingerprint": "ad5cd1e046f8ccfe3e2b7d6e43384a9634233b08466a201ffc7a037a97d39cd0",
+            "function": "finish",
+            "kind": "imported_call",
+            "module": "Delivest.Payments.OrderSubscriber",
+            "path": "lib/delivest/payments/order_subscriber.ex",
+            "target": "finish_release/3"
+          },
+          "max_total": 1,
+          "evidence": "finish_release(event, claim, result)"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "b85e897daa0979422180276bb43b534f3a16e9243724dc4aad1fafee2ec62d9e",
+            "function": null,
+            "kind": "imported_call",
+            "module": "Delivest.Payments.OrderSubscriber",
+            "path": "lib/delivest/payments/order_subscriber.ex",
+            "target": "impl/1"
+          },
+          "max_total": 6,
+          "evidence": "impl(Delivest.Events.Subscriber)"
+        },
+        {
+          "signature": {
+            "arity": null,
+            "fingerprint": "e34dcbc7b803201f8edf98c44be1d93100836d659aaa7e9004f2c2afbcda7bbd",
+            "function": null,
+            "kind": "imported_call",
+            "module": "Delivest.Payments.OrderSubscriber",
+            "path": "lib/delivest/payments/order_subscriber.ex",
+            "target": "@/1"
+          },
+          "max_total": 6,
+          "evidence": "@impl Delivest.Events.Subscriber"
+        }
+      ]
+    },
+    {
+      "repo": "server",
+      "owner": "Payments",
+      "reason": "Map primary key collision to a changeset for conflicting refund requests.",
+      "review": "D09 static review against d3e653a0. lib/delivest/payments/refund.ex only. See docs/ddd/D09.md.",
+      "denial": "Reject a second occurrence beyond the bound, another caller, changed target, moved module or altered expression.",
+      "calls": [
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "89dbd210d844d064bbd901131724842725fd695c47f166a3fe2812d21e917018",
+            "function": "changeset",
+            "kind": "imported_call",
+            "module": "Delivest.Payments.Refund",
+            "path": "lib/delivest/payments/refund.ex",
+            "target": "unique_constraint/3"
+          },
+          "max_total": 1,
+          "evidence": "unique_constraint(\n  refund\n  |> cast(attrs, [\n    :payment_id,\n    :order_id,\n    :amount,\n    :reason,\n    :status,\n    :provider,\n    :external_id,\n    :refunded_by_id,\n    :refunded_at\n  ])\n  |> validate_required([:payment_id, :order_id"
+        },
+        {
+          "signature": {
+            "arity": 2,
+            "fingerprint": "9c2065fdabe396e7da93d2d0fcceb542bb0a44b543d8ea246aba9d00b39b1bab",
+            "function": "changeset",
+            "kind": "imported_call",
+            "module": "Delivest.Payments.Refund",
+            "path": "lib/delivest/payments/refund.ex",
+            "target": "unique_constraint/2"
+          },
+          "max_total": 1,
+          "evidence": "unique_constraint(\n  refund\n  |> cast(attrs, [\n    :payment_id,\n    :order_id,\n    :amount,\n    :reason,\n    :status,\n    :provider,\n    :external_id,\n    :refunded_by_id,\n    :refunded_at\n  ])\n  |> validate_required([:payment_id, :order_id"
+        }
+      ]
+    }
+  ]
+}

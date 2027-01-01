@@ -45,6 +45,17 @@ defmodule DddServer do
     assert(Enum.any?(records, &(&1["target"] == "Delivest.Oms.create/1")), "group alias lost")
     config = scan_source("import Config\nconfig :delivest, workers: [Delivest.Worker]", "config/test.exs")
     assert(Enum.any?(config, &(&1["kind"] == "config_worker" and &1["target"] == "Delivest.Worker")), "worker config lost")
+    events = scan_source("""
+    import Config
+    config :delivest,
+      event_subscribers: [Delivest.Payments.OrderSubscriber, Delivest.Fiscal.OrderSubscriber],
+      event_delivery_replay: Delivest.Oms.Orders.Notifier
+    """, "config/events.exs")
+    registrations = events |> Enum.filter(&(&1["kind"] == "registration")) |> Enum.map(& &1["target"]) |> MapSet.new()
+    expected = MapSet.new(["Delivest.Payments.OrderSubscriber", "Delivest.Fiscal.OrderSubscriber", "Delivest.Oms.Orders.Notifier"])
+    assert(registrations == expected, "event registration target lost or conflated")
+    empty_events = scan_source("import Config\nconfig :delivest, event_subscribers: []", "config/empty_events.exs")
+    assert(Enum.all?(empty_events, &(&1["kind"] != "registration")), "empty event registration invented")
     IO.puts("ddd_server selftest ok")
   end
 
@@ -87,7 +98,7 @@ defmodule DddServer do
 
   defp walk({:import, meta, [target | _]} = ast, ctx), do: [record(ctx, meta, "import", module_name(target, ctx), ast)]
 
-  defp walk({kind, meta, [head, body]} = ast, ctx) when kind in [:def, :defp, :defmacro, :defmacrop] do
+  defp walk({kind, meta, [head, body]}, ctx) when kind in [:def, :defp, :defmacro, :defmacrop] do
     {name, args} = function_head(head)
     arity = length(args)
     child = %{ctx | function: to_string(name), arity: arity}
@@ -119,7 +130,12 @@ defmodule DddServer do
     configured = for list <- args, is_list(list), {key, value} <- list, key in [:workers, :worker, :queues], target <- aliases_in(value, ctx) do
       record(ctx, meta, "config_worker", target, {key, meta, [value]})
     end
-    [record(ctx, meta, "config", "config/#{length(args)}", ast) | configured ++ walk_children(args, ctx)]
+    registrations = for list <- args, is_list(list), {key, value} <- list,
+                        key in [:event_subscribers, :event_delivery_replay],
+                        target <- aliases_in(value, ctx) do
+      record(ctx, meta, "registration", target, {key, meta, [value]})
+    end
+    [record(ctx, meta, "config", "config/#{length(args)}", ast) | configured ++ registrations ++ walk_children(args, ctx)]
   end
 
   defp walk({:&, meta, [{:/, _, [{{:., _, [receiver, fun]}, _, []}, arity]}]} = ast, ctx) when is_atom(fun) and is_integer(arity) do
