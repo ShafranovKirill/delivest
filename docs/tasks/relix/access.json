@@ -2,6 +2,9 @@
   "examples/demo-menu/apply.exs": [
     "\"to_entity_type\" => r.to_entity_type,"
   ],
+  "scripts/ddd_server.exs": [
+    "defp walk({name, meta, args} = ast, ctx) when name in [:field, :belongs_to, :has_one, :has_many, :many_to_many, :embeds_one, :embeds_many] and is_list(args) do"
+  ],
   "scripts/release-upgrade-fixture.exs": [
     "{:ok, _} = Delivest.Relations.create_relation(repo, \"Branch\", branch_id, \"Category\", category_id, relation_payload)",
     "%{payload: ^relation_payload} = repo.get_by!(Delivest.Relations.EntityRelation,",
@@ -57,7 +60,7 @@
   "server/lib/delivest/marketing/segment_impact.ex": [
     "from e in subquery(Relations.link_query(:marketing_policy_excluded_segments)),"
   ],
-  "server/lib/delivest/popular.ex": [
+  "server/lib/delivest/popular_selection.ex": [
     "from(e in subquery(Relations.link_query(:popular_products)),"
   ],
   "server/lib/delivest/popular/settings.ex": [
@@ -216,6 +219,9 @@
   "server/lib/delivest/relations/ownership.ex": [
     "alias Delivest.Relations.{Context, Directory, EntityRelation}",
     "cardinality: :many_to_many,",
+    "{:ok, target} <- EntityRelation.uuid(target_uuid),",
+    "from er in EntityRelation,",
+    "where: er.from_entity_type == \"Branch\" and er.to_entity_type == ^type,",
     "from er in EntityRelation,",
     "where: er.from_entity_type == ^from_type and er.to_entity_type == ^to_type",
     "from er in EntityRelation,",
@@ -225,6 +231,8 @@
   ],
   "server/lib/delivest/relations/query.ex": [
     "alias Delivest.Relations.{Context, Directory, EntityRelation, Ownership, Reads}",
+    "case EntityRelation.uuid(id) do",
+    "defp canonical_uuid?(id), do: EntityRelation.uuid(id) == {:ok, id}",
     "from er in EntityRelation,",
     "where: er.from_entity_type == \"Branch\" and er.to_entity_type == ^type,",
     "from er in EntityRelation,",

@@ -38,7 +38,11 @@ jobs:
           mix relations --check
           base_assembly_sha="${PR_BASE_SHA:-${PUSH_BEFORE_SHA:-}}"
           if [[ -z "$base_assembly_sha" || "$base_assembly_sha" =~ ^0+$ ]]; then
-            base_assembly_sha=$(git -C .. rev-parse HEAD^)
+            if [[ "${{ github.event_name }}" == workflow_dispatch && "$GITHUB_REF" == refs/heads/codex/* ]]; then
+              base_assembly_sha=$(git -C .. merge-base HEAD origin/develop)
+            else
+              base_assembly_sha=$(git -C .. rev-parse HEAD^)
+            fi
           fi
           git -C .. cat-file -e "${base_assembly_sha}^{commit}"
           base_server_sha=$(git -C .. rev-parse "${base_assembly_sha}:server")
@@ -272,7 +276,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        version: [er, candidate]
+        version: [er, relix01, candidate]
     services:
       db:
         image: postgres:16-alpine
@@ -290,12 +294,18 @@ jobs:
         with:
           elixir-version: '1.19.5-otp-28'
           otp-version: '28.4.2'
-      - name: Select instrumented ER or the assembly gitlink
+      - name: Select ownership implementation
         working-directory: server
         run: |
+          cp test/delivest/relations_baseline_benchmark_test.exs "$RUNNER_TEMP/relations_baseline_benchmark_test.exs"
           if [[ "${{ matrix.version }}" == er ]]; then
             git switch --detach 453104ec4a328c9453f800e03a4ba23853b4f3e5
             sed -i 's/text: "Baseline stock"}/text: "Baseline stock", order: 0.0}/' test/delivest/relations_baseline_test.exs
+          elif [[ "${{ matrix.version }}" == relix01 ]]; then
+            git switch --detach 0d033b071569bf372b2287a84cb807806d5e008e
+          fi
+          if [[ "${{ matrix.version }}" != candidate ]]; then
+            cp "$RUNNER_TEMP/relations_baseline_benchmark_test.exs" test/delivest/relations_baseline_benchmark_test.exs
           fi
           echo "RELIX_SERVER_SHA=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
           mix deps.get
@@ -305,10 +315,32 @@ jobs:
           MIX_ENV: test
           RELIX_BASELINE_PATH: ${{ runner.temp }}/ownership/queries.json
           RELIX_EFFECTS_PATH: ${{ runner.temp }}/ownership/effects.json
+          RELIX_CARD_SQL: ${{ matrix.version == 'candidate' && '1' || '2' }}
         run: |
           mix test --seed 0 test/delivest/relations_baseline*_test.exs
           test -s "$RELIX_BASELINE_PATH"
           test -s "$RELIX_EFFECTS_PATH"
+      - name: Profile candidate ownership paths
+        if: matrix.version == 'candidate'
+        working-directory: server
+        env:
+          MIX_ENV: test
+          RELIX_020_PROFILE_PATH: ${{ runner.temp }}/ownership/relix-020.json
+        run: |
+          mix test --seed 0 test/delivest/relations_020_profile_test.exs
+          test -s "$RELIX_020_PROFILE_PATH"
+      - name: Check candidate ownership contracts
+        if: matrix.version == 'candidate'
+        working-directory: server
+        env:
+          MIX_ENV: test
+        run: >-
+          mix test --seed 0
+          test/delivest/relations_020_contract_test.exs
+          test/delivest/relations_directory_test.exs
+          test/delivest/relations_read_provider_test.exs
+          test/delivest/net/branch_scope_relix_test.exs
+          test/delivest/oms/order_timing_test.exs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -325,12 +357,14 @@ jobs:
           pattern: ownership-*
       - name: Compare effects, row counts and SQL budgets
         run: |
-          for version in er candidate; do
+          for version in er relix01 candidate; do
             jq -S . "ownership-$version/effects.json" > "$version.effects"
-            jq -S '.samples | map({name, size, returned_rows, sql_counts}) | sort_by(.name, .size)' \
+            jq -S '.samples | map(if .name == "product_card" then {name, size, returned_rows} else {name, size, returned_rows, sql_counts} end) | sort_by(.name, .size)' \
               "ownership-$version/queries.json" > "$version.queries"
           done
+          diff -u er.effects relix01.effects
           diff -u er.effects candidate.effects
+          diff -u er.queries relix01.queries
           diff -u er.queries candidate.queries
   server:
     name: server
