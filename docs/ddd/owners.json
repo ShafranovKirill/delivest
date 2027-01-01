@@ -286,13 +286,22 @@
         "deliveries": "lib/delivest/couriers/delivery.ex"
       },
       "evidence": [
-        "lib/delivest/couriers.ex:337"
+        "lib/delivest/couriers.ex:337",
+        "docs/ddd/D08.md"
       ],
       "status": "review",
       "physical_writers": [
-        "Delivest.Oms.Orders.StatusChange.confirm_delivery/3 (deliveries)"
+        "Delivest.Couriers.ManualDelivery.confirm/3",
+        "Delivest.Couriers.Handover.move/4",
+        "Delivest.Couriers.Cash.insert_settlement/5"
       ],
-      "write_entries": []
+      "write_entries": [
+        "Couriers.pick_up/3",
+        "Couriers.hand_over/3",
+        "Couriers.report/3",
+        "Couriers.Cash.settle/4",
+        "Couriers.ManualDelivery.confirm/3"
+      ]
     },
     {
       "owner": "Customers",
@@ -363,14 +372,20 @@
         "delivery_promise_history": "lib/delivest/delivery_measurement/promise_history.ex"
       },
       "evidence": [
-        "lib/delivest/delivery_measurement.ex:30"
+        "lib/delivest/delivery_measurement.ex:30",
+        "docs/ddd/D08.md"
       ],
       "status": "review",
       "physical_writers": [
         "Delivest.DeliveryMeasurement.confirm_promise/5",
-        "Delivest.DeliveryMeasurement.record_handover/4"
+        "Delivest.DeliveryMeasurement.record_handover/4",
+        "Delivest.DeliveryMeasurement.record_provider_actual/4"
       ],
-      "write_entries": []
+      "write_entries": [
+        "Delivest.DeliveryMeasurement.confirm_promise/5",
+        "Delivest.DeliveryMeasurement.record_handover/4",
+        "Delivest.DeliveryMeasurement.record_provider_actual/4"
+      ]
     },
     {
       "owner": "Ecto",
@@ -653,19 +668,24 @@
       "evidence": [
         "lib/delivest/oms/orders/create.ex",
         "lib/delivest/oms/order/order_number.ex",
-        "docs/ddd/D07.md"
+        "docs/ddd/D07.md",
+        "docs/ddd/D08.md"
       ],
       "status": "review",
       "physical_writers": [
         "Delivest.Oms.Orders.Create.insert/3 (order and lines), OrderNumber.next/3 (counter)",
         "Delivest.Integrations.Crm SQL UPDATE (orders.crm fields)",
-        "Delivest.DeliveryMeasurement.confirm_promise/5 (order time)",
-        "Delivest.DeliveryMeasurement.record_handover/4 (order time)"
+        "Delivest.Oms.Orders.DeliveryFacts.promise/4",
+        "Delivest.Oms.Orders.DeliveryFacts.actual/5",
+        "Delivest.Oms.Orders.StatusChange.persist/5"
       ],
       "write_entries": [
         "Delivest.Oms.Orders.Create.next_number/2",
         "Delivest.Oms.Orders.Create.insert/3",
-        "Delivest.Oms.Orders.Create.advance/3"
+        "Delivest.Oms.Orders.Create.advance/3",
+        "Orders.advance_order/4",
+        "Orders.DeliveryFacts.promise/4",
+        "Orders.DeliveryFacts.actual/5"
       ]
     },
     {
@@ -882,13 +902,16 @@
     {
       "table": "orders",
       "fields": [
-        "promised_at",
-        "actual_at"
+        "promised_delivery_at",
+        "initial_promised_delivery_at",
+        "delivered_at",
+        "delivery_actual_received_at",
+        "delivery_actual_source"
       ],
       "owner": "Orders",
       "rule": "Couriers decides handover; Orders changes timing in coordinator transaction; Measurement records history",
-      "current_writer": "Delivest.DeliveryMeasurement",
-      "evidence": "lib/delivest/delivery_measurement.ex:30",
+      "current_writer": "Delivest.Oms.Orders.DeliveryFacts",
+      "evidence": "lib/delivest/oms/orders/delivery_facts.ex",
       "status": "review"
     },
     {
@@ -1235,6 +1258,79 @@
       "dto": "repository, attrs, scoped key and options -> fresh or replay or conflict",
       "trust": "Lock owner, branch and key before checking fingerprint.",
       "status": "D07"
+    },
+    {
+      "name": "Couriers.ManualDelivery.check/5",
+      "consumers": [
+        "Orders.StatusChange"
+      ],
+      "dto": "locked order, steps, actor and options -> active attempt or refusal",
+      "trust": "Fresh orders.update, matching attempt and reason for staff.",
+      "status": "D08"
+    },
+    {
+      "name": "Couriers.ManualDelivery.normalize_reason/2",
+      "consumers": [
+        "Orders.StatusChange"
+      ],
+      "dto": "options and checked attempt -> normalized reason",
+      "trust": "After check only.",
+      "status": "D08"
+    },
+    {
+      "name": "Couriers.ManualDelivery.confirm/3",
+      "consumers": [
+        "Orders.StatusChange"
+      ],
+      "dto": "locked attempt and steps -> ok or rollback",
+      "trust": "After successful status persistence in the same transaction.",
+      "status": "D08"
+    },
+    {
+      "name": "Couriers.DeliveryEvidence.staff_handover/3",
+      "consumers": [
+        "DeliveryMeasurement"
+      ],
+      "dto": "order and courier IDs -> locked picked-up attempt",
+      "trust": "Courier completion only.",
+      "status": "D08"
+    },
+    {
+      "name": "Couriers.DeliveryEvidence.provider_actual?/2",
+      "consumers": [
+        "DeliveryMeasurement"
+      ],
+      "dto": "order ID -> final provider evidence",
+      "trust": "Verified provider event, never infer from polling time.",
+      "status": "D08"
+    },
+    {
+      "name": "Oms.Orders.DeliveryFacts.promise/4",
+      "consumers": [
+        "DeliveryMeasurement"
+      ],
+      "dto": "locked order, UTC time and initial flag -> updated order",
+      "trust": "Fresh branch ACL and recorded promise history.",
+      "status": "D08"
+    },
+    {
+      "name": "Oms.Orders.DeliveryFacts.actual/5",
+      "consumers": [
+        "DeliveryMeasurement"
+      ],
+      "dto": "locked order, occurred time, receipt time and source -> order",
+      "trust": "First fact only after evidence and deduplication.",
+      "status": "D08"
+    },
+    {
+      "name": "CompletionLock.lock/1",
+      "consumers": [
+        "Orders.StatusChange",
+        "Marketing"
+      ],
+      "dto": "client ID -> transaction advisory lock",
+      "trust": "Local transaction before completion or policy eligibility.",
+      "status": "D08"
     }
   ],
   "inventory_rules": {
@@ -1328,7 +1424,7 @@
       "id": 3,
       "stage": "D08",
       "owner": "Couriers + Orders + DeliveryMeasurement",
-      "current": "Delivest.Oms.Orders.StatusChange.confirm_delivery/3; Delivest.DeliveryMeasurement.confirm_promise/5; record_handover/4",
+      "current": "Couriers.ManualDelivery.confirm/3 and Couriers.Handover.move/4 write attempts. Orders.DeliveryFacts writes order times. DeliveryMeasurement writes history.",
       "tables": [
         "deliveries",
         "orders",
@@ -1342,15 +1438,18 @@
         "orders.delivery_actual_received_at",
         "orders.delivery_actual_source"
       ],
-      "transaction": "status change writes delivery; measurement handover locks order FOR UPDATE and checks source/event_id before fact; preserve coordinator lock order",
+      "transaction": "Order FOR UPDATE before active delivery. CompletionLock before completed and before inactivity policy lock. History and order changes share the transaction.",
       "events": [
-        "delivery history and actual fact"
+        "order.status_changed on transitions",
+        "promise history and actual facts",
+        "branch notification on changed promise"
       ],
-      "denial": "duplicate fact idempotent; promise move without reason fails",
+      "denial": "Wrong delivery, branch, courier or stale rights fail. Duplicate fact is idempotent. Conflicting event ID or missing move reason fails.",
       "evidence": [
-        "server/lib/delivest/oms/orders/status_change.ex:115",
-        "server/lib/delivest/delivery_measurement.ex:30",
-        "docs/ddd/D00.md:13"
+        "server/lib/delivest/oms/orders/status_change.ex",
+        "server/lib/delivest/couriers/manual_delivery.ex",
+        "server/lib/delivest/oms/orders/delivery_facts.ex",
+        "docs/ddd/D08.md"
       ]
     },
     {
