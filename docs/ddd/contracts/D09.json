@@ -2262,6 +2262,54 @@
           "evidence": "Payment.resize_changeset(payment, amount)"
         }
       ]
+    },
+    {
+      "repo": "server",
+      "owner": "Payments",
+      "reason": "Validate confirmed capture amount against the authorized hold and expected amount.",
+      "review": "CI DDD graph report for develop 953befb and manual Checks 53144403462. Exact expressions in the current gitlinks.",
+      "denial": "Reject additional occurrences, moved callers, changed targets, or changed expressions.",
+      "calls": [
+        {
+          "signature": {
+            "path": "lib/delivest/payments/online.ex",
+            "module": "Delivest.Checkout.PaymentConfirmation",
+            "function": "check_amount",
+            "arity": 2,
+            "kind": "imported_call",
+            "target": "if/2",
+            "fingerprint": "6ce979df0ad90fed328ef0b01911fac0d94c648156a42e4498a44f9c00f24a64"
+          },
+          "max_total": 1,
+          "evidence": "if remote[\"status\"] == \"succeeded\" do\n  Payments.capture_amount_valid?(payment, amount)\nelse\n  amount == expected\nend"
+        },
+        {
+          "signature": {
+            "path": "lib/delivest/payments/online.ex",
+            "module": "Delivest.Checkout.PaymentConfirmation",
+            "function": "check_amount",
+            "arity": 2,
+            "kind": "command",
+            "target": "Delivest.Payments.capture_amount_valid?/2",
+            "fingerprint": "52113e09e87b12e942cee42c893f5af85d3d85d8602978dc604e68c95e1d68a5"
+          },
+          "max_total": 1,
+          "evidence": "Payments.capture_amount_valid?(payment, amount)"
+        },
+        {
+          "signature": {
+            "path": "lib/delivest/payments/online.ex",
+            "module": "Delivest.Checkout.PaymentConfirmation",
+            "function": "check_amount",
+            "arity": 2,
+            "kind": "imported_call",
+            "target": "if/2",
+            "fingerprint": "cdd02bcd2490a754c6116a33ea4fe007688073f3e37b001377a067af1a0e3a15"
+          },
+          "max_total": 1,
+          "evidence": "if valid? do\n  {:ok, amount}\nelse\n  {:error, :amount_mismatch}\nend"
+        }
+      ]
     }
   ]
 }

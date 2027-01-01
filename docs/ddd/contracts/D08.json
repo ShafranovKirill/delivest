@@ -1467,6 +1467,67 @@
           "evidence": "alias Delivest.{Audit, CompletionLock, Features, Payments, Repo}"
         }
       ]
+    },
+    {
+      "repo": "server",
+      "owner": "OrderIntake",
+      "reason": "Route storefront intake decisions through the public OMS facade and delegate them to the OMS owned implementation.",
+      "review": "CI DDD graph report for develop 953befb and manual Checks 53144403462. Exact expressions in the current gitlinks.",
+      "denial": "Reject additional occurrences, moved callers, changed targets, or changed expressions.",
+      "calls": [
+        {
+          "signature": {
+            "path": "lib/delivest/oms.ex",
+            "module": "Delivest.Oms",
+            "function": null,
+            "arity": null,
+            "kind": "delegation",
+            "target": "Delivest.OrderIntake.intake_decision/3",
+            "fingerprint": "413d7fba9da157aa67a950ddd1a3f4dd75c03601d6f6d6a46ce8d4afcfcb1054"
+          },
+          "max_total": 1,
+          "evidence": "defdelegate intake_decision(branch, franchise, opts), to: Delivest.OrderIntake, as: :decide"
+        },
+        {
+          "signature": {
+            "path": "lib/delivest/oms.ex",
+            "module": "Delivest.Oms",
+            "function": null,
+            "arity": null,
+            "kind": "delegation",
+            "target": "Delivest.OrderIntake.intake_maintenance/2",
+            "fingerprint": "56a15b59af083a0eb2c145acbbaedd5f7429dd6893cddc4dbdeb4be4015f0e3a"
+          },
+          "max_total": 1,
+          "evidence": "defdelegate intake_maintenance(franchise_enabled, branch_enabled),\n  to: Delivest.OrderIntake,\n  as: :maintenance"
+        },
+        {
+          "signature": {
+            "path": "lib/delivest/storefront/branch_projection.ex",
+            "module": "Delivest.Storefront.BranchProjection",
+            "function": "branch_info",
+            "arity": 6,
+            "kind": "command",
+            "target": "Delivest.Oms.intake_decision/3",
+            "fingerprint": "0e5e64c95000549b673369ed6a27fd9a18d869f34824742912dfb8523bcac38b"
+          },
+          "max_total": 1,
+          "evidence": "Delivest.Oms.intake_decision(%{info: info}, %{maintenance_enabled: franchise_maintenance},\n  now: DateTime.utc_now(),\n  route: routes[id],\n  source: Gateway.source_provider(branch, :app, routes[id])\n)"
+        },
+        {
+          "signature": {
+            "path": "lib/delivest/storefront/maintenance.ex",
+            "module": "Delivest.Storefront.Maintenance",
+            "function": "status_of",
+            "arity": 2,
+            "kind": "command",
+            "target": "Delivest.Oms.intake_maintenance/2",
+            "fingerprint": "3053162cbfd6dbcc9fd87b2c2bd41b1597348d34057f869558a7afc75fa9e7e2"
+          },
+          "max_total": 1,
+          "evidence": "Delivest.Oms.intake_maintenance(franchise_enabled, branch_enabled)"
+        }
+      ]
     }
   ]
 }
