@@ -125,10 +125,14 @@ jobs:
           path: ${{ runner.temp }}/athena-server-xref.dot
           if-no-files-found: warn
       - name: Reject restored Athena graph exceptions
-        if: github.event_name == 'pull_request' || (github.event_name == 'push' && github.ref == 'refs/heads/develop')
+        if: github.event_name == 'pull_request' || (github.event_name == 'push' && github.ref == 'refs/heads/develop') || github.event_name == 'workflow_dispatch'
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
         run: |
+          if [[ "${{ github.event_name }}" == workflow_dispatch ]]; then
+            BASE_SHA=$(git rev-parse origin/develop)
+            export BASE_SHA
+          fi
           python3 scripts/athena_ratchet.py --selftest
           python3 scripts/athena_ratchet.py
       - run: mix compile --warnings-as-errors
@@ -432,11 +436,16 @@ jobs:
           python3 scripts/ddd_graph.py --selftest
           node scripts/ddd_client_graph.mjs --selftest
       - name: Compare DDD graph at assembly gitlinks
-        if: github.event_name == 'pull_request' || (github.event_name == 'push' && github.ref == 'refs/heads/develop')
+        if: github.event_name == 'pull_request' || (github.event_name == 'push' && github.ref == 'refs/heads/develop') || github.event_name == 'workflow_dispatch'
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
           DDD_GRAPH_REPORT: ${{ runner.temp }}/ddd-graph-report.json
-        run: python3 scripts/ddd_graph.py
+        run: |
+          if [[ "${{ github.event_name }}" == workflow_dispatch ]]; then
+            BASE_SHA=$(git rev-parse origin/develop)
+            export BASE_SHA
+          fi
+          python3 scripts/ddd_graph.py
       - name: Upload DDD graph report
         if: always()
         uses: actions/upload-artifact@v4

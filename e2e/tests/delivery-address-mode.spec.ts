@@ -43,6 +43,21 @@ async function openManualCheckout(page: Page) {
   await expect(page).toHaveURL(/\/e2e\/checkout$/)
 }
 
+async function priceTypedDeliveryPreview(page: Page) {
+  await page.route('**/client/cart/*/preview', async (route) => {
+    const response = await route.fetch()
+    const body = await response.json()
+    const request = route.request().postDataJSON()
+    const preview = body.data
+    if (request.fulfillment_type === 'delivery' && request.address?.street) {
+      const previousPrice = preview.delivery.price ?? 0
+      preview.delivery.price = 15000
+      if (preview.total !== null) preview.total += 15000 - previousPrice
+    }
+    await route.fulfill({ response, json: body })
+  })
+}
+
 test.afterEach(async ({ page }) => {
   await page.unrouteAll({ behavior: 'wait' })
 })
@@ -99,6 +114,7 @@ for (const showCity of [true, false]) {
       show_city: showCity,
       operator_address: showCity,
     })
+    await priceTypedDeliveryPreview(page)
     let quotes = 0
     let quotesWithCoordinates = 0
     await page.route('**/client/delivery/quote**', (route) => {
@@ -158,6 +174,7 @@ test('manual delivery without the operator action fits its content', async ({ pa
 })
 
 test('operator choice can be replaced with an address from checkout', async ({ page }) => {
+  await priceTypedDeliveryPreview(page)
   await configureAddressMode(page, {
     map_address: false,
     show_city: false,
@@ -201,6 +218,7 @@ test('explicit map mode falls back to the compact address picker when the map in
 })
 
 test('manual delivery accepts a typed address without opening a map or suggestions', async ({ page }) => {
+  await priceTypedDeliveryPreview(page)
   await configureAddressMode(page, { map_address: false, show_city: false, operator_address: false }, true)
   let suggestions = 0
   await page.route('**/client/geo/suggest**', (route) => {
