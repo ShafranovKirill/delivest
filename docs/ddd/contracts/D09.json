@@ -2175,6 +2175,93 @@
           "evidence": "unique_constraint(\n  refund\n  |> cast(attrs, [\n    :payment_id,\n    :order_id,\n    :amount,\n    :reason,\n    :status,\n    :provider,\n    :external_id,\n    :refunded_by_id,\n    :refunded_at\n  ])\n  |> validate_required([:payment_id, :order_id"
         }
       ]
+    },
+    {
+      "repo": "server",
+      "owner": "Payments",
+      "reason": "Validate captured amount against the authorized hold and retain the actual confirmed capture amount.",
+      "review": "CI DDD graph report for develop 953befb and manual Checks 53143689815. Exactly ten new payment expressions in two files.",
+      "denial": "Reject extra occurrences, moved callers, changed amount guards, or changed payment update targets.",
+      "calls": [
+        {
+          "signature": {
+            "path": "lib/delivest/payments.ex",
+            "module": "Delivest.Payments",
+            "function": "capture_amount_valid?",
+            "arity": 2,
+            "kind": "imported_call",
+            "target": "and/2",
+            "fingerprint": "6ad6f517afd99bf193d65698602a6ef74ab5d4a4c9b36da31ff79cd254b69a66"
+          },
+          "max_total": 1,
+          "evidence": "is_integer(hold) and amount <= hold"
+        },
+        {
+          "signature": {
+            "path": "lib/delivest/payments.ex",
+            "module": "Delivest.Payments",
+            "function": "record_online_capture",
+            "arity": 4,
+            "kind": "imported_call",
+            "target": "if/2",
+            "fingerprint": "bcaed567a5910e475a557f7a81963015d89bb60b45df21b54f8221d924bb50f6"
+          },
+          "max_total": 1,
+          "evidence": "if capture_amount_valid?(payment, amount) do\n  updated =\n    if payment.amount == amount do\n      {:ok, payment}\n    else\n      payment |> Payment.resize_changeset(amount) |> repo.update()\n    end\n\n  with {:ok, payment} <- updated do\n    ad"
+        },
+        {
+          "signature": {
+            "path": "lib/delivest/payments.ex",
+            "module": "Delivest.Payments",
+            "function": "record_online_capture",
+            "arity": 4,
+            "kind": "imported_call",
+            "target": "capture_amount_valid?/2",
+            "fingerprint": "887ea5a8ef92178c8eafaee93b9b581e32462936685a334600ff3404e61856e2"
+          },
+          "max_total": 1,
+          "evidence": "capture_amount_valid?(payment, amount)"
+        },
+        {
+          "signature": {
+            "path": "lib/delivest/payments.ex",
+            "module": "Delivest.Payments",
+            "function": "record_online_capture",
+            "arity": 4,
+            "kind": "imported_call",
+            "target": "if/2",
+            "fingerprint": "82e4047ad56e185c8319a267a1b0911477632455a2b51151faa12993bb06abe7"
+          },
+          "max_total": 1,
+          "evidence": "if payment.amount == amount do\n  {:ok, payment}\nelse\n  payment |> Payment.resize_changeset(amount) |> repo.update()\nend"
+        },
+        {
+          "signature": {
+            "path": "lib/delivest/payments.ex",
+            "module": "Delivest.Payments",
+            "function": "record_online_capture",
+            "arity": 4,
+            "kind": "dynamic_call",
+            "target": "dynamic:repo.update/1",
+            "fingerprint": "b55ef4e9bebe73c60d1cb8753689077f30d3908ffc5955d4bfc5b9f30d5151c3"
+          },
+          "max_total": 1,
+          "evidence": "repo.update(payment |> Payment.resize_changeset(amount))"
+        },
+        {
+          "signature": {
+            "path": "lib/delivest/payments.ex",
+            "module": "Delivest.Payments",
+            "function": "record_online_capture",
+            "arity": 4,
+            "kind": "command",
+            "target": "Delivest.Payments.Payment.resize_changeset/2",
+            "fingerprint": "8850737c625d4b55e565c700f8c971e24440af8fb822018e4ae7b0143646cd1c"
+          },
+          "max_total": 1,
+          "evidence": "Payment.resize_changeset(payment, amount)"
+        }
+      ]
     }
   ]
 }
