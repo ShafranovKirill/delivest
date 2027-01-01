@@ -1044,7 +1044,7 @@
         {
           "signature": {
             "arity": 4,
-            "fingerprint": "d3c44d52b4567dd6c6b44bdd57c399a76b37d8b30bcfd01d5e5433121d86f394",
+            "fingerprint": "9d8f569b231096b4730fe7933c3bb749c5e21a589fccac4e93641f6ccba6da77",
             "function": "publish",
             "kind": "command",
             "module": "Delivest.Integrations.Crm.Catalog",
