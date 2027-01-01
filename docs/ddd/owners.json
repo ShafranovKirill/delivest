@@ -1,0 +1,1113 @@
+{
+  "version": 1,
+  "basis": {
+    "spec": "DELIVEST-DDD.md §6 and Appendix B",
+    "assembly_sha": "ee7027d745740d61e146e275db502745327459b4",
+    "server_sha": "51716af2c783a6de1305f0a3f43286e41adb67f0",
+    "meaning": "Proposed owner and physical schema inventory; candidate writers are observations, not approved interfaces. review is deliberately non-authorizing.",
+    "migration_inventory": "Tables without Ecto schema are mapped from server/priv/repo/migrations; schema_migrations is Ecto-owned; Oban tables are library-owned. All require actual DB comparison."
+  },
+  "table_groups": [
+    {
+      "owner": "Access",
+      "tables": [
+        "roles",
+        "staff",
+        "staff_branches",
+        "staff_dashboard_layouts"
+      ],
+      "schema_sources": {
+        "roles": "lib/delivest/identity/role.ex",
+        "staff": "lib/delivest/identity/staff.ex",
+        "staff_branches": "lib/delivest/identity/staff_branch.ex",
+        "staff_dashboard_layouts": "lib/delivest/identity/dashboard_layout.ex"
+      },
+      "evidence": [
+        "lib/delivest/identity.ex:32"
+      ],
+      "status": "review",
+      "physical_writers": [
+        "Delivest.Identity.Acl",
+        "Delivest.Identity.Staffs"
+      ],
+      "write_entries": []
+    },
+    {
+      "owner": "Analytics",
+      "tables": [
+        "analytics_order_identities",
+        "analytics_report_rows",
+        "analytics_report_snapshots",
+        "analytics_report_states",
+        "sales_daily_rollups"
+      ],
+      "schema_sources": {},
+      "physical_writers": [],
+      "write_entries": [],
+      "evidence": [],
+      "status": "review"
+    },
+    {
+      "owner": "Attribution",
+      "tables": [
+        "advertising_clicks",
+        "advertising_guest_claims",
+        "advertising_links",
+        "advertising_order_receipts",
+        "client_first_sources",
+        "funnel_events",
+        "funnel_order_receipts",
+        "funnel_sessions",
+        "yandex_ads_campaign_bindings",
+        "yandex_ads_conversions",
+        "yandex_ads_costs",
+        "yandex_ads_identities",
+        "yandex_ads_order_receipts",
+        "yandex_ads_settings"
+      ],
+      "schema_sources": {
+        "advertising_clicks": "lib/delivest/advertising/click.ex",
+        "advertising_guest_claims": "lib/delivest/advertising/guest_claim.ex",
+        "advertising_links": "lib/delivest/advertising/link.ex",
+        "advertising_order_receipts": "lib/delivest/advertising/order_attribution.ex",
+        "client_first_sources": "lib/delivest/advertising/first_source.ex",
+        "funnel_order_receipts": "lib/delivest/funnel/order_receipt.ex",
+        "yandex_ads_conversions": "lib/delivest/integrations/yandex_ads/conversion.ex",
+        "yandex_ads_costs": "lib/delivest/integrations/yandex_ads/cost.ex",
+        "yandex_ads_identities": "lib/delivest/integrations/yandex_ads/identity.ex",
+        "yandex_ads_order_receipts": "lib/delivest/integrations/yandex_ads/order_receipt.ex",
+        "yandex_ads_settings": "lib/delivest/integrations/yandex_ads/settings.ex"
+      },
+      "evidence": [
+        "lib/delivest/advertising/order_capture.ex:7"
+      ],
+      "status": "review",
+      "physical_writers": [
+        "Delivest.Advertising.OrderCapture",
+        "Delivest.Funnel",
+        "Delivest.Integrations.YandexAds"
+      ],
+      "write_entries": []
+    },
+    {
+      "owner": "Audit",
+      "tables": [
+        "audit_events"
+      ],
+      "schema_sources": {
+        "audit_events": "lib/delivest/audit/event.ex"
+      },
+      "evidence": [],
+      "status": "review",
+      "physical_writers": [],
+      "write_entries": []
+    },
+    {
+      "owner": "Background",
+      "tables": [
+        "background_schedules"
+      ],
+      "schema_sources": {
+        "background_schedules": "lib/delivest/background/schedule.ex"
+      },
+      "evidence": [
+        "lib/delivest/background/runner.ex:20"
+      ],
+      "status": "review",
+      "physical_writers": [
+        "Delivest.Background.Runner"
+      ],
+      "write_entries": []
+    },
+    {
+      "owner": "Branches",
+      "tables": [
+        "branch_info",
+        "branches"
+      ],
+      "schema_sources": {
+        "branch_info": "lib/delivest/identity/branch/branch_info.ex",
+        "branches": "lib/delivest/identity/branch.ex"
+      },
+      "evidence": [
+        "lib/delivest/identity/branches.ex:303"
+      ],
+      "status": "review",
+      "physical_writers": [
+        "Delivest.Identity.Branches",
+        "Delivest.Intake.update/5 (branch_info.intake only)"
+      ],
+      "write_entries": []
+    },
+    {
+      "owner": "CRM",
+      "tables": [
+        "crm_catalog_snapshots",
+        "crm_commands",
+        "frontpad_stop_refresh_states"
+      ],
+      "schema_sources": {
+        "crm_catalog_snapshots": "lib/delivest/integrations/crm/catalog_snapshot.ex",
+        "crm_commands": "lib/delivest/integrations/crm/command.ex",
+        "frontpad_stop_refresh_states": "lib/delivest/integrations/crm/frontpad_stop_refresh/state.ex"
+      },
+      "evidence": [
+        "lib/delivest/integrations/crm/commands.ex:11"
+      ],
+      "status": "review",
+      "physical_writers": [
+        "Delivest.Integrations.Crm",
+        "Delivest.Integrations.Crm.Commands"
+      ],
+      "write_entries": []
+    },
+    {
+      "owner": "Cart",
+      "tables": [
+        "cart_items",
+        "carts"
+      ],
+      "schema_sources": {
+        "cart_items": "lib/delivest/oms/cart_item.ex",
+        "carts": "lib/delivest/oms/cart.ex"
+      },
+      "evidence": [
+        "lib/delivest/oms/carts.ex:27"
+      ],
+      "status": "review",
+      "physical_writers": [
+        "Delivest.Oms.Carts",
+        "Delivest.Oms.Orders.Create.create_multi/5"
+      ],
+      "write_entries": []
+    },
+    {
+      "owner": "Catalog",
+      "tables": [
+        "categories",
+        "external_ids",
+        "modifier_groups",
+        "modifier_stops",
+        "modifiers",
+        "product_modifier_groups",
+        "product_operation_mappings",
+        "product_stops",
+        "product_tags",
+        "products",
+        "stocks"
+      ],
+      "schema_sources": {
+        "categories": "lib/delivest/net/category.ex",
+        "external_ids": "lib/delivest/net/product_external_id.ex",
+        "modifier_groups": "lib/delivest/net/modifier_group.ex",
+        "modifier_stops": "lib/delivest/net/modifier_stop.ex",
+        "modifiers": "lib/delivest/net/modifier.ex",
+        "product_modifier_groups": "lib/delivest/net/product_modifier_group.ex",
+        "product_operation_mappings": "lib/delivest/net/product_operation_mapping.ex",
+        "product_stops": "lib/delivest/net/product_stop.ex",
+        "product_tags": "lib/delivest/net/product_tag.ex",
+        "products": "lib/delivest/net/product.ex",
+        "stocks": "lib/delivest/net/stock.ex"
+      },
+      "evidence": [
+        "lib/delivest/net/shared_ownership.ex:21"
+      ],
+      "status": "review",
+      "physical_writers": [
+        "Delivest.Net",
+        "Delivest.Loyalty"
+      ],
+      "write_entries": []
+    },
+    {
+      "owner": "Channels",
+      "tables": [
+        "channel_products",
+        "yandex_eda_busy_modes",
+        "yandex_eda_settings"
+      ],
+      "schema_sources": {
+        "channel_products": "lib/delivest/integrations/channels/channel_product.ex",
+        "yandex_eda_busy_modes": "lib/delivest/integrations/yandex_eda/busy_mode.ex",
+        "yandex_eda_settings": "lib/delivest/integrations/yandex_eda/settings.ex"
+      },
+      "evidence": [],
+      "status": "review",
+      "physical_writers": [],
+      "write_entries": []
+    },
+    {
+      "owner": "Couriers",
+      "tables": [
+        "courier_settlements",
+        "deliveries"
+      ],
+      "schema_sources": {
+        "courier_settlements": "lib/delivest/couriers/settlement.ex",
+        "deliveries": "lib/delivest/couriers/delivery.ex"
+      },
+      "evidence": [
+        "lib/delivest/couriers.ex:337"
+      ],
+      "status": "review",
+      "physical_writers": [
+        "Delivest.Couriers",
+        "Delivest.Oms.Orders.StatusChange"
+      ],
+      "write_entries": []
+    },
+    {
+      "owner": "Customers",
+      "tables": [
+        "account_deletion_requests",
+        "client_addresses",
+        "clients",
+        "phone_confirmations"
+      ],
+      "schema_sources": {
+        "account_deletion_requests": "lib/delivest/identity/account_deletion_request.ex",
+        "client_addresses": "lib/delivest/identity/client/address.ex",
+        "clients": "lib/delivest/identity/client.ex",
+        "phone_confirmations": "lib/delivest/identity/phone_confirmation.ex"
+      },
+      "evidence": [],
+      "status": "review",
+      "physical_writers": [],
+      "write_entries": []
+    },
+    {
+      "owner": "Delivery",
+      "tables": [
+        "delivery_settings",
+        "delivery_zones"
+      ],
+      "schema_sources": {
+        "delivery_settings": "lib/delivest/delivery/settings.ex",
+        "delivery_zones": "lib/delivest/delivery/zone.ex"
+      },
+      "evidence": [],
+      "status": "review",
+      "physical_writers": [],
+      "write_entries": []
+    },
+    {
+      "owner": "DeliveryMeasurement",
+      "tables": [
+        "delivery_actual_events",
+        "delivery_promise_history"
+      ],
+      "schema_sources": {
+        "delivery_actual_events": "lib/delivest/delivery_measurement/actual_event.ex",
+        "delivery_promise_history": "lib/delivest/delivery_measurement/promise_history.ex"
+      },
+      "evidence": [
+        "lib/delivest/delivery_measurement.ex:30"
+      ],
+      "status": "review",
+      "physical_writers": [
+        "Delivest.DeliveryMeasurement"
+      ],
+      "write_entries": []
+    },
+    {
+      "owner": "Ecto",
+      "tables": [
+        "schema_migrations"
+      ],
+      "schema_sources": {},
+      "physical_writers": [],
+      "write_entries": [],
+      "evidence": [
+        "Ecto.Migrator schema_migrations"
+      ],
+      "status": "tool-owned"
+    },
+    {
+      "owner": "Events",
+      "tables": [
+        "domain_events",
+        "event_deliveries",
+        "event_sequences"
+      ],
+      "schema_sources": {
+        "domain_events": "lib/delivest/events/event.ex",
+        "event_deliveries": "lib/delivest/events/delivery.ex"
+      },
+      "evidence": [
+        "lib/delivest/events.ex:20"
+      ],
+      "status": "review",
+      "physical_writers": [
+        "Delivest.Events.record/5",
+        "Delivest.Events.next_sequence/3"
+      ],
+      "write_entries": []
+    },
+    {
+      "owner": "Features",
+      "tables": [
+        "feature_audits",
+        "feature_gates"
+      ],
+      "schema_sources": {
+        "feature_gates": "lib/delivest/features/gate.ex"
+      },
+      "evidence": [],
+      "status": "review",
+      "physical_writers": [],
+      "write_entries": []
+    },
+    {
+      "owner": "Fiscal",
+      "tables": [
+        "fiscal_receipts"
+      ],
+      "schema_sources": {
+        "fiscal_receipts": "lib/delivest/fiscal/receipt.ex"
+      },
+      "evidence": [],
+      "status": "review",
+      "physical_writers": [],
+      "write_entries": []
+    },
+    {
+      "owner": "Franchise",
+      "tables": [
+        "franchise_ratings",
+        "franchise_settings",
+        "legal_documents"
+      ],
+      "schema_sources": {
+        "franchise_ratings": "lib/delivest/franchise/rating.ex",
+        "franchise_settings": "lib/delivest/franchise/settings.ex",
+        "legal_documents": "lib/delivest/franchise/legal_document.ex"
+      },
+      "evidence": [],
+      "status": "review",
+      "physical_writers": [],
+      "write_entries": []
+    },
+    {
+      "owner": "Integrations",
+      "tables": [
+        "dadata_settings",
+        "integration_health",
+        "integration_inbox",
+        "integration_requests",
+        "yandex_delivery_journals",
+        "yookassa_settings",
+        "zvonok_settings"
+      ],
+      "schema_sources": {
+        "dadata_settings": "lib/delivest/integrations/dadata/settings.ex",
+        "integration_health": "lib/delivest/integrations/health/status.ex",
+        "integration_inbox": "lib/delivest/integrations/inbox/message.ex",
+        "integration_requests": "lib/delivest/integrations/journal/request.ex",
+        "yandex_delivery_journals": "lib/delivest/integrations/yandex_delivery/journal.ex",
+        "yookassa_settings": "lib/delivest/integrations/yookassa/settings.ex",
+        "zvonok_settings": "lib/delivest/integrations/zvonok/settings.ex"
+      },
+      "evidence": [
+        "lib/delivest/integrations/inbox.ex:20"
+      ],
+      "status": "review",
+      "physical_writers": [
+        "Delivest.Integrations.Inbox.accept/4"
+      ],
+      "write_entries": []
+    },
+    {
+      "owner": "Logs",
+      "tables": [
+        "app_logs"
+      ],
+      "schema_sources": {
+        "app_logs": "lib/delivest/logs/entry.ex"
+      },
+      "evidence": [],
+      "status": "review",
+      "physical_writers": [],
+      "write_entries": []
+    },
+    {
+      "owner": "Loyalty",
+      "tables": [
+        "loyalty_accounts",
+        "loyalty_entries",
+        "loyalty_expiry_deliveries",
+        "loyalty_expiry_notifications"
+      ],
+      "schema_sources": {
+        "loyalty_accounts": "lib/delivest/loyalty/account.ex",
+        "loyalty_entries": "lib/delivest/loyalty/entry.ex",
+        "loyalty_expiry_deliveries": "lib/delivest/loyalty/expiry_delivery.ex",
+        "loyalty_expiry_notifications": "lib/delivest/loyalty/expiry_notification.ex"
+      },
+      "evidence": [
+        "lib/delivest/loyalty.ex:86"
+      ],
+      "status": "review",
+      "physical_writers": [
+        "Delivest.Loyalty",
+        "Delivest.Loyalty.Redeem"
+      ],
+      "write_entries": []
+    },
+    {
+      "owner": "Maintenance",
+      "tables": [
+        "daily_runs"
+      ],
+      "schema_sources": {
+        "daily_runs": "lib/delivest/maintenance/daily_run.ex"
+      },
+      "evidence": [],
+      "status": "review",
+      "physical_writers": [],
+      "write_entries": []
+    },
+    {
+      "owner": "Marketing",
+      "tables": [
+        "marketing_baseline_members",
+        "marketing_evaluation_states",
+        "marketing_exclusions",
+        "marketing_experiment_assignments",
+        "marketing_issues",
+        "marketing_policies",
+        "marketing_policy_audits",
+        "marketing_policy_branches",
+        "marketing_policy_excluded_clients",
+        "marketing_policy_excluded_segments",
+        "marketing_previews",
+        "marketing_report_comparison_clients",
+        "marketing_report_comparison_daily",
+        "marketing_report_comparisons",
+        "marketing_report_daily",
+        "marketing_report_links",
+        "marketing_report_requests",
+        "marketing_suppressions"
+      ],
+      "schema_sources": {
+        "marketing_issues": "lib/delivest/marketing/issue.ex",
+        "marketing_policies": "lib/delivest/marketing/policy.ex"
+      },
+      "evidence": [
+        "lib/delivest/marketing.ex:412"
+      ],
+      "status": "review",
+      "physical_writers": [
+        "Delivest.Marketing",
+        "Delivest.Marketing.Lifecycle"
+      ],
+      "write_entries": []
+    },
+    {
+      "owner": "Media",
+      "tables": [
+        "media_files"
+      ],
+      "schema_sources": {
+        "media_files": "lib/delivest/media/file.ex"
+      },
+      "evidence": [],
+      "status": "review",
+      "physical_writers": [],
+      "write_entries": []
+    },
+    {
+      "owner": "Mobile",
+      "tables": [
+        "mobile_applications",
+        "mobile_campaign_opens",
+        "mobile_order_push_deliveries",
+        "mobile_push_devices",
+        "mobile_sessions"
+      ],
+      "schema_sources": {
+        "mobile_applications": "lib/delivest/mobile/application.ex",
+        "mobile_campaign_opens": "lib/delivest/mobile/campaign_open.ex",
+        "mobile_order_push_deliveries": "lib/delivest/mobile/order_push_delivery.ex",
+        "mobile_push_devices": "lib/delivest/mobile/device.ex",
+        "mobile_sessions": "lib/delivest/mobile/session.ex"
+      },
+      "evidence": [
+        "lib/delivest/mobile/sessions.ex:1"
+      ],
+      "status": "review",
+      "physical_writers": [
+        "Delivest.Mobile.Sessions"
+      ],
+      "write_entries": []
+    },
+    {
+      "owner": "Notifications",
+      "tables": [
+        "customer_notification_consent_events",
+        "customer_notification_consents",
+        "customer_notification_dismissals",
+        "customer_notification_events",
+        "customer_notification_intents",
+        "customer_notification_native_deliveries",
+        "customer_notification_push_deliveries",
+        "customer_notifications",
+        "marketing_push_reservations"
+      ],
+      "schema_sources": {
+        "customer_notification_intents": "lib/delivest/notifications/intent.ex",
+        "customer_notification_native_deliveries": "lib/delivest/notifications/native_delivery.ex",
+        "customer_notification_push_deliveries": "lib/delivest/notifications/push_delivery.ex",
+        "customer_notifications": "lib/delivest/notifications/notification.ex",
+        "marketing_push_reservations": "lib/delivest/notifications/marketing_push_reservation.ex"
+      },
+      "evidence": [
+        "lib/delivest/notifications/send_eligibility.ex:6"
+      ],
+      "status": "review",
+      "physical_writers": [
+        "Delivest.Notifications"
+      ],
+      "write_entries": []
+    },
+    {
+      "owner": "Oban",
+      "tables": [
+        "oban_jobs",
+        "oban_peers"
+      ],
+      "schema_sources": {},
+      "evidence": [],
+      "status": "review",
+      "physical_writers": [],
+      "write_entries": []
+    },
+    {
+      "owner": "Orders",
+      "tables": [
+        "order_counters",
+        "order_item_modifiers",
+        "order_items",
+        "order_transitions",
+        "orders"
+      ],
+      "schema_sources": {
+        "order_item_modifiers": "lib/delivest/oms/order_item_modifier.ex",
+        "order_items": "lib/delivest/oms/order_item.ex",
+        "order_transitions": "lib/delivest/oms/order_transition.ex",
+        "orders": "lib/delivest/oms/order.ex"
+      },
+      "evidence": [
+        "lib/delivest/oms/orders/create.ex:104"
+      ],
+      "status": "review",
+      "physical_writers": [
+        "Delivest.Oms.Orders.Create.create_multi/5",
+        "Delivest.Oms.Orders.StatusChange",
+        "Delivest.DeliveryMeasurement",
+        "Delivest.Integrations.Crm"
+      ],
+      "write_entries": []
+    },
+    {
+      "owner": "Payments",
+      "tables": [
+        "order_payments",
+        "order_refunds",
+        "payment_capture_attempts",
+        "saved_payment_methods"
+      ],
+      "schema_sources": {
+        "order_payments": "lib/delivest/payments/payment.ex",
+        "order_refunds": "lib/delivest/payments/refund.ex",
+        "payment_capture_attempts": "lib/delivest/payments/capture_attempt.ex",
+        "saved_payment_methods": "lib/delivest/payments/saved_payment_method.ex"
+      },
+      "evidence": [
+        "lib/delivest/payments/online.ex:45"
+      ],
+      "status": "review",
+      "physical_writers": [
+        "Delivest.Payments",
+        "Delivest.Payments.Online",
+        "Delivest.Fiscal"
+      ],
+      "write_entries": []
+    },
+    {
+      "owner": "Popular",
+      "tables": [
+        "popular_products",
+        "popular_settings"
+      ],
+      "schema_sources": {
+        "popular_settings": "lib/delivest/popular/settings.ex"
+      },
+      "evidence": [
+        "lib/delivest/popular.ex:173"
+      ],
+      "status": "review",
+      "physical_writers": [
+        "Delivest.Popular"
+      ],
+      "write_entries": []
+    },
+    {
+      "owner": "Promo",
+      "tables": [
+        "promo_codes",
+        "promo_redemptions",
+        "promotions"
+      ],
+      "schema_sources": {
+        "promo_codes": "lib/delivest/promo/promo_code.ex",
+        "promo_redemptions": "lib/delivest/promo/redemption.ex",
+        "promotions": "lib/delivest/promo/promotion.ex"
+      },
+      "evidence": [
+        "lib/delivest/promo.ex:14"
+      ],
+      "status": "review",
+      "physical_writers": [
+        "Delivest.Promo"
+      ],
+      "write_entries": []
+    },
+    {
+      "owner": "Push",
+      "tables": [
+        "client_push_subscriptions",
+        "push_keys",
+        "push_subscriptions",
+        "staff_push_subscriptions"
+      ],
+      "schema_sources": {
+        "client_push_subscriptions": "lib/delivest/push/client_subscription.ex",
+        "push_keys": "lib/delivest/push/key_pair.ex",
+        "push_subscriptions": "lib/delivest/push/subscription.ex",
+        "staff_push_subscriptions": "lib/delivest/push/staff_subscription.ex"
+      },
+      "evidence": [
+        "lib/delivest/push/order_subscriber.ex:8"
+      ],
+      "status": "review",
+      "physical_writers": [
+        "Delivest.Push"
+      ],
+      "write_entries": []
+    },
+    {
+      "owner": "Relations",
+      "tables": [
+        "entity_relations"
+      ],
+      "schema_sources": {
+        "entity_relations": "lib/delivest/relations/entity_relation.ex"
+      },
+      "evidence": [],
+      "status": "review",
+      "physical_writers": [],
+      "write_entries": []
+    },
+    {
+      "owner": "Segments",
+      "tables": [
+        "segment_branches",
+        "segment_customer_metrics",
+        "segment_dirty_ack",
+        "segment_dirty_clients",
+        "segment_dynamic_members",
+        "segment_manual_members",
+        "segment_metric_states",
+        "segment_snapshot_leases",
+        "segments"
+      ],
+      "schema_sources": {
+        "segments": "lib/delivest/segments/segment.ex"
+      },
+      "evidence": [
+        "lib/delivest/segments/publication.ex:21"
+      ],
+      "status": "review",
+      "physical_writers": [
+        "Delivest.Segments.Publication"
+      ],
+      "write_entries": []
+    },
+    {
+      "owner": "SiteSnapshot",
+      "tables": [
+        "site_snapshot_installation",
+        "site_snapshot_mappings"
+      ],
+      "schema_sources": {
+        "site_snapshot_installation": "lib/delivest/site_snapshot/installation.ex",
+        "site_snapshot_mappings": "lib/delivest/site_snapshot/mapping.ex"
+      },
+      "evidence": [],
+      "status": "review",
+      "physical_writers": [],
+      "write_entries": []
+    },
+    {
+      "owner": "Storefront",
+      "tables": [
+        "storefront_epoch",
+        "storefront_revision_pending",
+        "storefront_revisions"
+      ],
+      "schema_sources": {},
+      "evidence": [],
+      "status": "review",
+      "physical_writers": [],
+      "write_entries": []
+    }
+  ],
+  "shared_fields": [
+    {
+      "table": "products",
+      "fields": [
+        "stars_price",
+        "stars_reward"
+      ],
+      "owner": "Catalog",
+      "rule": "Loyalty validates points; Catalog locks all shared owners, rechecks promotions.update, writes audit, versions and deferred invalidation",
+      "current_writer": "Delivest.Loyalty",
+      "evidence": "lib/delivest/loyalty.ex:86",
+      "status": "review"
+    },
+    {
+      "table": "branches",
+      "fields": [
+        "catalog_version"
+      ],
+      "owner": "Branches",
+      "rule": "Catalog requests narrow bump with version check after commit semantics are verified",
+      "current_writer": "Delivest.Net.Catalogs",
+      "evidence": "lib/delivest/net/catalogs.ex:211",
+      "status": "review"
+    },
+    {
+      "table": "branch_info",
+      "fields": [
+        "crm",
+        "fiscal",
+        "printing",
+        "channels",
+        "ycart_settings",
+        "vk_ads",
+        "kitchen",
+        "timing",
+        "fulfillment",
+        "intake",
+        "couriers",
+        "payments",
+        "loyalty",
+        "yandex_delivery"
+      ],
+      "owner": "Branches",
+      "rule": "Each domain validates its own embed; Branches patches one section. Preserve other embeds, lock and expected version.",
+      "current_writer": "Delivest.Intake.update/5 writes intake only; other section writers review",
+      "evidence": "lib/delivest/intake.ex:130",
+      "status": "review"
+    },
+    {
+      "table": "orders",
+      "fields": [
+        "crm"
+      ],
+      "owner": "Orders",
+      "rule": "CRM chooses stale routes; Orders rechecks pending, branch, IDs and live SyncWorker in same transaction",
+      "current_writer": "Delivest.Integrations.Crm",
+      "evidence": "lib/delivest/integrations/crm.ex:466",
+      "status": "review"
+    },
+    {
+      "table": "orders",
+      "fields": [
+        "promised_at",
+        "actual_at"
+      ],
+      "owner": "Orders",
+      "rule": "Couriers decides handover; Orders changes timing in coordinator transaction; Measurement records history",
+      "current_writer": "Delivest.DeliveryMeasurement",
+      "evidence": "lib/delivest/delivery_measurement.ex:30",
+      "status": "review"
+    },
+    {
+      "table": "order_payments",
+      "fields": [
+        "fiscalized_by"
+      ],
+      "owner": "Payments",
+      "rule": "Fiscal supplies confirmed receipt; Payments checks order, type and repeat before update",
+      "current_writer": "Delivest.Fiscal",
+      "evidence": "lib/delivest/fiscal.ex:594",
+      "status": "review"
+    }
+  ],
+  "entries": [
+    {
+      "name": "Access.authorize_all/4",
+      "consumers": [
+        "staff",
+        "HTTP",
+        "Checkout",
+        "Catalog",
+        "Popular"
+      ],
+      "dto": "actor, permission, scope, freshness -> authorized scope",
+      "trust": "actor only from authenticated session; recheck after wait",
+      "status": "proposed"
+    },
+    {
+      "name": "Catalog.edit_shared/4",
+      "consumers": [
+        "staff",
+        "imports",
+        "Loyalty"
+      ],
+      "dto": "actor, target, expected_owners, patch -> snapshot and affected branches",
+      "trust": "no caller supplied owner set without locked revalidation",
+      "status": "proposed"
+    },
+    {
+      "name": "Checkout.place/5",
+      "consumers": [
+        "HTTP client",
+        "staff",
+        "POS",
+        "channels",
+        "CRM"
+      ],
+      "dto": "actor, branch, idempotency key, fingerprint, input -> order and payment state",
+      "trust": "source specific fields, no raw Repo/changeset",
+      "status": "proposed"
+    },
+    {
+      "name": "Events.deliver/2",
+      "consumers": [
+        "Events.DeliverWorker"
+      ],
+      "dto": "event id, subscriber -> durable delivery result",
+      "trust": "subscriber registry is assembly-owned; payload versioned",
+      "status": "proposed"
+    },
+    {
+      "name": "Integrations.accept/4",
+      "consumers": [
+        "provider callbacks"
+      ],
+      "dto": "provider, event id, scope, payload -> inbox id and job",
+      "trust": "verify provider signature and scope before accept",
+      "status": "proposed"
+    }
+  ],
+  "inventory_rules": {
+    "table_coverage": "Every public table after migrations must appear exactly once in table_groups or be explicitly classified review; unknown table fails CI.",
+    "write_forms": [
+      "Repo.insert",
+      "Repo.update",
+      "Repo.delete",
+      "Ecto.Multi",
+      "update_all",
+      "insert_all",
+      "changeset followed by write",
+      "Repo.query raw SQL",
+      "migration trigger",
+      "Oban worker",
+      "configuration dynamic module",
+      "template and macro generated call"
+    ],
+    "entry_forms": [
+      "HTTP",
+      "LiveView",
+      "POS",
+      "CLI",
+      "Oban",
+      "callback",
+      "dynamic import",
+      "nested defmodule",
+      "Vue public index"
+    ],
+    "unresolved_dynamic": "Require manually recorded target, owner, scope and evidence. No implicit allowance.",
+    "sql_caveat": "Text search alone cannot prove SQL semantics; inspect generated statement and runtime SQL for protected paths.",
+    "baseline": "Current exact Athena registry remains independent; logical inventory adds owner, call kind and scenario without granting new edges."
+  },
+  "review_defaults": {
+    "transaction": "Record exact Repo/Multi boundary and lock order. No implicit cross-owner write.",
+    "reads": "Declare projection columns, branch scope and revision before cross-context use.",
+    "authority": "Document actor or service provenance and recheck after locks.",
+    "events": "List durable events, jobs, audit and post-commit notifications.",
+    "denial": "Unauthorized branch, revoked actor or rollback leaves rows, audit, queue and cache unchanged.",
+    "meaning": "A candidate writer is not an allowed write entry; status review blocks automatic authorization."
+  },
+  "boundaries": [
+    {
+      "id": 1,
+      "stage": "D04",
+      "owner": "Catalog",
+      "current": "Delivest.Loyalty.set_product/4; set_products/3",
+      "tables": [
+        "products",
+        "branches"
+      ],
+      "fields": [
+        "products.stars_price",
+        "products.stars_reward",
+        "branches.catalog_version"
+      ],
+      "transaction": "lock products, read owners, lock branches, re-read staff, check promotions.update for every owner, Repo.update, audit product.updated, bump versions; nested transaction publication requires review",
+      "events": [
+        "audit product.updated",
+        "catalog invalidation after commit: review"
+      ],
+      "denial": "editor A on shared A+B product returns forbidden; no version, audit or cache effect",
+      "evidence": [
+        "server/lib/delivest/loyalty.ex:76",
+        "docs/ddd/D00.md:11"
+      ]
+    },
+    {
+      "id": 2,
+      "stage": "D09",
+      "owner": "Payments",
+      "current": "Delivest.Fiscal.after_result/1",
+      "tables": [
+        "order_payments"
+      ],
+      "fields": [
+        "order_payments.fiscalized_by"
+      ],
+      "transaction": "done/sell UPDATE by payment_ids; wait schedules PollWorker when available; branch filter absent in current UPDATE",
+      "events": [
+        "Fiscal.PollWorker on wait"
+      ],
+      "denial": "foreign payment ID, repeat, fail and refund require checks before migration",
+      "evidence": [
+        "server/lib/delivest/fiscal.ex:587",
+        "docs/ddd/D00.md:12"
+      ]
+    },
+    {
+      "id": 3,
+      "stage": "D08",
+      "owner": "Couriers + Orders + DeliveryMeasurement",
+      "current": "Delivest.Oms.Orders.StatusChange.confirm_delivery/3; Delivest.DeliveryMeasurement.confirm_promise/5; record_handover/4",
+      "tables": [
+        "deliveries",
+        "orders",
+        "delivery_promise_history",
+        "delivery_actual_events"
+      ],
+      "fields": [
+        "orders.promised_delivery_at",
+        "orders.initial_promised_delivery_at",
+        "orders.delivered_at",
+        "orders.delivery_actual_received_at",
+        "orders.delivery_actual_source"
+      ],
+      "transaction": "status change writes delivery; measurement handover locks order FOR UPDATE and checks source/event_id before fact; preserve coordinator lock order",
+      "events": [
+        "delivery history and actual fact"
+      ],
+      "denial": "duplicate fact idempotent; promise move without reason fails",
+      "evidence": [
+        "server/lib/delivest/oms/orders/status_change.ex:115",
+        "server/lib/delivest/delivery_measurement.ex:30",
+        "docs/ddd/D00.md:13"
+      ]
+    },
+    {
+      "id": 4,
+      "stage": "D10",
+      "owner": "Orders",
+      "current": "Delivest.Integrations.Crm.cancel_stale_jobs/3 SQL UPDATE",
+      "tables": [
+        "orders"
+      ],
+      "fields": [
+        "orders.crm.alert",
+        "orders.crm.last_error"
+      ],
+      "transaction": "branch_id and pending and selected IDs; exclude live SyncWorker available/scheduled/retryable/executing; RETURNING id drives audit",
+      "events": [
+        "audit order.crm_queued_cancelled"
+      ],
+      "denial": "live worker or branch B leaves row and audit unchanged",
+      "evidence": [
+        "server/lib/delivest/integrations/crm.ex:466",
+        "docs/ddd/D00.md:14"
+      ]
+    },
+    {
+      "id": 5,
+      "stage": "D03/D04",
+      "owner": "Branches",
+      "current": "Delivest.Intake.update/5; Delivest.Net.Catalogs.bump_versions/1",
+      "tables": [
+        "branch_info",
+        "branches"
+      ],
+      "fields": [
+        "branch_info.intake",
+        "branches.catalog_version"
+      ],
+      "transaction": "Intake checks orders.update, reloads BranchInfo, writes intake embed, optionally notifies and audits; Catalogs increments version",
+      "events": [
+        "Intake notification when notify?",
+        "audit"
+      ],
+      "denial": "revoked permission leaves intake, adjacent embeds, notification and audit unchanged",
+      "evidence": [
+        "server/lib/delivest/intake.ex:132",
+        "server/lib/delivest/net/catalogs.ex:211",
+        "docs/ddd/D00.md:15"
+      ]
+    },
+    {
+      "id": 6,
+      "stage": "D08/D11",
+      "owner": "Orders + Attribution",
+      "current": "Delivest.Oms.OrderEvents.status_changed/6; reverted/6; Delivest.Analytics.OrderReceipts.capture/3",
+      "tables": [
+        "yandex_ads_order_receipts",
+        "advertising_order_receipts",
+        "funnel_order_receipts"
+      ],
+      "transaction": "synchronous transition capture; created capture persists attribution and feature generation snapshots; recheck generation when disabled",
+      "events": [
+        "YandexAds.record_transition",
+        "attribution receipts"
+      ],
+      "denial": "rollback or reverted transition must not leave new projection",
+      "evidence": [
+        "server/lib/delivest/oms/order_events.ex:29",
+        "server/lib/delivest/analytics/order_receipts.ex:9",
+        "docs/ddd/D00.md:16"
+      ]
+    },
+    {
+      "id": 7,
+      "stage": "D01",
+      "owner": "Events + Payments",
+      "current": "Delivest.Events.DeliverWorker.perform/1; Delivest.Payments.OrderSubscriber; Delivest.Payments.Online",
+      "tables": [
+        "event_deliveries",
+        "payment_capture_attempts",
+        "order_payments"
+      ],
+      "transaction": "DeliverWorker locks delivery; capture HTTP between transactions; cancelled payment with external_id and unreleased state calls get_payment and possibly cancel under transaction; paid online uses refund_left",
+      "events": [
+        "delivery retry",
+        "capture/cancel/refund result"
+      ],
+      "denial": "lost cancel response, two workers and release_not_confirmed need repeat-safe reconciliation",
+      "evidence": [
+        "server/lib/delivest/events/deliver_worker.ex:20",
+        "server/lib/delivest/payments/order_subscriber.ex:27",
+        "server/lib/delivest/payments/online.ex:329",
+        "docs/ddd/D00.md:17"
+      ]
+    }
+  ]
+}
