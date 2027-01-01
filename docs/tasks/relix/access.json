@@ -216,6 +216,9 @@
   "server/lib/delivest/relations/ownership.ex": [
     "alias Delivest.Relations.{Context, Directory, EntityRelation}",
     "cardinality: :many_to_many,",
+    "{:ok, target} <- EntityRelation.uuid(target_uuid),",
+    "from er in EntityRelation,",
+    "where: er.from_entity_type == \"Branch\" and er.to_entity_type == ^type,",
     "from er in EntityRelation,",
     "where: er.from_entity_type == ^from_type and er.to_entity_type == ^to_type",
     "from er in EntityRelation,",
@@ -225,6 +228,8 @@
   ],
   "server/lib/delivest/relations/query.ex": [
     "alias Delivest.Relations.{Context, Directory, EntityRelation, Ownership, Reads}",
+    "case EntityRelation.uuid(id) do",
+    "defp canonical_uuid?(id), do: EntityRelation.uuid(id) == {:ok, id}",
     "from er in EntityRelation,",
     "where: er.from_entity_type == \"Branch\" and er.to_entity_type == ^type,",
     "from er in EntityRelation,",
