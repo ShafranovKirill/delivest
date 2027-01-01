@@ -93,12 +93,30 @@ def load_contracts(directory=CONTRACT_DIR):
     return contracts
 
 
+def contract_entries(group):
+    yield from group.get("calls", [])
+    # Compact storage for exact, single-occurrence client reachability pairs.
+    # This never permits a direct import or a call through the same endpoints.
+    for source, targets in group.get("reachability", {}).items():
+        if group["repo"] != "client" or not isinstance(targets, list) or not targets:
+            raise ValueError(f"invalid client reachability for {source}")
+        parts = source.split("/")
+        module = parts[1] if parts[0] == "modules" and len(parts) > 2 else parts[0]
+        for target in targets:
+            if not isinstance(target, str) or not target:
+                raise ValueError(f"invalid transitive target for {source}")
+            yield {"signature": {"path": source, "module": module, "function": "<module>",
+                                 "arity": 0, "kind": "transitive_import", "target": target,
+                                 "fingerprint": "reachable"},
+                   "max_total": 1, "evidence": f"Static import chain from {source} to {target}"}
+
+
 def add_contract_group(contracts, group):
     repo = group.get("repo")
     metadata = {key: group.get(key) for key in ("owner", "reason", "review", "denial")}
     if repo not in contracts or not all(isinstance(value, str) and value.strip() for value in metadata.values()):
         raise ValueError(f"invalid DDD contract group: {group}")
-    for entry in group.get("calls", []):
+    for entry in contract_entries(group):
         sig = entry.get("signature")
         if not isinstance(sig, dict) or set(sig) != set(SIGNATURE_FIELDS):
             raise ValueError(f"invalid DDD contract signature: {entry}")
@@ -146,9 +164,9 @@ def selftest():
     assert review_growth([], [one, {**one, "line": 2}], permit)[1]
     assert review_growth([one], [one, {**one, "line": 2}], permit)[1]
 
-    # Exercise the reviewed D03–D11 signatures, not just a synthetic call. Each
+    # Exercise the reviewed D03–D12 signatures, not just a synthetic call. Each
     # group must keep its own total cap and every signature field must match.
-    for stage in ("D03", "D04", "D05", "D06", "D07", "D08", "D09", "D10", "D11"):
+    for stage in ("D03", "D04", "D05", "D06", "D07", "D08", "D09", "D10", "D11", "D12"):
         document = json.loads((CONTRACT_DIR / f"{stage}.json").read_text())
         assert document["stage"] == stage and document["groups"]
         for group in document["groups"]:
@@ -157,12 +175,16 @@ def selftest():
 
 
 def probe_group(group):
-    assert group["calls"]
+    entries = list(contract_entries(group))
+    assert entries
     group_contracts = {"server": {}, "client": {}}
     add_contract_group(group_contracts, group)
-    sample = next((entry for entry in group["calls"] if entry["signature"]["kind"] == "alias"), group["calls"][0])
+    sample = next((entry for entry in entries if entry["signature"]["kind"] == "alias"), entries[0])
     row = {**sample["signature"], "line": 1, "evidence": sample["evidence"]}
     allowed = group_contracts[group["repo"]]
+    if row["kind"] == "transitive_import":
+        for kind in ("import", "dynamic_import", "reexport", "imported_call"):
+            assert review_growth([], [{**row, "kind": kind}], allowed)[1]
     cap = sample["max_total"]
     assert len(review_growth([], [row] * cap, allowed)[0]) == cap
     assert review_growth([], [row] * (cap + 1), allowed)[1]

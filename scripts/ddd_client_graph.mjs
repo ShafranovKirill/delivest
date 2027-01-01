@@ -18,7 +18,7 @@ if (process.argv[2] === '--selftest') {
     const result = spawnSync(process.execPath, [new URL(import.meta.url).pathname, dir], { encoding: 'utf8' })
     if (result.status !== 0) throw new Error(result.stderr)
     const rows = result.stdout.trim().split('\n').map(JSON.parse)
-    if (rows.filter((row) => row.kind === 'imported_call').length !== 2 || !rows.some((row) => row.kind === 'reexport') || !rows.some((row) => row.kind === 'dynamic_import') || !rows.some((row) => row.kind === 'transitive_import')) throw new Error('client graph fixture failed')
+    if (rows.filter((row) => row.kind === 'imported_call').length !== 2 || !rows.some((row) => row.kind === 'reexport') || !rows.some((row) => row.kind === 'dynamic_import') || !rows.some((row) => row.kind === 'transitive_import' && row.fingerprint === 'reachable')) throw new Error('client graph fixture failed')
     console.log('ddd client selftest OK')
   } finally { fs.rmSync(dir, { recursive: true, force: true }) }
   process.exit(0)
@@ -106,7 +106,7 @@ for (const start of files) {
     const [target, depth] = queue.shift()
     if (seen.has(target)) continue
     seen.add(target)
-    if (depth > 1 && area(start) !== area(target)) rows.push({ path: path.relative(root, start).replaceAll(path.sep, '/'), line: 0, module: area(start), function: '<module>', arity: 0, kind: 'transitive_import', target: path.relative(root, target).replaceAll(path.sep, '/'), evidence: `reachable in ${depth} imports` })
+    if (depth > 1 && area(start) !== area(target)) rows.push({ path: path.relative(root, start).replaceAll(path.sep, '/'), line: 0, module: area(start), function: '<module>', arity: 0, kind: 'transitive_import', fingerprint: 'reachable', target: path.relative(root, target).replaceAll(path.sep, '/'), evidence: `reachable in ${depth} imports` })
     for (const next of edges.get(target) ?? []) queue.push([next, depth + 1])
   }
 }

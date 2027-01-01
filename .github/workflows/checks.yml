@@ -70,6 +70,21 @@ jobs:
         with:
           submodules: recursive
           fetch-depth: 0
+      - name: Fetch pinned Android checkout fixture
+        uses: actions/checkout@v4
+        with:
+          repository: ShafranovKirill/delivest-mobile
+          ref: 2e954c30234f4767223d11e592835eb3349e9082
+          path: .mobile-contract
+          sparse-checkout: contracts
+          persist-credentials: false
+          token: ${{ secrets.MOBILE_READ_TOKEN || github.token }}
+      - name: Compare checkout v1 at assembly gitlinks and pinned Android revision
+        run: |
+          for repo in client server; do
+            test "$(git rev-parse "HEAD:$repo")" = "$(git -C "$repo" rev-parse HEAD)"
+          done
+          node contracts/check-sync.mjs .mobile-contract/contracts/checkout-v1.json
       - uses: erlef/setup-beam@v1
         with:
           elixir-version: '1.19.5-otp-28'
