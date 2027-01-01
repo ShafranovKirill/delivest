@@ -26,10 +26,7 @@
         "lib/delivest/identity.ex:32"
       ],
       "status": "review",
-      "physical_writers": [
-        "Delivest.Identity.Acl",
-        "Delivest.Identity.Staffs"
-      ],
+      "physical_writers": [],
       "write_entries": []
     },
     {
@@ -83,9 +80,7 @@
       ],
       "status": "review",
       "physical_writers": [
-        "Delivest.Advertising.OrderCapture",
-        "Delivest.Funnel",
-        "Delivest.Integrations.YandexAds"
+        "Delivest.Analytics.OrderReceipts.capture/3"
       ],
       "write_entries": []
     },
@@ -114,9 +109,7 @@
         "lib/delivest/background/runner.ex:20"
       ],
       "status": "review",
-      "physical_writers": [
-        "Delivest.Background.Runner"
-      ],
+      "physical_writers": [],
       "write_entries": []
     },
     {
@@ -134,8 +127,8 @@
       ],
       "status": "review",
       "physical_writers": [
-        "Delivest.Identity.Branches",
-        "Delivest.Intake.update/5 (branch_info.intake only)"
+        "Delivest.Intake.update/5 (branch_info.intake only)",
+        "Delivest.Net.Catalogs (branches.catalog_version)"
       ],
       "write_entries": []
     },
@@ -155,10 +148,7 @@
         "lib/delivest/integrations/crm/commands.ex:11"
       ],
       "status": "review",
-      "physical_writers": [
-        "Delivest.Integrations.Crm",
-        "Delivest.Integrations.Crm.Commands"
-      ],
+      "physical_writers": [],
       "write_entries": []
     },
     {
@@ -175,10 +165,7 @@
         "lib/delivest/oms/carts.ex:27"
       ],
       "status": "review",
-      "physical_writers": [
-        "Delivest.Oms.Carts",
-        "Delivest.Oms.Orders.Create.create_multi/5"
-      ],
+      "physical_writers": [],
       "write_entries": []
     },
     {
@@ -214,8 +201,8 @@
       ],
       "status": "review",
       "physical_writers": [
-        "Delivest.Net",
-        "Delivest.Loyalty"
+        "Delivest.Loyalty.set_product/4 (products.stars_price/stars_reward)",
+        "Delivest.Loyalty.set_products/3 (products.stars_price/stars_reward)"
       ],
       "write_entries": []
     },
@@ -251,8 +238,7 @@
       ],
       "status": "review",
       "physical_writers": [
-        "Delivest.Couriers",
-        "Delivest.Oms.Orders.StatusChange"
+        "Delivest.Oms.Orders.StatusChange.confirm_delivery/3 (deliveries)"
       ],
       "write_entries": []
     },
@@ -305,7 +291,8 @@
       ],
       "status": "review",
       "physical_writers": [
-        "Delivest.DeliveryMeasurement"
+        "Delivest.DeliveryMeasurement.confirm_promise/5",
+        "Delivest.DeliveryMeasurement.record_handover/4"
       ],
       "write_entries": []
     },
@@ -338,8 +325,7 @@
       ],
       "status": "review",
       "physical_writers": [
-        "Delivest.Events.record/5",
-        "Delivest.Events.next_sequence/3"
+        "Delivest.Events.record/5"
       ],
       "write_entries": []
     },
@@ -411,9 +397,7 @@
         "lib/delivest/integrations/inbox.ex:20"
       ],
       "status": "review",
-      "physical_writers": [
-        "Delivest.Integrations.Inbox.accept/4"
-      ],
+      "physical_writers": [],
       "write_entries": []
     },
     {
@@ -447,10 +431,7 @@
         "lib/delivest/loyalty.ex:86"
       ],
       "status": "review",
-      "physical_writers": [
-        "Delivest.Loyalty",
-        "Delivest.Loyalty.Redeem"
-      ],
+      "physical_writers": [],
       "write_entries": []
     },
     {
@@ -496,10 +477,7 @@
         "lib/delivest/marketing.ex:412"
       ],
       "status": "review",
-      "physical_writers": [
-        "Delivest.Marketing",
-        "Delivest.Marketing.Lifecycle"
-      ],
+      "physical_writers": [],
       "write_entries": []
     },
     {
@@ -535,9 +513,7 @@
         "lib/delivest/mobile/sessions.ex:1"
       ],
       "status": "review",
-      "physical_writers": [
-        "Delivest.Mobile.Sessions"
-      ],
+      "physical_writers": [],
       "write_entries": []
     },
     {
@@ -564,9 +540,7 @@
         "lib/delivest/notifications/send_eligibility.ex:6"
       ],
       "status": "review",
-      "physical_writers": [
-        "Delivest.Notifications"
-      ],
+      "physical_writers": [],
       "write_entries": []
     },
     {
@@ -602,9 +576,9 @@
       "status": "review",
       "physical_writers": [
         "Delivest.Oms.Orders.Create.create_multi/5",
-        "Delivest.Oms.Orders.StatusChange",
-        "Delivest.DeliveryMeasurement",
-        "Delivest.Integrations.Crm"
+        "Delivest.Integrations.Crm SQL UPDATE (orders.crm fields)",
+        "Delivest.DeliveryMeasurement.confirm_promise/5 (order time)",
+        "Delivest.DeliveryMeasurement.record_handover/4 (order time)"
       ],
       "write_entries": []
     },
@@ -627,9 +601,7 @@
       ],
       "status": "review",
       "physical_writers": [
-        "Delivest.Payments",
-        "Delivest.Payments.Online",
-        "Delivest.Fiscal"
+        "Delivest.Fiscal.after_result/1 (order_payments.fiscalized_by)"
       ],
       "write_entries": []
     },
@@ -646,9 +618,7 @@
         "lib/delivest/popular.ex:173"
       ],
       "status": "review",
-      "physical_writers": [
-        "Delivest.Popular"
-      ],
+      "physical_writers": [],
       "write_entries": []
     },
     {
@@ -667,9 +637,7 @@
         "lib/delivest/promo.ex:14"
       ],
       "status": "review",
-      "physical_writers": [
-        "Delivest.Promo"
-      ],
+      "physical_writers": [],
       "write_entries": []
     },
     {
@@ -690,9 +658,7 @@
         "lib/delivest/push/order_subscriber.ex:8"
       ],
       "status": "review",
-      "physical_writers": [
-        "Delivest.Push"
-      ],
+      "physical_writers": [],
       "write_entries": []
     },
     {
@@ -728,9 +694,7 @@
         "lib/delivest/segments/publication.ex:21"
       ],
       "status": "review",
-      "physical_writers": [
-        "Delivest.Segments.Publication"
-      ],
+      "physical_writers": [],
       "write_entries": []
     },
     {
@@ -939,7 +903,7 @@
     "authority": "Document actor or service provenance and recheck after locks.",
     "events": "List durable events, jobs, audit and post-commit notifications.",
     "denial": "Unauthorized branch, revoked actor or rollback leaves rows, audit, queue and cache unchanged.",
-    "meaning": "A candidate writer is not an allowed write entry; status review blocks automatic authorization."
+    "meaning": "Only witnessed physical writers are named. They do not become approved write entries; status review blocks automatic authorization."
   },
   "boundaries": [
     {
