@@ -15,10 +15,14 @@ if (process.argv[2] === '--selftest') {
     fs.writeFileSync(path.join(dir, 'modules/b/index.ts'), 'export function run() {}\n')
     fs.writeFileSync(path.join(dir, 'modules/a/use.ts'), "import { run } from './index'\nrun()\nrun()\n")
     fs.writeFileSync(path.join(dir, 'modules/a/dynamic.ts'), "import('../b/index')\n")
+    fs.writeFileSync(path.join(dir, 'modules/a/inline-types.ts'), "import { type Thing } from '../b/index'\n")
+    fs.writeFileSync(path.join(dir, 'modules/a/mixed-types.ts'), "import Foo, { type Thing } from '../b/index'\n")
     const result = spawnSync(process.execPath, [new URL(import.meta.url).pathname, dir], { encoding: 'utf8' })
     if (result.status !== 0) throw new Error(result.stderr)
     const rows = result.stdout.trim().split('\n').map(JSON.parse)
     if (rows.filter((row) => row.kind === 'imported_call').length !== 2 || !rows.some((row) => row.kind === 'reexport') || !rows.some((row) => row.kind === 'dynamic_import') || !rows.some((row) => row.kind === 'transitive_import' && row.fingerprint === 'reachable')) throw new Error('client graph fixture failed')
+    if (!rows.some((row) => row.path === 'modules/a/inline-types.ts' && row.kind === 'import' && row.typeOnly === true) ||
+        !rows.some((row) => row.path === 'modules/a/mixed-types.ts' && row.kind === 'import' && row.typeOnly === false)) throw new Error('inline type classification failed')
     console.log('ddd client selftest OK')
   } finally { fs.rmSync(dir, { recursive: true, force: true }) }
   process.exit(0)
@@ -55,9 +59,14 @@ for (const file of files) {
     function visit(node) {
       let spec = null
       let kind = null
+      let typeOnly = false
       if ((ts.isImportDeclaration(node) || ts.isExportDeclaration(node)) && node.moduleSpecifier && ts.isStringLiteral(node.moduleSpecifier)) {
         spec = node.moduleSpecifier.text
         kind = ts.isExportDeclaration(node) ? 'reexport' : 'import'
+        const named = ts.isImportDeclaration(node) ? node.importClause?.namedBindings : node.exportClause
+        const allNamedTypes = !node.importClause?.name && named && (ts.isNamedImports(named) || ts.isNamedExports(named)) &&
+          named.elements.length > 0 && named.elements.every((item) => item.isTypeOnly)
+        typeOnly = Boolean(node.isTypeOnly || node.importClause?.isTypeOnly || allNamedTypes)
         if (node.isTypeOnly || node.importClause?.isTypeOnly) kind += '_type'
         if (ts.isImportDeclaration(node)) {
           const target = resolve(file, spec)
@@ -79,7 +88,7 @@ for (const file of files) {
       if (kind) {
         const target = resolve(file, spec)
         const relative = path.relative(root, file).replaceAll(path.sep, '/')
-        const row = { path: relative, line: offset + ast.getLineAndCharacterOfPosition(node.getStart(ast)).line + 1, module: area(file), function: '<module>', arity: 0, kind, target: target ? path.relative(root, target).replaceAll(path.sep, '/') : spec, fingerprint: kind.startsWith('import') || kind.startsWith('reexport') ? node.getText(ast).replace(/\s+/g, ' ') : spec, evidence: node.getText(ast).slice(0, 160) }
+        const row = { path: relative, line: offset + ast.getLineAndCharacterOfPosition(node.getStart(ast)).line + 1, module: area(file), function: '<module>', arity: 0, kind, target: target ? path.relative(root, target).replaceAll(path.sep, '/') : spec, fingerprint: kind.startsWith('import') || kind.startsWith('reexport') ? node.getText(ast).replace(/\s+/g, ' ') : spec, evidence: node.getText(ast).slice(0, 160), ...(kind === 'import' || kind === 'reexport' ? { typeOnly } : {}) }
         rows.push(row)
         if (target && !kind.endsWith('_type')) {
           if (!edges.has(file)) edges.set(file, new Set())

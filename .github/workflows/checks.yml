@@ -55,16 +55,8 @@ jobs:
           submodules: recursive
       - name: Build server image with only the assembly context
         run: docker build --file Dockerfile.server --tag delivest-server:relix-check .
-  server-contract:
+  mobile-contract:
     runs-on: ubuntu-24.04
-    services:
-      db:
-        image: postgres:16-alpine
-        ports: ['5432:5432']
-        env:
-          POSTGRES_USER: postgres
-          POSTGRES_PASSWORD: postgres
-        options: --health-cmd pg_isready --health-interval 10s --health-timeout 5s --health-retries 5
     steps:
       - uses: actions/checkout@v4
         with:
@@ -85,6 +77,21 @@ jobs:
             test "$(git rev-parse "HEAD:$repo")" = "$(git -C "$repo" rev-parse HEAD)"
           done
           node contracts/check-sync.mjs .mobile-contract/contracts/checkout-v1.json
+  server-contract:
+    runs-on: ubuntu-24.04
+    services:
+      db:
+        image: postgres:16-alpine
+        ports: ['5432:5432']
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+        options: --health-cmd pg_isready --health-interval 10s --health-timeout 5s --health-retries 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+          fetch-depth: 0
       - uses: erlef/setup-beam@v1
         with:
           elixir-version: '1.19.5-otp-28'
@@ -95,15 +102,23 @@ jobs:
         working-directory: server
         run: |
           MIX_ENV=dev mix compile --force --warnings-as-errors
+          python3 scripts/athena_graph.py --report > "$RUNNER_TEMP/athena-server-graph.json"
+          MIX_ENV=dev mix xref graph --format dot --no-compile --output "$RUNNER_TEMP/athena-server-xref.dot"
           python3 scripts/athena_graph.py --selftest
           python3 scripts/athena_graph.py --check
-          python3 scripts/athena_graph.py --report > "$RUNNER_TEMP/athena-server-graph.json"
       - name: Upload Athena server graph report
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: athena-server-graph-report
           path: ${{ runner.temp }}/athena-server-graph.json
+          if-no-files-found: warn
+      - name: Upload raw server xref graph
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: athena-server-xref-dot
+          path: ${{ runner.temp }}/athena-server-xref.dot
           if-no-files-found: warn
       - name: Reject restored Athena graph exceptions
         if: github.event_name == 'pull_request' || (github.event_name == 'push' && github.ref == 'refs/heads/develop')
@@ -319,7 +334,7 @@ jobs:
           diff -u er.queries candidate.queries
   server:
     name: server
-    needs: [relations-manifest, server-image, server-contract, server-analysis, server-tests, ownership-compare]
+    needs: [relations-manifest, server-image, mobile-contract, server-contract, server-analysis, server-tests, ownership-compare]
     if: always()
     runs-on: ubuntu-24.04
     steps:
@@ -330,14 +345,15 @@ jobs:
         if: always()
         env:
           CONTRACT_RESULT: ${{ needs.server-contract.result }}
+          MOBILE_RESULT: ${{ needs.mobile-contract.result }}
           ANALYSIS_RESULT: ${{ needs.server-analysis.result }}
           OWNERSHIP_RESULT: ${{ needs.ownership-compare.result }}
           TESTS_RESULT: ${{ needs.server-tests.result }}
           MANIFEST_RESULT: ${{ needs.relations-manifest.result }}
           IMAGE_RESULT: ${{ needs.server-image.result }}
         run: |
-          if [[ "$OWNERSHIP_RESULT" != "success" || "$CONTRACT_RESULT" != "success" || "$ANALYSIS_RESULT" != "success" || "$TESTS_RESULT" != "success" || "$MANIFEST_RESULT" != "success" || "$IMAGE_RESULT" != "success" ]]; then
-            echo "Server contract: $CONTRACT_RESULT; analysis: $ANALYSIS_RESULT; tests: $TESTS_RESULT; ownership: $OWNERSHIP_RESULT; manifest: $MANIFEST_RESULT; image: $IMAGE_RESULT"
+          if [[ "$OWNERSHIP_RESULT" != "success" || "$MOBILE_RESULT" != "success" || "$CONTRACT_RESULT" != "success" || "$ANALYSIS_RESULT" != "success" || "$TESTS_RESULT" != "success" || "$MANIFEST_RESULT" != "success" || "$IMAGE_RESULT" != "success" ]]; then
+            echo "Server contract: $CONTRACT_RESULT; mobile: $MOBILE_RESULT; analysis: $ANALYSIS_RESULT; tests: $TESTS_RESULT; ownership: $OWNERSHIP_RESULT; manifest: $MANIFEST_RESULT; image: $IMAGE_RESULT"
             exit 1
           fi
   release-tools:
@@ -366,6 +382,16 @@ jobs:
           node-version: 22.22.2
       - run: pnpm install --frozen-lockfile
         working-directory: client
+      - name: Capture Athena client graph
+        working-directory: client
+        run: node tools/athena-module-graph.mjs --report > "$RUNNER_TEMP/athena-client-graph.json"
+      - name: Upload Athena client graph report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: athena-client-graph-report
+          path: ${{ runner.temp }}/athena-client-graph.json
+          if-no-files-found: warn
       - name: Check DDD graph scanner fixtures
         run: |
           elixir scripts/ddd_server.exs --selftest

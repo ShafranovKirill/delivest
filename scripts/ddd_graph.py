@@ -8,6 +8,7 @@ import subprocess
 import sys
 import tarfile
 import tempfile
+from ddd_pairs import BASE_LINKS, components, pair_report, physical_edges, runtime_components
 
 ROOT = Path(__file__).resolve().parents[1]
 NON_BLOCKING = {"module", "definition", "definition_public", "definition_private", "pipe"}
@@ -173,6 +174,23 @@ def forbidden_operation(row):
 
 
 def selftest():
+    # Pair evidence uses actual defining paths, including multiple modules and Web.
+    module = {"kind": "module", "target": "Delivest.Payments.Hidden",
+              "path": "lib/delivest/payments/hidden.ex"}
+    edge = {"path": "lib/delivest/oms/service.ex", "line": 7,
+            "module": "Delivest.Oms.Service", "function": "run", "arity": 0,
+            "kind": "command", "target": "Delivest.Payments.Hidden.run/0", "evidence": "call"}
+    physical = physical_edges("server", [module, edge, {**edge, "line": 8},
+                                         {**edge, "path": "lib/delivest_web/controllers/order.ex",
+                                          "module": "DelivestWeb.Order"}])
+    assert len(physical["oms", "payments"]) == 2
+    assert len(physical["Web", "payments"]) == 1
+    vue = lambda source, target, kind="import": {"path": f"modules/{source}/index.ts",
+        "target": f"modules/{target}/index.ts", "kind": kind, "line": 1,
+        "module": source, "function": "<module>", "arity": 0, "evidence": "import"}
+    triangle = [vue("a", "b"), vue("b", "c"), vue("c", "a")]
+    assert runtime_components(triangle) == [["a", "b", "c"]]
+    assert runtime_components(triangle[:2] + [vue("c", "a", "import_type")]) == []
     one = {"path": "a", "module": "M", "function": "f", "arity": 1, "kind": "command", "target": "T", "line": 1, "evidence": "T.f()", "fingerprint": "one"}
     participant = {**one, "path": "lib/delivest/site_snapshot/apply.ex",
                    "module": "Delivest.SiteSnapshot.Apply", "kind": "command",
@@ -253,6 +271,22 @@ def main():
                 archive(repo, base_link, old_dir)
                 archive(repo, current_link, new_dir)
                 old_rows, new_rows = scan(repo, old_dir), scan(repo, new_dir)
+                audited_link = BASE_LINKS[repo][0]
+                if base_link == audited_link:
+                    audited_rows = old_rows
+                else:
+                    audited_dir = Path(temp) / repo / "audited"
+                    archive(repo, audited_link, audited_dir)
+                    audited_rows = scan(repo, audited_dir)
+                pairs = pair_report(repo, ROOT, audited_rows, new_rows)
+                if repo == "client":
+                    pairs["runtime_components_before"] = runtime_components(audited_rows)
+                    pairs["runtime_components_after"] = runtime_components(new_rows)
+                    if pairs["runtime_components_after"]:
+                        failures.append(f"client: {len(pairs['runtime_components_after'])} runtime module cycles")
+                else:
+                    pairs["components_before"] = components(physical_edges(repo, audited_rows))
+                    pairs["components_after"] = components(physical_edges(repo, new_rows))
                 if repo == "server":
                     forbidden = [row for row in new_rows if forbidden_operation(row)]
                     report["unauthorized_snapshot_calls"] = forbidden
@@ -260,7 +294,7 @@ def main():
                         failures.append(f"server: {len(forbidden)} unauthorized snapshot calls")
                 growth = compare(old_rows, new_rows)
                 approved, unapproved = review_growth(old_rows, new_rows, contracts[repo])
-                report["repositories"][repo] = {"base_gitlink": base_link, "current_gitlink": current_link, "base_occurrences": len(old_rows), "current_occurrences": len(new_rows), "growth": [json.loads(key) for key in growth], "approved_growth": approved, "unapproved_growth": unapproved, "registry": registry(new_rows, repo, new_dir, owners), "current": new_rows}
+                report["repositories"][repo] = {"base_gitlink": base_link, "current_gitlink": current_link, "base_occurrences": len(old_rows), "current_occurrences": len(new_rows), "growth": [json.loads(key) for key in growth], "approved_growth": approved, "unapproved_growth": unapproved, "registry": registry(new_rows, repo, new_dir, owners), "pairs": pairs, "current": new_rows}
                 if unapproved:
                     failures.append(f"{repo}: {len(unapproved)} unapproved dependency occurrences")
     except Exception as exc:
